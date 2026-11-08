@@ -22,7 +22,7 @@ Allow expansion of transfer limits,fAllowTransferExpansion,0
 Cap annual flow at observed volumes (v7.9 eHistoricalflow),fApplyHistoricalTradeLimit,1
 Last year the historical trade cap applies (v7.9 pHistyear),sHistoricalTradeLastYear,2021
 Force contracted seasonal flow (v7.9 econtractflow),fApplyContractedTrade,1
-First year contracted volumes apply,sContractedTradeFirstYear,2022
+First year contracted volumes apply,sContractedTradeFirstYear,2027
 EXTERNAL,,
 Activate exchange between external zone,fEnableExternalExchange,0
 "Maximum external import share, %",sMaxHourlyImportExternalShare,0

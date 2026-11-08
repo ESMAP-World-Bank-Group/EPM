@@ -11,7 +11,7 @@ Description:
     flags before the model is executed.
 
 Usage example:
-    python -m epm.input_diagnostic --folder data_test
+    python input_diagnostic.py --folder input/data_test
 
 Author(s):
     ESMAP Modelling Team
@@ -207,6 +207,9 @@ def _parse_input_readers(
     macros: Dict[str, str] = {
         "ROOT_INPUT": root_input,
         "FOLDER_INPUT": folder_input,
+        # main.gms sets modeldir to the folder holding the .gms files, with a
+        # trailing separator, and input_readers.gms builds FOLDER_RESOURCES on it.
+        "modeldir": str(gms_path.parent) + "/",
     }
 
     csv_inputs: List[CSVInput] = []
@@ -573,8 +576,9 @@ def _build_argument_parser() -> argparse.ArgumentParser:
     )
     parser.add_argument(
         "--folder",
-        default="data_test",
-        help="Value to substitute for %%FOLDER_INPUT%% (default: %(default)s).",
+        default="input/data_test",
+        help="Value to substitute for %%FOLDER_INPUT%%, as main.gms sets it, "
+        "input folder included (default: %(default)s).",
     )
     parser.add_argument(
         "--show-loaded",

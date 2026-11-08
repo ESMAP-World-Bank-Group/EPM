@@ -8,7 +8,7 @@ Reads:
     mappings/fleet_retirement.csv     the units whose retirement is a dated decision
     mappings/candidate_limits.csv     what a candidate may build, and how fast
     mappings/named_candidates.csv     the projects the 2020 table named without sizing
-    mappings/storage_candidates.csv   the shape of a battery candidate
+    mappings/storage_candidates.csv   the shape and the perimeter of a battery candidate
     mappings/country_book.csv         which DeCA book speaks for which country
     <reference>/supply/pGenDataInput.csv          the 2020 table
     <reference>/supply/pStorageDataInput.csv      its column shape, it holds no rows
@@ -59,9 +59,12 @@ STEP TWO, the candidates. Three things were wrong for a 2050 run.
                       of the energy without an assumption having to be made.
 
 The DeCA cost curves are one and the same in the five books, byte for byte, so they
-are a technology curve and not a country one; they are applied in every zone.
-Batteries are not: their perimeter is the countries named in country_book.csv, which
-is what the DeCA data speaks for.
+are a technology curve and not a country one; they are applied in every zone. The
+battery candidate follows the same reading since the November 2026 build: its
+perimeter is declared in storage_candidates.csv, "all" for every zone of zcmap or
+"deca" for the zones of the countries that have a book, and the price it carries
+is the DeCA battery price either way, a technology price like the thermal candidate
+costs that already reach Pakistan and Afghanistan.
 """
 
 import argparse
@@ -505,11 +508,27 @@ def main():
     sheader, srows = read_csv(os.path.join(ref, "pStorageDataInput.csv"))
     scol = index(sheader)
     shape = pairs(os.path.join(maps, "storage_candidates.csv"))
-    inside = sorted(z for z in peak if books.get(zc.get(z, ""), {}).get("book"))
+    # Where a battery may be offered: "deca" keeps to the zones of the countries that
+    # have a book, "all" is every zone the model carries. The price is the same
+    # either way, the DeCA CAPEX sheet being a technology table identical in the
+    # five books, which is what already lets the thermal candidate costs reach
+    # Pakistan and Afghanistan.
+    deca_zones = sorted(z for z in peak if books.get(zc.get(z, ""), {}).get("book"))
+    zones_of = {}
+    for key, spec in shape.items():
+        where = (spec.get("perimeter") or "deca").lower()
+        if where == "all":
+            zones_of[key] = sorted(peak)
+        elif where == "deca":
+            zones_of[key] = deca_zones
+        else:
+            raise ValueError("storage_candidates.csv: perimeter must be all or "
+                             "deca, not " + where)
+    inside = sorted(set(z for zs in zones_of.values() for z in zs))
     base = capex[start]
     for (tech, fuel), spec in sorted(shape.items()):
         dur = float(spec["duration_h"])
-        for z in inside:
+        for z in zones_of[(tech, fuel)]:
             row = [""] * len(sheader)
             row[scol["g"]] = "{0}_BESS_{1:g}h_cand".format(z, dur)
             row[scol["z"]] = z

@@ -1,0 +1,35 @@
+country,place,zone,note
+Afghanistan,Jawzjan,NEPS_TKM,"Sheberghan and the north-west, fed from Turkmenistan."
+Afghanistan,Faryab,NEPS_TKM,"Maimana, on the same Turkmen-fed system."
+Afghanistan,Balkh,NEPS_UZB,"Mazar-i-Sharif, the Uzbek-fed node of NEPS."
+Afghanistan,Samangan,NEPS_UZB,"Between Mazar and the Salang, on the Uzbek import line."
+Afghanistan,Herat,NEPS_HERAT,"The western island, fed from Iran and Turkmenistan."
+Afghanistan,Kunduz,NEPS_TAJ,"The north-east, fed from Tajikistan."
+Afghanistan,Takhar,NEPS_TAJ,
+Afghanistan,Badakhshan,NEPS_TAJ,
+Afghanistan,*,NEPS_AFG,"Kabul and the east, the main NEPS."
+Kazakhstan,Almaty,KAZ_S,"City and region alike."
+Kazakhstan,Zhetysu,KAZ_S,"Split from Almaty region in 2022."
+Kazakhstan,Jambyl,KAZ_S,
+Kazakhstan,Zhambyl,KAZ_S,"Same region, the other transliteration GEM uses."
+Kazakhstan,Turkistan,KAZ_S,
+Kazakhstan,Shymkent,KAZ_S,
+Kazakhstan,Kyzylorda,KAZ_S,
+Kazakhstan,Mangystau,out,"Kazakh West, a gas island synchronous with Russia, outside the model: see zones_demand.csv."
+Kazakhstan,Mangistau,out,"Same region, the other transliteration."
+Kazakhstan,Atyrau,out,"Kazakh West."
+Kazakhstan,Aktobe,out,"Kazakh West."
+Kazakhstan,West Kazakhstan,out,"Kazakh West."
+Kazakhstan,*,KAZ_N,"The northern system: Pavlodar, Karaganda, Ulytau, Akmola, Kostanay, the east."
+Kyrgyzstan,Osh,KGZ_S,"City and region alike."
+Kyrgyzstan,Jalal-Abad,KGZ_S,
+Kyrgyzstan,Batken,KGZ_S,
+Kyrgyzstan,*,KGZ_N,"Bishkek, Chuy, Talas, Naryn, Issyk-Kul."
+Pakistan,Karachi,PAK_KAR,"The city is matched before the province: Karachi has its own zone, the rest of Sindh does not."
+Pakistan,Sindh,PAK_S,
+Pakistan,Balochistan,PAK_S,
+Pakistan,*,PAK_N,"Punjab, Khyber Pakhtunkhwa, Gilgit-Baltistan, Azad Kashmir, Islamabad. Southern Punjab sits here too, the model's split following the NTDC north and south only roughly."
+Tajikistan,Sughd,TAJ_N,"GEM writes Sughd Region on one row and Sughd Province on the next; the suffix is dropped before matching."
+Tajikistan,*,TAJ_S,"Dushanbe, Khatlon, the Districts of Republican Subordination, Gorno-Badakhshan."
+Turkmenistan,*,TUR,"One zone."
+Uzbekistan,*,UZB,"One zone."
