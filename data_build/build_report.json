@@ -2,11 +2,10 @@
   "config": "build_casa.yaml",
   "sources": {
     "casa_2020": {
-      "name": "EPM CASA model v7.9, ported and validated",
+      "name": "EPM CASA model v7.9",
       "date": "2020-12",
       "access": "internal_wb",
       "grade": "secondary",
-      "where": "EPM/epm/input/data_casa_2020",
       "covers": [
         "AFG",
         "KAZ",
@@ -23,7 +22,6 @@
       "date": "2025-03-06",
       "access": "internal_wb",
       "grade": "primary",
-      "where": "data_collection/Mercados/",
       "covers": [
         "KAZ",
         "KGZ",
@@ -31,25 +29,23 @@
         "TUR",
         "UZB"
       ],
-      "note": "One workbook per country. KG 20 sheets (8760 h demand North/South, hydro cascade). KZ 18 sheets, 8760 h demand PER OBLAST (14) plus North/South/West aggregates, Demand Evolution in two scenarios Reference and Net Zero, sheet Exchanges with non CA countries; intra-Central-Asian exchanges are absent. TJ 18 sheets, 8760 h demand North/South (2021), sheet Exchanges: CASA-1000 DC link 300 MW from 2026 with a May-September export window, TJ to AF Sangtuda-Kunduz 300 MW, existing PPA 188 MW; no detail on Rogun. TM 13 sheets, no hydro, and DEGRADED DEMAND: average day per month only (~288 points), with no regional breakdown. UZ 19 sheets, 8760 h demand over 5 zones, sheet Fuel Availability unique among the five books.\n"
+      "note": "One workbook per country. KG 20 sheets (8760 h demand North/South, hydro cascade). KZ 18 sheets, 8760 h demand per oblast (14) plus North/South/West aggregates, Demand Evolution in two scenarios Reference and Net Zero, sheet Exchanges with non CA countries; intra-Central-Asian exchanges are absent. TJ 18 sheets, 8760 h demand North/South (2021), sheet Exchanges: CASA-1000 DC link 300 MW from 2026 with a May-September export window, TJ to AF Sangtuda-Kunduz 300 MW, existing PPA 188 MW; no detail on Rogun. TM 13 sheets, no hydro, and Degraded demand: average day per month only (~288 points), with no regional breakdown. UZ 19 sheets, 8760 h demand over 5 zones, sheet Fuel Availability unique among the five books.\n"
     },
     "uz_climate_2026": {
-      "name": "UZ Climate AssumptionBook (WB/MAI)",
+      "name": "UZ Climate AssumptionBook",
       "date": "2026-07-09",
       "access": "internal_wb",
       "grade": "primary",
-      "where": "data_collection/Mercados/20260709_UZ_CC_AssumptionBook_WB_MAI.xlsb",
       "covers": [
         "UZB"
       ],
       "note": "Sixteen months later than the V5.1 books, hence takes precedence over them for UZB. Format .xlsb, read through pyxlsb.\n"
     },
     "template_2026": {
-      "name": "2026 template, CASA CENTRAL ASIA DATA REQUEST",
+      "name": "CASA Central Asia data request",
       "date": 2026,
       "access": "internal_wb",
       "grade": "secondary",
-      "where": "Context/opening_emails/",
       "covers": [
         "KAZ",
         "KGZ",
@@ -57,42 +53,13 @@
         "TUR",
         "UZB"
       ],
-      "note": "25 sheets (5 themes x 5 countries), ALREADY PRE-FILLED with the cleaned 2020 data, zones as free-text labels. This is the official validation channel through the country TTLs. Pre-filled is not validated. Covers NEITHER Afghanistan NOR Pakistan.\n"
-    },
-    "ttl_2026": {
-      "name": "Country feedback from the TTL team, 2026 campaign",
-      "date": 2026,
-      "access": "internal_wb",
-      "grade": "primary",
-      "covers": [
-        "KAZ",
-        "KGZ",
-        "TAJ",
-        "TUR",
-        "UZB"
-      ],
-      "note": "Takes precedence over DeCA and over the 2020 model where available. Fleet additions dated 2023+ inherited from 2020 are PROJECTS, not facts: TTL review is mandatory before keeping them.\n"
-    },
-    "casa1000_ppa": {
-      "name": "CASA_PPA_Quantities_All_4_Flows.xlsx",
-      "date": 2026,
-      "access": "client_confidential",
-      "grade": "placeholder",
-      "where": "(to be located)",
-      "covers": [
-        "AFG",
-        "KGZ",
-        "PAK",
-        "TAJ"
-      ],
-      "note": "Contractual quantities of the 4 flows, to be attached to pContractedTradeEnergy."
+      "note": "25 sheets (5 themes x 5 countries), already pre-filled with the cleaned 2020 data, zones as free-text labels. Pre-filled is not validated. Covers NEITHER Afghanistan NOR Pakistan.\n"
     },
     "epmresults_legacy": {
-      "name": "EPMRESULTS.xlsx, results of the legacy model",
+      "name": "EPMRESULTS.xlsx",
       "date": 2020,
       "access": "internal_wb",
       "grade": "secondary",
-      "where": "planning_sharefolder/casa_planning_sharefolder/CASA/1. Model/",
       "covers": [
         "AFG",
         "KAZ",
@@ -104,30 +71,28 @@
       ],
       "note": "Non-regression reference for the port. A warning signal, not an acceptance criterion."
     },
-    "pak_sharefolder": {
-      "name": "Pakistan planning sharefolder",
+    "pak_planning": {
+      "name": "Pakistan planning documents",
       "date": 2018,
       "access": "internal_wb",
       "grade": "primary",
-      "where": "planning_sharefolder/pakistan_planning_sharefolder/",
       "covers": [
         "PAK"
       ],
-      "note": "NTDC, Lahmeyer, SNC Lavalin master plan. MAJOR GAP: 8 years old, IGCEP missing, while Pakistan weighs 155 TWh, that is 38 % of the demand of the model.\n"
+      "note": "NTDC, Lahmeyer, SNC Lavalin master plan. Major gap: 8 years old, IGCEP missing, while Pakistan weighs 155 TWh, that is 38 % of the demand of the model.\n"
     },
-    "afg_sharefolder": {
-      "name": "Afghanistan planning sharefolder",
+    "afg_planning": {
+      "name": "Afghanistan planning documents",
       "date": 2021,
       "access": "internal_wb",
       "grade": "primary",
-      "where": "planning_sharefolder/afghanistan_planning_sharefolder/",
       "covers": [
         "AFG"
       ],
-      "note": "AFGDISPATCH.gms and .xlsx. MAJOR GAP: earlier than 2021, no reliable alternative source outside Global Energy Monitor.\n"
+      "note": "AFGDISPATCH.gms and .xlsx. Major gap: earlier than 2021, no reliable alternative source outside Global Energy Monitor.\n"
     },
     "mercados_plexos": {
-      "name": "Mercados report and the associated PLEXOS model",
+      "name": "Mercados report and PLEXOS model",
       "date": 2025,
       "access": "internal_wb",
       "grade": "placeholder",
@@ -141,10 +106,10 @@
       "note": "Same consultant and same 2025 study as the AssumptionBooks, a DIFFERENT deliverable: the report and the PLEXOS database behind it. We hold the five Excel books, not the model. Graded a placeholder for that reason.\n"
     },
     "renewables_ninja": {
-      "name": "Renewables.ninja / ERA5",
+      "name": "Renewables.ninja",
       "date": 2026,
       "url": "https://www.renewables.ninja/",
-      "access": "open_source",
+      "access": "public",
       "grade": "secondary",
       "where": "renewables.ninja",
       "covers": [
@@ -156,13 +121,13 @@
         "TUR",
         "UZB"
       ],
-      "note": "Hourly solar and wind profiles by coordinates. FETCHED: 2022, one year, all sixteen zones and both technologies, by pre-analysis/pipelines/run_casa_vre_fetch.py. Two things to know before using it. THE LEVEL IS NOT DECA'S. Solar comes out 3 to 46 per cent above the profiles now in the model, mean 0.204 against 0.167, which is what a clean modelled array with a flat ten per cent loss does against metered output carrying outages, soiling and curtailment. Wind does not differ by a level at all but by which zones are windy: the model gives every zone 0.33 to 0.42, a placeholder, while this says Herat 0.63, Kazakhstan 0.51 and the mountain zones near zero, TAJ_S at 0.016. The ranking is physically right and the model's flat value is wrong, but neither number is usable as a level -- the default turbine is a low specific power machine that reads high by design, and MERRA-2 at half a degree cannot resolve a Pamir valley at all. USE THE SHAPE, KEEP DECA'S LEVEL. THE COORDINATES ARE POLYGON POINTS, one per zone, from data_build/build_vre_coords.py, because no plant in the fleet carries a latitude anywhere, AND THE CENTROID IS NO LONGER THE WIND POINT: see below. NOW IN THE MODEL, on exactly those terms, through two steps. data_build/build_vre_hourly.py multiplies each zone, technology and month onto its stated DeCA factor and writes PV_casa.csv and WT_casa.csv beside the untouched _rninja files it read; 25 of the 32 series land exactly, and the seven that do not are all wind in mountain zones, where the gap is not a loss to be scaled away but a disagreement about whether the resource exists at all. Those seven keep the 2020 construction. build_vre.py then reads each representative block off the CALENDAR DAY that block stands for, taken from extracted/demand_report.csv, so the winter peak block is the weather of 12 December and not a seasonal average. 111 of the 160 zone-seasons now carry real days. AND THE WIND LEVEL WAS NOT ITS FAULT. Sampled against the Global Wind Atlas AT THE VERY POINT EACH SERIES WAS FETCHED FROM, these numbers agree: r = 0.90 across the fourteen zones where MERRA-2 is not smearing a corridor across its cell. The atlas reads 0.010 at the point TAJ_S was fetched from and Renewables.ninja read 0.016. The mountain zones are not a modelling failure, they are dead ground correctly reported, and the fault was the CENTROID: build_vre_coords.py put the point at the geometric middle of the zone, which in a mountain country is a valley floor. SO THE WIND WAS REFETCHED SOMEWHERE ELSE. build_wind_atlas.py writes the best ten kilometre square of each zone to extracted/wind_sites.csv and pipelines/run_casa_vre_fetch.py now fetches WIND from those points and SOLAR from the centroids, which is the whole of the difference: solar is near uniform over a zone and its sixteen series always rescaled cleanly, wind is not and did not. The new points are 29 to 936 km from the old ones and the timezone each series is relabelled into follows the point it was fetched from, not the zone's centroid. WHAT THE MOVE BOUGHT, AND WHAT IT DID NOT. Four zones came into reach that were out of it -- TAJ_N 0.106 to 0.342, NEPS_UZB 0.161 to 0.366, PAK_S 0.244 to 0.505, NEPS_TKM 0.292 to 0.367 -- and one went the other way: KAZ_S fell from 0.513 to 0.273 because its best ground is the Dzungarian Gate, a ten kilometre gap in the mountains that a half degree cell smears into the plateau around it. Six others barely moved. The lesson is that a reanalysis can be pointed at better ground only where its own grid can represent that ground; on a Hindu Kush or Pamir ridge it reads LOWER at the good point than at the valley, PAK_N falling from 0.156 to 0.015, which is the grid failing and not the wind.\n"
+      "note": "Hourly solar and wind by coordinates, MERRA-2 reanalysis. Fetched for 2022, both technologies and all sixteen zones, by pre-analysis/pipelines/run_casa_vre_fetch.py. Used for the shape only: its level is a modelled array and sits 3 to 46 per cent above the metered DeCA factors for solar, and its wind ranking, Herat 0.63, Kazakhstan 0.51, mountain zones near zero, is physically right but not usable as a level. build_vre_hourly.py rescales each zone, technology and month onto the stated DeCA factor and writes PV_casa.csv and WT_casa.csv beside the untouched _rninja files; 25 of the 32 series land within the twofold bound, the seven that fail are wind in mountain zones and keep the 2020 construction. build_vre.py then reads each block off the calendar day it stands for, from extracted/demand_report.csv, so 111 of the 160 zone-seasons carry real days. Coordinates come from build_vre_coords.py, no plant of the fleet carrying a latitude: solar at the zone centroid, wind at the atlas site, each series relabelled into the timezone of its own point. Resolution is half a degree, which cannot resolve a Pamir or Hindu Kush ridge: at the atlas best ground of PAK_N it reads 0.015, below the valley centroid.\n"
     },
     "global_wind_atlas": {
-      "name": "Global Wind Atlas 3.3 (DTU Wind Energy / World Bank / ESMAP)",
+      "name": "Global Wind Atlas 3.3",
       "date": 2026,
       "url": "https://globalwindatlas.info/",
-      "access": "open_source",
+      "access": "public",
       "grade": "secondary",
       "where": "globalwindatlas.info",
       "covers": [
@@ -174,13 +139,13 @@
         "TUR",
         "UZB"
       ],
-      "note": "Microscale downscaling of ERA5 onto a 0.0025 degree grid, about 250 m, with the roughness and the orography in it, publishing capacity factor directly for three IEC turbine classes at 100 m hub height. A LEVEL SOURCE AND ONLY A LEVEL SOURCE: there are no hours in it, so it settles how much wind a zone has and never when. FETCHED by data_build/build_wind_atlas.py, which samples every zone polygon of the deployed zones.geojson against its national raster -- the ISO 3166 code is read off each feature, so nothing here is written down twice -- and reports the area-weighted distribution of capacity factor over the zone rather than a single point, because nobody builds at the average square kilometre of a country. Gross figures: a net of gross factor of 0.85 is applied for wakes, availability, electrical losses and curtailment, and it is an assumption, not a measurement. WHAT IT SETTLED, and it is not what was expected. The build states a wind capacity factor near 0.33 in every zone; the atlas says that level is REACHABLE at the best ground of fourteen of the sixteen zones, and unreachable anywhere in NEPS_TAJ (P95 0.215) and PAK_N (P95 0.241). It also says casa_2020 understates NEPS_HERAT by a factor of two -- P95 0.596, the Wind of 120 Days corridor, which Renewables.ninja also saw at 0.628. The turbine class moves these by 0.05 to 0.09 at most, an order of magnitude below the disagreement it was brought in to arbitrate. IT ALSO NAMED THE REAL DEFECT. The zone points feeding Renewables.ninja are polygon centroids, and in this region the centroid of a zone is a valley floor: the atlas reads 0.010 at TAJ_S's point against 0.393 at that zone's P95, 0.048 at TAJ_N's against 0.433, 0.038 at NEPS_UZB's against 0.398. The best ground lies 28 to 498 km away from where every series was fetched, further than a MERRA-2 cell is wide. Independent corroboration that the atlas is pointing somewhere real: its best ground in Turkmenistan is the Balkan Caspian coast, where Serdar sits, and in Uzbekistan Karakalpakstan near Nukus, where the 2 x 500 MW is being built. AND IT IS NOW A LEVEL IN THE MODEL, not only a diagnosis. The eight wind zones with no DeCA book -- the Afghan and Pakistani ones -- carried the same 0.333 in the 2020 model, which is one placeholder repeated eight times rather than eight readings. They now carry level_source = atlas_p90 in mappings/vre_profiles.csv and take their annual level from the atlas: the capacity factor of the best TENTH of the zone's own land, area weighted, net of the 0.85 factor. That is the statistic a capacity expansion model wants, because it builds on the good ground first. The spread that replaces the flat 0.333 runs from 0.176 at NEPS_TAJ to 0.560 at NEPS_HERAT, and the 2020 month-to-month shape is kept underneath it because the atlas has no calendar to offer. The seven zones WITH a DeCA book are deliberately left alone: DeCA is the client's consultant reading metered plant and the atlas is a model of terrain, and where the two agree within a few points there is no case for overruling the measurement with the model. WHAT P90 DOES NOT SCREEN FOR. The best tenth of a mountain zone includes ridges with no road, no grid and no slope or protected-area exclusion applied. The ten kilometre averaging window mitigates this and does not remove it. The plains zones -- KAZ, TUR, UZB, PAK_S -- are unaffected; KGZ_S and TAJ_S sites are in the Pamir-Alay and any methodology note has to say so. Cached outside the repo in pre-analysis/pipelines/output/gwa_casa, about 350 MB per IEC class.\n"
+      "note": "ERA5 downscaled onto a 0.0025 degree grid, about 250 m, with roughness and orography, publishing capacity factor for three IEC turbine classes at 100 m hub height. A level source only: it holds no hours. build_wind_atlas.py samples every zone polygon of the deployed zones.geojson against its national raster, the ISO code read off the feature, and reports the area-weighted distribution over the zone rather than a point. A net of gross factor of 0.85 is applied for wakes, availability, losses and curtailment, and is an assumption. It is used for two things. It arbitrates the levels: the 0.33 the 2020 model states everywhere is reachable at the best ground of fourteen zones and unreachable anywhere in NEPS_TAJ (P95 0.215) and PAK_N (P95 0.241), and NEPS_HERAT is understated twofold, P95 0.596 on the Wind of 120 Days corridor. It supplies the level of the eight wind zones with no DeCA book, the Afghan and Pakistani ones, which all carried the same 0.333: they take level_source = atlas_p90 in mappings/vre_profiles.csv, the area-weighted factor of the best tenth of their own land, running 0.176 at NEPS_TAJ to 0.560 at NEPS_HERAT, with the 2020 monthly shape kept underneath. The seven zones with a DeCA book are left alone. P90 screens for wind and for nothing else: no road, grid, slope or protected-area exclusion is applied, and the KGZ_S and TAJ_S sites are in the Pamir-Alay. Cached outside the repo in pre- analysis/pipelines/output/gwa_casa, about 350 MB per IEC class.\n"
     },
     "epa_ghg_factors": {
-      "name": "US EPA greenhouse gas emission factors for stationary combustion",
+      "name": "US EPA emission factors",
       "date": 2014,
       "url": "https://www.epa.gov/climateleadership/ghg-emission-factors-hub",
-      "access": "open_source",
+      "access": "public",
       "grade": "primary",
       "ages": false,
       "where": "epa.gov, Emission Factors for Greenhouse Gas Inventories",
@@ -196,7 +161,7 @@
       "note": "Combustion chemistry rather than country data, hence covers everything: natural gas 53.06 kg CO2 per MMBtu, sub-bituminous coal 97.17, residual fuel oil No. 6 75.10. These are the values pFuelCarbonContent has always carried; naming the source only makes visible what was already there.\n"
     },
     "tso_request": {
-      "name": "Direct request to the transmission system operators",
+      "name": "To collect",
       "date": 2026,
       "access": "internal_wb",
       "grade": "placeholder",
@@ -211,23 +176,8 @@
       ],
       "note": "NTCs and commissioning schedules of the corridors. Not started to date."
     },
-    "team": {
-      "name": "Modelling team decision",
-      "date": 2026,
-      "access": "internal_wb",
-      "grade": "placeholder",
-      "covers": [
-        "AFG",
-        "KAZ",
-        "KGZ",
-        "PAK",
-        "TAJ",
-        "TUR",
-        "UZB"
-      ]
-    },
     "assumed": {
-      "name": "No source - assumption made",
+      "name": "Assumption",
       "date": 2026,
       "access": "assumption",
       "grade": "placeholder",
@@ -241,23 +191,6 @@
         "UZB"
       ],
       "note": "To be made explicit in the methodology note: every value carried here is to be justified or replaced.\n"
-    },
-    "team_emails": {
-      "name": "CASA team emails",
-      "date": "2026-08",
-      "access": "internal_wb",
-      "grade": "secondary",
-      "where": "Context/opening_emails/",
-      "covers": [
-        "AFG",
-        "KAZ",
-        "KGZ",
-        "PAK",
-        "TAJ",
-        "TUR",
-        "UZB"
-      ],
-      "note": "Mandated validation channel: Mercados, then template, then TTL review, then EPM. INTERNAL exercise, not to be shared externally (Kabir Malik, 5 August 2026).\n"
     }
   },
   "resources": [
@@ -269,12 +202,12 @@
       "work": "EXTEND",
       "priority": "P1",
       "source": [
-        "team"
+        "assumed"
       ],
       "confidence": "high",
-      "what": "horizon 2017-2030\n",
-      "note": "Horizon 2050. Yearly step until 2035 to follow the ramp-up of Rogun, then a 5-year step. pWeightYear is derived from the gaps (main.gms:718).\n",
-      "todo": "DONE (phase 1): horizon 2026-2050, yearly from 2026 to 2035 then a 5-year step (2040, 2045, 2050), that is 13 years. The yearly step until 2035 covers the ramp-up of Rogun. pWeightYear is derived automatically from the gaps (main.gms:718), nothing else to enter.\n",
+      "what": "13 model years, 2026 to 2050\n",
+      "note": "Horizon 2026-2050: yearly to 2035, then 2040, 2045 and 2050, so 13 years. The yearly step covers the Rogun ramp-up. pWeightYear is derived from the gaps (main.gms:718).\n",
+      "todo": "Done, step 1.\n",
       "resource": "y",
       "rows_in": 14,
       "rows_out": 13
@@ -292,14 +225,15 @@
       "confidence": "high",
       "sheet": "Zones_Regions (5 countries)\n",
       "vintage": "2025",
-      "what": "16 zones -> 7 countries\n",
-      "todo": "Keep the 16 zones. The 5 Afghan nodes are not accounting artefacts but radial islands, each synchronous with a different neighbour, that pTransferLimit interconnects progressively towards 2030: merging them would invent a capacity that does not exist. The only useful move is to rename them geographically.\n",
+      "what": "16 zones mapped to 7 countries\n",
+      "todo": "Keep the 16 zones. The five Afghan nodes are radial islands, each synchronous with a different neighbour and interconnected progressively by pTransferLimit towards 2030; merging them would invent capacity that does not exist. Renaming them geographically is the only change worth making.\n",
       "resource": "zcmap",
       "rows_in": 16,
       "rows_out": 16
     },
     {
       "name": "Model settings",
+      "comment": "Two flags changed: simplified demand, storage on.",
       "path": "pSettings.csv",
       "group": "Scope",
       "action": "set",
@@ -313,12 +247,12 @@
       "priority": "P1",
       "source": [
         "casa_2020",
-        "team"
+        "assumed"
       ],
       "vintage": "2020",
-      "what": "~40 flags and scalars, one of them set by the build\n",
-      "note": "PHASE 8 TURNED fUseSimplifiedDemand ON, which is the only value the build overrides: the other forty are the 2020 ones and are kept as they are, the verb editing single cells rather than rewriting the file. At 1 the model reads pDemandProfile and pDemandForecast and builds pDemandData itself by the NLP at generate_demand.gms:63. At 0 it would read pDemandData, which is empty by design. See pDemandProfile for the two routes and why this one was taken.\n",
-      "todo": "PHASE 7 SETTLED THE RESERVE FLAGS, all of them by leaving them where they are: fApplyZonalPlanningReserve on and fApplyPlanningReserveConstraint on with an empty country margin, which is the 2020 formulation; both spinning reserve flags off, DeCA holding no operating reserve either. See pPlanningReserveMarginZone and pSpinningReserveReqCountry. TWO TRAPS FOUND AND LEFT IN PLACE BECAUSE THEY ARE INERT TODAY. 1. sPeakLoadProximityThreshold IS EMPTY, hence zero, and main.gms:677 tests a strict inequality against it, so pAllHours is zero everywhere and main.gms:686 gives EVERY SOLAR AND WIND UNIT A CAPACITY CREDIT OF ZERO. It costs nothing today, pCapacityCredit feeding only the country and system reserves which generate no row here, but anyone switching to a country reserve in phase 9 would silently be telling the model that renewables are worth no firm capacity at all. 2. fUseSimplifiedDemand SETTLED BY PHASE 8 AND NOW AT 1, the profile being built. The trap it was is worth remembering: at 0 the model reads pDemandData and at 1 it rebuilds it out of pDemandProfile, and until phase 8 BOTH were empty, so the model had no demand at all whichever way the flag was set. PHASE 5 TURNED fEnableStorage ON, the second value the build overrides. The eight four-hour battery candidates of pStorageDataInput were written in phase 4 and were dead while the flag was 0: base.gms only generates the storage balance, the charge and the state-of-charge equations under it, so the rows were read and then never entered an equation. The vocabulary was never the obstacle, Storage/Battery having been in pTechFuel since 2020: the switch was. Still to be settled elsewhere: carbon (OFF, phase 9), ramps (OFF), MinGen and MUDT (OFF, dispatch only).\n",
+      "what": "about 40 model flags and scalars\n",
+      "note": "The build overrides two of the forty flags: fUseSimplifiedDemand = 1 and fEnableStorage = 1. The rest are the 2020 values, edited cell by cell. At fUseSimplifiedDemand = 1 the model reads pDemandProfile and pDemandForecast and builds pDemandData itself (generate_demand.gms:63); at 0 it would read pDemandData, which is empty by design. fEnableStorage gates the storage balance, charge and state-of-charge equations of base.gms, without which the eight battery candidates are read and never enter an equation.\n",
+      "todo": "Reserve flags left as they stand: fApplyZonalPlanningReserve on, fApplyPlanningReserveConstraint on with an empty country margin, both spinning reserve flags off. One trap left in place because it is inert today: sPeakLoadProximityThreshold is empty, so main.gms:677 gives every solar and wind unit a capacity credit of zero, which would bite if a country reserve were switched on. Still off: carbon, ramps, MinGen, MUDT.\n",
       "resource": "pSettings",
       "rows_in": 77,
       "rows_out": 77
@@ -338,8 +272,8 @@
       ],
       "vintage": "2020",
       "what": "CPLEX options for the baseline solve\n",
-      "note": "THE ONLY VALUE THE BUILD OVERRIDES HERE IS threads, AND IT IS ABOUT THIS MACHINE AND NOT ABOUT CENTRAL ASIA. The reference asks for barrier on 8 threads (lpmethod 4, startalg 4), and barrier holds its Cholesky factor per thread: the reduced LP is 1.5 million rows by 2.0 million columns with 1.5 million rows in the factor, and on a 31 GB machine already sitting at 56 GB of commit charge CPLEX failed three times with error 1001, out of memory, before it had finished presolve. Four threads fit. The run that produced the comparison baseline had got through on eight earlier the same day, so this is a headroom question and not a model one -- nothing about the formulation or the data changed between them. IT IS DECLARED HERE RATHER THAN EDITED IN PLACE because build.py copies the whole reference tree before applying its verbs, so an option file edited in the deployment is silently reverted by the next --apply. Anything that has to survive a rebuild has to be said in this file. Raise it back to 8, or drop lpmethod to 2 for dual simplex, on a machine with room.\n",
-      "todo": "The value is a property of the machine the run happens on and the build has no way to read that. If the model is ever run somewhere with real headroom, this override is the first thing to remove.\n",
+      "note": "The build overrides one value, threads, from 8 to 4. The reference asks for barrier (lpmethod 4, startalg 4), which holds a Cholesky factor per thread; the reduced LP is 1.5 M rows by 2.0 M columns and CPLEX failed three times with error 1001, out of memory, on this machine. It is declared here rather than edited in the deployment, which build.py overwrites on each --apply.\n",
+      "todo": "A property of the machine, not of the model. First override to remove on a machine with more memory; lpmethod 2, dual simplex, is the other route.\n",
       "resource": "cplex_baseline",
       "rows_in": 12,
       "rows_out": 12
@@ -356,13 +290,14 @@
       ],
       "vintage": "2020",
       "what": "modeltype RMIP + cplex options\n",
-      "note": "Switch to MIP only if unit commitment is turned on.\n",
+      "note": "MIP applies only with unit commitment.\n",
       "resource": "config",
       "rows_in": 37,
       "rows_out": 37
     },
     {
       "name": "Time blocks",
+      "comment": "Five seasons, three days each, 24 hours.",
       "path": "pHours.csv",
       "group": "Scope",
       "action": "table",
@@ -371,24 +306,25 @@
       "priority": "P3",
       "source": [
         "deca_v51",
-        "team"
+        "assumed"
       ],
       "confidence": "high",
       "sheet": "DeCA Demand Profile 8760h\n",
       "vintage": "2021-2022",
-      "what": "5 seasons x 3 representative days x 24 chronological hours = 360 blocks, 8760 h\n",
-      "note": "q = 4 quarters, the 5th peak season is removed. It was not a structure but a patch: the reserve constraint takes a smax over all blocks (base.gms:991) and requires no dedicated season. Q5 only served to give that smax a block short enough to see the true peak, for want of representative days (d=1 in the 2020 model). THE SEASONS ARE NOT CALENDAR QUARTERS, and the months behind them are written down in data_build/mappings/seasons_months.csv, which is the single place the year is cut: Q1 December to February, Q2 March and April, Q3a May and June, Q3b July to September, Q4 October and November. The first cut was read off the 2020 durations, Q1 and the peak block together 2180 h that is 90.8 days, Q2 1464 h exactly 61 days, Q3 3652 h that is 152.2 days, Q4 1464 h exactly 61 days, and it lands on 8760 h to the hour. Every season-indexed resource is built against that mapping. PHASE 4 SPLIT THE SUMMER IN TWO, May-June against July-September. One season of five months held two different things at once: the irrigation release, where the reservoirs open for the fields downstream and the hydro runs whether the load calls for it or not, and the cooling peak, where it is the load that is high. A single season had to pick one, and it picked the peak: its representative days were 24 July and two medians drawn from a five-month pool. They are now 27 June for Q3a and 24 July for Q3b, and May-June has its own shape at last. THE TWO HALVES ARE NAMED Q3a AND Q3b, which is the whole of what the naming means: they are the season the 2020 model held as one, cut in two. An earlier pass called the second half Q5, on the reasoning that the name was free once the 2020 peak block was removed; free it was, but a reader meeting Q5 between Q3 and Q4 had to be told the story before the set made sense. Q1, Q2 and Q4 keep both their names and their months, so no label of this model has ever meant two different parts of the year. The seasons mapping carries a legacy column saying which 2020 season each of ours draws its inherited shapes from, and ours sends both halves of the summer to the 2020 Q3; without it build_vre matched on the name alone and dressed July-September in a winter peak block, which input_verification.py caught as a capacity factor of 1.24 on KAZ_N solar. NO SEASON IS NAMED ANYWHERE ELSE. The CASA-1000 contract window and the seasonal corridor to Afghanistan are written in months in their own mappings and resolved against this file, so the year can be re-cut again without touching them; a window that would take part of a season stops the build rather than being guessed at. PHASE 8 REBUILT IT, and this is the file that defines the sets q, d and t for the whole model: main.gms:214 reads pHours(q<,d<,t<), so every other hourly resource follows whatever shape is written here. It is now four seasons by three representative days by twenty four chronological hours, the canonical EPM shape that epm/input/data_test also carries, and each cell holds THE NUMBER OF DAYS the representative day stands for, repeated over its 24 hours, summing to 8760. THE PEAK REPRESENTATIVE DAY REPLACES THE OLD PEAK SEASON. In each season d1 is a calendar day and weighs one day, which is what base.gms needs when it takes an smax over (q,d,t) for the reserve. The day chosen is the one that stresses the most zones at once, each zone counted against its own maximum rather than in megawatts, because a sum in megawatts is decided by Kazakhstan and Uzbekistan alone and the reserve of EPM is written per zone. The five days are 12 December, 1 March, 27 June, 24 July and 21 November. THE OTHER TWO ARE REAL DAYS AS WELL, AND THEIR WEIGHTS ARE SOLVED, NOT COUNTED. The rest of the season is split in two by daily energy and each half is represented by its medoid, the real day closest to the average of that half. A medoid is the most typical day of its group and not the day carrying its average energy, so the two weights are then solved rather than taken from the sizes of the groups: two unknowns, two equations, the days of the season and the energy of the season, rounded to whole days at the end because input_verification.py compares the sum of this table to 8760 with no tolerance at all and refuses a block of zero hours. The weights that come out are 53 and 36 days for Q1, 28 and 32 for Q2, 31 and 29 for Q3a, 42 and 49 for Q3b, 29 and 31 for Q4. WHY NOT THE MEAN OF EACH GROUP, WHICH IS WHAT THIS STEP DID FIRST. Averaging seventy-six days flattens every trough that does not fall at the same hour twice, and the model reads that flattening as a baseload the system does not have. See pDemandProfile, which carries the measurement and the table of it. The season durations are 90 / 61 / 61 / 92 / 61 days, and every seasonal resource is rebuilt from them: pDemandProfile, pVREProfile, pAvailability, pTransferLimit, pContractedTradeFlag and pContractedTradeEnergy.\n",
+      "what": "5 seasons, 3 representative days, 24 hours: 360 blocks\n",
+      "note": "4 seasons x 3 representative days x 24 chronological hours = 360 blocks, 8760 h. The months of each season are in mappings/seasons_months.csv, the single place the year is cut: Q1 December to February, Q2 March and April, Q3a May and June, Q3b July to September, Q4 October and November, that is 90 / 61 / 61 / 92 / 61 days. The 2020 peak season is removed: the reserve takes an smax over all blocks (base.gms:991) and needs no season of its own. The summer is split because the irrigation release, May and June, and the cooling peak, July to September, are two regimes; a single season kept only 24 July. d1 is the peak day, chosen on the day that stresses the most zones at once, each zone against its own maximum: 12 December, 1 March, 27 June, 24 July, 21 November. d2 and d3 are the medoids of the two energy halves of the season, and their weights are solved on two conditions, days and energy: 53 and 36 for Q1, 28 and 32 for Q2, 31 and 29 for Q3a, 42 and 49 for Q3b, 29 and 31 for Q4. The mapping carries a legacy column saying which 2020 season each of ours inherits its shapes from; without it build_vre matched on the name and dressed July-September in a winter peak block. Every season-indexed resource is built against this file.\n",
       "check": {
         "from": "extracted/demand_report.csv",
         "note": "Written by build_demand.py: the date each representative day actually is, how many days of its season it stands for, and how many days were in the group it was drawn from. The two counts differ because the weights are solved on the energy of the season, not read off the sizes.\n"
       },
-      "todo": "THE NUMBER OF REPRESENTATIVE DAYS IS ONE ARGUMENT, --days, and three is a starting point rather than a result: the model went from 35 blocks in 2020 to 288 here, and if the solve turns out to be comfortable the count should go up, the days being grouped by demand alone today and therefore carrying no renewable variability. See pVREProfile, where the same limit bites harder. THE WEIGHT SOLVER IS EXACT FOR TWO GROUPS AND LEAST SQUARES BEYOND, so raising --days above three leaves a residual on the energy of the season. It is reported in the demand test and it is small; it would be removed by adding a third condition, the peak of each group, rather than by another solver. PHASE 4 SPLIT THE SUMMER: Q3a is May-June, the irrigation release, and Q3b is July-September, the cooling peak. 360 blocks now instead of 288. It shows in the representative days, which no longer share one: Q3a peaks on 27 June and Q3b on 24 July, where the single five-month season kept only 24 July and drowned May-June in two median days. The contract window did not move, it is written in months now and spans the two seasons.\n",
+      "todo": "The number of representative days is one argument, --days, and three is a starting point. The weight solver is exact for two groups and least squares beyond, so raising it leaves a residual on the energy of the season; it is reported in the demand test and would be removed by a third condition, the peak of each group. Days are grouped on demand alone and carry no renewable variability: see pVREProfile.\n",
       "resource": "pHours",
       "rows_in": 5,
       "rows_out": 15
     },
     {
       "name": "Technology and fuel pairs",
+      "comment": "Two flags corrected on the renewable count.",
       "path": "pTechFuel.csv",
       "group": "Scope",
       "action": "rows",
@@ -400,15 +336,16 @@
       ],
       "confidence": "high",
       "vintage": "2020, two flags corrected in 2026",
-      "what": "26 tech/fuel pairs, two of them wrongly flagged\n",
-      "note": "THIS TABLE IS THE VOCABULARY OF THE MODEL. main.gms:169 declares the tech and f sets from it and from nothing else, main.gms:598 and 601 read HourlyVariation to build the VRE set and RETechnology to build the RE set, and base.gms:811 then writes a different equation for a unit inside the VRE set than for one outside it. A wrong flag here is not a label, it is a change of formulation. TWO WERE WRONG AND ARE CORRECTED, both against the EPM reference vocabulary in epm/resources/pTechFuel.csv. 1. INT/Import CARRIED HourlyVariation 1, so every import contract landed in the VRE set and base.gms:811 forced its output to pVREgenProfile x availability x capacity. pVREProfile holds solar and wind only, so the profile of an import is zero and the equation reads: produce nothing, every hour of every year. The model has one such unit, IRAN_Import, 400 MW into NEPS_HERAT, and the solved run confirms it: pPlantMerged carries its 400 MW of capacity in all 13 years and not one row of energy. The 2020 model had the same flag and the same silence. At 0 it becomes what it is, a dispatchable 400 MW at 70 USD/MWh, availability 0.9. The reference calls the technology ImportTransmission and flags it 0,0. 2. HY/Water CARRIED RETechnology 0, so no hydro of the model counted as renewable. It is inert today, base.gms:786 firing only when a renewable target is set and sMinRenewableSharePct being 0, but it would have quietly halved the renewable share of any target scenario. The reference flags ReservoirHydro/Water 1. HourlyVariation stays 0: reservoir hydro is dispatched against its seasonal availability, not against an hourly profile. FOUR ROWS ARE USED BY NO UNIT and are kept all the same, aligned on the reference: CSPPlant/CSP, PVwSTO/Solar, STOPV/Solar and ROR/Water. They are not spare labels. main.gms:604-625 names those four strings literally to build the cs, so, stp and ror sets, and the strings exist only because this table declares them; deleting the rows would stop the compilation. Storage/Battery WAS ALREADY HERE and needed nothing. What the eight battery candidates were missing was not a vocabulary entry but the switch, and phase 5 turned it on: see fEnableStorage in pSettings.\n",
-      "todo": "PHASE 9: the DeCA candidate menu this model has no vocabulary for, CCGT with CCS, coal with CCS, ultrasupercritical coal, CCGT on biogas and the dual gas/hydrogen machine. Each needs a row here before it can need anything else.\n",
+      "what": "26 technology and fuel pairs\n",
+      "note": "main.gms:169 declares the tech and f sets from this table alone, main.gms:598 and 601 read HourlyVariation and RETechnology to build the VRE and RE sets, and base.gms:811 writes a different equation inside the VRE set. Two flags corrected against epm/resources/pTechFuel.csv. INT/Import carried HourlyVariation 1, so IRAN_Import, 400 MW into NEPS_HERAT, was forced onto a VRE profile that holds no import: 400 MW of capacity and no energy in all 13 years, here as in 2020. At 0 it is dispatchable at 70 $/MWh, availability 0.9. HY/Water carried RETechnology 0, so no hydro counted as renewable; inert while sMinRenewableSharePct is 0. Four rows are used by no unit and are kept: main.gms:604-625 names CSPPlant, PVwSTO, STOPV and ROR literally to build the cs, so, stp and ror sets.\n",
+      "todo": "Later step: the DeCA candidate menu has no vocabulary here, CCGT with CCS, coal with CCS, ultrasupercritical coal, CCGT on biogas and the dual gas/hydrogen machine. Each needs a row before anything else.\n",
       "resource": "pTechFuel",
       "rows_in": 26,
       "rows_out": 26
     },
     {
       "name": "Carbon content of fuels",
+      "comment": "Standard combustion factors.",
       "path": "pFuelCarbonContent.csv",
       "group": "Scope",
       "action": "keep",
@@ -420,13 +357,14 @@
       ],
       "vintage": "EPA factors, stable since 2014",
       "what": "CO2 factors by fuel, tCO2 per MMBtu\n",
-      "note": "PHASE 6.4 checked and sourced, and nothing moves. The table is not a CASA estimate at all, it is the EPA emission factor set read off the standard table: natural gas 53.06 kg CO2 per MMBtu, sub-bituminous coal 97.17, residual fuel oil No. 6 75.10, which are the 0.05306, 0.09717 and 0.0751 of this file to the last digit. They are combustion chemistry rather than country data, so no DeCA book could improve them and none of the five tries. Coal_KAZ_S carries the same factor as Coal, both being the sub-bituminous line; the two are separated by their price and their transport, not by their carbon. Import = 0 IS AN ASSUMPTION AND NOT A FACT: electricity imported from outside the sixteen zones is counted as emitting nothing, so any accounting that leans on it will flatter a zone that imports. It is the right default here, the model having no view of what is on the other side of an external tie, but a national footprint drawn from these results has to say so.\n",
+      "note": "EPA emission factors, not a CASA estimate: natural gas 53.06, sub-bituminous coal 97.17 and residual fuel oil No. 6 75.10 kg CO2 per MMBtu, which are the values of the file. Combustion chemistry, so no DeCA book improves them. Coal_KAZ_S carries the same factor as Coal, the two being separated by price and transport rather than by carbon. Import = 0 is an assumption: electricity from outside the 16 zones counts as emitting nothing, which flatters an importing zone.\n",
       "resource": "pFuelCarbonContent",
       "rows_in": 10,
       "rows_out": 10
     },
     {
       "name": "Hourly demand, absolute",
+      "comment": "Left empty: built from the profile and the forecast.",
       "path": "load/pDemandData.csv",
       "group": "Demand",
       "action": "empty",
@@ -439,15 +377,16 @@
       "confidence": "low",
       "sheet": "Demand Profile (8760h) + Demand Evolution\n",
       "vintage": "KZ 2022 / TJ 2021 / KG / UZ",
-      "what": "absolute MW by (z,q,d,y)\n",
-      "note": "DELIBERATELY EMPTY, and it stays that way. Phase 8 chose the other of the two routes generate_demand.gms offers: pDemandProfile carries the shape, the peak and the energy of pDemandForecast carry the level, and the model builds pDemandData itself, year by year, by the NLP at generate_demand.gms:63. Writing it here would mean freezing thirteen years of hourly load in a csv, which is neither reviewable nor scenario friendly.\n",
-      "todo": "Only if a study needs a load shape that changes with the year, which nothing in the sources supports today.\n",
+      "what": "hourly load in MW, by zone and year\n",
+      "note": "Deliberately empty. pDemandProfile carries the shape, pDemandForecast the peak and the energy, and the model builds pDemandData itself year by year through the NLP at generate_demand.gms:63. Writing it here would freeze 13 years of hourly load in a csv.\n",
+      "todo": "Only if a study needs a load shape that changes with the year, which no source supports today.\n",
       "resource": "pDemandData",
       "rows_in": 1120,
       "rows_out": 0
     },
     {
       "name": "Annual demand and peak",
+      "comment": "Energy and peak by zone.",
       "path": "load/pDemandForecast.csv",
       "group": "Demand",
       "action": "table",
@@ -462,14 +401,15 @@
       "sheet": "Demand Evolution + Demand Profile\n",
       "vintage": "2023-2060",
       "what": "demand trajectory by zone, energy GWh and peak MW\n",
-      "note": "Filled by extract_demand.py, DeCA Reference scenario. Demand Evolution covers 2023-2060 BY COUNTRY: no extrapolation is needed for Central Asia. The intra- country split comes from the 8760 h profiles and stays constant over time, DeCA giving no regional trajectory. The zonal peak is NON COINCIDENT, as required by generate_demand.gms which multiplies it by the normalised profile of the zone: the own peak is therefore rescaled by the growth of the country peak, through the observed coincidence factor (KG 1.03, KZ 1.02, TJ 1.07, TM and UZ 1.00). Three deliberate departures, all documented in mappings/zones_demand.csv: the Tajik split is REVERSED with respect to the 2020 model (North 27.7 % against 74.9 %), the Kyrgyz split too (North 63.9 % against 93.2 %), and Western Kazakhstan is OUT OF PERIMETER. The West (Atyrau, Mangystau) is a gas island synchronous with Russia, unable to trade with CAPS; the 2020 model folded its load into KAZ_N without its plants, which overstated the tightness of the North. It keeps its 12.9 % share of the national energy so that the North and the South are not inflated by it, and is dropped from the output: the KZ split is KAZ_N 64.4 %, KAZ_S 22.7 %, out of perimeter 12.9 %. Modelled Kazakhstan is North plus South, about 87 % of national consumption, which is what the results must be read against. The peak block of the TJ book was in GW under a MW label: corrected by a generic guard, a peak not being allowed to fall below the average power. AFG and PAK have no 2026 source: carried over from the 2020 pDemandData and extended at their own rate, LOW confidence.\n",
-      "todo": "PHASE 9. Add the DeCA Net Zero scenario as a variant. Replace AFG and PAK as soon as a source arrives (NTDC IGCEP first). Review the TAJ and KGZ splits with the TTLs: they change the unserved energy diagnosis of the 2020 model.\n",
+      "note": "Filled by extract_demand.py from the DeCA Reference scenario. Demand Evolution covers 2023-2060 by country, so no extrapolation is needed for Central Asia. The intra- country split comes from the 8760 h profiles and is constant over time, DeCA giving no regional trajectory. The zonal peak is non-coincident, as generate_demand.gms requires, and is rescaled by the growth of the country peak through the observed coincidence factor: KG 1.03, KZ 1.02, TJ 1.07, TM and UZ 1.00. Three departures, documented in mappings/zones_demand.csv. The Tajik split is reversed against 2020, North 27.7 % against 74.9 %, and the Kyrgyz too, 63.9 % against 93.2 %. Western Kazakhstan is out of perimeter: it is a gas island synchronous with Russia and cannot trade with CAPS, where the 2020 model folded its load into KAZ_N without its plants. It keeps its 12.9 % share of national energy and is dropped from the output, so the split is KAZ_N 64.4 %, KAZ_S 22.7 %, and modelled Kazakhstan is about 87 % of national consumption. The TJ peak block was in GW under a MW label, corrected by a generic guard. AFG and PAK have no 2026 source: carried over from the 2020 pDemandData at their own rate, low confidence.\n",
+      "todo": "Later step: add the DeCA Net Zero scenario as a variant. Replace AFG and PAK as soon as a source arrives, NTDC IGCEP first. Review the TAJ and KGZ splits: they change the unserved energy diagnosis of the 2020 model.\n",
       "resource": "pDemandForecast",
       "rows_in": 0,
       "rows_out": 32
     },
     {
       "name": "Hourly load shape",
+      "comment": "Eight zones have their own hourly load.",
       "path": "load/pDemandProfile.csv",
       "group": "Demand",
       "action": "table",
@@ -483,13 +423,13 @@
       "confidence": "high",
       "sheet": "Demand Profile (8760 h)\n",
       "vintage": "KZ 2022 / TJ 2021 / KG / UZ",
-      "what": "normalised load shape by (z,q,d,t), maximum 1\n",
-      "note": "PHASE 8 FILLED IT, AND IT IS WHAT MAKES THE MODEL RUNNABLE. Until this step both pDemandData and pDemandProfile were empty, every zone was dead and nothing could be solved. EIGHT ZONES READ THEIR OWN 8760 HOURS, the series extract_demand.py aggregated in phase 2: the two Kazakh zones, the two Kyrgyz, the two Tajik, Turkmenistan and Uzbekistan. Turkmenistan states one average day per month, 288 points, expanded over the days of each month; the zone is single and only its shape is used. EIGHT ZONES READ THE 2020 MODEL, the five Afghan ones and the three Pakistani ones, DeCA covering neither country. Their blocks are chronological hour of day groups and not a load duration curve, which the 2020 pVREProfile proves on its own: solar reads zero in the first and the last block and peaks in the middle one. The widths are read off the 2020 pHours, 6-5-3-3-4-3 hours, and each block is held flat over its own hours. Those zones have one shape per season and no day to day variation; their peak day is lifted by the ratio the old peak season carried over their seasonal days, which is the one piece of peak information it held. THE PEAK DAY OF EACH SEASON IS CHOSEN ON THE EIGHT SOURCED ZONES ALONE. Pakistan is a large share of the demand of the model and cannot vote on it, so the coincidence between Central Asia and Pakistan is inherited from the 2020 shapes rather than modelled. THE PROFILE IS NORMALISED TO A MAXIMUM OF EXACTLY 1, which is what generate_demand.gms expects: with fUseSimplifiedDemand at 1 it multiplies the profile by the peak of pDemandForecast, then adds a correction proportional to (max - profile) until the annual energy matches, a correction that is null at the peak. The peak of the profile is therefore the peak of the forecast, and the shape carries the rest. pDemandData stays empty on purpose: the year by year scaling is the work of the model, not of the pipeline. THE OTHER DAYS ARE REAL DAYS TOO, WHICH THEY WERE NOT AT FIRST. Each group was first represented by the average of its days, and averaging seventy-six days flattens every trough that does not fall at the same hour twice. The model does not read that flattening as a flat shape, it reads it as a baseload the system does not have: the load factor of northern Tajikistan came out at 0.715 where its own series shows 0.600, and generate_demand.gms, which is handed both the peak and the energy of the zone and has to make the shape fit both, took the excess out of the nights and left TAJ_S at three per cent of its peak at four in the morning, under a smelter that never stops. Each group is now represented by its medoid, the real day closest to the average of the group, and the number of days it stands for is solved so that the energy of the season comes out right: two unknowns, the count of days and the energy, two equations. Nothing else changed, the structure is still 4 x 3 x 24. THE PEAK DAY IS CHOSEN ON THE STRESS OF EVERY ZONE, NOT ON THE MEGAWATTS. Summed in MW the peak day of a season is decided by Kazakhstan and Uzbekistan alone, and on the days that won southern Tajikistan sat at 78 per cent of its own maximum and Turkmenistan at 91. The planning reserve of EPM is written per zone, so those two would have been sized against a peak the model never sees. Each zone is divided by its own maximum before the sum, which gives every zone one vote. Energy is still counted in megawatts: that question is about size, this one is not. AND EACH ZONE IS LIFTED ONTO ITS OWN MAXIMUM. One day per season is shared by sixteen zones, so no single day is the day on which each of them separately peaks; northern Tajikistan still only reached 84 per cent of its own. The peak days are therefore multiplied, one factor per zone, until the highest hour of the profile is the highest hour of the series, 1.185 for TAJ_N and 1.05 or less for six of the eight. It is an assumption about coincidence, it is reported per zone as peak_uplift, and it is the same convention the 2020 model already used for Afghanistan and Pakistan, applied here to measured data instead of an inherited one. THE BUILD NOW TESTS ITSELF, which is the point of the table above. Twelve days are asked to stand for three hundred and sixty five and nothing in the model would ever have said how well they do it, so build_demand.py measures it against the series the days were drawn from and writes the answer beside them: the load factor the twelve days produce against the one the year really has, the annual energy, and the largest gap between the two load duration curves read at every five per cent of the year. Every sourced zone now lands within 0.02 of its true load factor, against 0.15 before, the annual energy is within 2.7 per cent, and the duration curve within 5.2 per cent of the peak. The measurement is rerun by the build, so the next change to this step cannot pass unnoticed.\n",
+      "what": "load shape by zone, season, day and hour, peak at 1\n",
+      "note": "Eight zones read their own 8760 h series, aggregated by extract_demand.py: the two Kazakh, two Kyrgyz and two Tajik zones, Turkmenistan and Uzbekistan. Turkmenistan states one average day per month, 288 points, expanded over the days of each month. Eight zones read the 2020 model, the five Afghan and the three Pakistani ones, DeCA covering neither country: their blocks are chronological hour-of-day groups of 6-5-3-3-4-3 h read off the 2020 pHours, held flat, one shape per season, with the peak day lifted by the ratio the old peak season carried. The peak day of each season is chosen on the eight sourced zones alone, so the coincidence between Central Asia and Pakistan is inherited rather than modelled. The profile is normalised to a maximum of exactly 1, which is what generate_demand.gms expects at fUseSimplifiedDemand = 1: it multiplies the profile by the peak of pDemandForecast, then corrects until the annual energy matches, the correction being null at the peak. d2 and d3 are medoids and not group averages: averaging 76 days flattens the troughs and the model reads the flattening as a baseload the system does not have, which gave TAJ_N a load factor of 0.715 against 0.600 measured and left TAJ_S at 3 % of its peak at 04:00 under a continuous smelter. Each zone's peak day is then lifted onto its own maximum, one factor per zone, reported as peak_uplift: 1.185 for TAJ_N, 1.05 or less for six of the eight. build_demand.py scores the reduction against the source series: every sourced zone lands within 0.02 of its true load factor against 0.15 before, annual energy within 2.7 %, duration curve within 5.2 % of the peak.\n",
       "check": {
         "from": "extracted/demand_zone_report.csv",
         "note": "Written by build_demand.py. The last three columns compare the twelve representative days against the 8760 hours they were drawn from; a zone with no hourly series has nothing to be compared against and its columns are empty.\n"
       },
-      "todo": "TURKMENISTAN IS THE ONE ZONE LEFT WHERE THE PROFILE AND THE FORECAST DISAGREE, 0.693 against 0.815, and the disagreement is inside DeCA rather than in this step: the TM book states one average day per month, 288 points and no day to day variation at all, so the shape cannot show the peak the Demand Evolution sheet implies. The simplified demand routine absorbs it by raising the nights of Turkmenistan some 40 per cent above what the profile says. ASK THE TM SOURCE for an hourly series, or fall back on Renewables.ninja for the shape. A NOTE ON WHAT IS NOW SETTLED, since it was written here as an open question and it was wrong: the Tajik profiles do not disagree with the Tajik forecast. Measured against the 8760 hour series, DeCA agrees with itself to within 0.02 of load factor on both zones. The gap of 0.15 recorded here earlier was made by this pipeline, by averaging days, and it is gone. No day to day variation for Afghanistan and Pakistan. The NTDC IGCEP would replace the Pakistani shape, which is the largest single gap left in the demand.\n",
+      "todo": "Turkmenistan is the one zone where the profile and the forecast disagree, 0.693 against 0.815, and the disagreement is inside DeCA: the TM book states one average day per month, so the shape cannot show the peak Demand Evolution implies. The simplified demand routine absorbs it by raising Turkmen nights some 40 %. Ask the TM source for an hourly series, or fall back on Renewables.ninja for the shape. No day-to-day variation for Afghanistan and Pakistan; the NTDC IGCEP would replace the Pakistani shape, the largest gap left in the demand.\n",
       "resource": "pDemandProfile",
       "rows_in": 0,
       "rows_out": 240
@@ -516,7 +456,7 @@
       "work": "REBUILD",
       "priority": "P3",
       "source": [
-        "team"
+        "assumed"
       ],
       "what": "day types retained\n",
       "todo": "Output of the representative days pipeline. Deferred with pHours.\n",
@@ -526,6 +466,7 @@
     },
     {
       "name": "Power plants",
+      "comment": "Fleet rebuilt.",
       "path": "supply/pGenDataInput.csv",
       "group": "Fleet",
       "action": "table",
@@ -540,15 +481,16 @@
       "confidence": "medium",
       "sheet": "RenewableMaxEntry and CAPEX of the five books, tech_lifetime.csv and fleet_retirement.csv, over the 2020 table\n",
       "vintage": "2022 base, retirement rebuilt 2026",
-      "what": "power plants: capacity, status, HR, costs, 403 units\n",
-      "note": "PHASE 5 done, on the structure. Two rebuilds, both driven by mappings/ and both re-runnable with data_build/build_fleet.py. THE RETIREMENT SCHEDULE. The 2020 schedule was mechanical, min(max(StYr + Life, 2023), 2031), and that reproduces 208 of its 232 existing units exactly. Neither bound was a decision: 2031 was where that model stopped looking, 2023 was the day it was built. Carried into a run that goes to 2050 they wiped out 66 GW in one year, Nurek, Toktogul and Ekibastuz included, and left 375 MW standing in the whole model in 2050. Rebuilt from an operating life stated per technology in mappings/tech_lifetime.csv, with a floor at the start year plus four so that a plant running today does not vanish at the first year, and anything reaching 2050 still standing written as 2051, which in EPM means it never retires inside the run. Central Asia now goes 51.3 GW in 2026 to 23.5 GW in 2050, hydro holding at 16.4 GW throughout. 12 units keep a dated year, held in mappings/fleet_retirement.csv: the eight Nurek units taken off one at a time for rehabilitation, whose refurbished replacements are already in the table, and Bishkek CHP, which the 2020 model had itself singled out. DeCA GIVES NO RETIREMENT DATES. It carries a commissioning year and nothing on the end of life, so the lives in tech_lifetime.csv are an assumption, not a measurement, and they are the assumption most worth challenging with the TSOs. PHASE 8 FOUND THAT LIFE IS NOT A DURATION TO THIS MODEL, IT IS A FLAG, and the first run stopped on it. main.gms:879 reads a life of 99 as \"this unit may never be retired\" and fixes vRetire to zero for it, while main.gms:864 fixes the capacity of any unit to zero from its retirement year on. A unit carrying both a life of 99, which tech_lifetime.csv gives to hydro, and a dated stop inside the horizon is therefore asked to lose its whole capacity with nothing allowed to move: base.gms:770 and base.gms:775 came out infeasible on the eight Nurek units and the run aborted before solving. build_fleet.py now writes, for a unit whose stop is dated, the life that decision implies rather than the flag, Nurek 3 for instance stopping after 53 years. Nothing else changes: no equation of the model reads the life of a generator for anything but that flag, and retirement carries no cost in the objective. THE CANDIDATES, 124 lines touched, driven by mappings/candidate_limits.csv. Three things were wrong for a 2050 run. First the closed door: main.gms:754 makes the Capacity column the cumulative build limit of a candidate and it was 0 for 30 of them, every generic candidate of KGZ_N, KGZ_S, TAJ_N and TAJ_S bar a 200 MW CCGT, and four of KAZ_S. Kyrgyzstan and Tajikistan could build nothing at all outside named hydro projects, which alone explains why the winter unserved energy of TAJ_N only cleared with Rogun. Opened. Second the missing speed limit: BuildLimitperYear was ten million MW everywhere, so solar and wind could appear at any rate. DeCA states a real one per country in RenewableMaxEntry, 3000 MW a year of each for KZ and UZ, 500 for KG, TJ and TM, and it steps up after 2030 to 6000, 1500 and 3000. EPM has one column and cannot step, so each zone carries two candidates: the first from the opening of the run with the early rate, a second from 2031 with the increment. The national rate is shared across the zones of a country by their share of the national peak in 2050. Third, the cumulative cap of those VRE candidates is now derived from the rate rather than left at the round 10000 of the 2020 table, which was another number that meant no cap over a horizon stopping in 2031 and would have meant four years of Kazakh solar over one running to 2050. THE SPEED LIMIT NOW COVERS EVERYTHING, NOT ONLY SOLAR AND WIND. Until this step the ten million MW a year still stood on every thermal, nuclear and hydro menu entry, and the first run spent it: 27 GW of new gas in 2026 alone, and ten gigawatts of Kazakh nuclear available from 2022 because that is the year the 2020 table carried. No source states how fast a country can commission a thermal unit the way DeCA states it for renewables, so a rate is assumed, and it is assumed in the open: mappings/candidate_limits.csv now carries, per technology, a share of the peak the zone already serves and a floor in MW below which that share may not fall. Combined cycle and open cycle gas and reciprocating engines get 5 per cent a year, coal and oil steam and cogeneration 3 per cent, the two Kazakh hydro menu entries 2 per cent, with floors of one machine, 400 MW for a CCGT block, 300 for a supercritical unit, 200 for a gas turbine, 100 for an engine or a CHP, 50 for small hydro. Northern Kazakhstan may therefore add 574 MW of CCGT a year and Kyrgyzstan 400, which is the floor doing its work: the share alone would have barred a small system from ever building one machine. NUCLEAR IS DATED, NOT ONLY RATED. Two per cent of the zone peak is 230 MW a year in northern Kazakhstan, one 1200 MW unit every five years, which is the pace of a real programme rather than a wall of capacity; and the same file now carries a first year, 2035, against a candidate whose start year in the 2020 table was 2022. The October 2024 referendum approved a first plant at Ulken, Rosatom was selected in June 2025, and the commissioning date stated publicly is 2035 to 2036. Nothing else in the table has a first year imposed on it. PAKISTAN AND AFGHANISTAN KEEP A RATE THEY WERE NEVER GIVEN. DeCA has no book for them, so their solar and wind candidates fell through the RenewableMaxEntry rule and kept the ten million MW. Rather than invent a number, the rate DeCA states for the five countries it does cover is read as a share of the peak each of them already serves, 18.7 per cent for Kazakhstan down to 11.6 for Tajikistan, and the median of those five, 15.7 per cent, is applied to the Pakistani and Afghan zones. It is a substitute taken from the source rather than from nowhere, and it is flat: the step up after 2030 that the five countries get is not extended to the two, so the two are the conservative case until the IGCEP arrives. WHAT THIS IS NOT. It is not a source. The shares and the floors are an assumption about how fast a power system can build, they are the first numbers to challenge with the TSOs, and they are the reason this resource is graded on assumed as well as on DeCA. Every named project is untouched: a project is not a menu entry, its capacity is the capacity of that project, and the loop never asks this file about it. PHASE 6, THE COST COLUMNS. HeatRate and VOM of the existing Central Asian thermal fleet are rebuilt by build_costs.py from mappings/thermal_plants.csv, which carries all 70 of those units one by one against the DeCA Thermal PP sheets. 63 are matched to a named DeCA plant and 7 are not, each with its reason in the mapping: two Kazakh residual aggregates that are not plants, the Balkhash Ulken project and Karaganda TPS-2 which DeCA does not carry, Yavan likewise, and Almaty-1 and Fergana where the model and DeCA disagree on the fuel itself. THE HEAT RATE IS TAKEN FROM DeCA WHEREVER A UNIT IS MATCHED, because a stated per-plant efficiency beats a per-technology constant: the 2020 model gave every Kazakh coal CHP the same 11.23 where DeCA separates them from 0.208 at Astana-2, which becomes 16.40, to 0.275 at Pavlodar-3, which becomes 12.42. 15 of the 63 units were already carrying the DeCA value, which is a good sign on the match. Shymkent moves the other way, 11.23 to 6.09, DeCA giving it a combined cycle efficiency of 0.560. THE VOM IS TAKEN ONLY WHERE DeCA DEPARTS FROM ITS OWN DEFAULT. It writes 3.400 $/MWh for 128 of its 136 thermal units, across five countries and every technology at once, which is a filler and not a measurement, and adopting it would flatten the technology spread the 2020 model does carry. Where it does depart, the departure is the information: the old Uzbek steam sets at 9.100, Takhiatash at 3.540, Navoi at 3.500, the combined cycles at 4.250. KAZAKH GAS TRANSPORT LANDS IN THE VOM rather than in pFuelPrice, because it is the one genuinely regional fuel cost in the region and the model carries only two Kazakh gas plants, at opposite ends of it. Zhambyl takes 0.370 $/MMBtu over its own 9.399 MMBtu/MWh and Shymkent 4.998 over 6.093, so their VOM reads 18.9 and 39.2 $/MWh. That looks alarming and is not: the decomposition moved, the total did not, and both plants come out cheaper than before, 67.2 to 50.0 $/MWh at Zhambyl and 64.7 to 59.4 at Shymkent. The step is idempotent, every value it writes being absolute and the VOM baseline always read from the 2020 reference rather than from the file under the pen. RUN ORDER IS build_fleet.py THEN build_costs.py, the second rewriting the file the first produces. PHASE 6, THE CANDIDATE COSTS. HeatRate, Capex, FOMperMW, VOM and Life of the 86 thermal candidates are rebuilt from the Thermal PP Candidates sheet through mappings/thermal_candidates.csv, which says which DeCA line each of the eleven (tech, fuel) pairs of the model reads. 79 rows move and 7 keep their 2020 costs, the coal fired CHPs and the oil fired steam turbines, DeCA carrying neither. THAT SHEET IS A TECHNOLOGY TABLE AND NOT A COUNTRY ONE: the five books state the same numbers to the dollar, so it is read from all five at once and any book that departs is outvoted and the departure printed. One does, TJ pricing new coal at 500,000 $/MW where the other four say 2,500,000, which is a typo and not a Tajik discount. Being a technology table is also what licenses using it in Pakistan and Afghanistan, outside the DeCA perimeter: the 2020 model applied ONE GLOBAL COST SET to all sixteen zones, so holding those two on 2020 while the five move would not preserve a country difference, it would invent one and let the model arbitrage on it. NEW COAL IS READ ON THE Supercritical LINE AND NOT ON THE ONE HEADED Coal, which is the judgement of the step. The Coal line states an efficiency of 0.33 at 2,500,000 $/MW while Supercritical, four rows below it in the same table, states 0.46137 at 2,250,000: cheaper to build, cheaper to run and half again as efficient, so the plain line is dominated by its own neighbour and no planner would ever pick it. The 2020 model already carried 0.42 here, a supercritical class unit. One word in the mapping falls back to the subcritical line. LIFE MOVES WITH THE COSTS BECAUSE IT MUST: main.gms:742 builds the capital recovery factor out of it, so taking a CAPEX without the amortization period stated beside it would annualize the new number on the old horizon. CCGT and gas turbines go from 30 years to 25, coal from 40 to 35, engines from 20 to 25, and nuclear from 40 to 60. WHAT IT COSTS, levelised at a 75 per cent capacity factor and a WACC of 10 per cent, before and after: CCGT 77.8 to 68.9 $/MWh, gas turbine 109.2 to 90.2, gas CHP 119.9 to 104.3, coal 58.9 to 52.6, engines 26.1 to 17.8, nuclear 107.0 to 106.6. EVERY THERMAL CANDIDATE GETS CHEAPER, which is the honest reading of a 2025 cost book against a 2020 one, and nuclear barely moves because its CAPEX rising by a third is cancelled by sixty years to amortize it over and a variable cost that falls from 16.83 to 0.67. Capacity, StYr and BuildLimitperYear are untouched, being the shape of the menu and not its cost, and so is the DeCA Max Capacity column, which is carried in the report and out of the table: it reads like a unit size, 300 MW for a coal or combined cycle block and 1200 for a nuclear one, but DeCA never says so and EPM reads Capacity as a cumulative build limit, so writing 300 there would silently cap all new coal in a country at one block. The fixed cost of the EXISTING units is still the 2020 value, DeCA stating none. PHASE 5, THE NAMED PROJECTS THAT COULD NEVER BE BUILT. Six hydro rows of the 2020 table named a real plant and carried a capacity of 0, and in this table that column is the cumulative build limit, so the model was shown 5.9 GW of Kyrgyz and Tajik hydro and forbidden to build one megawatt of it. Two of them were not even candidates, KAMBARATA-1 and NUREK-2 being written with the existing status, so they also counted as zero standing capacity. Five are now sized from DeCA through mappings/named_candidates.csv, which holds one line per project against the sheet and the row it comes from, 4126 MW in all. KOKEMEREN-1 takes Kokomerenskaya, 360 MW at 4.4667 M$/MW, and KOKEMEREN-2 takes Kokomeren, 912 MW at 1.6206, both from 2035. NARYN takes the whole Upper Naryn cascade, 237.7 MW at 3.0627 from 2035, which is what its name says and what DeCA aggregates; ITS ZONE MOVES FROM KGZ_S TO KGZ_N, DeCA putting every plant of the cascade in the Naryn region, area North, and KGZ_N having had no hydro candidate at all. KAMBARATA-1 takes 1860 MW at 1.5677 from 2032, DeCA calling it Committed where it calls the cascades Candidate; the status is left at 1, which lets the model build it rather than forcing it, turning it into a forced commitment being a scenario switch and not a data fix. DASHTIJUM IS THE ONE TO ARGUE ABOUT. DeCA does not name it: its Tajik candidate list is Fondaryo, Nurobad 1 and 2, Shurob, Yavan, Sanobod and Ayni, plus one generic envelope per region, and the dam on the Panj is not in it. What DeCA does state for uncommitted Khatlon hydro is that envelope, TJ Khatlon HPP, 756 MW at 2.4653 M$/MW from 2035, and Dashtijum sits in Khatlon, which is TAJ_S. So the row now carries the provincial envelope and no longer the dam, which the feasibility literature sizes an order of magnitude larger. The rule for this build is DeCA over 2020 and that is what was applied, but a TTL could as easily restore the project size or drop the row, and the mapping is one line either way. NUREK-2 IS LEFT AT ZERO, deliberately. It is a dead duplicate: the Nurek rehabilitation is already in the table as the NUREK_*_REHAB units that fleet_retirement.csv pairs with the retiring NUREK_1 to 9, and sizing this row too would count the same plant twice. NO DOUBLE COUNTING WITH THE GENERIC MENU. The only generic hydro candidates of the model are in KAZ_N and KAZ_S; KGZ_N, KGZ_S and TAJ_S have none, so nothing competes with the five projects in their own zones. WHAT DeCA CARRIES AND THIS TABLE DOES NOT, reported rather than silently added, the model having no row to put it in: Karakol 33 MW, the third plant of the Suusamyr-Kokomeren cascade; Kulanak 100 MW; the Kazarman cascade 997 MW; about 32 MW of Kyrgyz small hydro; and Nurobad 1 and 2, 920 MW in Tajikistan.\n",
-      "todo": "PHASE 6, WHAT THE HEAT RATE REBUILD EXPOSES. DeCA states the ELECTRICAL efficiency of a plant, and for a CHP that is only part of the story: Astana-2 at 0.208 sends most of its fuel to district heat, so charging all of it to electricity at 16.40 MMBtu/MWh over-prices the unit, and the flat 11.23 of the 2020 model was implicitly crediting the heat. EPM carries no heat, so the honest repair is not a softer heat rate but a winter must-run. PHASE 7 LOOKED FOR THAT LEVER AND IT IS NOT THERE: MinLimitShare is a dead column in this version, read by no equation of base.gms or main.gms, and the real must-run switch is MinGenCommitment, which base.gms:847 guards with fDispatchMode. It therefore binds in an hourly dispatch run and NOT in the expansion, which is what this model is. So the Kazakh CHPs stay too far down the merit order for now, and the two honest ways out are both later: run the dispatch of phase 8 with MinGenCommitment on, or credit the CHPs for their heat inside the heat rate itself, which is a phase 9 assumption and not a repair. PHASE 6, WHAT IS NOT DONE. FOMperMW of the EXISTING units is still the 2020 value everywhere. DeCA states no fixed cost for an existing unit at all, only for its candidates, and putting a candidate figure on a fifty year old CHP would be worse than leaving it. A NEW KAZAKH GAS UNIT PAYS NO FUEL TRANSPORT WHERE AN EXISTING ONE DOES, and that asymmetry is the one thing the candidate step leaves crooked. Kazakh gas transport is regional, 0 on the Atyrau fields to 13.3 at the end of the pipeline, so it sits in the VOM of the two existing plants rather than in the price; a candidate has no site, so it pays the molecule alone and comes out systematically cheaper to fuel than the fleet it competes with. The capacity weighted national mean is 3.851 $/MMBtu, some 21 $/MWh on a combined cycle, which is not a rounding error. The repair is either a zone mean adder on the Kazakh gas candidates or siting them, and it wants the Zones_Regions sheet. THERMAL CANDIDATES CARRY NO CAPEX TRAJECTORY: only solar, wind and batteries have one, so a 2025 combined cycle cost is charged unchanged in 2050. That is defensible for mature thermal plant and it is what DeCA states, but it should be said out loud rather than left as a silent flat line. THE DeCA CANDIDATE MENU IS WIDER THAN THE MODEL USES. CCGT with CCS, coal with CCS, ultrasupercritical coal, CCGT on biogas and the dual gas/hydrogen machine are all priced in the same sheet and none of them exists as a candidate in this model. They are the natural furniture of a decarbonization scenario in phase 9, alongside the CCS capture costs the KZ book carries region by region, 13.32 to 19.32 $/tCO2. PHASE 5, what is left: the existing fleet against DeCA. Its Thermal PP sheets carry 136 units and 51.9 GW over the five countries, where this table has 31.5 GW of Central Asian plant of every kind. Whole plants are missing: the 598 MW of Tajik thermal, Dushanbe-1 and Dushanbe-2, sits here at zero capacity and retired; Bishkek is 666 MW here against 812 MW in DeCA; Turkmenistan is 5.8 GW here against 7.7 GW. Those three are still open and are a fleet question, to be put to the TSOs with the rest of the fleet data request. THE OTHER HALF OF IT IS NOW CLOSED. The named hydro candidates stuck at Capacity 0, NARYN, KOKEMEREN-1 and 2, KAMBARATA-1 and DASHTIJUM, are sized from DeCA through mappings/named_candidates.csv, 4126 MW, and the reasoning is written out under pGenDataInput. What the DeCA pipeline carries and this model still has no row for: Kambarata-2 at 240 MW, Kulanak at 100, Mullalak at 240, an uprating of Kayrakum of 48, the Kazarman cascade at 997 and Nurobad 1 and 2 at 920. Rogun at 3380 MW by 2033, Pskem at 404 and the Nurek uprating of 385 are already in the table under their own names. DeCA also caps its own solar and wind candidates by region, Max. Capacity (MW) in Renewable PP Candidates. That is a resource limit and not a connection rate, and it is not used here because it is stated per oblast and not per model zone.\n",
+      "what": "power plants: capacity, status, heat rate, costs, 403 units\n",
+      "note": "Two rebuilds, run in order by build_fleet.py then build_costs.py and both driven by mappings/. Retirement. The 2020 schedule, min(max(StYr + Life, 2023), 2031), carried to 2050 wiped 66 GW in one year, Nurek, Toktogul and Ekibastuz included, leaving 375 MW standing in 2050. It is rebuilt from an operating life per technology, mappings/tech_lifetime.csv, floored at the start year plus four, with anything still standing in 2050 written as 2051, which EPM reads as never retired; 12 units keep a dated year in mappings/fleet_retirement.csv. Central Asia runs 51.3 GW in 2026 to 23.5 GW in 2050, hydro holding at 16.4 GW. DeCA states no retirement date, so the lives are an assumption. Life is also a flag: main.gms:879 reads 99 as never retire while main.gms:864 zeroes capacity from the retirement year, so a unit carrying both was infeasible at base.gms:770; the build now writes the life a dated stop implies. Candidates, 124 lines, from mappings/candidate_limits.csv. Capacity is the cumulative build limit (main.gms:754) and was 0 for 30 candidates, so KGZ_N, KGZ_S, TAJ_N and TAJ_S could build nothing outside named hydro; it is opened. BuildLimitperYear was 10 M MW everywhere. DeCA states a national renewable rate, 3000 MW a year of solar and of wind for KZ and UZ and 500 for KG, TJ and TM, stepping to 6000, 1500 and 3000 after 2030; EPM has one column and cannot step, so each zone carries a second candidate from 2031 with the increment, the national rate shared by share of the national 2050 peak. No source states a thermal rate, so one is assumed in the open: a share of the zone peak with a floor, 5 % a year for gas plant, 3 % for coal, oil and cogeneration, 2 % for Kazakh hydro, floors of 400 MW CCGT, 300 supercritical, 200 gas turbine, 100 engine or CHP, 50 small hydro. Pakistan and Afghanistan take the median of the five stated rates read as a share of peak, 15.7 %, held flat. Nuclear takes a first year of 2035 against 2022 in 2020, the Ulken plant having been approved by referendum in October 2024. Those shares and floors are the first numbers to challenge with the TSOs. Costs. HeatRate and VOM of the 70 existing Central Asian thermal units come from the DeCA Thermal PP sheets through mappings/thermal_plants.csv, 63 matched to a named plant and 7 not. The heat rate separates the Kazakh coal CHPs the 2020 model held at a flat 11.23, from 16.40 at Astana-2 to 12.42 at Pavlodar-3, and Shymkent moves to 6.09 on a stated combined cycle efficiency of 0.560. VOM is taken only where DeCA departs from its own 3.400 $/MWh default, which it writes on 128 of 136 units. Kazakh gas transport lands in the VOM rather than in the fuel price, 0 at the Atyrau fields to 13.3 $/MMBtu in Akmola. HeatRate, Capex, FOMperMW, VOM and Life of the 86 thermal candidates come from Thermal PP Candidates through mappings/thermal_candidates.csv, 79 rows moving and 7 keeping their 2020 costs. That sheet is a technology table, identical in all five books, which is what licenses applying it to Pakistan and Afghanistan, the 2020 model having used one global cost set. One book departs, TJ pricing new coal at 500,000 $/MW against 2,500,000, a typo. New coal is read on the Supercritical line, 2,250,000 $/MW at a heat rate of 0.46137. Life moves with the costs, main.gms:742 building the capital recovery factor from it. Levelised at 75 % and a 10 % WACC, before and after: CCGT 77.8 to 68.9, gas turbine 109.2 to 90.2, gas CHP 119.9 to 104.3, coal 58.9 to 52.6, engines 26.1 to 17.8, nuclear 107.0 to 106.6 $/MWh. Capacity, StYr and BuildLimitperYear are untouched and FOM of existing units stays at the 2020 value, DeCA stating none. Named hydro projects. Six 2020 rows named a real plant and carried Capacity 0, so 5.9 GW of Kyrgyz and Tajik hydro was shown and forbidden. Five are sized from DeCA through mappings/named_candidates.csv, 4126 MW: KOKEMEREN-1 360 MW at 4.4667 M$/MW, KOKEMEREN-2 912 MW at 1.6206, NARYN, the Upper Naryn cascade, 237.7 MW at 3.0627, all from 2035, and KAMBARATA-1 1860 MW at 1.5677 from 2032, left as a candidate. NARYN moves from KGZ_S to KGZ_N. DASHTIJUM is not named by DeCA and carries the TJ Khatlon provincial envelope, 756 MW at 2.4653 M$/MW from 2035, an order of magnitude below what the feasibility literature sizes the dam at. NUREK-2 stays at zero, the rehabilitation being in the table as the NUREK_*_REHAB units. Carried by DeCA and absent here: Karakol 33 MW, Kulanak 100 MW, the Kazarman cascade 997 MW, some 32 MW of Kyrgyz small hydro, Nurobad 1 and 2, 920 MW.\n",
+      "todo": "The DeCA heat rate is an electrical efficiency. For a CHP that over-prices the unit: Astana-2 at 0.208 sends most of its fuel to district heat, and 16.40 MMBtu/MWh charges all of it to electricity where the flat 11.23 of 2020 implicitly credited the heat. EPM carries no heat and the must-run lever is unavailable in an expansion run, MinLimitShare being read by no equation and MinGenCommitment guarded by fDispatchMode at base.gms:847. Either a dispatch run, or the heat credited inside the heat rate. A new Kazakh gas unit pays no fuel transport where an existing one does, transport sitting in the VOM of the two existing plants and a candidate having no site: the capacity weighted national mean is 3.851 $/MMBtu, some 21 $/MWh on a combined cycle. A zone mean adder or siting would fix it, and wants the Zones_Regions sheet. Thermal candidates carry no CAPEX trajectory, so a 2025 combined cycle costs the same in 2050, which is what DeCA states. On the existing fleet, DeCA carries 136 units and 51.9 GW where this table has 31.5 GW of Central Asian plant: the 598 MW of Dushanbe-1 and Dushanbe-2 sit here at zero and retired, Bishkek is 666 MW against 812, Turkmenistan 5.8 GW against 7.7. A fleet question for the TSOs. DeCA also caps its renewable candidates by oblast in Renewable PP Candidates, which is a resource limit and not a connection rate, stated per oblast rather than per zone.\n",
       "resource": "pGenDataInput",
       "rows_in": 403,
       "rows_out": 419
     },
     {
       "name": "Plant availability",
+      "comment": "Availability rebuilt for hydro and thermal.",
       "path": "supply/pAvailabilityCustom.csv",
       "group": "Fleet",
       "action": "table",
@@ -563,14 +505,15 @@
       "sheet": "HydroPP + Hydro Profile, Reference hydrology\n",
       "vintage": "2025",
       "what": "seasonal availability by plant, 419 units x 5 seasons\n",
-      "note": "Rebuilt by build_hydro.py from data_build/mappings/hydro_plants.csv, which carries the 134 hydro units of the model one by one, and from data_build/mappings/seasons_months.csv, which says which months each season holds. 45 units out of 134 now rest on DeCA: 11 take its monthly profile directly, the 5 Kazakh plants whose profile is plant-specific and the Pskem and Upper Naryn candidates; 34 keep the 2020 seasonal shape, which describes the reservoir operation, and have their level brought back to the DeCA capacity factor. THE 2020 MODEL WAS OPTIMISTIC ON CENTRAL ASIAN HYDRO: it allowed Toktogul 1.64 times, Uch-Kurgan 1.71 times and Charvak 1.75 times the energy DeCA gives them. The seasonal availability is the water constraint of the model, base.gms:806 caps the energy of a season with it, so that gap was a gift of water. Kazakhstan runs the other way, DeCA being more generous than 2020 on Bukhtarma and Ust-Kamenogorsk. The 89 remaining units keep their 2020 values, each with its reason in the mapping. The peak column of the 2020 model is gone with the peak season, see pHours. It carried a convention, 267 plants out of 403 at Q5 = 1.0 and 313 valued above their Q1, that is firm capacity at the peak. PHASE 7 SETTLED WHAT BECOMES OF IT: the convention is not restored, the credit stays at the real 0.85, and the consequence is measured in pPlanningReserveMarginZone. PHASE 5 REBUILT THE THERMAL SIDE OF THIS TABLE, and it asks a different question of a plant that exists than of one that does not. 156 of the 228 thermal units moved; the other 72 are Pakistani and Afghan and deliberately did not. A CANDIDATE GETS 0.90, the pair rate of data_build/mappings/availability.csv over the ten (tech, fuel) pairs it states. That is DeCA's own arithmetic for a plant in working order, 0.05 forced outage and 0.05 scheduled, against the 0.85 the 2020 model wrote without a source. 86 units. A plant not yet built has no history of neglect, so the technology rate is the whole of what can be said about it. Three of those 86 were not even at 0.85 and the same pass corrects them: KGZ_N_ST_Coal_cand and KGZ_S_ST_Coal_cand sat at 1.00, a fifth of a year of outage missing on 15 GW of candidate coal, and NEPS_HERAT_ST_Coal_cand had 0.0328654 in Q1 and 0.85 in the other four, which is a typing accident and not an assumption. AN EXISTING UNIT GETS ITS OWN DERATING, which is the correction phase 5 owes the first pass of this table. DeCA states an Available capacity beside the Installed capacity of every plant it carries, and the gap between the two is that plant's condition, stated unit by unit; the first pass wrote a flat 0.90 and threw that column away. 70 units now carry it, 63 read off their own book plant and 7 at the median of the fleet DeCA does describe, and the spread is the point: 0.3857 for the three Turkmenbashi sets, 180 MW available out of 420, against 0.90 for the second Dushanbe set, 360 out of 400. A flat rate said a Soviet CHP nobody has maintained since 1991 and a 2018 combined cycle were the same machine. 17 of the 63 sit below 0.60. The ratio is carried and not the absolute capacity, because 17 DeCA plants map to several rows of this model at once and a row-by-row capacity rewrite would invent or destroy gigawatts; the Capacity column is left to the fleet data request, see pGenDataInput. BISHKEK_CHP_2023 IS THE ROW THAT SETTLED THE METHOD. It sat at 0.308528 in the 2020 table, a real derating written in the availability column rather than in the capacity one, and the flat 0.90 of the first pass would have taken the plant from 205 MW effective to 599 on the strength of nothing. DeCA derates Bishkek itself, 420 MW available out of 812, so the number is 0.4655 and the plant reads 310 MW effective on the 666 MW this model carries. The 2020 team's instinct was right and its arithmetic was undocumented; DeCA documents it. NOTHING MOVES OUTSIDE THE FIVE COUNTRIES. The 41 Pakistani and 15 Afghan thermal units, plus the 16 the completion pass added, keep their 2020 availability, because the rule of this build is that DeCA wins where DeCA and 2020 DISAGREE and on a Pakistani plant DeCA says nothing at all. Carrying the Central Asian median south would invent a number for a fleet no source in hand describes, and invent it in the one place it moves the answer: Pakistan is the demand this study asks whether Central Asian power is worth exporting to, and derating it is the assumption that makes the interconnector look good. The median is written into extracted/thermal_derating.csv all the same, applied only to the 7 units inside the perimeter that the mapping could not match to a book plant, where the country is described and only the plant is not. HYDRO, SOLAR, WIND, IMPORTS AND STORAGE ARE UNTOUCHED by all of it: for them the column is the resource and not an outage. PHASE 7 ALSO CLOSED A HOLE THIS BUILD HAD OPENED ITSELF. The 2020 table covered its 403 units exactly; the 16 solar and wind candidates added from 2031 had no line, and a generator absent from pAvailability is not defaulted to one, it is READ AS ZERO, base.gms:812 then writing vPwrOut = 0 over the whole horizon. Solar was rescued by the generic fallback of the model, which carries a PV/Solar line; wind was not, its technology being WT here and OnshoreWind there, so EIGHT WIND CANDIDATES COULD BE BUILT AND WOULD HAVE PRODUCED NOTHING. build_hydro.py now completes the table against the fleet, giving a missing unit what its own technology and fuel carry elsewhere by majority, and refusing to guess on a tie or on a pair it has never seen. RUN ORDER IS build_fleet.py THEN build_hydro.py.\n",
-      "todo": "0. The derating of an existing unit is a book figure and not a measurement, and the 7 unmatched Central Asian units rest on a median. Per-unit forced and scheduled outage rates from the TSOs would replace both, and the Pakistani and Afghan fleet needs its own before anything can be said about its condition. 1. Kambarata-2, Rogun and Shardara have a DeCA yearly production above their own capacity, the production of the full project against one unit, so their level could not be used. 2. Farhad is carried at 311 MW here against 126 MW in DeCA, and its DeCA production gives an annual 0.02: the plant identity has to be settled in phase 5. 3. Pakistan, 41 units, and Afghanistan, 15 units, are outside the DeCA perimeter and still rest on the 2020 model: they need the NTDC IGCEP and the DABS fleet. 4. The dry and wet hydrologies are in the same sheets, read with --scenario, and are waiting for the scenario phase.\n",
+      "note": "Rebuilt by build_hydro.py from mappings/hydro_plants.csv, which carries the 134 hydro units one by one, and from mappings/seasons_months.csv. Run after build_fleet.py. Hydro: 45 of the 134 units rest on DeCA, 11 taking its monthly profile directly and 34 keeping the 2020 seasonal shape, which describes the reservoir operation, with their level brought back to the DeCA capacity factor. The 2020 model was optimistic, allowing Toktogul 1.64 times, Uch-Kurgan 1.71 and Charvak 1.75 the energy DeCA gives them, and seasonal availability is the water constraint, base.gms:806 capping the energy of a season with it; Kazakhstan runs the other way. The 89 other units keep their 2020 values, each with its reason in the mapping. Thermal: 156 of the 228 units moved. A candidate gets 0.90, the pair rate of mappings/availability.csv, which is DeCA's 0.05 forced plus 0.05 scheduled against the 0.85 the 2020 model wrote without a source; that pass also corrects three rows that were not even at 0.85, two Kyrgyz coal candidates at 1.00 over 15 GW and NEPS_HERAT_ST_Coal_cand at 0.0329 in Q1. An existing unit takes the derating DeCA states beside its installed capacity, 70 units, 63 read off their own book plant and 7 at the fleet median. The spread is the point: 0.3857 for the three Turkmenbashi sets, 180 MW available out of 420, against 0.90 for the second Dushanbe set, with 17 of the 63 below 0.60. The ratio is carried and not the absolute capacity, 17 DeCA plants mapping to several rows at once. BISHKEK_CHP_2023 settled the method: it sat at 0.3085, a real derating written in the availability column, and a flat 0.90 would have taken it from 205 to 599 MW effective; DeCA derates Bishkek at 420 MW out of 812, so it reads 0.4655. The 41 Pakistani and 15 Afghan thermal units keep their 2020 availability, DeCA saying nothing about them. Solar, wind, imports and storage are untouched, the column being the resource rather than an outage. The 16 solar and wind candidates added from 2031 had no line at all, and a generator absent from this table is read as zero, base.gms:812 then writing vPwrOut = 0 over the whole horizon: eight wind candidates could be built and would have produced nothing. build_hydro.py now completes the table against the fleet by majority on the (tech, fuel) pair and refuses to guess on a tie.\n",
+      "todo": "The derating of an existing unit is a book figure and not a measurement, and the 7 unmatched Central Asian units rest on a median: per-unit forced and scheduled outage rates from the TSOs would replace both. Kambarata-2, Rogun and Shardara have a DeCA yearly production above their own capacity, the full project against one unit, so their level could not be used. Farhad is carried at 311 MW here against 126 MW in DeCA and its DeCA production gives an annual 0.02: the plant identity has to be settled. Pakistan, 41 units, and Afghanistan, 15 units, are outside the DeCA perimeter and still rest on the 2020 model: they need the NTDC IGCEP and the DABS fleet. The dry and wet hydrologies are in the same sheets, read with --scenario, and wait on the scenario step.\n",
       "resource": "pAvailability",
       "rows_in": 403,
       "rows_out": 419
     },
     {
       "name": "Default availability",
+      "comment": "Left empty: the plant table covers every unit.",
       "path": "supply/pAvailabilityDefault.csv",
       "group": "Fleet",
       "action": "header",
@@ -593,8 +536,8 @@
       "confidence": "high",
       "sheet": "Thermal PP, columns Forced Outage Rate / Scheduled Outage Rate\n",
       "vintage": "2025",
-      "what": "default availability (z,tech,fuel), empty by decision, header fixed\n",
-      "note": "PHASE 5 TOOK THE 0.90 OF DeCA over the 0.85 of the 2020 model, following the rule set for this build that DeCA wins where the two disagree. DeCA carries 0.05 forced and 0.05 scheduled, 0.10 unavailable in all, for every thermal plant of the five countries it covers, with no distinction of country or technology. The 2020 model wrote 0.85 everywhere and named no source. Neither is a measurement; one has a document behind it. THAT RATE IS THE ANSWER FOR A PLANT THAT DOES NOT EXIST YET, and only for that. An existing unit is written at its own derating instead, DeCA stating an Available capacity beside the Installed one plant by plant, which is why this table could never have carried the decision even if the model let it: a technology rate cannot say that Turkmenbashi runs at 0.39 and the second Dushanbe set at 0.90. See pAvailabilityCustom, where both live. THE DECISION LANDS ON pAvailabilityCustom AND NOT HERE, which is worth stating because this file is the one that looks like it should carry it. The chain is in input_treatment.py: the custom table is read into pAvailabilityInput(g,q), expanded over the years into pAvailability(g,y,q), and only then is this default reached for, to fill the units the custom table left out. It leaves none out: 419 units, 419 lines. So this table is inert whatever it holds. IT STAYS EMPTY, AND THAT IS A DECISION THE MODEL FORCED. The build first filled it with the 98 (zone, tech, fuel) triples whose availability is a technology property, so that a generator added later without a line of its own would land on a stated number rather than on zero, and the run refused to compile: input_treatment.py:1403 skips the table when it is empty and input_treatment.py:1426 aborts when it is present and does not cover EVERY (zone, tech, fuel) of pGenDataInput. It is all or nothing. Covering everything would mean writing a default availability for hydro, solar, wind and imports, and for those the column is not an outage rate but the resource itself, the seasonal water of a reservoir or a profile that already carries the weather. A technology-level number must not stand behind plant-level data, so the table is left empty and the partial fill is kept out. build_hydro.py still writes extracted/pAvailabilityDefault.csv, which is the table that would be used if the day comes when every pair can honestly be given one. WHAT DID CHANGE HERE IS THE HEADER. It read z,tech,fuel,Q1,Q2, the two seasons of data_test, inherited when the folder was set up. This model has five, and the header carries the index of the parameter.\n",
+      "what": "fallback availability by zone, technology and fuel\n",
+      "note": "The table stays empty, and the decision lands on pAvailabilityCustom instead. input_treatment.py reads the custom table into pAvailabilityInput(g,q), expands it over the years and only then reaches for this default to fill the units the custom table left out; it leaves none out, 419 units for 419 lines, so this table is inert whatever it holds. It is also all or nothing: input_treatment.py:1403 skips it when empty and :1426 aborts when it is present and does not cover every (zone, tech, fuel) of pGenDataInput. Covering everything would mean writing a default availability for hydro, solar, wind and imports, where the column is the resource and not an outage rate. build_hydro.py still writes extracted/pAvailabilityDefault.csv for the day every pair can honestly be given one. What did change is the header, which read z, tech, fuel, Q1, Q2, the two seasons of data_test; this model has five.\n",
       "todo": "A measured outage rate would have to come from the TSOs, unit by unit, and would replace both the 0.90 of a candidate and the book derating of an existing unit. Ask for it with the fleet data request.\n",
       "resource": "pAvailabilityDefault",
       "rows_in": 0,
@@ -613,13 +556,14 @@
       "sheet": "PP Candidates + RenewableMaxEntry\n",
       "vintage": "2025",
       "what": "generic candidates by zone\n",
-      "todo": "Determines what the model is ALLOWED to build. Empty today: expansion is driven by pGenDataInput alone.\n",
+      "todo": "Determines what the model is allowed to build. Empty today: expansion is driven by pGenDataInput alone.\n",
       "resource": "pGenDataInputDefault",
       "rows_in": 0,
       "rows_out": 0
     },
     {
       "name": "Solar and wind output",
+      "comment": "Level and shape come from different sources.",
       "path": "supply/pVREProfile.csv",
       "group": "Fleet",
       "action": "table",
@@ -634,15 +578,16 @@
       "confidence": "medium",
       "sheet": "RenewableProfile, monthly utilization factors\n",
       "vintage": "2025 level / 2022 weather",
-      "what": "solar and wind production by (z,tech,q,d,t), as a fraction of capacity\n",
-      "note": "PHASE 8 BUILT IT FROM TWO SOURCES BECAUSE NEITHER GIVES BOTH HALVES. base.gms:812 writes the output of every solar and wind unit as this profile times the availability times the capacity, so the table is the whole renewable production, in level as much as in shape. DeCA GIVES THE LEVEL AND NOT THE SHAPE: RenewableProfile states a monthly utilization factor per plant and no hour of the day. Its own header says so, in a line the authors left for themselves, \"Hourly profiles are also needed for all WPP and SPP power plants\". THE 2020 MODEL GIVES THE SHAPE and a level five years old. So the day shape comes from the 2020 profile, normalised to a mean of one, and is multiplied by the DeCA seasonal factor, the month length weighted mean over the months of the season and over the plants mappings/vre_profiles.csv selects. That is still how the table is built wherever the third source below cannot reach. THE FACTOR IS A COUNTRY MEAN over every plant of the technology, existing and candidate, high yield and low yield sites together, because the five books name no zone for their existing plants. That is an average site, which is what a generic candidate is. Eighty of the 160 seasonal factors move; the Afghan and Pakistani zones keep their 2020 level, being outside the DeCA perimeter. WHAT MOVES: mean solar capacity factor 0.174 to 0.169, mean wind 0.333 to 0.369. Solar loses most in winter, KAZ_N Q1 going from 0.144 to 0.089, which matters in a system that peaks in December. PHASE 9 PUT REAL WEATHER BEHIND 101 OF THE 160 ZONE-SEASONS, and changed no level at all: the annual capacity factor of all 32 series is the same to four decimals before and after. Two steps do it. build_vre_hourly.py takes the Renewables.ninja year fetched for 2022 and multiplies each zone, technology and month onto its stated DeCA factor, writing the plain PV_casa.csv and WT_casa.csv beside the _rninja files it read, so that the Poncelet clustering and this builder read the same corrected series rather than each rescaling its own copy. It refuses a series it would have to stretch more than twofold or that a single month cannot reach: ten wind series fail, all of them in mountain zones, and TAJ_S would have needed 23.6. Those ten keep the construction described above. build_vre.py then reads each block off the CALENDAR DAY it stands for, recorded by build_demand.py in extracted/demand_report.csv: the winter peak block is 12 December, the second late-summer block is 8 September. The three days of a season differ from each other for the first time -- Karachi solar in Q3b runs 0.244, 0.499 and 0.549 at its peak hour, a monsoon day beside two clear ones -- and one multiplier per season, bounded to 1.5 either way, puts the season back on its DeCA level without flattening those differences. A season needing more than that is one whose three days are not a sample of it, KAZ_N winter solar wanting 2.3 because the days it drew were overcast, and it falls back on its own without costing the other four seasons of the zone. THE 2020 SHAPE IS DRAWN BY MONTHS, NOT BY NAME, since phase 4 split the summer. Both halves take the 2020 Q3 day and are rescaled to their own DeCA factor, 0.208 for KAZ_N solar in Q3a against 0.207 in Q3b. Matching on the name instead handed July-September the 2020 peak block, a 130 h winter artefact, and produced a capacity factor of 1.24; the column that says which season feeds which lives in mappings/seasons_months.csv. AND A THIRD SOURCE FOR THE LEVEL WHERE DECA IS SILENT. A mapping row may carry level_source = atlas_p90, and eight do: the Afghan and Pakistani wind zones, which have no DeCA book and which the 2020 model gave the same 0.333 apiece. Those take their annual level from extracted/wind_atlas.csv and keep the 2020 seasonal shape. The override is applied in build_vre.py, which both builders share, because applying it in build_vre_hourly.py alone would lift the hourly year onto the atlas and let build_vre.py squash the representative days straight back onto the 2020 seasonal factor -- which is exactly what happened the first time, and cost NEPS_HERAT four of its five seasons. The order of preference is therefore DeCA, then the atlas, then 2020. TWO TRAPS THE MAPPING STEPS AROUND. The Tajik book labels its own regions with a KZ prefix, Khatlon and Sougd and Gorno-Badakhshan all reading \"KZ ...\", so the selection keys on the workbook and not on the name. And one Kazakh SOLAR plant is named Arm Wind: the exclude column of the mapping settles it on the _SP suffix, and the builder refuses outright any row two technologies claim at once.\n",
-      "todo": "FORTY-NINE ZONE-SEASONS STILL CARRY THREE IDENTICAL DAYS, and 46 of them are wind. Thirty-five are a whole year at a time: every season of KAZ_S, KGZ_N, KGZ_S, NEPS_AFG, NEPS_TAJ, PAK_N and TAJ_S wind, where the fetched resource is still too far from the stated level to be rescaled into it. There is no calm day in those zones, only an average one. It was 59 before the wind points were moved. THE LEVEL OF THOSE SEVEN IS NOW RIGHT EVEN WHERE THE SHAPE IS NOT, which is the part worth saying plainly: NEPS_TAJ and PAK_N carry the atlas level on the 2020 flat day rather than an unreachable 0.333 on it, so the energy they contribute is defensible and only its hour-to-hour distribution is not. WHAT WOULD FIX THE REMAINING SEVEN, and it is not another multiplier. Renewables.ninja runs on MERRA-2 at half a degree, and on a Pamir or Hindu Kush ridge that grid does not represent the site at any coordinate you give it -- asked about the atlas's best ground in PAK_N it returns 0.015, LOWER than at the valley centroid it was asked about before. A reanalysis with real orography is the answer: ERA5-Land at 9 km through atlite, or a mesoscale run. Raising the twofold bound instead would buy the right annual mean at the price of a fabricated shape -- the hour-to-hour pattern of a dead valley, multiplied. FOUR ZONES REGRESSED AND THE DECISION WAS TAKEN TO LEAVE THEM. KAZ_S, NEPS_AFG, KGZ_N and PAK_N all passed on their centroid and fail on their atlas site. Each could be put back with the override column of extracted/zone_points.csv, which outranks the atlas site by design, and none has been: choosing per zone whichever point happens to clear the bound is selection on the outcome, and it would encode a coordinate we believe to be wrong for the sole reason that a reanalysis is comfortable there. KAZ_S is the clearest case -- its best ground is the Dzungarian Gate, a ten kilometre gap between mountain ranges, and MERRA-2 averages that gap into the plateau around it. The Gate is where the wind is and where turbines get built; the half degree cell is what is wrong. Giving KAZ_S its centroid back would model a plateau in place of a corridor and would look like an improvement only because a number would stop being refused. SO THOSE FOUR KEEP THE 2020 FLAT DAY FOR THEIR SHAPE, WITH A LEVEL THAT IS RIGHT: DeCA's for KAZ_S and KGZ_N, the atlas's for NEPS_AFG and PAK_N. That is the honest state -- the energy is defensible, the hour-to-hour distribution is not -- and it is what a mesoscale wind year would repair. AND THE DAYS ARE STILL CHOSEN ON THE LOAD ALONE. build_demand.py picked the peak day and the median days without looking at the weather, so a still evening of high demand is in the set only by luck, and the seasonal multiplier that repairs the level is the measure of that luck. Choosing days on load and renewables jointly is the Poncelet clustering in pre-analysis/representative_days, which waits on the Pakistani and Afghan hourly load. THE YEARS DO NOT LINE UP EVERYWHERE either: DeCA load vintages, Kazakhstan 2022 and Tajikistan 2021 with the rest unstated, against a 2022 weather year. Kazakhstan is a true same-day pairing; elsewhere it is the same date of another year, which is seasonally right and synoptically a coincidence.\n",
+      "what": "solar and wind output by zone, season, day and hour, as a share of capacity\n",
+      "note": "Built from two sources because neither gives both halves: base.gms:812 writes the output of a solar or wind unit as this profile times availability times capacity, so the table is the level as much as the shape. DeCA gives the level and no hour of the day, RenewableProfile stating a monthly utilization factor per plant; the 2020 model gives a shape and a level five years old. The day shape is the 2020 profile normalised to a mean of one, multiplied by the DeCA seasonal factor, the month-length weighted mean over the months of the season and the plants mappings/vre_profiles.csv selects. That factor is a country mean, the five books naming no zone for their existing plants. Eighty of the 160 seasonal factors move; the Afghan and Pakistani zones keep their 2020 level. Mean solar capacity factor goes 0.174 to 0.169 and mean wind 0.333 to 0.369, solar losing most in winter, KAZ_N Q1 from 0.144 to 0.089. Real weather sits behind 101 of the 160 zone-seasons and changed no level, the annual capacity factor of all 32 series being the same to four decimals: build_vre_hourly.py rescales the Renewables.ninja 2022 year onto the stated DeCA factor and refuses a series it would have to stretch more than twofold, ten wind series failing, all in mountain zones, TAJ_S needing 23.6. build_vre.py then reads each block off the calendar day it stands for, recorded in extracted/demand_report.csv, so the three days of a season differ for the first time, Karachi solar in Q3b running 0.244, 0.499 and 0.549 at its peak hour; one multiplier per season, bounded to 1.5 either way, puts the season back on its DeCA level, and a season needing more falls back on the 2020 construction without costing the other four. Both halves of the split summer take the 2020 Q3 day and are rescaled to their own factor, matching on months and not on names through mappings/seasons_months.csv. A third source covers the level where DeCA is silent: eight mapping rows carry level_source = atlas_p90, the Afghan and Pakistani wind zones, which take their annual level from extracted/wind_atlas.csv and keep the 2020 shape. The order of preference is DeCA, then the atlas, then 2020. Two traps the mapping steps around: the Tajik book labels its own regions with a KZ prefix, so the selection keys on the workbook and not on the name, and one Kazakh solar plant is named Arm Wind, settled on the _SP suffix.\n",
+      "todo": "Forty-nine zone-seasons still carry three identical days and 46 of them are wind; 35 are a whole year at a time, every season of KAZ_S, KGZ_N, KGZ_S, NEPS_AFG, NEPS_TAJ, PAK_N and TAJ_S wind, where the fetched resource is too far from the stated level to be rescaled into it. The level of those seven is right even where the shape is not: NEPS_TAJ and PAK_N carry the atlas level on the 2020 flat day. MERRA-2 at half a degree does not represent a Pamir or Hindu Kush ridge at any coordinate, returning 0.015 at the atlas best ground of PAK_N, below the valley centroid; ERA5-Land at 9 km through atlite, or a mesoscale run, is the answer, and raising the twofold bound would buy the right annual mean at the price of a fabricated shape. Four zones regressed on their atlas site, KAZ_S, NEPS_AFG, KGZ_N and PAK_N, and are left there, putting them back on their centroid being selection on the outcome; KAZ_S is the clearest case, its best ground being the Dzungarian Gate, a ten kilometre gap MERRA-2 averages into the plateau. Days are still chosen on load alone, so a still evening of high demand is in the set only by luck: joint selection is the clustering in pre- analysis/representative_days, which waits on the Pakistani and Afghan hourly load. The years do not line up either, DeCA load vintages being Kazakhstan 2022 and Tajikistan 2021 with the rest unstated, against a 2022 weather year.\n",
       "resource": "pVREProfile",
       "rows_in": 160,
       "rows_out": 480
     },
     {
       "name": "Plant capex over time",
+      "comment": "Rebased in real 2025 dollars.",
       "path": "supply/pCapexTrajectoriesCustom.csv",
       "group": "Fleet",
       "action": "keep",
@@ -653,8 +598,8 @@
       ],
       "sheet": "CAPEX\n",
       "vintage": "2025-2050",
-      "what": "CAPEX by plant over time\n",
-      "todo": "Rebase in real 2025 USD (requirement of the template).\n",
+      "what": "capital cost by plant over time\n",
+      "todo": "Rebase in real 2025 USD, a requirement of the template.\n",
       "resource": "pCapexTrajectoriesCustom",
       "rows_in": 0,
       "rows_out": 0
@@ -673,14 +618,15 @@
       "confidence": "high",
       "sheet": "CAPEX\n",
       "vintage": "2023-2050, normalised at 2026",
-      "what": "CAPEX by (zone,tech,fuel)\n",
-      "note": "PHASE 5 done. The table was empty, so every candidate cost the same in 2050 as in 2026. It now carries the DeCA cost curve as a multiplier normalised at 2026, for solar, wind and the battery, in every zone: solar to 0.46 by 2050, wind to 0.88, the four-hour battery to 0.64. Applied in every zone, Pakistan and Afghanistan included, because the five DeCA books carry the same CAPEX sheet byte for byte. That makes it a technology curve and not a country one, and there is no reason a Pakistani panel would be spared a fall in the world price of panels. The battery rows stop at the DeCA perimeter, only because that is where the battery candidates are. PHASE 8 HAD TO COMPLETE THE TABLE, and the reason is worth recording because it contradicts what phase 5 wrote here. Leaving thermal out is not neutral: input_treatment.py joins this table on the (zone, tech, fuel) of EVERY generator of the fleet and stops the run when one of them finds no row, \"Missing values in default is not permitted\". Forty rows against a hundred and thirty-eight triples was an aborted run, not a flat cost. So the builder now writes a FLAT CURVE, one everywhere, for every triple the fleet carries and the cost curve says nothing about: a gas turbine of 2050 is assumed to cost in real terms what it costs today, which is what DeCA says of it and what the model would otherwise have assumed by default. The DeCA curve still applies to solar, wind and the battery alone, and the print of build_fleet.py says how many rows are on a curve.\n",
+      "what": "capital cost by zone, technology and fuel\n",
+      "note": "The table was empty, so every candidate cost the same in 2050 as in 2026. It now carries the DeCA cost curve as a multiplier normalised at 2026 for solar, wind and the battery, in every zone: solar to 0.46 by 2050, wind to 0.88, the four-hour battery to 0.64. It is applied in every zone, Pakistan and Afghanistan included, the five DeCA books carrying the same CAPEX sheet byte for byte, which makes it a technology curve and not a country one. The battery rows stop at the DeCA perimeter, that being where the battery candidates are. The table then had to be completed: input_treatment.py joins it on the (zone, tech, fuel) of every generator of the fleet and stops the run when one finds no row, so 40 rows against 138 triples was an aborted run and not a flat cost. Every triple the cost curve says nothing about now carries a flat curve, one everywhere, which is what DeCA states of mature thermal plant. The print of build_fleet.py says how many rows are on a curve.\n",
       "resource": "pCapexTrajectoriesDefault",
       "rows_in": 0,
       "rows_out": 150
     },
     {
       "name": "Fuel prices",
+      "comment": "Extended to 2050.",
       "path": "supply/pFuelPrice.csv",
       "group": "Fleet",
       "action": "table",
@@ -694,9 +640,9 @@
       "confidence": "medium",
       "sheet": "Fuel Prices for gas and nuclear, Thermal PP column Local Fuel Costs Adopted for coal\n",
       "vintage": "2024-2060 real 2021 USD, read on 2026-2050",
-      "what": "fuel prices by country (c,fuel,year)\n",
-      "note": "PHASE 6 done. THE TABLE WAS THE MOST DAMAGING DEFECT LEFT IN THE MODEL: it ran 2017 to 2030 against a horizon that runs 2026 to 2050, and main.gms:737 reads pFuelCost = pFuelPrice * pHeatRate with no interpolation and no default, so every fuel in every zone was FREE from 2031 on. Half the horizon was arbitrating thermal against renewable at zero fuel cost. Rebuilt by build_costs.py from mappings/fuel_prices.csv, which carries the 25 country and fuel pairs one by one. 8 rest on DeCA and 17 keep the 2020 series held flat: DeCA prices neither heavy fuel oil nor LNG, Pakistan and Afghanistan are outside its perimeter, and its coal is unusable in two of the five countries, see below. GAS AND NUCLEAR COME FROM THE Fuel Prices SHEET. Gas is already in $/MMBtu and is taken as it stands; the stated method is the actual 2024 price of each country converging linearly to the netback value of the Chinese gas price by 2030, which is a documented economic price and the right thing for a planning model. Nuclear is stated at 2.92 $/MWh of electricity and divided by the heat rate the model itself carries for its uranium units, 8.322 MMBtu/MWh, giving 0.3509 $/MMBtu against 0.3842 in the 2020 model, a 9 per cent gap that is a good check on the method. Where the transport adder of DeCA is a national constant it is added here: Uzbek gas 1.866 over 22 units, Turkmen gas 0.140 over 17. COAL DOES NOT COME FROM THAT SHEET, and this is the judgement of the phase. The sheet is headed International Prices, its coal row is the same 33.53 $/mt in all five countries and in every year from 2024 to 2060, and the convergence method printed underneath is written for gas alone. It is the seaborne benchmark. Nobody burns Angren lignite or Ekibastuz coal at the seaborne price, and taking it would have tripled Kazakh coal and quadrupled Uzbek coal on no evidence at all. Coal is read instead from the Local Fuel Costs Adopted column of Thermal PP, the price DeCA fed its own plants. THAT COLUMN IS FILLED FOR TWO BOOKS ONLY, and not in the same unit in both: in UZ it is $/MWh of electricity, the product of the value and the plant efficiency being constant at 9.0 to 9.4 across the 22 gas units, while in KG it is $/MMBtu per plant. Reconverted and capacity weighted it gives 3.438 $/MMBtu for Angren, against 1.202 in the 2020 model, and 2.684 for Kyrgyzstan, against 4.280. Both are delivered prices per plant, so no transport is added on top and NO CALORIFIC VALUE IS ASSUMED ANYWHERE, which removes what was the weakest link of an earlier draft of this table. KAZAKH AND TAJIK COAL THEREFORE HAVE NO DeCA PRICE AT ALL: those books leave the local column empty. They keep the 2020 model held flat, which also preserves the 1.467 delivered ratio between northern and southern Kazakhstan. KAZAKH GAS TRANSPORT IS NOT HERE EITHER. It is the one genuinely regional fuel cost in the region, 0 on the Atyrau gas fields to 13.3 at the end of the pipeline in Akmola, a spread wider than the commodity itself. A national mean would be meaningless when the model carries two Kazakh gas plants sitting at opposite ends of that range, so each takes its own through its VOM. See pGenDataInput. WHAT IT DOES TO THE MERIT ORDER, short-run marginal cost in 2026, before and after: Ekibastuz 19.7 to 19.5 $/MWh, Aksu 19.7 to 18.4, Astana-2 22.5 to 26.9, Angren 24.0 to 47.9, Novo-Angren 24.3 to 46.3, Bishkek 60.9 to 43.0, Syrdarya 68.0 to 73.1, Mary 57.3 to 40.0, Zhambyl 67.2 to 50.0. Uzbek coal doubling is the one number to challenge, and it is DeCA saying the 2020 model priced it too low.\n",
-      "todo": "1. KAZAKH AND TAJIK COAL ARE THE FIRST DATA REQUEST of this phase: neither book states a local price, so both still rest on a 2020 figure held flat to 2050. The Kazakh one matters most, it prices roughly 10 GW of the fleet. 2. Coal carries no trajectory anywhere: the two DeCA local prices are single 2020 figures and the other two are held flat. Nothing in this table makes coal dearer or cheaper over twenty-five years. 3. Heavy fuel oil, LNG, and everything Pakistani and Afghan rest on the 2020 model held flat. Pakistan needs the NTDC IGCEP fuel assumptions.\n",
+      "what": "fuel prices by country, fuel and year\n",
+      "note": "The table ran 2017 to 2030 against a horizon that runs to 2050, and main.gms:737 reads pFuelCost = pFuelPrice * pHeatRate with no interpolation and no default, so every fuel was free from 2031 on and half the horizon arbitrated thermal against renewable at zero fuel cost. Rebuilt by build_costs.py from mappings/fuel_prices.csv, which carries the 25 country and fuel pairs one by one: 8 rest on DeCA and 17 keep the 2020 series held flat, DeCA pricing neither heavy fuel oil nor LNG and covering neither Pakistan nor Afghanistan. Gas and nuclear come from the Fuel Prices sheet. Gas is already in $/MMBtu and is taken as it stands, the stated method being the actual 2024 price converging linearly to the netback value of the Chinese price by 2030. Nuclear is stated at 2.92 $/MWh of electricity and divided by the heat rate of the uranium units, 8.322 MMBtu/MWh, giving 0.3509 $/MMBtu against 0.3842 in 2020. A national transport adder is added where DeCA states one as a constant, Uzbek gas 1.866 over 22 units and Turkmen gas 0.140 over 17. Coal does not come from that sheet: its coal row is headed International Prices, is the same 33.53 $/mt in all five countries and every year, and the convergence method printed underneath is written for gas, so it is the seaborne benchmark and would have tripled Kazakh and quadrupled Uzbek coal. Coal is read instead from the Local Fuel Costs Adopted column of Thermal PP, the price DeCA fed its own plants, filled in two books only and not in the same unit, $/MWh in UZ and $/MMBtu per plant in KG. Reconverted and capacity weighted: 3.438 $/MMBtu for Angren against 1.202 in 2020, and 2.684 for Kyrgyzstan against 4.280. Both are delivered prices, so no transport is added and no calorific value assumed. Kazakh and Tajik coal have no DeCA price, those books leaving the column empty: they keep the 2020 series held flat, which preserves the 1.467 delivered ratio between northern and southern Kazakhstan. Kazakh gas transport is not here either, running 0 to 13.3 $/MMBtu, a spread wider than the commodity: the two Kazakh gas plants take their own through VOM, see pGenDataInput. Short-run marginal cost in 2026, before and after: Ekibastuz 19.7 to 19.5 $/MWh, Aksu 19.7 to 18.4, Astana-2 22.5 to 26.9, Angren 24.0 to 47.9, Novo-Angren 24.3 to 46.3, Bishkek 60.9 to 43.0, Syrdarya 68.0 to 73.1, Mary 57.3 to 40.0, Zhambyl 67.2 to 50.0. Uzbek coal doubling is the number to challenge.\n",
+      "todo": "Kazakh and Tajik coal are the first data request: neither book states a local price, so both rest on a 2020 figure held flat to 2050, and the Kazakh one prices roughly 10 GW of the fleet. Coal carries no trajectory anywhere, the two DeCA local prices being single 2020 figures and the other two held flat. Heavy fuel oil, LNG, and everything Pakistani and Afghan rest on the 2020 model held flat; Pakistan needs the NTDC IGCEP fuel assumptions.\n",
       "resource": "pFuelPrice",
       "rows_in": 25,
       "rows_out": 25
@@ -717,8 +663,8 @@
       "sheet": "CAPEX, columns 2h / 4h / 6h / 8h BESS\n",
       "vintage": "2023-2060, read at 2026",
       "what": "storage (batteries, pumped hydro)\n",
-      "note": "PHASE 5 done. The table was empty, in a model that runs to 2050. It now carries one four-hour battery candidate per Central Asian zone, eight of them, open from 2028. The cost is read, not assumed. DeCA prices a battery at 2, 4, 6 and 8 hours and those four prices are exactly linear in duration in every year from 2023 to 2060, so the slope is the cost of an hour of energy and the intercept is the cost of the power: 247,638 $/MW and 202.3 $/kWh in 2026, falling to 198,754 $/MW and 118.2 $/kWh in 2050. build_fleet.py re-checks that linearity and refuses to write anything if a later version of the book breaks it. Four hours is a choice, and it is the one that makes EPM exact: EPM applies a single CAPEX multiplier to both the power and the energy part of a battery, and those two decline at different rates in DeCA. At a fixed duration the multiplier is exact on the total, which is what is being bought. The perimeter is the five DeCA countries, mappings/country_book.csv. Pakistan and Afghanistan keep no storage, as in the 2020 model. DeCA gives no round-trip efficiency and no operating life for storage: 0.9 and 20 years are the EPM reference values, data_test. PHASE 5 SWITCHED IT ON. fEnableStorage was 0, and under a 0 base.gms generates none of the storage balance, charge and state-of-charge equations, so these eight rows were read into the model and then never entered one: the candidate existed and could not be built. The flag is now set by the build, see pSettings. The chronology it was waiting on arrived with phase 3, 24 consecutive hours on each of three representative days per season, which is what a four-hour battery needs in order to have something to arbitrage.\n",
-      "todo": "Pumped storage is a separate question: DeCA carries Hodjikent PSH-2 in Uzbekistan, which sits in pGenDataInput as a hydro candidate rather than here.\n",
+      "note": "The table was empty in a model that runs to 2050. It now carries one four-hour battery candidate per Central Asian zone, eight of them, open from 2028. The cost is read rather than assumed: DeCA prices a battery at 2, 4, 6 and 8 hours and those four prices are exactly linear in duration in every year from 2023 to 2060, so the slope is the cost of an hour of energy and the intercept the cost of the power, 247,638 $/MW and 202.3 $/kWh in 2026 falling to 198,754 $/MW and 118.2 $/kWh in 2050. build_fleet.py re-checks that linearity and writes nothing if a later version of the book breaks it. Four hours is a choice: EPM applies a single CAPEX multiplier to both the power and the energy part of a battery and those decline at different rates in DeCA, so at a fixed duration the multiplier is exact on the total. The perimeter is the five DeCA countries, mappings/country_book.csv; Pakistan and Afghanistan keep no storage, as in 2020. DeCA gives no round-trip efficiency and no operating life for storage: 0.9 and 20 years are the EPM reference values from data_test. fEnableStorage is set by the build, see pSettings.\n",
+      "todo": "Pumped storage is a separate question: DeCA carries Hodjikent PSH-2 in Uzbekistan, which sits in no row of this table.\n",
       "resource": "pStorageDataInput",
       "rows_in": 0,
       "rows_out": 8
@@ -752,6 +698,7 @@
     },
     {
       "name": "Interconnection capacity",
+      "comment": "Line ratings rebuilt corridor by corridor.",
       "path": "trade/pTransferLimit.csv",
       "group": "Trade",
       "action": "table",
@@ -766,9 +713,9 @@
       "confidence": "medium",
       "sheet": "TJ > Exchanges ; KZ > Exchanges with non CA countries\n",
       "vintage": "2024-2060",
-      "what": "NTC by corridor x season x year\n",
-      "note": "Rebuilt from data_build/mappings/corridors.csv, which carries the 42 directed corridors with their anchor years and, for each, the source it rests on. Three corrections against the 2020 model. Turkmenistan to Afghanistan: the two directions were swapped, the 80 MW leg could not carry the 2100 GWh/y that pMaxAnnualTransfer requires. CASA-1000 to Pakistan: 1000 MW and not 1300, the 1300 being the rating of the whole DC link including the Afghan tap. Tajikistan to Afghanistan: 188 MW all year plus a May-September window at 638 MW, which is the first seasonal corridor of the model. That window is written in months and not in season names, so the phase 4 split carried it into Q3a and Q3b by itself. The file used to carry Q5 rows inherited from the 2020 season set while pHours had only four seasons: the season set now comes from seasons_months.csv like every other seasonal resource, so the two cannot drift apart again.\n",
-      "todo": "DONE for the corridors that have a source. Two gaps left, both needing an external answer: the intra-CAPS NTCs rest on the 2020 model alone (TSO request pending), and the Surkhan to Puli-Khumri 500 kV between Uzbekistan and Afghanistan is not in any source we hold, so UZB to NEPS_UZB stays at 400 MW.\n",
+      "what": "transfer capacity by corridor, season and year\n",
+      "note": "Rebuilt from mappings/corridors.csv, which carries the 42 directed corridors with their anchor years and the source each rests on. Three corrections against the 2020 model. Turkmenistan to Afghanistan: the two directions were swapped, the 80 MW leg being unable to carry the 2100 GWh/y pMaxAnnualTransfer requires. CASA-1000 to Pakistan: 1000 MW and not 1300, the 1300 being the rating of the whole DC link including the Afghan tap. Tajikistan to Afghanistan: 188 MW all year plus a May- September window at 638 MW, the first seasonal corridor of the model, written in months so the summer split carried it into Q3a and Q3b by itself. The season set now comes from seasons_months.csv like every other seasonal resource, so the file can no longer drift from pHours.\n",
+      "todo": "Two gaps left, both needing an external answer: the intra-CAPS NTCs rest on the 2020 model alone, TSO request pending, and the Surkhan to Puli-Khumri 500 kV between Uzbekistan and Afghanistan is in no source we hold, so UZB to NEPS_UZB stays at 400 MW.\n",
       "resource": "pTransferLimit",
       "rows_in": 210,
       "rows_out": 210
@@ -781,13 +728,13 @@
       "from": "extracted/pContractedTradeFlag.csv",
       "priority": "P1",
       "source": [
-        "casa1000_ppa"
+        "casa_2020"
       ],
       "confidence": "low",
       "what": "contracted corridors, by season\n",
       "work": "DONE",
-      "note": "NO LONGER WRITTEN BY HAND, and no longer naming a season. The window of the contract is declared in months in data_build/mappings/contracts.csv, 1 May to 30 September for the five CASA-1000 legs, and the build turns it into whatever seasons cover those months. Phase 4 split the summer in two and the flags followed on their own: ten rows now, Q3a and Q3b for each leg, where there were five on the single 2020 summer. Two of the five legs carry no volume on purpose; the contracted equality then reads zero and holds the counter-flow shut, which is how the 2020 model suppressed them.\n",
-      "todo": "DONE. The build refuses a window that takes part of a season, so a later re-cut of the year cannot move the contract silently: it stops.\n",
+      "note": "No longer written by hand and no longer naming a season. The contract window is declared in months in mappings/contracts.csv, 1 May to 30 September for the five CASA-1000 legs, and the build turns it into whatever seasons cover those months: ten rows, Q3a and Q3b for each leg, where there were five on the single 2020 summer. Two of the five legs carry no volume on purpose, so the contracted equality reads zero and holds the counter-flow shut, which is how the 2020 model suppressed them.\n",
+      "todo": "Done. The build refuses a window that takes part of a season, so a later re-cut of the year stops the build rather than moving the contract silently.\n",
       "resource": "pContractedTradeFlag",
       "rows_in": 5,
       "rows_out": 10
@@ -801,15 +748,14 @@
       "work": "DONE",
       "priority": "P1",
       "source": [
-        "casa1000_ppa",
         "casa_2020",
         "assumed"
       ],
       "confidence": "low",
       "vintage": "2022-2030 held to 2050",
       "what": "contracted energy GWh by corridor\n",
-      "note": "Re-based on the model years. The volumes stopped at 2030, so the contract simply disappeared from 2031 on, a year GAMS reads as zero. The 2030 value is now held to 2050, which ASSUMES the contract is renewed. The three flows total 4343 GWh over the window, against a 4434 GWh plateau in the PPA note: consistent. PHASE 4 SPLIT THE VOLUME, IT DID NOT DUPLICATE IT. The contracted equality of base.gms is written season by season, so the May-September total is now shared between Q3a and Q3b PRO RATA BY DAYS, 61 against 92: KGZ_S to TAJ_N goes from 1595 GWh on one season to 636 and 959 on two. Copying the figure into both would have doubled every contracted flow of the model. The seasons of the reference table are ignored on the way in, only the pair and the yearly total are kept: Q3 there was the 2020 way of cutting the year, not a property of the contract.\n",
-      "todo": "Needs the PPA file, still to be located, to replace the assumption by the real schedule: year 1 is said to be 2028 and the term 15 years, so the flows should start in 2028 and stop in 2042, where the model holds them flat throughout.\n",
+      "note": "Re-based on the model years. The volumes stopped at 2030, so the contract disappeared from 2031 on, a year GAMS reads as zero; the 2030 value is now held to 2050, which assumes the contract is renewed. The three flows total 4343 GWh over the window against a 4434 GWh plateau in the PPA note. The May-September total is shared between Q3a and Q3b pro rata by days, 61 against 92, the contracted equality of base.gms being written season by season: KGZ_S to TAJ_N goes from 1595 GWh on one season to 636 and 959 on two. The seasons of the reference table are ignored on the way in, only the pair and the yearly total being kept.\n",
+      "todo": "No contract schedule in hand: the flows are held flat from 2030 to 2050.\n",
       "resource": "pContractedTradeEnergy",
       "rows_in": 3,
       "rows_out": 6
@@ -826,7 +772,7 @@
       ],
       "vintage": "2020",
       "what": "corridors capped at historical levels\n",
-      "todo": "Only acts until 2021: becomes inert if the model starts later.\n",
+      "todo": "Acts only until 2021, so it is inert in a model that starts later.\n",
       "resource": "pHistoricalTradeFlag",
       "rows_in": 18,
       "rows_out": 18
@@ -843,7 +789,7 @@
       ],
       "vintage": "2020",
       "what": "losses by corridor (0.5 % everywhere)\n",
-      "note": "Uniform inherited value, low stakes.\n",
+      "note": "Uniform inherited value.\n",
       "resource": "pLossFactorInternal",
       "rows_in": 48,
       "rows_out": 48
@@ -876,13 +822,14 @@
         "mercados_plexos"
       ],
       "what": "candidate lines for construction\n",
-      "todo": "Empty = frozen grid. To test reinforcements (including a CASA-1000 phase 2), it has to be filled.\n",
+      "todo": "Empty means a frozen grid. To test reinforcements, including a CASA-1000 phase 2, it has to be filled.\n",
       "resource": "pNewTransmission",
       "rows_in": 0,
       "rows_out": 0
     },
     {
       "name": "Minimum imports",
+      "comment": "Alternative to the contracted trade tables if a firm offtake is needed.",
       "path": "trade/pMinImport.csv",
       "group": "Trade",
       "action": "keep",
@@ -897,14 +844,15 @@
     },
     {
       "name": "Capacity to external zones",
+      "comment": "External links to Russia, Iran, China and India.",
       "path": "trade/pExtTransferLimit.csv",
       "group": "Trade",
       "action": "keep",
       "work": "DECIDE",
       "priority": "P2",
       "source": [],
-      "what": "NTC towards external zones\n",
-      "todo": "At stake: Russia (KAZ_N), Iran (HERAT), China, India. Today the Iranian import is modelled as a POWER PLANT (IRAN_Import, 400 MW), not as an exchange.\n",
+      "what": "transfer capacity towards the external zones\n",
+      "todo": "At stake: Russia (KAZ_N), Iran (HERAT), China, India. The Iranian import is modelled today as a power plant, IRAN_Import, 400 MW, and not as an exchange.\n",
       "resource": "pExtTransferLimit",
       "rows_in": 0,
       "rows_out": 0
@@ -927,6 +875,7 @@
     },
     {
       "name": "External zones",
+      "comment": "Follows the external transfer limits.",
       "path": "trade/zext.csv",
       "group": "Trade",
       "action": "keep",
@@ -960,13 +909,14 @@
         "casa_2020"
       ],
       "what": "max share of external trade\n",
-      "note": "The header carried the countries of an African study (Angola, Burundi, Cameroon, CAR, Chad, Congo, DRC, Equatorial Guinea, Gabon, Rwanda, Sao Tome). Replaced by the seven countries of the perimeter. The file holds no row: the parameter is empty either way, but the index was wrong.\n",
+      "note": "The header carried the countries of an African study. Replaced by the seven countries of the perimeter. The file holds no row, so the parameter is empty either way, but the index was wrong.\n",
       "resource": "pMaxAnnualExternalTradeShare",
       "rows_in": 0,
       "rows_out": 0
     },
     {
       "name": "Carbon price",
+      "comment": "Constraint not enabled.",
       "path": "constraint/pCarbonPrice.csv",
       "group": "Constraints",
       "action": "keep",
@@ -977,13 +927,14 @@
       ],
       "vintage": "2020",
       "what": "carbon price 32 -> 50 $/t\n",
-      "todo": "DATA PRESENT BUT INACTIVE (fEnableCarbonPrice = 0). Turning it on is the cheapest lever to correct the 17 GW of new coal in Kazakhstan. PHASE 6.4 LEFT IT ALONE, ON PURPOSE, but it carries the same 2030 cliff as the fuel limits did: the series runs 2017 to 2030 and main.gms reads it year by year, so switching the flag on today would price carbon at 50 $/t to 2030 and at nothing whatever afterwards, which is worse than not pricing it at all. It has to be extended to 2050 in the same movement as it is enabled, and that is phase 9 with the scenarios, alongside the emission caps above and the CCS candidates DeCA prices and this model does not carry.\n",
+      "todo": "Data present and inactive, fEnableCarbonPrice = 0. It carries the same 2030 cliff the fuel limits did: the series runs 2017 to 2030 and main.gms reads it year by year, so switching the flag on today would price carbon at 50 $/t to 2030 and at nothing afterwards. It has to be extended to 2050 in the same movement as it is enabled, with the scenarios, the emission caps and the CCS candidates DeCA prices and this model does not carry.\n",
       "resource": "pCarbonPrice",
       "rows_in": 14,
       "rows_out": 14
     },
     {
       "name": "Emissions cap by country",
+      "comment": "Constraint not enabled.",
       "path": "constraint/pEmissionsCountry.csv",
       "group": "Constraints",
       "action": "keep",
@@ -995,14 +946,15 @@
       "sheet": "Emissions\n",
       "vintage": "2030-2060",
       "what": "CO2 cap by country, tons\n",
-      "note": "PHASE 6.4 PREPARED BUT DELIBERATELY NOT WIRED IN. The file stays empty and fApplyCountryCo2Constraint stays 0. build_constraints.py writes the DeCA path out to extracted/pEmissionsCountry_netzero.csv, on the horizon and in the tons EPM counts in, so that phase 9 can switch it on in one line once three things are settled. The path itself: the first Net Zero row of each Emissions sheet, five books of the seven countries, held flat before the first year it states and interpolated between the years it does. Kazakhstan 93.1 MtCO2-eq in 2030 to 4.66 in 2050, Uzbekistan 63.3 to 3.16, Turkmenistan 16.3 to 0.82, Tajikistan 4.17 to 0.21, Kyrgyzstan 1.36 to 0.068. Each is built by DeCA off the country NDC and then run down to a residual by 2060, and each book states its own arithmetic: Kazakhstan takes a third of the 1990 heat and power sector, Turkmenistan 0.85 of energy times 0.36 of electricity and heat, and so on. THE UZ BOOK STATES THE PATH TWICE, once economy-wide and once for electricity and heat at three tenths of it, and it is the sector row that is read. WHY IT IS NOT A BASELINE. It is a scenario, DeCA says so, and dropping it into the reference case would silently make the reference case a net zero case.\n",
-      "todo": "PHASE 9, THE THREE THINGS TO SETTLE BEFORE THIS BECOMES A CONSTRAINT. 1. SCOPE. The path covers ELECTRICITY AND HEAT and EPM carries no heat. In Kazakhstan heat was 87.1 of the 112.4 MtCO2-eq the sector emitted in 1990, so a heat and power cap read onto a power only model is loose by a factor nobody has measured, and the Kazakh CHPs sit on both sides of that line. 2. COVERAGE. base.gms:1253 writes eEmissionsCountry for EVERY country at once when the flag is on, and a country absent from the table gets a cap of zero, softened only by the penalised backstop. Pakistan and Afghanistan have no NDC path in these books, so switching the flag on with this file as it stands would order them to emit nothing. Either they get a path of their own or the constraint has to be written for a subset. 3. THE FIRST FOUR YEARS. Nothing is stated before 2030, so the path is held flat backwards to 2026, which binds four years earlier than any NDC intended. Harmless while the cap is loose, not harmless if it is tight.\n",
+      "note": "Prepared and not wired in: the file stays empty and fApplyCountryCo2Constraint stays 0. build_constraints.py writes the DeCA path out to extracted/pEmissionsCountry_netzero.csv, on the horizon and in the tons EPM counts in. The path is the first Net Zero row of each Emissions sheet, five books for seven countries, held flat before the first year stated and interpolated between the years it does state: Kazakhstan 93.1 MtCO2-eq in 2030 to 4.66 in 2050, Uzbekistan 63.3 to 3.16, Turkmenistan 16.3 to 0.82, Tajikistan 4.17 to 0.21, Kyrgyzstan 1.36 to 0.068. Each is built by DeCA off the country NDC and run down to a residual by 2060, each book stating its own arithmetic. The UZ book states the path twice, once economy-wide and once for electricity and heat at three tenths of it, and the sector row is the one read. It is a scenario and not a baseline: dropping it into the reference case would make the reference case a net zero case.\n",
+      "todo": "Three things to settle before this becomes a constraint. Scope: the path covers electricity and heat and EPM carries no heat; in Kazakhstan heat was 87.1 of the 112.4 MtCO2-eq the sector emitted in 1990, so a heat and power cap read onto a power only model is loose by an unmeasured factor. Coverage: base.gms:1253 writes eEmissionsCountry for every country at once when the flag is on and a country absent from the table gets a cap of zero, so Pakistan and Afghanistan, which have no NDC path in these books, would be ordered to emit nothing. The first four years: nothing is stated before 2030, so the path is held flat backwards to 2026.\n",
       "resource": "pEmissionsCountry",
       "rows_in": 0,
       "rows_out": 0
     },
     {
       "name": "System emissions cap",
+      "comment": "Constraint not enabled.",
       "path": "constraint/pEmissionsTotal.csv",
       "group": "Constraints",
       "action": "keep",
@@ -1010,13 +962,14 @@
       "priority": "P3",
       "source": [],
       "what": "system-wide CO2 cap, tons\n",
-      "todo": "PHASE 9. Empty, and fApplySystemCo2Constraint is 0. A regional cap over seven countries five of which have separate national NDCs is a different scenario from the national caps in pEmissionsCountry, not a complement to them: it would let Kazakh coal buy its way out on a Kyrgyz margin. To be chosen against the country caps rather than filled in beside them.\n",
+      "todo": "Empty, fApplySystemCo2Constraint = 0. A regional cap over seven countries, five of which have separate national NDCs, is a different scenario from the national caps in pEmissionsCountry rather than a complement to them: it would let Kazakh coal buy its way out on a Kyrgyz margin. To be chosen against the country caps, not filled in beside them.\n",
       "resource": "pEmissionsTotal",
       "rows_in": 0,
       "rows_out": 0
     },
     {
       "name": "Fuel supply limit by country",
+      "comment": "Extended to 2050.",
       "path": "constraint/pMaxFuellimit.csv",
       "group": "Constraints",
       "action": "table",
@@ -1028,14 +981,15 @@
       ],
       "vintage": "2020 series, carried to 2050",
       "what": "supply limit by country and fuel, million MMBtu\n",
-      "note": "PHASE 6.4 done, and it is the same defect as the fuel prices. The table ran 2017 to 2030 against a horizon that runs 2026 to 2050, and base.gms:817 writes the constraint only where the value is strictly positive, so PAST 2030 EVERY LIMIT SIMPLY VANISHED while fApplyFuelConstraint stayed on. Nothing crashed, which is what made it dangerous. Rebuilt by build_constraints.py from mappings/fuel_limits.csv, which carries the nine rows of the two tables one by one. All five country rows are the 2020 series held flat past its last year: DeCA states a national fuel availability nowhere, Pakistan and Afghanistan are outside its perimeter, and an assumption of no further change is at least visible where a silent zero was not. THE UZBEK COAL LINE IS THE ONE PLACE DeCA COULD HAVE SPOKEN AND IS NOT USED. Its Fuel Availability sheet states coal for power in M m3, a VOLUME, and turning that into MMBtu would need a density and a calorific value the book never states, which is exactly the assumption phase 6 spent its time removing from the coal prices. The 2020 series is held flat instead, and the gap is written down rather than papered over with two invented conversion factors.\n",
-      "todo": "PHASE 6.4, WHAT RESTS ON 2020. Pakistani gas and LNG both do, and both want the NTDC IGCEP: indigenous Pakistani gas is on a declining path that a flat line does not represent, and the LNG row is a regasification terminal limit rather than a resource one, so holding it flat quietly forbids any new terminal. Kyrgyz and Tajik gas are import contracts of the 2020 model, neither of them binding. Uzbek coal is discussed in the note.\n",
+      "note": "Same defect as the fuel prices: the table ran 2017 to 2030 against a horizon that runs 2026 to 2050, and base.gms:817 writes the constraint only where the value is strictly positive, so every limit vanished past 2030 while fApplyFuelConstraint stayed on, with nothing crashing. Rebuilt by build_constraints.py from mappings/fuel_limits.csv, which carries the nine rows of the two tables one by one. All five country rows are the 2020 series held flat past its last year: DeCA states a national fuel availability nowhere and Pakistan and Afghanistan are outside its perimeter. The Uzbek coal line is the one place DeCA could have spoken and is not used: its Fuel Availability sheet states coal for power in M m3, a volume, and converting it would need a density and a calorific value the book never states.\n",
+      "todo": "Pakistani gas and LNG both rest on 2020 and both want the NTDC IGCEP: indigenous Pakistani gas is on a declining path a flat line does not represent, and the LNG row is a regasification terminal limit rather than a resource one, so holding it flat forbids any new terminal. Kyrgyz and Tajik gas are import contracts of the 2020 model, neither binding.\n",
       "resource": "pMaxFuellimit",
       "rows_in": 5,
       "rows_out": 5
     },
     {
       "name": "Fuel supply limit by zone",
+      "comment": "Extended to 2050.",
       "path": "constraint/pMaxFuellimitZone.csv",
       "group": "Constraints",
       "action": "table",
@@ -1049,8 +1003,8 @@
       "sheet": "UZ > Fuel Availability\n",
       "vintage": "2022-2030 stated, held to 2050",
       "what": "supply limit by zone and fuel, million MMBtu\n",
-      "note": "PHASE 6.4 done. Same repair as the country table, carried to 2050 by build_constraints.py, and one of the four rows genuinely moves. UZBEK GAS FOR POWER FALLS BY A THIRD. The UZ Fuel Availability sheet is the only one of the five books to exist, and it states 12.1 bcm available for electricity production, sourced to the Concept Note for ensuring electricity supply in Uzbekistan in 2020-2030, with the book saying in as many words that it holds that limit to 2060. At 36 million MMBtu per bcm, which is the BP conversion and the only one this step makes, that is 435.6 against the 667.6 the 2020 model allowed, and the sheet shows why: Uzbek gas production does rise to 2030, 51.7 to 66.1 bcm, but domestic demand rises faster and exports have already been cut to zero, so power gets less of a bigger pie. The 2026 to 2029 values interpolate between the 12.7 bcm stated for 2025 and the 12.1 of 2030 rather than jumping. THIS WILL STRUCTURE THE UZBEK EXPANSION, roughly 36 TWh at a modern combined cycle where the fleet needs more. The three other zone rows are the 2020 series held flat, Pakistani coal being outside the DeCA perimeter and Kazakh gas being the decision below.\n",
-      "todo": "PHASE 6.4, THE DECISION OF THE PHASE, and it is left to the team rather than taken here. KAZ_N Gas = 0.1 million MMBtu is not a limit, it is a statement that NORTHERN KAZAKHSTAN HAS NO GAS AT ALL, and it is what forces the coal expansion there: no gas candidate can run whatever the carbon price, so the only thermal answer to Kazakh load growth is more coal. The assumption was defensible in 2020. It is doubtful in 2026, the Saryarka pipeline having reached Nur-Sultan in 2019 and Kokshetau since, and DeCA'S OWN KZ TRANSPORT TABLE QUOTES A DELIVERED GAS PRICE IN AKMOLA, 13.3 $/MMBtu on top of the commodity, which is a strange thing to state for a region where no gas can arrive. Raising it needs the Saryarka throughput and the volumes already committed to heat and industry, and it is the single most consequential unresolved number left in this model. Kept as it stands until then, so that it is a decision and not a drift.\n",
+      "note": "Same repair as the country table, carried to 2050 by build_constraints.py, and one of the four rows moves. Uzbek gas for power falls by a third. The UZ Fuel Availability sheet is the only one of the five books to exist and states 12.1 bcm available for electricity production, sourced to the Concept Note for ensuring electricity supply in Uzbekistan in 2020-2030 and held to 2060. At 36 million MMBtu per bcm, the BP conversion and the only one this step makes, that is 435.6 against the 667.6 the 2020 model allowed. The sheet shows why: Uzbek gas production does rise to 2030, 51.7 to 66.1 bcm, but domestic demand rises faster and exports are already at zero. The 2026 to 2029 values interpolate between the 12.7 bcm stated for 2025 and the 12.1 of 2030. This will structure the Uzbek expansion, roughly 36 TWh at a modern combined cycle where the fleet needs more. The three other zone rows are the 2020 series held flat.\n",
+      "todo": "KAZ_N Gas = 0.1 million MMBtu is not a limit, it is a statement that northern Kazakhstan has no gas at all, and it is what forces the coal expansion there: no gas candidate can run whatever the carbon price. The assumption was defensible in 2020 and is doubtful in 2026, the Saryarka pipeline having reached Nur-Sultan in 2019 and Kokshetau since, and the DeCA KZ transport table quoting a delivered gas price in Akmola, 13.3 $/MMBtu on top of the commodity. Raising it needs the Saryarka throughput and the volumes already committed to heat and industry. It is the single most consequential unresolved number left in this model and is kept as it stands until the team decides.\n",
       "resource": "pMaxFuellimitZone",
       "rows_in": 4,
       "rows_out": 4
@@ -1064,50 +1018,52 @@
       "priority": "P3",
       "source": [],
       "what": "max share by fuel\n",
-      "note": "PHASE 6.4 checked, still empty and still out of scope. Its header runs z, tech, f, 2025, 2040 and it would cap the generation of a fuel in a zone. Nothing in DeCA is stated in that form, and the two things it would be used for are already carried elsewhere: the physical availability of a fuel by pMaxFuellimitZone, and any policy share by the emission caps.\n",
+      "note": "Empty and out of scope. Its header runs z, tech, f, 2025, 2040 and it would cap the generation of a fuel in a zone. Nothing in DeCA is stated in that form, and the two things it would be used for are carried elsewhere: the physical availability of a fuel by pMaxFuellimitZone, and any policy share by the emission caps.\n",
       "resource": "pMaxGenerationByFuel",
       "rows_in": 0,
       "rows_out": 0
     },
     {
       "name": "Reserve margin by zone",
+      "comment": "Margin unchanged at 15 %.",
       "path": "reserve/pPlanningReserveMarginZone.csv",
       "group": "Reserves",
       "action": "keep",
       "work": "DECIDE",
       "priority": "P2",
       "source": [
-        "assumed",
-        "team"
+        "assumed"
       ],
       "vintage": "2020",
       "what": "reserve margin, 15 % on each of the 16 zones\n",
-      "note": "PHASE 7 examined, and the 0.15 does not move. What moved is what it is applied to, and the change is large enough that it has to be written down. THE 2020 MODEL VALUED FIRM CAPACITY AT NAMEPLATE. base.gms:1005 counts the firm capacity of a zone at the availability of each unit IN THE FLAGGED SEASON alone, and the 2020 model flagged an artificial peak season in which 267 units out of 403 carried 1.0, and 313 were worth more than in Q1. That season was an artefact of the old time slicing and phase 1 removed it, so the flag now points at Q1, where those same units carry their true 0.85. A coal CHP is no longer worth its nameplate at the winter peak. WHAT IT COSTS, measured by data_build/check_reserve.py against the DeCA peaks: in 2026 the region has to find some 11 GW MORE firm capacity than the same model would have asked for under the 2020 convention. Kazakhstan 2.2 GW, Pakistan 4.8, Uzbekistan 2.1, Kyrgyzstan 0.6, Turkmenistan 0.9, Tajikistan 0.5. THE NEW CONVENTION IS THE RIGHT ONE and that is why it is kept: a planning margin belongs on top of DERATED capacity, and a 15 per cent margin over nameplate is not a margin at all once forced outages are counted, it is roughly zero. The model is now tighter than the 2020 reference and will build more firm plant. That is a real change in the results and not an accounting detail. The margin is uniform across sixteen zones with no source behind it. DeCA states none: the five books carry no reserve margin, no loss of load expectation and no capacity credit of any kind.\n",
-      "todo": "PHASE 7, WHAT IS LEFT TO DECIDE, and it is a team call rather than a data gap. 1. THE 0.15 ITSELF has no source. It is defensible as a placeholder, it is not defensible in a published result, and the same number is applied to a Pakistani zone with a thermal fleet and a Kyrgyz zone that is nearly all hydro. The national regulators are the source to ask for. 2. THE 0.85 UNDER IT is inherited too, and the two multiply: the requirement is really 1.15 / 0.85 = 1.35 times the peak in nameplate terms. Whether the thermal fleet of the region is available 85 or 90 per cent of the time is worth one question to the TTLs, because it moves the answer by 4 GW in 2026. 3. SOLAR IS VALUED AT ITS BEST HOUR OF Q1 (main.gms:700), which for a system whose winter peak is in the evening is generous. Nothing depends on it yet, the VRE candidates being small, but it should be reviewed before the capacity mix is published.\n",
+      "note": "The 0.15 does not move; what it is applied to does. base.gms:1005 counts the firm capacity of a zone at the availability of each unit in the flagged season alone, and the 2020 model flagged an artificial peak season in which 267 units out of 403 carried 1.0 and 313 were worth more than in Q1. That season was an artefact of the old time slicing and is removed, so the flag points at Q1 where the same units carry their true 0.85. Measured by data_build/check_reserve.py against the DeCA peaks, the region has to find some 11 GW more firm capacity in 2026 than under the 2020 convention: Kazakhstan 2.2 GW, Pakistan 4.8, Uzbekistan 2.1, Kyrgyzstan 0.6, Turkmenistan 0.9, Tajikistan 0.5. A planning margin belongs on top of derated capacity, so the model is now tighter than the 2020 reference and will build more firm plant. The margin itself is uniform across sixteen zones with no source behind it: DeCA states no reserve margin, no loss of load expectation and no capacity credit.\n",
+      "todo": "A team call rather than a data gap. The 0.15 has no source: defensible as a placeholder, not in a published result, and the same number is applied to a Pakistani zone with a thermal fleet and a Kyrgyz zone that is nearly all hydro. The national regulators are the source to ask. The 0.85 under it is inherited too and the two multiply, so the requirement is 1.15 / 0.85 = 1.35 times the peak in nameplate terms; whether the regional thermal fleet is available 85 or 90 per cent of the time moves the answer by 4 GW in 2026. Solar is valued at its best hour of Q1 (main.gms:700), which is generous for a system peaking on a winter evening; nothing depends on it while the VRE candidates are small.\n",
       "resource": "pPlanningReserveMarginZone",
       "rows_in": 16,
       "rows_out": 16
     },
     {
       "name": "Peak season",
+      "comment": "The flagged season moves to winter.",
       "path": "reserve/pReserveSeasonFlag.csv",
       "group": "Reserves",
       "action": "rows",
       "work": "REBUILD",
       "priority": "P1",
       "source": [
-        "team"
+        "assumed"
       ],
       "confidence": "high",
-      "what": "peak season = Q1\n",
-      "note": "Follows the removal of the peak season: the 2020 model flagged its Q5, the 130 h peak block, and this model has no such season. This flag only serves to choose the season whose NTC is used for firm capacity sharing (base.gms:1005); it does not size the reserve, which goes through a smax over all blocks.\n",
-      "todo": "DONE (phase 1): Q5 -> Q1. This flag serves one purpose only (base.gms:1005): choosing the season whose NTC is used for firm capacity sharing between zones. It does NOT drive the sizing of the reserve, which goes through a smax over all blocks. Q1 = winter quarter, correct. DONE (phase 7): the check this todo owed is made, and the answer is that the credit does fall from 1.0 to 0.85 and that it is kept there. Some 11 GW more firm capacity is asked of the region in 2026 as a result. The reasoning is in pPlanningReserveMarginZone, where it belongs; Q1 stays flagged.\n",
+      "what": "the season the reserve margin is checked in\n",
+      "note": "Q5 to Q1, following the removal of the peak season. The flag serves one purpose, base.gms:1005, choosing the season whose NTC is used for firm capacity sharing between zones. It does not size the reserve, which goes through an smax over all blocks.\n",
+      "todo": "Done. The capacity credit does fall from 1.0 to 0.85 and is kept there, which asks some 11 GW more firm capacity of the region in 2026; the reasoning is under pPlanningReserveMarginZone.\n",
       "resource": "pReserveSeasonFlag",
       "rows_in": 1,
       "rows_out": 1
     },
     {
       "name": "Reserve margin by country",
+      "comment": "Left empty: the zonal margin is used.",
       "path": "reserve/pPlanningReserveMargin.csv",
       "group": "Reserves",
       "action": "keep",
@@ -1115,13 +1071,14 @@
       "priority": "P3",
       "source": [],
       "what": "margin by country\n",
-      "note": "PHASE 7 checked, deliberately left empty. It is not redundant, it is the ALTERNATIVE: base.gms:1017 says a study that switches the zonal reserve on will normally leave this one empty, otherwise both apply at once and the zones are held to their own margin and to their country's. Empty here is what keeps the country equation from generating any row, since it is guarded by the margin itself and not by the flag, which is on. Pooling reserves by country rather than by zone would be a defensible variant for Kazakhstan and Kyrgyzstan, whose two zones are strongly connected; it would relax the model. It is a scenario, not a correction.\n",
+      "note": "Deliberately empty, and it is the alternative rather than a duplicate: base.gms:1017 says a study that switches the zonal reserve on will normally leave this one empty, or both apply at once and the zones are held to their own margin and to their country's. Empty is what keeps the country equation from generating a row, it being guarded by the margin and not by the flag. Pooling reserves by country would be a defensible variant for Kazakhstan and Kyrgyzstan, whose two zones are strongly connected; it would relax the model and it is a scenario, not a correction.\n",
       "resource": "pPlanningReserveMargin",
       "rows_in": 0,
       "rows_out": 0
     },
     {
       "name": "Spinning reserve by country",
+      "comment": "Not enabled.",
       "path": "reserve/pSpinningReserveReqCountry.csv",
       "group": "Reserves",
       "action": "keep",
@@ -1133,13 +1090,14 @@
       ],
       "sheet": "Thermal PP, column Operating Reserve\n",
       "what": "spinning reserve by country\n",
-      "note": "PHASE 7 checked and left empty and off, and this is now a sourced decision rather than an omission. Every one of the five books carries an Operating Reserve column on its Thermal PP sheet, and IT IS ZERO ON ALL 112 UNITS THAT FILL IT, the UZ book leaving it blank altogether: the reference study holds no spinning reserve on its thermal fleet either. fApplyCountrySpinReserveConstraint and fApplySystemSpinReserveConstraint stay at 0. Turning it on is expensive for what it buys: the comment at base.gms:950 says the country equation multiplies solving time by three, and the model would need a ResLimShare per unit that nothing in the sources supports. The right place for an operating reserve in this study is the hourly dispatch run of phase 8, not the expansion.\n",
+      "note": "Empty and off, and it is a sourced decision rather than an omission: every one of the five books carries an Operating Reserve column on its Thermal PP sheet and it is zero on all 112 units that fill it, the UZ book leaving it blank. fApplyCountrySpinReserveConstraint and fApplySystemSpinReserveConstraint stay at 0. Turning it on is expensive: the comment at base.gms:950 says the country equation multiplies solving time by three, and the model would need a ResLimShare per unit that no source supports. An operating reserve belongs in an hourly dispatch run, not in the expansion.\n",
       "resource": "pSpinningReserveReqCountry",
       "rows_in": 0,
       "rows_out": 0
     },
     {
       "name": "Spinning reserve, system",
+      "comment": "Not enabled.",
       "path": "reserve/pSpinningReserveReqSystem.csv",
       "group": "Reserves",
       "action": "keep",
@@ -1150,7 +1108,7 @@
         "casa_2020"
       ],
       "what": "system-wide spinning reserve\n",
-      "note": "PHASE 7, same decision and same reason as pSpinningReserveReqCountry: empty and off, DeCA holding no operating reserve either. A regional spinning reserve over seven countries that do not share a control area would in any case be a strong assumption about market integration, which is the subject of the study rather than an input to it.\n",
+      "note": "Empty and off, same reason as pSpinningReserveReqCountry, DeCA holding no operating reserve either. A regional spinning reserve over seven countries that do not share a control area would in any case assume the market integration that is the subject of the study rather than an input to it.\n",
       "resource": "pSpinningReserveReqSystem",
       "rows_in": 0,
       "rows_out": 0
@@ -1163,14 +1121,15 @@
       "work": "SKIP",
       "priority": "P3",
       "source": [],
-      "what": "hydrogen (5 files in h2/)\n",
-      "todo": "No H2 stakes in the CASA perimeter.\n",
+      "what": "hydrogen\n",
+      "todo": "No hydrogen stakes in the CASA perimeter.\n",
       "resource": "pH2DataExcel",
       "rows_in": 0,
       "rows_out": 0
     },
     {
       "name": "Generic technology defaults",
+      "comment": "Alternative to the default technology table.",
       "path": "generic/pGenDataInputGeneric.csv",
       "group": "Other",
       "action": "keep",
@@ -1178,7 +1137,7 @@
       "priority": "P3",
       "source": [],
       "what": "generic technology defaults\n",
-      "todo": "Alternative to pGenDataInputDefault.\n",
+      "todo": "Alternative to pGenDataInputDefault.",
       "resource": "pGenDataInputGeneric",
       "rows_in": 0,
       "rows_out": 0

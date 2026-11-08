@@ -534,7 +534,7 @@ ul.tight li{margin:1px 0}
 """
 
 # Access level -> (css class, label shown on the page)
-ACCESS = {"open_source": ("open", "open source"),
+ACCESS = {"public": ("open", "public"),
           "internal_wb": ("", "internal"),
           "client_confidential": ("conf", "client confidential"),
           "assumption": ("hyp", "assumption")}
@@ -788,8 +788,6 @@ def render(cfg, report, deployment, source_dir):
         meta = [x for x in [h(s.get("date", "")), h(covers(s))] if x]
         if meta:
             a('<p class="meta">%s</p>' % " &middot; ".join(meta))
-        if s.get("where"):
-            a('<p class="meta">Location: <code>%s</code></p>' % h(s["where"]))
         if s.get("note"):
             bullets(a, s["note"])
         a('</div>')
