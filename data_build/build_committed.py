@@ -8,7 +8,7 @@ build_hydro.py have run:
     python -I data_build/build_committed.py --gem <the GEM tracker, xlsx or a csv cut of it>
 
 Reads:
-  data_build/mappings/committed_plants.csv        one row per GEM unit under construction: skip, add or replace
+  data_build/mappings/committed_plants.csv        one row per GEM unit under construction: skip, add, replace or candidate
   data_build/mappings/gem_zones.csv               GEM city or province -> model zone, one * default per country
   data_build/mappings/availability.csv            (tech, fuel) -> availability of a thermal unit added
   data_build/extracted/pGenDataInput.csv          the fleet as build_hydro.py left it
@@ -24,9 +24,10 @@ Writes:
   data_build/extracted/pCapexTrajectoriesDefault.csv  a flat row appended per (zone, tech, fuel) the fleet lacked
   data_build/extracted/committed_report.csv           what became of every GEM row, and why
 
-RUN ORDER. Last of the fleet chain: build_fleet.py writes the fleet, build_costs.py
-its costs, build_hydro.py its availability, and this script lays the units under
-construction on top of the three. It is idempotent: the units it adds are named in
+RUN ORDER. Fourth of the fleet chain: build_fleet.py writes the fleet, build_costs.py
+its costs, build_hydro.py its availability, this script lays the units under
+construction on top of the three, and build_operating_vre.py, which imports its
+helpers, adds the operating solar and wind after it. It is idempotent: the units it adds are named in
 the mapping and dropped before being added again, and the rows it replaces are set,
 not incremented.
 
@@ -36,7 +37,12 @@ then runs like any other, and its Capex enters the objective. Status 1 is existi
 fixed from StYr at no cost, which is how the 2020 table carried several plants that
 were and still are under construction: Dasu from 2023, Diamer Basha from 2024,
 Kambarata-1 from 2032. Those rows are turned to Status 2 at GEM's date, and the
-units GEM holds under construction that the table did not know are added.
+units GEM holds under construction that the table did not know are added. A fourth
+action, candidate, handles a row like replace but writes Status 3: the unit is dated
+and sized from GEM and priced by the row, and the model chooses whether to build it.
+Kambarata-1 is the one case, decision of 8 November 2026: no financial close and a
+World Bank-led preparation, so the model tests the dam instead of being told to build
+it; a run with it committed is a scenario.
 
 THE SOURCE. Global Energy Monitor's Global Integrated Power Tracker, the release
 held locally, with one row per unit or phase, a status, a capacity, a start year, a
@@ -44,8 +50,9 @@ province and often a city. Only the status 'construction' is read: announced,
 pre-permit and permitted projects are candidates for the model to choose, and
 'construction' is the one status that means concrete poured. The 60 rows of the
 seven countries are each decided by hand in committed_plants.csv: skip, with the
-reason; add, with the model unit name and where its costs come from; or replace,
-naming the fleet row the project already stands behind.
+reason; add, with the model unit name and where its costs come from; replace,
+naming the fleet row the project already stands behind; or candidate, the same row
+made a Status 3 candidate from GEM's date instead of a forced build.
 
 THE RULES. The technology follows GEM's type and technology columns: combined cycle
 is CCGT on gas, gas turbine GT, a steam turbine CHP or ST on gas by GEM's CHP flag,
@@ -137,9 +144,10 @@ def number(text):
 
 
 def place_key(place):
-    """GEM writes Sughd Region, Sughd Province and Mangystau Region: the suffix goes."""
+    """GEM writes Sughd Region, Sughd Province, Aqmola Oblysy and Karachi Division: the
+    suffix goes."""
     key = place.strip().lower().replace("-", " ")
-    key = re.sub(r"\b(region|province|oblast|city)\b", " ", key)
+    key = re.sub(r"\b(region|province|oblast|oblysy|city|division)\b", " ", key)
     return " ".join(key.split())
 
 
@@ -173,20 +181,21 @@ def gem_pair(gem_type, gem_tech, gem_chp, zone):
                      "or name tech and fuel" % gem_type)
 
 
-def zone_lookup(zones, country, city, province):
-    """The zone of a GEM unit: its city if the table names it, else its province, else
-    the country's * row. Returns the zone and where it came from."""
+def zone_lookup(zones, country, *places):
+    """The zone of a GEM unit: the first of its places the table names, city then
+    province here, city, district then province in build_operating_vre.py, else the
+    country's * row. Returns the zone and where it came from."""
     table = zones.get(country)
     if table is None:
         raise KeyError("gem_zones.csv has no row for %s" % country)
-    for place in (city, province):
+    for place in places:
         key = place_key(place)
         if key and key in table:
             return table[key], "gem_zones:" + place.strip()
     if "*" in table:
         return table["*"], "gem_zones:*"
-    raise KeyError("gem_zones.csv places neither %r nor %r in %s and has no * row"
-                   % (city, province, country))
+    raise KeyError("gem_zones.csv places none of %r in %s and has no * row"
+                   % (places, country))
 
 
 def start_year(gem_start, override, years, g):
@@ -232,9 +241,10 @@ def rate_lookup(rates, tech, fuel):
     raise KeyError("availability.csv has no rate for %s/%s" % (tech, fuel))
 
 
-def read_gem(path):
-    """The tracker's rows as dicts of the columns GEM_COLUMNS names, from the xlsx or
-    a csv cut keeping GEM's column names. Downloaded data: values only, no code."""
+def read_gem(path, columns=GEM_COLUMNS):
+    """The tracker's rows as dicts of the columns the mapping names, GEM_COLUMNS here
+    and a longer list in build_operating_vre.py, from the xlsx or a csv cut keeping
+    GEM's column names. Downloaded data: values only, no code."""
     if path.lower().endswith(".xlsx"):
         import openpyxl
         wb = openpyxl.load_workbook(path, read_only=True, data_only=True)
@@ -245,14 +255,14 @@ def read_gem(path):
     else:
         header, body = read_csv(path)
     col = index(header)
-    missing = [name for name in GEM_COLUMNS.values() if name not in col]
+    missing = [name for name in columns.values() if name not in col]
     if missing:
         raise KeyError("the GEM file lacks the columns %s" % ", ".join(missing))
     out = []
     for r in body:
         if len(r) < len(header):
             continue
-        rec = {k: r[col[name]].strip() for k, name in GEM_COLUMNS.items()}
+        rec = {k: r[col[name]].strip() for k, name in columns.items()}
         if rec["start"].lower() in ("not found", "unknown", "n/a"):
             rec["start"] = ""
         out.append(rec)
@@ -338,19 +348,21 @@ def main():
     triples = {(r[0], r[1], r[2]) for r in traj}
 
     report = []
-    totals = {}   # country -> [committed units, MW added, MW on replaced rows, skipped units, skipped MW]
+    totals = {}   # country -> [committed units, MW added, MW on replaced rows, skipped units,
+                  #             skipped MW, MW made a candidate]
     seen = set()
     for s in specs:
         action = s["action"].strip()
-        if action not in ("skip", "add", "replace"):
-            raise ValueError("%s: action must be skip, add or replace, not %r" % (s["gem_id"], action))
+        if action not in ("skip", "add", "replace", "candidate"):
+            raise ValueError("%s: action must be skip, add, replace or candidate, not %r"
+                             % (s["gem_id"], action))
         if s["gem_id"] in seen:
             raise ValueError("%s appears twice in committed_plants.csv" % s["gem_id"])
         seen.add(s["gem_id"])
         country = s["country"].strip()
         if country not in COUNTRIES:
             raise ValueError("%s: %s is not one of the seven countries" % (s["gem_id"], country))
-        tot = totals.setdefault(country, [0, 0.0, 0.0, 0, 0.0])
+        tot = totals.setdefault(country, [0, 0.0, 0.0, 0, 0.0, 0.0])
         line = dict((k, "") for k in REPORT)
         line.update(gem_id=s["gem_id"], country=country, plant=s["plant"], unit=s["unit"],
                     gem_mw=s["gem_mw"], gem_start=s["gem_start"], action=action,
@@ -428,7 +440,7 @@ def main():
                         capex=row[col["Capex"]], cost_from=cost_from, availability_from=av_from,
                         zone_from=zone_from)
 
-        else:   # replace
+        else:   # replace, or candidate
             if g not in by_g:
                 raise KeyError("%s: replace names %s, which is not in the fleet" % (s["gem_id"], g))
             row = by_g[g]
@@ -456,13 +468,16 @@ def main():
             else:
                 cost_from = "kept"
             row[col["tech"]], row[col["fuel"]] = tech, fuel
-            row[col["Status"]] = "2"
+            row[col["Status"]] = "3" if action == "candidate" else "2"
             row[col["StYr"]] = str(year)
             row[col["RetrYr"]] = str(retire_year(year, row[col["Life"]]))
             row[col["Capacity"]] = capacity
             row[col["BuildLimitperYear"]] = capacity
-            tot[0] += 1
-            tot[2] += float(capacity)
+            if action == "candidate":
+                tot[5] += float(capacity)
+            else:
+                tot[0] += 1
+                tot[2] += float(capacity)
             line.update(g=g, z=zone, tech=tech, fuel=fuel, capacity=capacity, start_year=str(year),
                         capex=row[col["Capex"]], cost_from=cost_from, zone_from=zone_from)
 
@@ -487,10 +502,11 @@ def main():
         flagged = [r for r in report if r[rcol["gem_check"]] not in ("ok", "")]
         print("GEM differences      %d rows, see committed_report.csv" % len(flagged))
     print("")
-    print("country       units  MW added  MW replaced  skipped units  skipped MW")
+    print("country       units  MW added  MW replaced  skipped units  skipped MW  candidate MW")
     for country in COUNTRIES:
-        t = totals.get(country, [0, 0.0, 0.0, 0, 0.0])
-        print("%-13s %5d %9.1f %12.1f %14d %11.1f" % (country, t[0], t[1], t[2], t[3], t[4]))
+        t = totals.get(country, [0, 0.0, 0.0, 0, 0.0, 0.0])
+        print("%-13s %5d %9.1f %12.1f %14d %11.1f %13.1f"
+              % (country, t[0], t[1], t[2], t[3], t[4], t[5]))
 
 
 if __name__ == "__main__":

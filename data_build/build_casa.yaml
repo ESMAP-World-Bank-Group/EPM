@@ -129,13 +129,16 @@ sources:
     covers: [AFG, KAZ, KGZ, PAK, TAJ, TUR, UZB]
     note: >
       The public unit-by-unit tracker, downloaded on registration and held locally in two
-      releases. Read for one thing so far: the status 'construction', 60 units in the seven
+      releases. Read for two things: the status 'construction', 60 units in the seven
       countries in August 2026, each decided by hand in mappings/committed_plants.csv and
-      laid over the fleet by build_committed.py, 32 added and 11 rows of the 2020 table
-      turned to Status 2. Secondary because GEM compiles from press and company filings,
-      and its start years are the official ones; its capacities are reliable, its dates
-      early. It also holds the operating solar and wind the fleet lacks and the Kazakh West
-      units the model leaves out.
+      laid over the fleet by build_committed.py, 32 added, 10 rows of the 2020 table
+      turned to Status 2 and Kambarata-1 made a candidate; and the status 'operating' for
+      solar and wind, 320 units and 10.3 GW, laid over the fleet by build_operating_vre.py
+      with mappings/operating_vre.csv, 7.3 GW added in 98 rows, the rest duplicates of the
+      table, covered by its aggregates, captive or in Kazakh West. Secondary because GEM
+      compiles from press and company filings, and its start years are the official ones;
+      its capacities are reliable, its dates early. The Kazakh West units it holds are left
+      out, the model stopping at the northern and southern zones.
 
   mercados_plexos:
     name: Mercados report and PLEXOS model
@@ -255,7 +258,7 @@ leads:
   - [Turkmenistan, "Turkmenenergo, state statistics", "-", "Tested, nothing", "No accessible official publication. Third-party estimates only: ~7.1 GW gas-fired, ~44.8 TWh in 2024, no RE capacity in 2025.", "The DeCA TM book, degraded as it is (average day per month, no regional resolution), remains the best source. Assumptions to be made explicit in the methodology note."]
   - [Afghanistan, "DABS, NSIA, UN Energy Statistics", "unstats.un.org/unsd/energystats", "Tested, nothing", "No regular statistical publication since 2021. Scattered elements: ~670 MW imported for ~280 M USD/yr according to DABS, imports of 4.6 to 5.2 TWh over 2017-2022 according to the UN, private sector overview of November 2025.", "Enough to recalibrate the level of Afghan imports, not to rebuild a zonal demand. The five NEPS zones stay as they came from the 2020 model, low confidence assumed."]
   - [Regional, "Ember - Monthly and Yearly Electricity Data", "ember-energy.org/data/monthly-electricity-data", "Tested, available", "Generation by technology, demand, capacity and emissions monthly for 85 geographies including our seven countries, up to April 2026. Free download.", "Four years of actuals that DeCA does not have: the history of the books stops in 2022. Base year calibration and the only homogeneous dataset over the seven countries."]
-  - [Regional, "Global Energy Monitor - Global Integrated Power Tracker", "globalenergymonitor.org/projects/global-integrated-power-tracker/download-data", "Tested, available", "Global fleet unit by unit, geolocated, with status and dates. We hold the September 2025 and August 2026 releases; the August one is read by build_committed.py.", "Done for the plants under construction, 43 committed units; next the operating solar and wind the fleet lacks, some 10 GW. The only coverage of AFG and PAK alongside IGCEP. Tajikistan is under-represented there: complete with DeCA."]
+  - [Regional, "Global Energy Monitor - Global Integrated Power Tracker", "globalenergymonitor.org/projects/global-integrated-power-tracker/download-data", "Tested, available", "Global fleet unit by unit, geolocated, with status and dates. We hold the September 2025 and August 2026 releases; the August one is read by build_committed.py and build_operating_vre.py.", "Done for the plants under construction, 42 committed units, and for the operating solar and wind, 7.3 GW added in November 2026. The only coverage of AFG and PAK alongside IGCEP. Tajikistan is under-represented there: complete with DeCA."]
   - [Regional, "Renewables.ninja, Global Wind Atlas, atlite/ERA5", "renewables.ninja, globalwindatlas.info", "Tested, in use", "Hourly solar and wind profiles simulated anywhere on the globe. Fetched for 2022, sixteen zones, both technologies, 8760 h each, relabelled to zone local time. Solar is fetched at the zone centroid and wind at the best ten kilometre square the atlas found in that zone, 29 to 936 km away. Held outside the repo in pre-analysis/representative_days/input, as _rninja files at their own level and plain ones rescaled to DeCA.", "Now the shape of 111 of the 160 zone-seasons of pVREProfile, read off the calendar day each block stands for. The seven wind series it could not be rescaled into keep the 2020 construction. Global Wind Atlas now tested and sampled, 250 m, all sixteen zones and three IEC classes, by data_build/build_wind_atlas.py -> extracted/wind_atlas.csv: it corroborates the DeCA wind level at the best ground of fourteen zones and now sets the level outright in the eight zones with no DeCA book, where the 2020 model repeated one placeholder of 0.333 eight times."]
   - [Regional, "gridfinder, OpenStreetMap power, energydata.info", "energydata.info, gridfinder.rdrn.me", "Tested, partial", "Global map of lines predicted from night lights and OSM (grid.gpkg, targets.tif), announced accuracy ~70 % at 1 km.", "Topology check only: confirm that a corridor exists and where it runs. Gives no NTC, transfer capacities still have to be requested from the operators."]
   - [Regional, "IEA country profiles, UN Comtrade, OWID", "iea.org/countries, comtradeplus.un.org", "Tested, partial", "National energy balances as free PDFs, electricity flows declared at customs by country pair, long consumption series.", "Cross-check of historical exchanges. Comtrade is of uneven quality in Central Asia: not to be used alone."]
@@ -643,11 +646,11 @@ resources:
   # ---- Fleet -------------------------------------------------------------
   pGenDataInput:
     name: Power plants
-    comment: "Fleet rebuilt; 43 units under construction committed."
+    comment: "Fleet rebuilt; 42 units under construction committed, 7.3 GW of operating solar and wind added."
     path: supply/pGenDataInput.csv
     group: Fleet
     action: table
-    from: extracted/pGenDataInput.csv    # build_fleet.py, build_costs.py, build_hydro.py, build_committed.py, in that order
+    from: extracted/pGenDataInput.csv    # build_fleet.py, build_costs.py, build_hydro.py, build_committed.py, build_operating_vre.py, in that order
     work: FILL
     priority: P1
     source: ["deca_v51", "gem_gipt", "casa_2020", "assumed"]
@@ -655,12 +658,12 @@ resources:
     sheet: >
       RenewableMaxEntry and CAPEX of the five books, tech_lifetime.csv and
       fleet_retirement.csv, over the 2020 table
-    vintage: "2022 base, retirement rebuilt 2026, construction as of August 2026"
+    vintage: "2022 base, retirement rebuilt 2026, construction and operating solar and wind as of August 2026"
     what: >
-      power plants: capacity, status, heat rate, costs, 451 units, 43 of them committed
+      power plants: capacity, status, heat rate, costs, 549 units, 42 of them committed, 98 of them operating solar and wind from GEM
     note: >
-      Three passes, run in order: build_fleet.py, build_costs.py and, after build_hydro.py,
-      build_committed.py, all driven by mappings/. Retirement. The 2020 schedule, min(max(StYr + Life, 2023), 2031), carried
+      Five passes, run in order: build_fleet.py, build_costs.py, build_hydro.py,
+      build_committed.py and build_operating_vre.py, all driven by mappings/. Retirement. The 2020 schedule, min(max(StYr + Life, 2023), 2031), carried
       to 2050 wiped 66 GW in one year, Nurek, Toktogul and Ekibastuz included, leaving 375
       MW standing in 2050. It is rebuilt from an operating life per technology,
       mappings/tech_lifetime.csv, floored at the start year plus four, with anything still
@@ -709,7 +712,7 @@ resources:
       forbidden. Five are sized from DeCA through mappings/named_candidates.csv, 4126 MW:
       KOKEMEREN-1 360 MW at 4.4667 M$/MW, KOKEMEREN-2 912 MW at 1.6206, NARYN, the Upper
       Naryn cascade, 237.7 MW at 3.0627, all from 2035, and KAMBARATA-1 1860 MW at 1.5677,
-      committed from 2034 since November 2026, see below. NARYN moves from KGZ_S to KGZ_N. DASHTIJUM is not
+      a candidate from 2034 since November 2026, see below. NARYN moves from KGZ_S to KGZ_N. DASHTIJUM is not
       named by DeCA and carries the TJ Khatlon provincial envelope, 756 MW at 2.4653 M$/MW
       from 2035, an order of magnitude below what the feasibility literature sizes the dam
       at. NUREK-2 stays at zero, the rehabilitation being in the table as the NUREK_*_REHAB
@@ -717,8 +720,9 @@ resources:
       cascade 997 MW, some 32 MW of Kyrgyz small hydro, Nurobad 1 and 2, 920 MW. Committed
       plants. build_committed.py lays the Global Energy Monitor tracker, August 2026
       release, over the table: the 60 units it holds under construction in the seven
-      countries are each decided in mappings/committed_plants.csv, 32 added, 11 standing
-      behind a row the table already had, 17 left out with the reason beside them. Status
+      countries are each decided in mappings/committed_plants.csv, 32 added, 10 standing
+      behind a row the table already had, one made a candidate, 17 left out with the
+      reason beside them. Status
       2 is EPM's forced build, vBuild fixed to the capacity in the start year and the Capex
       in the objective. The start year is GEM's floored at 2027, 2028 when GEM gives none,
       and the capacity is GEM's; the zone follows GEM's city or province through
@@ -731,27 +735,46 @@ resources:
       and 2028; Uzbekistan 6.8 GW, 5.4 of them combined cycles, Sirdarya II, Surkhandarya,
       Talimarjan 3 and 4, Navoi 3 and Jizzakh, then 757 MW of solar; Kazakhstan 2.5 GW,
       Turkistan 926 MW, the Almaty CHP-2 and CHP-3 gas conversions 1.1 GW, Kyzylorda,
-      Jiangbuer, and Karaganda-3 unit 7 in the north; Kyrgyzstan 2.5 GW, Bishkek CHP-2 271
-      MW, Bishkekselmash 340 MW carried as a gas turbine for want of an ICE/Gas pair, and
-      Kambarata-1 1860 MW, which the table held at Status 1 from 2032, forced in at no
-      cost, now committed for 2034 at its DeCA cost; Turkmenistan 1.6 GW, the two Balkan
-      blocks; Tajikistan 295 MW, Fandaryo and Yovon; Afghanistan 130 MW, Sheberghan gas and
+      Jiangbuer, and Karaganda-3 unit 7 in the north; Kyrgyzstan 611 MW, Bishkek CHP-2 271
+      MW and Bishkekselmash 340 MW carried as a gas turbine for want of an ICE/Gas pair;
+      Turkmenistan 1.6 GW, the two Balkan blocks; Tajikistan 295 MW, Fandaryo and Yovon; Afghanistan 130 MW, Sheberghan gas and
       two Balkh solar farms. Left out: 437 MW in Kazakh West, outside the model; 620 MW of
       Karaganda conversions, the post-conversion state of units the table carries; captive
       units at Zhezkazgan, Aktobe and Sheikhupura; two Pakistani biomass units with no fuel
       in the model; the Herat wind phase that overlaps NEPS_HERAT_WT; and Rogun, 2400 MW,
-      which the table phases itself as ROGUN_1 to 6 from 2019 to 2029.
+      which the table phases itself as ROGUN_1 to 6 from 2019 to 2029. Kambarata-1. The
+      1860 MW dam GEM holds under construction for 2034 was at Status 1 from 2032 in the
+      2020 table, forced in at no cost, and committed for 2034 at its DeCA cost in the first
+      November build. Since 8 November 2026 it is a Status 3 candidate from 2034, 1860 MW at
+      1.5677 M$/MW, for the model to take or leave: no financial close, a World Bank-led
+      preparation, and whether the region needs it is a question the study has to answer.
+      A committed variant is a later scenario. Operating solar and wind.
+      build_operating_vre.py lays GEM's operating solar and wind over the table, 320 units
+      and 10.3 GW in the seven countries, through mappings/operating_vre.csv: 7.3 GW added
+      in 98 rows as Status 1 at no capex, the start year GEM's, the capacity GEM's, life and
+      O&M from the zone's generic candidate, availability 1 with the zone's profile; units
+      of 50 MW and more keep their name, 45 rows, smaller ones are pooled by zone,
+      technology and year, 53 rows for 220 units. By country: Uzbekistan 2524 MW of solar
+      and 1600 of wind, Kazakhstan 1190 and 1034, Pakistan 895 of solar, Afghanistan 47,
+      Turkmenistan 9, Tajikistan 1. Not added: 500 MW the table already carries, Nura as
+      KABANBAI_BATYR and the four Quaid-e-Azam units; 1841 MW of Sindh wind, the 34 farms
+      GEM lists one by one, which the table's three unnamed wind aggregates, 1784 MW, stand
+      for within 10 %, so Pakistan gains no wind; 38 MW of Kandahar solar behind SEPS_PV;
+      450 MW in Kazakh West; 80 MW of captive solar at Lucky and Attock Cement; and the
+      Helios and Meridian wind rows, 100 MW, GEM-internal duplicates of two Sukkur solar
+      units. The 23 solar units GEM rates in MWp/dc, 1215 MW, are carried at that figure.
+      Every row's fate is in extracted/operating_vre_report.csv.
     todo: >
       The DeCA heat rate is an electrical efficiency. For a CHP that over-prices the unit:
       Astana-2 at 0.208 sends most of its fuel to district heat, and 16.40 MMBtu/MWh charges
       all of it to electricity where the flat 11.23 of 2020 implicitly credited the heat.
       Rogun's phasing: ROGUN_1 to 6 as existing from 2019 to 2029 against GEM's 2400 MW
-      under construction and the World Bank programme's dates. GEM holds operating solar
-      and wind the table does not: Uzbekistan 2.5 GW of solar and 1.6 of wind, Kazakhstan
-      1.3 and 1.4, Pakistan 1.4 and 1.9, some 10 GW of renewables to add from the same
-      tracker. The committed dates are the official ones and run early, Diamer Basha at
-      2028 above all; start_year in committed_plants.csv overrides them. Whether
-      Kambarata-1 is committed or a candidate is a scenario choice, not a data fix.
+      under construction and the World Bank programme's dates, kept as inherited on 8
+      November 2026. The committed dates are the official ones and run early, Diamer Basha
+      at 2028 above all; start_year in committed_plants.csv overrides them, and the
+      operating solar and wind carry GEM's years as given, to be confirmed by the TSOs. The
+      23 solar units rated MWp/dc are some 20 % above an AC rating. A run with Kambarata-1
+      committed is a scenario to add.
       EPM carries no heat and the must-run lever is unavailable in an expansion run,
       MinLimitShare being read by no equation and MinGenCommitment guarded by fDispatchMode
       at base.gms:847. Either a dispatch run, or the heat credited inside the heat rate. A
@@ -772,7 +795,7 @@ resources:
     path: supply/pAvailabilityCustom.csv
     group: Fleet
     action: table
-    from: extracted/pAvailabilityCustom.csv    # produced by build_hydro.py, rows appended by build_committed.py
+    from: extracted/pAvailabilityCustom.csv    # produced by build_hydro.py, rows appended by build_committed.py and build_operating_vre.py
     work: DONE
     priority: P1
     source: ["deca_v51", "casa_2020"]
@@ -811,7 +834,7 @@ resources:
       0 over the whole horizon: eight wind candidates could be built and would have produced
       nothing. build_hydro.py now completes the table against the fleet by majority on the
       (tech, fuel) pair and refuses to guess on a tie. The 32 units build_committed.py adds
-      get their row from it, after build_hydro.py: the pair rate for a thermal unit, a new
+      and the 98 rows of build_operating_vre.py get their row from it, after build_hydro.py: the pair rate for a thermal unit, a new
       machine carrying no derating, 1 for solar and wind, the profile doing the work, and
       for a hydro plant the seasons of a named neighbour, Patrind for Balakot on the
       Kunhar, Keyal Khwar for the Swat and Chitral plants, Warsak for Kurram Tangi,
@@ -1129,6 +1152,8 @@ resources:
       November 2026 build: the DC link to Pakistan and the 300 MW Afghan tap are closed at
       the 2026 anchor and open at a new 2027 anchor, the link not being in commercial
       service in 2026, where the August run had it carrying 1000 MW from the first year.
+      One-way since 8 November 2026: the return leg PAK_N to TAJ_S is closed in every
+      year, no contract or purpose supporting a Pakistani export up the converter.
       The Kyrgyz-Tajik AC section keeps its 700 MW from 2026, no source in hand dating it
       otherwise; the volumes contracted across it move to 2027 through pSettings. The
       season set now
@@ -1242,8 +1267,9 @@ resources:
     todo: >
       Empty means a frozen grid. To test reinforcements, including a CASA-1000 phase 2, it
       has to be filled. CASA-1000 itself is not written here as a committed line: the model
-      carries it as a dated rating in pTransferLimit, closed in 2026 and 1000 MW from 2027,
-      which is the same thing without a capital cost, that cost being sunk.
+      carries it as a dated rating in pTransferLimit, closed in 2026 and 1000 MW from 2027
+      towards Pakistan only, the return direction closed in every year since 8 November
+      2026, which is the same thing without a capital cost, that cost being sunk.
   pMinImport:
     name: Minimum imports
     comment: "Alternative to the contracted trade tables if a firm offtake is needed."

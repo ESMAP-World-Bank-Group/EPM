@@ -22,7 +22,7 @@ NEPS_UZB,NEPS_TKM,all,400,400,400,400,casa_2020,
 NEPS_UZB,UZB,all,400,400,400,400,casa_2020,
 PAK_KAR,PAK_S,all,700,700,700,700,casa_2020,
 PAK_N,PAK_S,all,1500,1500,1500,1500,casa_2020,
-PAK_N,TAJ_S,all,1e-09,1000,1000,1000,deca_v51,"Same link, return direction, opens with it in 2027. No contract supports it: candidate for closure."
+PAK_N,TAJ_S,all,1e-09,1e-09,1e-09,1e-09,deca_v51,"Return direction of the CASA-1000 DC link, closed in every year since the November 2026 build, decision of 8 November 2026: no contract supports a flow from Pakistan to Tajikistan, and the August and first November runs sent 500 to 1000 GWh a year that way in 2035 and 2050 on no commercial basis. Opening it is a scenario, not the baseline."
 PAK_S,PAK_KAR,all,700,700,700,700,casa_2020,
 PAK_S,PAK_N,all,1500,1500,1500,1500,casa_2020,
 TAJ_N,KGZ_S,all,700,700,700,700,casa_2020,"Same AC section, return direction, 700 MW as in the 2020 model."

@@ -126,7 +126,7 @@ COST_COMPONENT_FILES = [
 
 # All cost components from sumhdr set in generate_report.gms
 ALL_COST_COMPONENTS = [
-    "Generation costs: $m",
+    "Investment costs: $m",
     "Fixed O&M: $m",
     "Variable O&M: $m",
     "Startup costs: $m",
