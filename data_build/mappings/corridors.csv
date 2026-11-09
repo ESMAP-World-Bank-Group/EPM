@@ -10,16 +10,16 @@ KGZ_S,TAJ_N,all,700,700,700,700,casa_2020,"Datka-Sughd 500 kV, the AC section of
 KGZ_S,UZB,all,1700,1700,1700,1700,casa_2020,
 NEPS_AFG,NEPS_TAJ,all,400,400,400,400,casa_2020,
 NEPS_AFG,NEPS_UZB,all,400,400,400,400,casa_2020,
-NEPS_AFG,TUR,all,500,500,500,500,casa_2020,
+NEPS_AFG,TUR,all,1e-09,1e-09,1e-09,1e-09,casa_2020,"Export leg out of Afghanistan, closed in every year since the November 2026 build v5, decision of 9 November 2026: the link carries imports to Afghanistan under contract and nothing flows the other way today; the v4 run sent up to 500 MW of Afghan candidate output through it from 2030."
 NEPS_HERAT,NEPS_TKM,all,1e-09,1e-09,350,350,casa_2020,
 NEPS_TAJ,NEPS_AFG,all,400,400,400,400,casa_2020,
-NEPS_TAJ,TAJ_S,all,450,450,450,450,casa_2020,
+NEPS_TAJ,TAJ_S,all,1e-09,1e-09,1e-09,1e-09,casa_2020,"Export leg out of Afghanistan, closed in every year since the November 2026 build v5, decision of 9 November 2026: the link carries imports to Afghanistan under contract and nothing flows the other way today; the v4 run sent up to 450 MW of Afghan candidate output through it from 2030."
 NEPS_TKM,NEPS_HERAT,all,1e-09,1e-09,350,350,casa_2020,
 NEPS_TKM,NEPS_UZB,all,400,400,400,400,casa_2020,
-NEPS_TKM,TUR,all,80,80,80,80,casa_2020,Return leg of the swap above.
+NEPS_TKM,TUR,all,1e-09,1e-09,1e-09,1e-09,casa_2020,"Export leg out of Afghanistan, closed in every year since the November 2026 build v5, decision of 9 November 2026: the link carries imports to Afghanistan under contract and nothing flows the other way today; the v4 run sent up to 80 MW of Afghan candidate output through it from 2030. Return leg of the swap above."
 NEPS_UZB,NEPS_AFG,all,400,400,400,400,casa_2020,
 NEPS_UZB,NEPS_TKM,all,400,400,400,400,casa_2020,
-NEPS_UZB,UZB,all,400,400,400,400,casa_2020,
+NEPS_UZB,UZB,all,1e-09,1e-09,1e-09,1e-09,casa_2020,"Export leg out of Afghanistan, closed in every year since the November 2026 build v5, decision of 9 November 2026: the link carries imports to Afghanistan under contract and nothing flows the other way today; the v4 run sent up to 400 MW of Afghan candidate output through it from 2030."
 PAK_KAR,PAK_S,all,700,700,700,700,casa_2020,
 PAK_N,PAK_S,all,1500,1500,1500,1500,casa_2020,
 PAK_N,TAJ_S,all,1e-09,1e-09,1e-09,1e-09,deca_v51,"Return direction of the CASA-1000 DC link, closed in every year since the November 2026 build, decision of 8 November 2026: no contract supports a flow from Pakistan to Tajikistan, and the August and first November runs sent 500 to 1000 GWh a year that way in 2035 and 2050 on no commercial basis. Opening it is a scenario, not the baseline."

@@ -244,7 +244,14 @@ sources:
       justified or replaced. The lead time is one of them: no candidate, generic, named or
       battery, is available before the start year plus two, 2028, because a plant decided
       in 2026 is not on line in 2026 or 2027; a project the table dates later keeps its
-      date.
+      date. The Afghan deliverability cap is another, since the v5 build of 9 November
+      2026: the five NEPS zones together add at most 300 MW a year from 2028 and 600 MW a
+      year from 2035, all technologies, three to five times the pace of the last twenty
+      years, shared across zones and technologies by mappings/zone_build_caps.csv and
+      zone_build_cap_shares.csv. And the direction of the Afghan import links: the legs
+      out of the NEPS zones towards Turkmenistan, Uzbekistan and Tajikistan are closed in
+      every year, the links carrying imports under contract and nothing the other way
+      today. Both to review with the Afghanistan team.
 
 # -- Leads on public sources, tested on 19 August 2026 -------------------------
 # Purely informative: this block does not drive the build, it feeds the workbook.
@@ -661,7 +668,7 @@ resources:
     path: supply/pGenDataInput.csv
     group: Fleet
     action: table
-    from: extracted/pGenDataInput.csv    # build_fleet.py, build_costs.py, build_hydro.py, build_committed.py, build_operating_vre.py, build_operating_dispatchable.py, in that order
+    from: extracted/pGenDataInput.csv    # build_fleet.py, build_costs.py, build_hydro.py, build_committed.py, build_operating_vre.py, build_operating_dispatchable.py, build_zone_cap.py, in that order
     work: FILL
     priority: P1
     source: ["deca_v51", "gem_gipt", "casa_2020", "assumed"]
@@ -669,13 +676,13 @@ resources:
     sheet: >
       RenewableMaxEntry and CAPEX of the five books, tech_lifetime.csv and
       fleet_retirement.csv, over the 2020 table
-    vintage: "2022 base, retirement rebuilt 2026, construction and operating units as of August 2026, zero-MW rows filled November 2026"
+    vintage: "2022 base, retirement rebuilt 2026, construction and operating units as of August 2026, zero-MW rows filled and Afghan build cap November 2026"
     what: >
-      power plants: capacity, status, heat rate, costs, 574 units, 42 of them committed, 98 of them operating solar and wind and 25 operating thermal and hydro from GEM, 6 of the table's zero-MW rows filled from GEM
+      power plants: capacity, status, heat rate, costs, 594 units, 42 of them committed, 98 of them operating solar and wind and 25 operating thermal and hydro from GEM, 6 of the table's zero-MW rows filled from GEM
     note: >
-      Six passes, run in order: build_fleet.py, build_costs.py, build_hydro.py,
-      build_committed.py, build_operating_vre.py and build_operating_dispatchable.py, all
-      driven by mappings/. Retirement. The 2020 schedule, min(max(StYr + Life, 2023), 2031), carried
+      Seven passes, run in order: build_fleet.py, build_costs.py, build_hydro.py,
+      build_committed.py, build_operating_vre.py, build_operating_dispatchable.py and
+      build_zone_cap.py, all driven by mappings/. Retirement. The 2020 schedule, min(max(StYr + Life, 2023), 2031), carried
       to 2050 wiped 66 GW in one year, Nurek, Toktogul and Ekibastuz included, leaving 375
       MW standing in 2050. It is rebuilt from an operating life per technology,
       mappings/tech_lifetime.csv, floored at the start year plus four, with anything still
@@ -706,7 +713,19 @@ resources:
       stated rates read as a share of peak, 15.7 %, held flat. Nuclear takes a first year of
       2035 against 2022 in 2020, the Ulken plant having been approved by referendum in
       October 2024. Those shares and floors are the first numbers to challenge with the
-      TSOs. Costs. HeatRate and VOM of the 70 existing Central Asian thermal units come from
+      TSOs. Afghanistan, November 2026 build v5: the v4 run added 15 GW in the five NEPS
+      zones by 2050, from 1 GW, the 33 Afghan candidates carrying per-plant limits of 100 to
+      400 MW a year each and the named hydro ten million, in a country that added half a
+      gigawatt in twenty years. build_zone_cap.py, driven by mappings/zone_build_caps.csv
+      and zone_build_cap_shares.csv, caps the five zones together at 300 MW a year from
+      2028 and 600 MW a year from 2035, all technologies: three to five times the
+      historical pace, the usual deliverability cap for fragile systems in EPM studies,
+      decision of 9 November 2026. The rate is shared across the zones by their 2026
+      demand and across technologies by the mix the uncapped v4 run chose (solar 45 %,
+      combined cycle 25, gas turbine 10, coal 15, hydro 5 through the named projects, no
+      engines), the increment from 2035 by a second menu entry per generic row, EPM
+      having one column that cannot step; 20 rows added, 594 units. An assumption to
+      review with the Afghanistan team. Costs. HeatRate and VOM of the 70 existing Central Asian thermal units come from
       the DeCA Thermal PP sheets through mappings/thermal_plants.csv, 63 matched to a named
       plant and 7 not. The heat rate separates the Kazakh coal CHPs the 2020 model held at a
       flat 11.23, from 16.40 at Astana-2 to 12.42 at Pavlodar-3, and Shymkent moves to 6.09
@@ -1225,6 +1244,12 @@ resources:
       service in 2026, where the August run had it carrying 1000 MW from the first year.
       One-way since 8 November 2026: the return leg PAK_N to TAJ_S is closed in every
       year, no contract or purpose supporting a Pakistani export up the converter.
+      One-way too since 9 November 2026, build v5: the four legs out of the Afghan NEPS
+      zones, NEPS_AFG and NEPS_TKM to TUR, NEPS_UZB to UZB and NEPS_TAJ to TAJ_S, are
+      closed in every year, the links carrying imports to Afghanistan under contract and
+      nothing the other way today; the v4 run had Afghanistan a net exporter of 5 to 9
+      TWh a year from 2030 through them. The links inside Afghanistan and the import
+      legs are unchanged; CASA-1000 keeps its representation.
       The Kyrgyz-Tajik AC section keeps its 700 MW from 2026, no source in hand dating it
       otherwise; the volumes contracted across it move to 2027 through pSettings. The
       season set now

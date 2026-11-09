@@ -1,0 +1,6 @@
+group,tech,fuel,share,note
+afghanistan,PV,Solar,0.45,"Rounded from the mix the uncapped v4 run chose for Afghanistan by 2050: solar 47 % of the new capacity."
+afghanistan,CCGT,Gas,0.25,"Gas was 33 % in v4, split 25 combined cycle and 10 open cycle."
+afghanistan,GT,Gas,0.10,"See CCGT."
+afghanistan,ST,Coal,0.15,"Coal was 18 % in v4."
+afghanistan,HY,Water,0.05,"Hydro was 2 % in v4. Carried by the named projects of the zone (Kunar-A and B, Kukcha, Surobi-2 in NEPS_AFG; Baghdara, Gulbahar, Capar in NEPS_UZB) in proportion to their size; a zone without a hydro project gives the share to its other families. ICE/HFO has no share: v4 built none."
