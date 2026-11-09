@@ -129,13 +129,21 @@ sources:
     covers: [AFG, KAZ, KGZ, PAK, TAJ, TUR, UZB]
     note: >
       The public unit-by-unit tracker, downloaded on registration and held locally in two
-      releases. Read for two things: the status 'construction', 60 units in the seven
+      releases. Read for three things: the status 'construction', 60 units in the seven
       countries in August 2026, each decided by hand in mappings/committed_plants.csv and
       laid over the fleet by build_committed.py, 32 added, 10 rows of the 2020 table
       turned to Status 2 and Kambarata-1 made a candidate; and the status 'operating' for
       solar and wind, 320 units and 10.3 GW, laid over the fleet by build_operating_vre.py
       with mappings/operating_vre.csv, 7.3 GW added in 98 rows, the rest duplicates of the
-      table, covered by its aggregates, captive or in Kazakh West. Secondary because GEM
+      table, covered by its aggregates, captive or in Kazakh West; and the status
+      'operating' for everything else, thermal, hydro and nuclear, 446 units and 102.4 GW,
+      laid over the fleet by build_operating_dispatchable.py with
+      mappings/operating_dispatchable.csv: units of 2020 or later or undated are added when
+      the table lacks them, 8.6 GW in 25 rows, and 3.3 GW of the table's candidates turned
+      to existing, Karot, Suki Kinari, Thar Block I and ThalNova; older units only confirm
+      the table or fill its zero-MW rows, 3.9 GW in 6 rows, Haveli Bahadur Shah, Bhikki,
+      Nandipur, Guddu 747, Dushanbe-1 and Yavan; the rest duplicates of the table, captive,
+      bioenergy or in Kazakh West. Secondary because GEM
       compiles from press and company filings, and its start years are the official ones;
       its capacities are reliable, its dates early. The Kazakh West units it holds are left
       out, the model stopping at the northern and southern zones.
@@ -233,7 +241,10 @@ sources:
     covers: [AFG, KAZ, KGZ, PAK, TAJ, TUR, UZB]
     note: >
       To be made explicit in the methodology note: every value carried here is to be
-      justified or replaced.
+      justified or replaced. The lead time is one of them: no candidate, generic, named or
+      battery, is available before the start year plus two, 2028, because a plant decided
+      in 2026 is not on line in 2026 or 2027; a project the table dates later keeps its
+      date.
 
 # -- Leads on public sources, tested on 19 August 2026 -------------------------
 # Purely informative: this block does not drive the build, it feeds the workbook.
@@ -646,11 +657,11 @@ resources:
   # ---- Fleet -------------------------------------------------------------
   pGenDataInput:
     name: Power plants
-    comment: "Fleet rebuilt; 42 units under construction committed, 7.3 GW of operating solar and wind added."
+    comment: "Fleet rebuilt; 42 units under construction committed, 7.3 GW of operating solar and wind and 8.6 GW of operating thermal and hydro added, 3.3 GW of candidates turned to existing, 3.9 GW of zero-MW rows filled from GEM, no candidate before 2028."
     path: supply/pGenDataInput.csv
     group: Fleet
     action: table
-    from: extracted/pGenDataInput.csv    # build_fleet.py, build_costs.py, build_hydro.py, build_committed.py, build_operating_vre.py, in that order
+    from: extracted/pGenDataInput.csv    # build_fleet.py, build_costs.py, build_hydro.py, build_committed.py, build_operating_vre.py, build_operating_dispatchable.py, in that order
     work: FILL
     priority: P1
     source: ["deca_v51", "gem_gipt", "casa_2020", "assumed"]
@@ -658,12 +669,13 @@ resources:
     sheet: >
       RenewableMaxEntry and CAPEX of the five books, tech_lifetime.csv and
       fleet_retirement.csv, over the 2020 table
-    vintage: "2022 base, retirement rebuilt 2026, construction and operating solar and wind as of August 2026"
+    vintage: "2022 base, retirement rebuilt 2026, construction and operating units as of August 2026, zero-MW rows filled November 2026"
     what: >
-      power plants: capacity, status, heat rate, costs, 549 units, 42 of them committed, 98 of them operating solar and wind from GEM
+      power plants: capacity, status, heat rate, costs, 574 units, 42 of them committed, 98 of them operating solar and wind and 25 operating thermal and hydro from GEM, 6 of the table's zero-MW rows filled from GEM
     note: >
-      Five passes, run in order: build_fleet.py, build_costs.py, build_hydro.py,
-      build_committed.py and build_operating_vre.py, all driven by mappings/. Retirement. The 2020 schedule, min(max(StYr + Life, 2023), 2031), carried
+      Six passes, run in order: build_fleet.py, build_costs.py, build_hydro.py,
+      build_committed.py, build_operating_vre.py and build_operating_dispatchable.py, all
+      driven by mappings/. Retirement. The 2020 schedule, min(max(StYr + Life, 2023), 2031), carried
       to 2050 wiped 66 GW in one year, Nurek, Toktogul and Ekibastuz included, leaving 375
       MW standing in 2050. It is rebuilt from an operating life per technology,
       mappings/tech_lifetime.csv, floored at the start year plus four, with anything still
@@ -675,8 +687,13 @@ resources:
       an assumption. Life is also a flag: main.gms:879 reads 99 as never retire while
       main.gms:864 zeroes capacity from the retirement year, so a unit carrying both was
       infeasible at base.gms:770; the build now writes the life a dated stop implies.
-      Candidates, 124 lines, from mappings/candidate_limits.csv. Capacity is the cumulative
-      build limit (main.gms:754) and was 0 for 30 candidates, so KGZ_N, KGZ_S, TAJ_N and
+      Candidates, 124 lines, from mappings/candidate_limits.csv. No candidate before 2028:
+      the table dated them 2019 to 2035, 161 rows before 2028, and the first November run
+      built 18 GW in 2026, its first year, because it could; a plant decided today is not
+      on line in the first year of the run, so build_fleet.py holds every Status 3 row, the
+      named hydro and the batteries alike, to the start year plus two, --lead-time, and a
+      project dated later keeps its date, a lead-time assumption stated under 'assumed'.
+      Capacity is the cumulative build limit (main.gms:754) and was 0 for 30 candidates, so KGZ_N, KGZ_S, TAJ_N and
       TAJ_S could build nothing outside named hydro; it is opened. BuildLimitperYear was 10
       M MW everywhere. DeCA states a national renewable rate, 3000 MW a year of solar and of
       wind for KZ and UZ and 500 for KG, TJ and TM, stepping to 6000, 1500 and 3000 after
@@ -763,7 +780,52 @@ resources:
       450 MW in Kazakh West; 80 MW of captive solar at Lucky and Attock Cement; and the
       Helios and Meridian wind rows, 100 MW, GEM-internal duplicates of two Sukkur solar
       units. The 23 solar units GEM rates in MWp/dc, 1215 MW, are carried at that figure.
-      Every row's fate is in extracted/operating_vre_report.csv.
+      Every row's fate is in extracted/operating_vre_report.csv. Operating thermal and
+      hydro. The 2020 table is a photograph of that year: the plants commissioned since were
+      not in it, and against IRENA's end-2024 figures the exogenous 2026 fleet of the second
+      November build was short by 4.4 GW of thermal in Pakistan, 3.9 in Uzbekistan and 1.2
+      in Turkmenistan, which the model filled with 18 GW of first-year builds.
+      build_operating_dispatchable.py reads GEM's operating units other than solar and
+      wind, 446 units and 102.4 GW in the seven countries, through
+      mappings/operating_dispatchable.csv and the rules of the solar and wind pass. The
+      units started 2020 or later or undated, 62 units and 16.8 GW, are added when the
+      table lacks them: 8.6 GW in 25 rows as Status 1 at no capex, GEM's year and capacity, life, O&M
+      and availability from the zone's generic candidate of the pair, hydro taking the
+      capacity-weighted seasons of the zone's existing hydro and the costs of its
+      median-priced hydro candidate; and 3.3 GW of candidates the table planned that now
+      run, turned to Status 1 at GEM's year and size and no capex rather than left for the
+      model to build again, Karot 720 MW from 2022, Suki Kinari 884 from 2024, Thar Block I
+      1320 and ThalNova 330 from 2023. By country: Uzbekistan 4864 MW of gas, the
+      Takhiatash, Turakurgan (unit 2 by the rule, unit 1 of 2019 named in the mapping),
+      Bukhara, Yangiaryk and Yunusabad plants, the three Turkish
+      plants in Tashkent, Cengiz's engines at Sirdarya, ACWA's 1500 MW Sirdarya I and
+      Aksa's 430 MW at Talimarjan, and 250 of hydro, Topalang and the two Zarchob plants;
+      Pakistan 2823 MW, Lucky's 660 MW of coal at Port Qasim and the RLNG combined cycles of
+      Bin Qasim III, 900 MW, and Trimmu, 1263 MW; Turkmenistan 432, the 2021 Lebap
+      turbines; Kazakhstan 250, Astana-2 unit 6 and Topar 3R; Kyrgyzstan 25, Bala-Saruu.
+      The 384 units started before 2020, 85.6 GW, are never added: each either confirms a
+      row of the table within 35 % of its own or its plant's capacity, 155 units, sits
+      inside the table under another name or aggregate, 119 units, or fills a Status 1 row
+      the table holds at 0 MW with GEM's capacity and start year, when the row's year is
+      within four years of GEM's, the table's retirement kept: 3930 MW in 6 rows from 7
+      units, Haveli Bahadur Shah 1230 MW and Bhikki 1180 MW, RLNG combined cycles of 2018
+      in Punjab, Guddu 747 MW of 2014, Nandipur 567 MW of 2014 carried as LNG since its 2017
+      conversion, Dushanbe-1 86 MW of 1961 and Yavan 120 MW of 1968, the Tajik pair named
+      in the mapping because GEM types them oil/gas of unknown technology. Dushanbe-2 needed
+      no fill, the table holds its 400 MW since 2014; its _NEW twin and the Gas twins of
+      Haveli and Bhikki stay at 0 MW. Hub, Lalpir and Pakgen, 1983 MW of oil plant whose
+      PPAs were terminated in October 2024, are skipped by the mapping and their rows left
+      at 0 MW, as IRENA's end-2024 count leaves them out.
+      Not added among the window's units: 3865 MW the table already carries, K-2 and K-3 inside the 3300 MW Karachi
+      coastal row, Navoi CC2 inside NAVOI_CCGT_2031, Jamshoro unit 5 and Thar Energy inside
+      the Jamshoro and Thar Block-II Hub coal rows, Gulpur and Kajaki 2; 78 MW of small
+      Pakistani hydro behind the unnamed PAK_N_HY_NEW_2031; 1162 MW captive, the
+      Tengizchevroil and Altaaqa units, Turkmenbashi, Hub Cement, Sitara and the eight
+      Pakistani sugar mills, bioenergy having no fuel in the model either; 187 MW in Kazakh
+      West; the undated Soviet plant of north-west Kabul. ICE/Gas is not a pair of
+      pTechFuel: Bukhara, Aksa 2 and Cengiz Sirdarya, 720 MW of gas engines, are carried as
+      gas turbines like Bishkekselmash. Every row's fate is in
+      extracted/operating_dispatchable_report.csv.
     todo: >
       The DeCA heat rate is an electrical efficiency. For a CHP that over-prices the unit:
       Astana-2 at 0.208 sends most of its fuel to district heat, and 16.40 MMBtu/MWh charges
@@ -784,18 +846,24 @@ resources:
       zone mean adder or siting would fix it, and wants the Zones_Regions sheet. Thermal
       candidates carry no CAPEX trajectory, so a 2025 combined cycle costs the same in 2050,
       which is what DeCA states. On the existing fleet, DeCA carries 136 units and 51.9 GW
-      where this table has 31.5 GW of Central Asian plant: the 598 MW of Dushanbe-1 and
-      Dushanbe-2 sit here at zero and retired, Bishkek is 666 MW against 812, Turkmenistan
-      5.8 GW against 7.7. A fleet question for the TSOs. DeCA also caps its renewable
+      where this table has 31.5 GW of Central Asian plant: Dushanbe-2 is 400 MW and
+      Dushanbe-1 86 MW filled from GEM and retiring in 2030, Bishkek is 666 MW against 812,
+      Turkmenistan 5.8 GW against 7.7. A fleet question for the TSOs. DeCA also caps its renewable
       candidates by oblast in Renewable PP Candidates, which is a resource limit and not a
-      connection rate, stated per oblast rather than per zone.
+      connection rate, stated per oblast rather than per zone. Every operating unit of GEM
+      is now read; still outside the table: Attock Gen, 160 MW of 2009, within the IRENA
+      tolerance for Pakistan, Astana-2 unit 5 and Topar units 1 and 2R, which the Astana-2
+      and Karaganda aggregates cover. Nandipur is filled at GEM's 567 MW gross where the
+      net is about 525. Twelve Status 1 rows remain at 0 MW: idle plants, Hub, Lalpir,
+      Pakgen, KANUPP and the two Raiwind engines, and the _NEW twins of filled rows; name
+      them in the mapping if a TSO confirms them.
   pAvailability:
     name: Plant availability
     comment: "Availability rebuilt for hydro and thermal."
     path: supply/pAvailabilityCustom.csv
     group: Fleet
     action: table
-    from: extracted/pAvailabilityCustom.csv    # produced by build_hydro.py, rows appended by build_committed.py and build_operating_vre.py
+    from: extracted/pAvailabilityCustom.csv    # produced by build_hydro.py, rows appended by build_committed.py, build_operating_vre.py and build_operating_dispatchable.py
     work: DONE
     priority: P1
     source: ["deca_v51", "casa_2020"]
@@ -833,12 +901,15 @@ resources:
       generator absent from this table is read as zero, base.gms:812 then writing vPwrOut =
       0 over the whole horizon: eight wind candidates could be built and would have produced
       nothing. build_hydro.py now completes the table against the fleet by majority on the
-      (tech, fuel) pair and refuses to guess on a tie. The 32 units build_committed.py adds
-      and the 98 rows of build_operating_vre.py get their row from it, after build_hydro.py: the pair rate for a thermal unit, a new
+      (tech, fuel) pair and refuses to guess on a tie. The 32 units build_committed.py adds,
+      the 98 rows of build_operating_vre.py and the 25 of build_operating_dispatchable.py
+      get their row from it, after build_hydro.py: the pair rate for a thermal unit, a new
       machine carrying no derating, 1 for solar and wind, the profile doing the work, and
       for a hydro plant the seasons of a named neighbour, Patrind for Balakot on the
       Kunhar, Keyal Khwar for the Swat and Chitral plants, Warsak for Kurram Tangi,
-      Neelum-Jhelum for Jaggran-II, Charvak for Lower Chatkal.
+      Neelum-Jhelum for Jaggran-II, Charvak for Lower Chatkal; the operating hydro of the
+      sixth pass, Topalang, Zarchob and Bala-Saruu, takes the capacity-weighted seasons of
+      its zone's existing hydro.
     todo: >
       The derating of an existing unit is a book figure and not a measurement, and the 7
       unmatched Central Asian units rest on a median: per-unit forced and scheduled outage

@@ -35,7 +35,7 @@ stated per technology, with a floor so that a plant running today does not vanis
 the first year, a horizon past which a unit simply never retires, and an exception
 list for the units whose date is a real decision.
 
-STEP TWO, the candidates. Three things were wrong for a 2050 run.
+STEP TWO, the candidates. Four things were wrong for a 2050 run.
 
     the closed door   main.gms:754 makes the Capacity column the cumulative build
                       limit of a candidate, and it is 0 for every generic candidate
@@ -53,6 +53,12 @@ STEP TWO, the candidates. Three things were wrong for a 2050 run.
                       technology, both written per technology in candidate_limits.csv.
                       The same file dates the first year a technology may be
                       commissioned where that date is a decision rather than a rate.
+    no lead time      the table dates its candidates 2019 to 2035, 154 of the 181
+                      before 2028, so the first November run built 18 GW in 2026, its
+                      first year. Every candidate is now held to the start year plus a
+                      lead time, two years by default, 2028; a project dated later
+                      keeps its date. The named candidates and the batteries follow
+                      the same rule.
     no batteries      there were none, in a model that runs to 2050. DeCA prices them
                       at 2, 4, 6 and 8 hours, and the four prices are exactly linear
                       in duration, which separates the cost of the power from the cost
@@ -267,6 +273,9 @@ def main():
     ap.add_argument("--books", default=os.path.join("..", "data_collection", "Mercados"))
     ap.add_argument("--floor", type=int, default=None,
                     help="earliest retirement allowed, default the start year plus four")
+    ap.add_argument("--lead-time", type=int, default=2,
+                    help="years after the start year before any candidate may be built, "
+                         "default two: nothing is commissioned before 2028")
     args = ap.parse_args()
 
     maps = os.path.join(HERE, "mappings")
@@ -499,6 +508,24 @@ def main():
         raise KeyError("named_candidates.csv names units that are not in the "
                        "reference table: " + ", ".join(unnamed))
 
+    # ---- lead time: no candidate before the start year plus the lead --------------
+    # The 2020 table dates its candidates 2019 to 2035, 154 of 181 before 2028, and
+    # the first November run built 18 GW in 2026, its first year, because it could. A
+    # plant decided today is not on line in the first year of the run: every Status 3
+    # row is held to the start year plus the lead time, two years, and the batteries
+    # below are held the same way. A project dated later keeps its date.
+    first_build = start + args.lead_time
+    led = 0
+    for r in out:
+        if r[col["Status"]].strip() == "3" and int(r[col["StYr"]]) < first_build:
+            r[col["StYr"]] = str(first_build)
+            led += 1
+    for c in cand:
+        if int(c[5]) < first_build:
+            c[5] = first_build
+            note = "lead time: not before {0}".format(first_build)
+            c[7] = note if c[7] == "unchanged" else c[7] + "; " + note
+
     unused = sorted(set(fixed) - seen)
     if unused:
         raise KeyError("fleet_retirement.csv names units that are not existing "
@@ -535,7 +562,7 @@ def main():
             row[scol["tech"]] = tech
             row[scol["f"]] = fuel
             row[scol["Status"]] = "3"
-            row[scol["StYr"]] = spec["first_year"]
+            row[scol["StYr"]] = str(max(int(spec["first_year"]), first_build))
             row[scol["Life"]] = spec["life"]
             row[scol["Capacity"]] = OPEN
             row[scol["StorageDuration"]] = "{0:g}".format(dur)
@@ -604,6 +631,8 @@ def main():
           .format(moved, len(retired) - moved))
     print("candidates   {0} lines, {1} of them were barred from building"
           .format(len(cand), opened))
+    print("lead time    {0} years: {1} candidate rows held to {2}"
+          .format(args.lead_time, led, first_build))
     print("named        {0} project(s) sized from DeCA, {1:.0f} MW in all"
           .format(len(named_seen),
                   sum(float(named[g]["capacity_mw"]) for g in named_seen)))
