@@ -1,12 +1,21 @@
-g,retire_year,reason
-NUREK_1_HY_2022,2025,"Nurek is rehabilitated unit by unit. This row is the unit before rehabilitation and it stops when the unit goes off for works; NUREK_NUREK1-_REHAB_HY_NEW_2031 brings it back at 333 MW. Keeping the dated stop is what prevents the plant from being counted twice."
-NUREK_2_HY_2019,2022,"Same staged rehabilitation, replaced by NUREK_NUREK2-_REHAB_HY_NEW_2031."
-NUREK_3_HY_2023,2026,"Same staged rehabilitation, replaced by NUREK_NUREK3-_REHAB_HY_NEW_2031."
-NUREK_4_HY_2024,2027,"Same staged rehabilitation, replaced by NUREK_NUREK4-_REHAB_HY_NEW_2031."
-NUREK_5_HY_2020,2023,"Same staged rehabilitation, replaced by NUREK_NUREK5-_REHAB_HY_NEW_2031."
-NUREK_6_HY_2025,2028,"Same staged rehabilitation, replaced by NUREK_6-REHAB_HY_NEW_2031."
-NUREK_7_HY_2021,2024,"Same staged rehabilitation, replaced by NUREK_7-REHAB_HY_NEW_2031."
-NUREK_9_HY_2026,2029,"Same staged rehabilitation, replaced by NUREK_9-REHAB_HY_NEW_2031."
-BISHKEK_CHP_2023,2050,"The 2020 model had already singled this one out, giving it 2050 where its own rule would have said 2031. It is right to: Bishkek CHP was modernised in 2017 with two new units, it is the only real thermal plant in Kyrgyzstan and it is what keeps the capital warm. DeCA carries it as existing at 812 MW, against the 666 MW of this row, which is a separate question for the fleet rebuild."
-ALMATY-2_CHP_2023,2027,"Almaty CHP-2 is being converted to gas: Global Energy Monitor flags the new combined cycle and two gas turbines, 558 MW, as the replacement of the six coal units this row carries, and dates the coal units' retirement 2026. The gas units are committed from 2027 in committed_plants.csv and the coal stops the same year, so the site is never counted twice and never empty. The 60-year rule would have kept the coal to 2046."
-ALMATY-3_CHP_2023,2027,"Same conversion at Almaty CHP-3: two combined cycles, 540 MW, replace the four coal units of 1962 to 1965 this row carries. The rule had floored its retirement at 2030; GEM dates it 2026, the replacement being committed from 2027."
+g,retire_year,reason,keep_mw
+NUREK_1_HY_2022,2025,Nurek is rehabilitated unit by unit. This row is the unit before rehabilitation and it stops when the unit goes off for works; NUREK_NUREK1-_REHAB_HY_NEW_2031 brings it back at 333 MW. Keeping the dated stop is what prevents the plant from being counted twice.,
+NUREK_2_HY_2019,2022,"Same staged rehabilitation, replaced by NUREK_NUREK2-_REHAB_HY_NEW_2031.",
+NUREK_3_HY_2023,2026,"Same staged rehabilitation, replaced by NUREK_NUREK3-_REHAB_HY_NEW_2031.",
+NUREK_4_HY_2024,2027,"Same staged rehabilitation, replaced by NUREK_NUREK4-_REHAB_HY_NEW_2031.",
+NUREK_5_HY_2020,2023,"Same staged rehabilitation, replaced by NUREK_NUREK5-_REHAB_HY_NEW_2031.",
+NUREK_6_HY_2025,2028,"Same staged rehabilitation, replaced by NUREK_6-REHAB_HY_NEW_2031.",
+NUREK_7_HY_2021,2024,"Same staged rehabilitation, replaced by NUREK_7-REHAB_HY_NEW_2031.",
+NUREK_9_HY_2026,2029,"Same staged rehabilitation, replaced by NUREK_9-REHAB_HY_NEW_2031.",
+BISHKEK_CHP_2023,2050,"The 2020 model had already singled this one out, giving it 2050 where its own rule would have said 2031. It is right to: Bishkek CHP was modernised in 2017 with two new units, it is the only real thermal plant in Kyrgyzstan and it is what keeps the capital warm. DeCA carries it as existing at 812 MW, against the 666 MW of this row, which is a separate question for the fleet rebuild.",
+ALMATY-2_CHP_2023,2027,"Almaty CHP-2 is being converted to gas: Global Energy Monitor flags the new combined cycle and two gas turbines, 558 MW, as the replacement of the six coal units this row carries, and dates the coal units' retirement 2026. The gas units are committed from 2027 in committed_plants.csv and the coal stops the same year, so the site is never counted twice and never empty. The 60-year rule would have kept the coal to 2046.",
+ALMATY-3_CHP_2023,2027,"Same conversion at Almaty CHP-3: two combined cycles, 540 MW, replace the four coal units of 1962 to 1965 this row carries. The rule had floored its retirement at 2030; GEM dates it 2026, the replacement being committed from 2027.",
+MUZAFFARGARH_ST_2031,2026,"Global Energy Monitor lists Muzaffargarh units 5 and 6 (200 and 320 MW, 1995 and 1997) retired in 2022; units 1 to 4 (3 x 210 and 200 MW, 830 MW) still operate. The row carries the whole 1,350 MW plant, so it is not retired but cut to the 830 MW still running from the first model year, and keeps its own retirement year.",830
+GUDDU_ST_2023,2026,"Guddu steam units 1 to 3 (110, 110 and 210 MW, 1974 to 1980), 430 MW, are mothballed in Global Energy Monitor. The row is exactly these three units; the operating Guddu combined cycles and gas turbines are carried by GUDDU_CCGT_2023, GUDDU_CCGT_2024 and GUDDU_CCGT_2031. Retired in the first model year.",
+GUDDU_ST_2026,2026,"Guddu steam unit 4 (210 MW, 1985), mothballed in Global Energy Monitor. Same plant as GUDDU_ST_2023; retired in the first model year.",
+FAISALABAD_CCGT_2023,2026,"GTPS Faisalabad combined cycle 1-1 (144 MW, 1994), mothballed in Global Energy Monitor; the row is this unit at 144.4 MW. Retired in the first model year.",
+FAISALABAD_GT_2023,2026,"GTPS Faisalabad gas turbine 2-1 (100 MW, 1975) is mothballed in Global Energy Monitor. The row carries 1,153 MW from 1975, more than the plant; only the mothballed 100 MW is taken out, the rest of the aggregate is kept at 1,053 MW to its own retirement year.",1053
+LAKHRA_ST_2031,2026,"Lakhra coal units 1 to 3 (3 x 50 MW, 1995 and 1996) are mothballed in Global Energy Monitor; the row carries the plant at 120 MW. Retired in the first model year.",
+RAIWIND _SEPCOL_ICE_2023,2026,"Southern Electric Power Project (SEPCOL, 117 MW) retired in 2022 per Global Energy Monitor. The row is already held at 0 MW; the dated stop records the decision and keeps a later fill from bringing it back.",
+ROUSCH_CCGT_2029,2026,"Rousch (395 MW in the row, 450 MW gross in Global Energy Monitor): PPA terminated in October 2024 with Hub, Lalpir and Pakgen, which the build already leaves at 0 MW. Idle since; retired in the first model year.",
+SABA_ST_2031,2026,Saba Power (61 MW in the row): PPA terminated in October 2024 with Rousch. Idle since; retired in the first model year.,

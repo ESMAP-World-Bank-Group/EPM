@@ -689,7 +689,13 @@ resources:
       standing in 2050 written as 2051, which EPM reads as never retired; the units named in
       mappings/fleet_retirement.csv keep a dated year, the Nurek sets, Bishkek and, since
       November 2026, the two Almaty coal CHPs that GEM flags as replaced by their gas
-      conversions, 601 MW stopping in 2027. Central Asia runs 51.3 GW in 2026 to 23.5
+      conversions, 601 MW stopping in 2027, and since v6 (November 2026) nine Pakistani
+      rows of GENCO and IPP plant GEM lists retired or mothballed, or whose PPA was
+      terminated in October 2024 (Guddu steam 1 to 4, GTPS Faisalabad, Lakhra, SEPCOL,
+      Rousch, Saba), stopped in 2026, 1,980 MW with the two partial cuts: Muzaffargarh
+      to the 830 MW of units 1 to 4, the Faisalabad GT aggregate less the 100 MW of GTPS
+      unit 2-1 (column keep_mw). Reshma, 97 MW retired 2022, has no row of its own and
+      is not touched. Central Asia runs 51.3 GW in 2026 to 23.5
       GW in 2050, hydro holding at 16.4 GW. DeCA states no retirement date, so the lives are
       an assumption. Life is also a flag: main.gms:879 reads 99 as never retire while
       main.gms:864 zeroes capacity from the retirement year, so a unit carrying both was
@@ -1591,10 +1597,18 @@ resources:
   # ---- Reserves ----------------------------------------------------------
   pPlanningReserveMarginZone:
     name: Reserve margin by zone
-    comment: "Margin unchanged at 15 %."
+    comment: "Margin unchanged at 15 %; the five Afghan NEPS zones move to the country margin."
     path: reserve/pPlanningReserveMarginZone.csv
     group: Reserves
-    action: keep
+    action: set
+    key: z
+    value: value
+    set:
+      NEPS_AFG: 0
+      NEPS_HERAT: 0
+      NEPS_TAJ: 0
+      NEPS_TKM: 0
+      NEPS_UZB: 0
     work: DECIDE
     priority: P2
     source: ["assumed"]
@@ -1613,7 +1627,16 @@ resources:
       Tajikistan 0.5. A planning margin belongs on top of derated capacity, so the model is
       now tighter than the 2020 reference and will build more firm plant. The margin itself
       is uniform across sixteen zones with no source behind it: DeCA states no reserve
-      margin, no loss of load expectation and no capacity credit.
+      margin, no loss of load expectation and no capacity credit. Afghanistan, since v6
+      (November 2026): the five NEPS zones carry 0, which base.gms reads as a zone not
+      constrained, and their 15 % moves to the country margin, pPlanningReserveMargin. The
+      zonal equation lets a zone count a neighbour's firm capacity only through
+      vCapacityReserveFlow, which base.gms:1004 bounds by the corridor in both directions
+      at once; with the Afghan export legs closed at 1e-09 in v5 that bound is zero, so the
+      firm import contracts counted for energy and not for reserve and the NEPS zones paid
+      2.6 B$ of penalty for a 1.6 to 2.3 GW shortfall every year. The country equation,
+      base.gms:966, adds the inbound transfer limit from other countries' zones when
+      fCountIntercoForReserves is 1, which is the one-way import contract as it is.
     todo: >
       A team call rather than a data gap. The 0.15 has no source: defensible as a
       placeholder, not in a published result, and the same number is applied to a Pakistani
@@ -1647,23 +1670,42 @@ resources:
       pPlanningReserveMarginZone.
   pPlanningReserveMargin:
     name: Reserve margin by country
-    comment: "Left empty: the zonal margin is used."
+    comment: "15 % for Afghanistan, where the import contracts count; -1 (no requirement) elsewhere, where the zonal margin applies."
     path: reserve/pPlanningReserveMargin.csv
     group: Reserves
-    action: keep
-    work: SKIP
-    priority: P3
-    source: []
+    action: rows
+    rows: [["AFG", 0.15], ["KAZ", -1], ["KGZ", -1], ["PAK", -1], ["TAJ", -1], ["TUR", -1], ["UZB", -1]]
+    work: DECIDE
+    priority: P2
+    source: ["assumed"]
     what: >
-      margin by country
+      margin by country, Afghanistan only; the other six countries carry a placeholder
     note: >
-      Deliberately empty, and it is the alternative rather than a duplicate: base.gms:1017
-      says a study that switches the zonal reserve on will normally leave this one empty, or
-      both apply at once and the zones are held to their own margin and to their country's.
-      Empty is what keeps the country equation from generating a row, it being guarded by
-      the margin and not by the flag. Pooling reserves by country would be a defensible
-      variant for Kazakhstan and Kyrgyzstan, whose two zones are strongly connected; it
-      would relax the model and it is a scenario, not a correction.
+      Since v6 (November 2026) AFG carries 0.15, the margin the five NEPS zones carried in
+      pPlanningReserveMarginZone, where they are now 0, so no zone is held to both.
+      base.gms:966 checks the country's firm capacity (pCapacityCredit, 1 for a thermal or
+      reservoir unit, the peak-hour yield for VRE) plus, with fCountIntercoForReserves = 1,
+      the inbound transfer limits from the zones of other countries averaged over the
+      seasons, against 1.15 times the coincident Afghan peak. Those inbound limits are the
+      import legs from Turkmenistan, Uzbekistan and Tajikistan, one-way since v5, so the
+      import contracts count towards the reserve as firm supply, and the closed export legs
+      count for nothing. Caveats: the exporters set no capacity aside for it, the NEPS zones
+      are pooled, and the firm units are valued at 1.0 instead of the 0.85 of the zonal
+      rule. The other six countries carry -1, a placeholder meaning no country
+      requirement: input_verification.py stops the run unless every country of zcmap is in
+      this file once one is, and the reader turns 0 into an empty cell (EPS would generate
+      a binding row, a $ condition reads EPS as true). With -1 the right-hand side of
+      base.gms:966 is (1 - 1) times the peak, 0, against a sum of capacities and transfer
+      limits that cannot be negative, so the row holds by construction and those countries
+      stay under their zonal margin only, as before v6. A 0 margin would not do: on the v5
+      solution firm capacity over the coincident peak falls to 0.67 in Kazakhstan, 0.72 in
+      Kyrgyzstan and 0.73 in Uzbekistan by 2045 to 2050, because pCapacityCredit values
+      VRE lower than the Q1 credit of the zonal rule. Any reader of this file outside EPM
+      should take -1 as "not set". The header year is a placeholder, the reader takes the
+      second column. Before v6 the file was empty, the alternative to the zonal margin
+      rather than a duplicate (base.gms:983). Pooling reserves by country would be a
+      defensible variant for Kazakhstan and Kyrgyzstan, whose two zones are strongly
+      connected; it would relax the model and it is a scenario, not a correction.
   pSpinningReserveReqCountry:
     name: Spinning reserve by country
     comment: "Not enabled."

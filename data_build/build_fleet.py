@@ -6,6 +6,7 @@
 Reads:
     mappings/tech_lifetime.csv        operating life assumed per technology
     mappings/fleet_retirement.csv     the units whose retirement is a dated decision
+                                      (keep_mw: only part of the row retires)
     mappings/candidate_limits.csv     what a candidate may build, and how fast
     mappings/named_candidates.csv     the projects the 2020 table named without sizing
     mappings/storage_candidates.csv   the shape and the perimeter of a battery candidate
@@ -366,7 +367,20 @@ def main():
             life = lives.get((tech, fuel), lives.get((tech, "*")))
             if life is None:
                 raise KeyError("no life declared for {0} on {1}".format(tech, fuel))
-            if g in fixed:
+            keep = fixed[g].get("keep_mw", "") if g in fixed else ""
+            if keep:
+                # A partial retirement: the row aggregates units of which only some
+                # have stopped. EPM holds the capacity of an existing unit constant
+                # (main.gms:882), so the cut can only be made from the first model
+                # year; the row keeps the remaining units at keep_mw and its own
+                # retirement year, set by the life rule below.
+                if int(fixed[g]["retire_year"]) > start:
+                    raise ValueError("fleet_retirement.csv: {0} has keep_mw with a "
+                                     "retire_year after {1}; a row's capacity cannot "
+                                     "step down within the run".format(g, start))
+                r[col["Capacity"]] = keep
+                seen.add(g)
+            if g in fixed and not keep:
                 retr = int(fixed[g]["retire_year"])
                 why = "dated decision: " + fixed[g]["reason"]
                 seen.add(g)
@@ -391,6 +405,9 @@ def main():
                     retr, why = horizon + 1, "reaches the end of the run still standing"
                 else:
                     why = "commissioned {0}, {1} years of life".format(styr, life)
+            if keep:
+                why = "partial retirement to {0} MW: {1}; {2}".format(
+                    keep, fixed[g]["reason"], why)
             r[col["RetrYr"]], r[col["Life"]] = str(retr), str(life)
             retired.append([g, z, tech, fuel, r[col["Capacity"]], styr, was, retr,
                             life, why])

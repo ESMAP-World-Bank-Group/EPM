@@ -15,12 +15,12 @@ BIN _QASIM_ST_2031,PAK_KAR,ST,Gas,420,1994,2031,2049,55,"commissioned 1994, 55 y
 BISHKEK_CHP_2023,KGZ_N,CHP,Coal,666,1971,2050,2050,60,"dated decision: The 2020 model had already singled this one out, giving it 2050 where its own rule would have said 2031. It is right to: Bishkek CHP was modernised in 2017 with two new units, it is the only real thermal plant in Kyrgyzstan and it is what keeps the capital warm. DeCA carries it as existing at 812 MW, against the 666 MW of this row, which is a separate question for the fleet rebuild."
 DUSHANBE-1_CHP_2023,TAJ_S,CHP,Gas,0,1964,2023,2030,60,"past its life already, held to the floor year"
 FAISALABAD _LIBERTY_ICE_2031,PAK_N,ICE,HFO,187.836,2011,2031,2041,30,"commissioned 2011, 30 years of life"
-FAISALABAD_CCGT_2023,PAK_N,CCGT,Gas,144.4,1979,2023,2030,35,"past its life already, held to the floor year"
+FAISALABAD_CCGT_2023,PAK_N,CCGT,Gas,144.4,1979,2023,2026,35,"dated decision: GTPS Faisalabad combined cycle 1-1 (144 MW, 1994), mothballed in Global Energy Monitor; the row is this unit at 144.4 MW. Retired in the first model year."
 FERGANA_CHP_2023,UZB,CHP,HFO,260,1979,2023,2039,60,"commissioned 1979, 60 years of life"
 GUDDU_CCGT_2023,PAK_S,CCGT,HFO,826,1988,2023,2030,35,"past its life already, held to the floor year"
 GUDDU_CCGT_2024,PAK_S,CCGT,Gas,145,1994,2024,2030,35,"past its life already, held to the floor year"
-GUDDU_ST_2023,PAK_S,ST,Gas,430,1976,2023,2031,55,"commissioned 1976, 55 years of life"
-GUDDU_ST_2026,PAK_S,ST,Gas,210,1986,2026,2041,55,"commissioned 1986, 55 years of life"
+GUDDU_ST_2023,PAK_S,ST,Gas,430,1976,2023,2026,55,"dated decision: Guddu steam units 1 to 3 (110, 110 and 210 MW, 1974 to 1980), 430 MW, are mothballed in Global Energy Monitor. The row is exactly these three units; the operating Guddu combined cycles and gas turbines are carried by GUDDU_CCGT_2023, GUDDU_CCGT_2024 and GUDDU_CCGT_2031. Retired in the first model year."
+GUDDU_ST_2026,PAK_S,ST,Gas,210,1986,2026,2026,55,"dated decision: Guddu steam unit 4 (210 MW, 1985), mothballed in Global Energy Monitor. Same plant as GUDDU_ST_2023; retired in the first model year."
 HABIBULLAH _COASTAL_CCGT_2029,PAK_S,CCGT,Gas,160,1999,2029,2034,35,"commissioned 1999, 35 years of life"
 JAMSHORO_ST_2029,PAK_S,ST,Gas,200,1989,2029,2044,55,"commissioned 1989, 55 years of life"
 JAMSHORO_ST_2030,PAK_S,ST,HFO,450,1990,2030,2035,45,"commissioned 1990, 45 years of life"
@@ -54,8 +54,8 @@ PAVLODAR-2_CHP_2023,KAZ_N,CHP,Coal,101,1962,2023,2030,60,"past its life already,
 PAVLODAR-3_CHP_2023,KAZ_N,CHP,Coal,202.5,1974,2023,2034,60,"commissioned 1974, 60 years of life"
 PETROPAVLOVSK-2_CHP_2023,KAZ_N,CHP,Coal,338,1965,2023,2030,60,"past its life already, held to the floor year"
 RAIWIND _JPGL_ICE_2023,PAK_N,ICE,HFO,0,2000,2023,2030,30,"commissioned 2000, 30 years of life"
-RAIWIND _SEPCOL_ICE_2023,PAK_N,ICE,HFO,0,1999,2023,2030,30,"past its life already, held to the floor year"
-ROUSCH_CCGT_2029,PAK_S,CCGT,LNG,395,1999,2029,2034,35,"commissioned 1999, 35 years of life"
+RAIWIND _SEPCOL_ICE_2023,PAK_N,ICE,HFO,0,1999,2023,2026,30,"dated decision: Southern Electric Power Project (SEPCOL, 117 MW) retired in 2022 per Global Energy Monitor. The row is already held at 0 MW; the dated stop records the decision and keeps a later fill from bringing it back."
+ROUSCH_CCGT_2029,PAK_S,CCGT,LNG,395,1999,2029,2026,35,"dated decision: Rousch (395 MW in the row, 450 MW gross in Global Energy Monitor): PPA terminated in October 2024 with Hub, Lalpir and Pakgen, which the build already leaves at 0 MW. Idle since; retired in the first model year."
 SYRDARYA_ST_2023,UZB,ST,Gas,3000,1978,2023,2033,55,"commissioned 1978, 55 years of life"
 TAKAKHIL_ICE_2030,NEPS_AFG,ICE,HFO,108,2010,2030,2040,30,"commissioned 2010, 30 years of life"
 TAKHIATASH_ST_2023,UZB,ST,Gas,100,1966,2023,2030,55,"past its life already, held to the floor year"
@@ -146,10 +146,10 @@ KAJAKI I_HY,NEPS_AFG,HY,Water,51.5,2023,2031,2051,99,never retires on age
 JAMSHORO_ST_2031,PAK_S,ST,LNG,200,1992,2031,2037,45,"commissioned 1992, 45 years of life"
 KARACHI _COASTAL_ST_NEW_2031,PAK_S,ST,UR,3300,2024,2031,2051,60,reaches the end of the run still standing
 KORANGI _CREEK_CCGT_2031,PAK_KAR,CCGT,LNG,188,2009,2031,2044,35,"commissioned 2009, 35 years of life"
-LAKHRA_ST_2031,PAK_S,ST,Coal,120,1996,2031,2051,60,reaches the end of the run still standing
+LAKHRA_ST_2031,PAK_S,ST,Coal,120,1996,2031,2026,60,"dated decision: Lakhra coal units 1 to 3 (3 x 50 MW, 1995 and 1996) are mothballed in Global Energy Monitor; the row carries the plant at 120 MW. Retired in the first model year."
 LAL _PIR_ST_2031,PAK_N,ST,HFO,0,1997,2031,2042,45,"commissioned 1997, 45 years of life"
 MANGLA_HY_2031,PAK_N,HY,Water,1000,1983,2031,2051,99,never retires on age
-MUZAFFARGARH_ST_2031,PAK_N,ST,LNG,1350,1995,2031,2040,45,"commissioned 1995, 45 years of life"
+MUZAFFARGARH_ST_2031,PAK_N,ST,LNG,830,1995,2031,2040,45,"partial retirement to 830 MW: Global Energy Monitor lists Muzaffargarh units 5 and 6 (200 and 320 MW, 1995 and 1997) retired in 2022; units 1 to 4 (3 x 210 and 200 MW, 830 MW) still operate. The row carries the whole 1,350 MW plant, so it is not retired but cut to the 830 MW still running from the first model year, and keeps its own retirement year.; commissioned 1995, 45 years of life"
 NANDIPUR_CCGT_2031,PAK_N,CCGT,HFO,0,2015,2031,2050,35,"commissioned 2015, 35 years of life"
 ORIENT _POWER_CCGT_2031,PAK_N,CCGT,LNG,720,2010,2031,2045,35,"commissioned 2010, 35 years of life"
 PAK _GEN_ST_2031,PAK_N,ST,HFO,0,1998,2031,2043,45,"commissioned 1998, 45 years of life"
@@ -157,7 +157,7 @@ PATRIND_HY_2031,PAK_N,HY,Water,150,2017,2031,2051,99,never retires on age
 PORT _PORT QASIM _THERMAL_ST_NEW_2031,PAK_KAR,ST,Coal,1320,2017,2031,2051,60,reaches the end of the run still standing
 QADIRPUR_CCGT_2031,PAK_S,CCGT,LNG,233,2010,2031,2045,35,"commissioned 2010, 35 years of life"
 QUAID-E-AZAM _SOLAR_PV_2031,PAK_S,PV,Solar,130,2015,2031,2040,25,"commissioned 2015, 25 years of life"
-SABA_ST_2031,PAK_N,ST,HFO,61,1999,2031,2044,45,"commissioned 1999, 45 years of life"
+SABA_ST_2031,PAK_N,ST,HFO,61,1999,2031,2026,45,dated decision: Saba Power (61 MW in the row): PPA terminated in October 2024 with Rousch. Idle since; retired in the first model year.
 SAHIWAL_CCGT_2031,PAK_S,CCGT,LNG,222.5,2010,2031,2045,35,"commissioned 2010, 35 years of life"
 SAPPHIRE _ELECTRIC_CCGT_2031,PAK_N,CCGT,LNG,234,2010,2031,2045,35,"commissioned 2010, 35 years of life"
 TARBELA_HY_2031,PAK_N,HY,Water,3478,1985,2031,2051,99,never retires on age
@@ -179,7 +179,7 @@ KESC _SITE_ICE_2031,PAK_KAR,ICE,LNG,107,2011,2031,2041,30,"commissioned 2011, 30
 KORANGI_ICE_2030,PAK_KAR,ICE,LNG,107,2010,2030,2040,30,"commissioned 2010, 30 years of life"
 KABANBAI _BATYR_PV_2031,KAZ_N,PV,Solar,100,2017,2031,2042,25,"commissioned 2017, 25 years of life"
 KARAGANDA _HPS-1_ST_2031,KAZ_N,ST,Coal,100,1992,2031,2051,60,reaches the end of the run still standing
-FAISALABAD_GT_2023,PAK_N,GT,LNG,1153,1975,2023,2030,35,"past its life already, held to the floor year"
+FAISALABAD_GT_2023,PAK_N,GT,LNG,1053,1975,2023,2030,35,"partial retirement to 1053 MW: GTPS Faisalabad gas turbine 2-1 (100 MW, 1975) is mothballed in Global Energy Monitor. The row carries 1,153 MW from 1975, more than the plant; only the mothballed 100 MW is taken out, the rest of the aggregate is kept at 1,053 MW to its own retirement year.; past its life already, held to the floor year"
 NAGHLU_HY_2031,NEPS_AFG,HY,Water,100,1967,2031,2051,99,never retires on age
 APPOLO _SOLAR_PV_2031,PAK_S,PV,Solar,100,2016,2031,2041,25,"commissioned 2016, 25 years of life"
 BEST _GREEN_PV_2031,PAK_S,PV,Solar,100,2016,2031,2041,25,"commissioned 2016, 25 years of life"
