@@ -828,7 +828,30 @@ def _check_planning_reserves(gams, db):
         countries_def = set(zcmap_records['c'].unique())
         missing_countries = countries_def - countries_planning
         if missing_countries:
-            missing_countries_str = ", ".join(missing_countries)
+            # With the zonal planning reserve switched on, a country left out of the
+            # country table is still held to a margin if every one of its zones
+            # carries a zonal margin; the two tables then split the countries between
+            # them instead of being duplicates (see the zonal reserve note in base.gms).
+            settings = db["pSettings"].records if "pSettings" in db else None
+            zonal_on = False
+            if settings is not None and not settings.empty:
+                header = "pSettingsHeader" if "pSettingsHeader" in settings.columns else settings.columns[0]
+                flag = settings.loc[settings[header] == "fApplyZonalPlanningReserve", "value"]
+                zonal_on = not flag.empty and float(flag.iloc[0]) == 1.0
+            zone_records = db["pPlanningReserveMarginZone"].records if "pPlanningReserveMarginZone" in db else None
+            if zonal_on and zone_records is not None and not zone_records.empty:
+                zones_with_margin = set(zone_records.loc[zone_records['value'] > 0, 'z'])
+                zone_of = zcmap_records.groupby('c', observed=True)['z'].apply(set)
+                covered = {c for c in missing_countries if zone_of.get(c, set()) <= zones_with_margin}
+                if covered == missing_countries:
+                    gams.printLog(
+                        "Success: countries outside 'pPlanningReserveMargin' ("
+                        + ", ".join(sorted(missing_countries))
+                        + ") carry a zonal margin in every zone."
+                    )
+                    return
+                missing_countries = missing_countries - covered
+            missing_countries_str = ", ".join(sorted(missing_countries))
             msg = (
                 "Error: The following countries are missing from 'pPlanningReserveMargin': "
                 f"{missing_countries_str}"

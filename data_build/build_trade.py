@@ -9,11 +9,14 @@ Reads:
     mappings/contracts.csv        one line per contracted corridor, hand-edited
     <target>/y.csv                the model years
     <reference>/trade/pContractedTradeEnergy.csv   the contracted volumes
+    <reference>/trade/pLossFactorInternal.csv      the 2020 losses, 49 directed pairs
+    mappings/losses.csv           the pairs whose loss is not the inherited value
 
 Writes:
     extracted/pTransferLimit.csv         taken as is by the build
     extracted/pContractedTradeFlag.csv   same
     extracted/pContractedTradeEnergy.csv same, re-based on the model years
+    extracted/pLossFactorInternal.csv    same, re-based on the model years
 
 The mapping holds anchor years as columns. A value holds from its anchor until the
 next one, so a corridor that comes into service in 2030 is written as 1e-09 at the
@@ -245,6 +248,26 @@ def main():
     write_csv(os.path.join(out_dir, "pContractedTradeFlag.csv"), flags)
     write_csv(os.path.join(out_dir, "pContractedTradeEnergy.csv"), energy)
 
+    # ---- losses ------------------------------------------------------------
+    # The 2020 table stops at 2030 like the two above, and a missing year reads as
+    # zero: the November runs carried lossless transmission from 2031. Every pair is
+    # re-based on the model years at its last 2020 value, 0.005 on an open corridor
+    # and 1e-09 on a closed leg, and losses.csv overrides the pairs it names.
+    loss = rebase(os.path.join(args.reference, "trade", "pLossFactorInternal.csv"), 2, years)
+    _lhead, lrows = read_csv(os.path.join(maps, "losses.csv"))
+    loss_of = {(r[0].strip(), r[1].strip()): r[2].strip() for r in lrows}
+    seen = set()
+    for r in loss[1:]:
+        key = (r[0].strip(), r[1].strip())
+        seen.add(key)
+        if key in loss_of:
+            r[2:] = [loss_of[key]] * len(years)
+    unknown = set(loss_of) - seen
+    if unknown:
+        raise ValueError("losses.csv names pairs the 2020 table does not carry: {}"
+                         .format(sorted(unknown)))
+    write_csv(os.path.join(out_dir, "pLossFactorInternal.csv"), loss)
+
     print("Seasons: {}".format(", ".join("{} ({} d)".format(n, d)
                                          for n, _m, d in season_set)))
     print("Corridors: {} directed, {} seasons, {} years {}-{}"
@@ -252,7 +275,10 @@ def main():
     print("Season overrides: {}".format(len(override) or "none"))
     print("Contracts: {} legs flagged on {} rows, {} carrying a volume on {} rows"
           .format(len(crows), len(flags) - 1, contracted, len(energy) - 1))
-    print("Written: pTransferLimit.csv, pContractedTradeFlag.csv, pContractedTradeEnergy.csv")
+    print("Losses: {} directed pairs on the model years, {} overridden by losses.csv"
+          .format(len(loss) - 1, len(loss_of)))
+    print("Written: pTransferLimit.csv, pContractedTradeFlag.csv, pContractedTradeEnergy.csv, "
+          "pLossFactorInternal.csv")
 
 
 if __name__ == "__main__":

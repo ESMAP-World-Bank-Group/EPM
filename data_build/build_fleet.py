@@ -10,6 +10,7 @@ Reads:
     mappings/candidate_limits.csv     what a candidate may build, and how fast
     mappings/named_candidates.csv     the projects the 2020 table named without sizing
     mappings/storage_candidates.csv   the shape and the perimeter of a battery candidate
+    mappings/unit_overrides.csv       the cells of the table a source contradicts, applied last
     mappings/country_book.csv         which DeCA book speaks for which country
     <reference>/supply/pGenDataInput.csv          the 2020 table
     <reference>/supply/pStorageDataInput.csv      its column shape, it holds no rows
@@ -25,6 +26,7 @@ Writes:
     extracted/pCapexTrajectoriesDefault.csv   idem
     extracted/fleet_retirement_report.csv     what each unit was given, and why
     extracted/candidate_report.csv            idem for the candidates
+    extracted/unit_override_report.csv        what each override replaced
 
 STEP ONE, the retirement schedule. The schedule of the 2020 model is mechanical: it
 is min(max(StYr + Life, 2023), 2031) for 208 of its 232 existing units. The 2031 is
@@ -133,6 +135,38 @@ def for_pair(table, tech, fuel):
 def years(path):
     _, rows = read_csv(path)
     return [int(r[0]) for r in rows]
+
+
+def apply_overrides(rows, col, path):
+    """mappings/unit_overrides.csv applied to the fleet, last: [[g, column, was, now, note]].
+
+    One line per cell a source contradicts in the table as rebuilt above, so that a
+    dated fact about one unit, the capacity Rogun runs at today or the year the second
+    Kambarata-2 set comes on line, never has to be expressed as a rule. 'drop' in the
+    column field removes the unit. A line naming a unit the fleet does not carry is
+    refused rather than ignored: a mapping that silently stops matching is how a
+    correction gets lost.
+    """
+    header, lines = read_csv(path)
+    i = index(header)
+    by_name = dict((r[col["g"]].strip(), r) for r in rows)
+    changed, dropped = [], set()
+    for ln in lines:
+        g = ln[i["g"]].strip()
+        column = ln[i["column"]].strip()
+        value = ln[i["value"]].strip()
+        note = ln[i["note"]].strip()
+        if g not in by_name:
+            raise KeyError("unit_overrides.csv names " + g + ", which is not in the fleet")
+        if column == "drop":
+            dropped.add(g)
+            changed.append([g, "drop", by_name[g][col["Capacity"]], "", note])
+            continue
+        if column not in col:
+            raise KeyError("unit_overrides.csv: no column " + column + " in pGenDataInput")
+        changed.append([g, column, by_name[g][col[column]], value, note])
+        by_name[g][col[column]] = value
+    return [r for r in rows if r[col["g"]].strip() not in dropped], changed
 
 
 def header_row(rows, label):
@@ -596,6 +630,10 @@ def main():
             row[scol["VOMMWh"]] = "0"
             srows.append(row)
 
+    # ---- the cells a source contradicts ------------------------------------------
+    out, overridden = apply_overrides(out, col, os.path.join(HERE, "mappings",
+                                                             "unit_overrides.csv"))
+
     # ---- how those costs move ---------------------------------------------------
     cheader, _ = read_csv(os.path.join(ref, "pCapexTrajectoriesDefault.csv"))
     tyears = [int(c) for c in cheader[3:]]
@@ -638,6 +676,8 @@ def main():
     write_csv(os.path.join(ext, "candidate_report.csv"),
               ["g", "z", "tech", "fuel", "cap_mw", "start_year",
                "limit_mw_per_year", "why"], cand)
+    write_csv(os.path.join(ext, "unit_override_report.csv"),
+              ["g", "column", "was", "now", "note"], overridden)
 
     moved = sum(1 for r in retired if r[6] != r[7])
     opened = sum(1 for r in cand if "opened" in r[7])
@@ -657,6 +697,9 @@ def main():
           .format(len(srows), len(inside), base["bess_mw"], base["bess_mwh"], start))
     print("trajectories {0} rows, {1} to {2}, of which {3} on a DeCA cost curve"
           .format(len(traj), tyears[0], tyears[-1], len(priced)))
+    print("overrides    {0} cell(s) from unit_overrides.csv, {1} unit(s) dropped"
+          .format(sum(1 for r in overridden if r[1] != "drop"),
+                  sum(1 for r in overridden if r[1] == "drop")))
 
 
 if __name__ == "__main__":

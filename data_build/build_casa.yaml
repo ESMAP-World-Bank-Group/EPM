@@ -233,6 +233,40 @@ sources:
     covers: [AFG, KAZ, KGZ, PAK, TAJ, TUR, UZB]
     note: NTCs and commissioning schedules of the corridors. Not started to date.
 
+  ember_2025:
+    name: Ember Yearly Electricity Data
+    date: 2025
+    access: public
+    grade: secondary
+    covers: [AFG, PAK, TAJ]
+    note: >
+      Country totals by year, generation by fuel, capacity and demand, 2015 to 2025,
+      compiled from the national statistics and the IEA. Read since the v7 build for three
+      levels the model had wrong: Afghan demand, 6.8 TWh in 2024 against the 11.9 of the
+      2020 series; Pakistani hydro, 41.2 TWh from 11.5 GW in 2025; Tajik hydro, 22.6 TWh
+      in 2025. A level, not a shape, and a statistical total rather than a utility figure.
+  ntdc_igcep_2025:
+    name: NTDC Indicative Generation Capacity Expansion Plan 2025-35
+    date: 2025
+    access: public
+    grade: primary
+    covers: [PAK]
+    note: >
+      The Pakistani planning document, approved by NEPRA. Read since the v7 build for its
+      Table 4-8, the demand forecast in three scenarios, of which the Low business-as-usual
+      case was retained as the reference: energy with net metering and peak by year, 2024
+      to 2035. Its fleet, committed plants and candidates would replace the 2020 table for
+      Pakistan and are the next thing to take from it.
+  wb_rogun_mpa_2024:
+    name: Rogun HPP, Multiphase Programmatic Approach, World Bank
+    date: 2024
+    access: public
+    grade: primary
+    covers: [TAJ]
+    note: >
+      The programme document of the Rogun financing. Read since the v7 build for the
+      phasing of the plant: 1,660 MW at the 1,185 m reservoir level by 2028, 3,780 MW at
+      full development in 2035, and about 14.4 TWh a year at that stage.
   assumed:
     name: Assumption
     date: 2026
@@ -251,7 +285,13 @@ sources:
       zone_build_cap_shares.csv. And the direction of the Afghan import links: the legs
       out of the NEPS zones towards Turkmenistan, Uzbekistan and Tajikistan are closed in
       every year, the links carrying imports under contract and nothing the other way
-      today. Both to review with the Afghanistan team.
+      today. Both to review with the Afghanistan team. Since the v7 build of 13 November
+      2026, four more: VoLL at 1,000 $/MWh, the data_test value, in place of the 500 of
+      2020; no economic retirement, the dated schedule of the table only; 5 % losses on the
+      CASA-1000 HVDC in place of the 0.5 % of a 500 kV AC tie; and the Uzbek gas ceiling
+      floored at what the country burnt in 2023. The KAZ_N gas cap is no longer an
+      assumption but the absence of one, and the Afghan demand growth, 5.5 % a year, is
+      the 2020 model's.
 
 # -- Leads on public sources, tested on 19 August 2026 -------------------------
 # Purely informative: this block does not drive the build, it feeds the workbook.
@@ -334,7 +374,7 @@ resources:
       is the only change worth making.
   pSettings:
     name: Model settings
-    comment: "Three values changed: simplified demand, storage on, contracted trade from 2027."
+    comment: "Five values changed: simplified demand, storage on, contracted trade from 2027, VoLL 1,000 $/MWh, economic retirement off."
     path: pSettings.csv
     group: Scope
     action: set
@@ -344,6 +384,8 @@ resources:
       fUseSimplifiedDemand: 1
       fEnableStorage: 1
       sContractedTradeFirstYear: 2027
+      VoLL: 1000
+      fEnableEconomicRetirement: 0
     work: REVISE
     priority: P1
     source: ["casa_2020", "assumed"]
@@ -351,9 +393,9 @@ resources:
     what: >
       about 40 model flags and scalars
     note: >
-      The build overrides three of the forty values: fUseSimplifiedDemand = 1, fEnableStorage
-      = 1 and sContractedTradeFirstYear = 2027. The rest are the 2020 values, edited cell by
-      cell. At fUseSimplifiedDemand = 1 the model reads pDemandProfile and pDemandForecast
+      The build overrides five of the forty values: fUseSimplifiedDemand = 1, fEnableStorage
+      = 1, sContractedTradeFirstYear = 2027, VoLL = 1000 and fEnableEconomicRetirement = 0.
+      The rest are the 2020 values, edited cell by cell. At fUseSimplifiedDemand = 1 the model reads pDemandProfile and pDemandForecast
       and builds pDemandData itself (generate_demand.gms:63); at 0 it would read
       pDemandData, which is empty by design. fEnableStorage gates the storage balance,
       charge and state-of-charge equations of base.gms, without which the sixteen battery
@@ -362,10 +404,19 @@ resources:
       corridors. The 2020 model wrote 2022, so the August run delivered the CASA-1000
       volumes in 2026, a year before the DC link is in service; at 2027 the three
       contracted flows are free in 2026 and bound from 2027, in step with the 2027 anchor
-      of the link in mappings/corridors.csv. Changed in the November 2026 build.
+      of the link in mappings/corridors.csv. Changed in the November 2026 build. VoLL and
+      economic retirement, changed in the v7 build of 13 November 2026. The 2020 model
+      priced unserved energy at 500 $/MWh, low for the region: at that price a shortfall of
+      a few hundred hours a year costs less than the peaker or the line that would cover it,
+      and the v6 run left unserved energy standing in the Afghan zones as a planning choice
+      the number had made. 1000 is the data_test value of EPM; a higher one is a scenario,
+      and ReserveVoLL is untouched. fEnableEconomicRetirement = 1 let the model retire 7.9
+      GW in 2027 on cost grounds, plants with a fixed cost above their margin in a year the
+      model can rebuild: the plants are there and nobody is closing them, so retirement
+      follows the dated schedule of the table and nothing else.
     todo: >
       Reserve flags left as they stand: fApplyZonalPlanningReserve on,
-      fApplyPlanningReserveConstraint on with an empty country margin, both spinning reserve
+      fApplyPlanningReserveConstraint on with Afghanistan alone in the country margin, both spinning reserve
       flags off. One trap left in place because it is inert today:
       sPeakLoadProximityThreshold is empty, so main.gms:677 gives every solar and wind unit
       a capacity credit of zero, which would bite if a country reserve were switched on.
@@ -560,7 +611,7 @@ resources:
     from: extracted/pDemandForecast.csv        # produced by extract_demand.py
     work: DONE
     priority: P1
-    source: ["deca_v51", "casa_2020"]
+    source: ["deca_v51", "casa_2020", "ember_2025", "ntdc_igcep_2025"]
     confidence: high
     sheet: >
       Demand Evolution + Demand Profile
@@ -581,11 +632,25 @@ resources:
       It keeps its 12.9 % share of national energy and is dropped from the output, so the
       split is KAZ_N 64.4 %, KAZ_S 22.7 %, and modelled Kazakhstan is about 87 % of national
       consumption. The TJ peak block was in GW under a MW label, corrected by a generic
-      guard. AFG and PAK have no 2026 source: carried over from the 2020 pDemandData at
-      their own rate, low confidence.
+      guard. AFG and PAK have no DeCA source: carried over from the 2020 pDemandData at
+      their own rate and, since the v7 build of 13 November 2026, brought to a stated level
+      by mappings/demand_calibration.csv. Afghanistan is scaled to the 6.8 TWh Ember
+      observed in 2024, generation plus net imports, where the 2020 series carried 11.9 TWh
+      for that year and 13.4 for 2026, almost twice the demand the country serves; the
+      shape and the 5.5 % a year growth of the 2020 series stay. Pakistan is put on the
+      NTDC IGCEP 2025-35 trajectory, Table 4-8, Low business-as-usual scenario, energy with
+      net metering, the case NEPRA retained as the reference: 135 TWh and 27.7 GW in 2026
+      against the 200 TWh of the 2020 series, 167 TWh and 35.5 GW in 2035, extended past
+      2035 at the 2030-2035 rate of 2.7 % a year and split over the three zones by their
+      2020 shares. The energy is net of net-metered solar, which the model does not carry on
+      the supply side, and the zonal peaks ignore diversity. The before and after by year
+      is in extracted/demand_calibration_report.csv.
     todo: >
-      Later step: add the DeCA Net Zero scenario as a variant. Replace AFG and PAK as soon
-      as a source arrives, NTDC IGCEP first. Review the TAJ and KGZ splits: they change the unserved energy diagnosis of the 2020 model.
+      Later step: add the DeCA Net Zero scenario as a variant. Afghanistan: the growth rate
+      is the 2020 model's and the level a statistical total, to put to the DABS team with
+      a zonal split. Pakistan: the IGCEP Medium and High cases are the natural variants,
+      and the 2020 zonal shares and load shape want an NTDC check. Review the TAJ and KGZ
+      splits: they change the unserved energy diagnosis of the 2020 model.
   pDemandProfile:
     name: Hourly load shape
     comment: "Eight zones have their own hourly load."
@@ -671,7 +736,7 @@ resources:
     from: extracted/pGenDataInput.csv    # build_fleet.py, build_costs.py, build_hydro.py, build_committed.py, build_operating_vre.py, build_operating_dispatchable.py, build_zone_cap.py, in that order
     work: FILL
     priority: P1
-    source: ["deca_v51", "gem_gipt", "casa_2020", "assumed"]
+    source: ["deca_v51", "gem_gipt", "casa_2020", "assumed", "wb_rogun_mpa_2024"]
     confidence: medium
     sheet: >
       RenewableMaxEntry and CAPEX of the five books, tech_lifetime.csv and
@@ -784,7 +849,8 @@ resources:
       Karaganda conversions, the post-conversion state of units the table carries; captive
       units at Zhezkazgan, Aktobe and Sheikhupura; two Pakistani biomass units with no fuel
       in the model; the Herat wind phase that overlaps NEPS_HERAT_WT; and Rogun, 2400 MW,
-      which the table phases itself as ROGUN_1 to 6 from 2019 to 2029. Kambarata-1. The
+      which the table phases itself as ROGUN_1 to 6, since v7 on the dates of the MPA, see
+      Overrides below. Kambarata-1. The
       1860 MW dam GEM holds under construction for 2034 was at Status 1 from 2032 in the
       2020 table, forced in at no cost, and committed for 2034 at its DeCA cost in the first
       November build. Since 8 November 2026 it is a Status 3 candidate from 2034, 1860 MW at
@@ -851,13 +917,27 @@ resources:
       pTechFuel: Bukhara, Aksa 2 and Cengiz Sirdarya, 720 MW of gas engines, are carried as
       gas turbines like Bishkekselmash. Every row's fate is in
       extracted/operating_dispatchable_report.csv.
+      Overrides. Last of the fleet pass, mappings/unit_overrides.csv replaces the cells of
+      the table a source contradicts, since the v7 build of 13 November 2026, one line per
+      cell, and extracted/unit_override_report.csv says what each replaced. Rogun: the 2020
+      table wrote six 600 MW sets from 2019 to 2029, 3.6 GW standing in 2029 and dispatched
+      from 2026 at 0.507 availability, where DeCA states 400 MW for the plant today and the
+      Rogun MPA (World Bank, 2024) puts 1,660 MW at the 1,185 m level in 2028 and 3,780 MW
+      at full development in 2035: ROGUN_1 carries the 400 MW in service, ROGUN_2 the
+      1,260 MW increment of 2028 and ROGUN_3 to 6 four blocks of 530 MW in 2035, all at
+      Status 1 with a dated StYr, which main.gms:861 fixes in from that year. Kambarata-2:
+      the second 120 MW set, KAMBARATA-2_HY_NEW_2031, was an existing unit from 2023 in the
+      table and is under construction, committed for 2027. Turkmenistan: the generic
+      supercritical coal candidate TUR_ST_Coal_cand is removed, the country having no coal,
+      the v6 run having built 2,064 MW of it against a DeCA gas price rising to 7.1
+      $/MMBtu.
     todo: >
       The DeCA heat rate is an electrical efficiency. For a CHP that over-prices the unit:
       Astana-2 at 0.208 sends most of its fuel to district heat, and 16.40 MMBtu/MWh charges
       all of it to electricity where the flat 11.23 of 2020 implicitly credited the heat.
-      Rogun's phasing: ROGUN_1 to 6 as existing from 2019 to 2029 against GEM's 2400 MW
-      under construction and the World Bank programme's dates, kept as inherited on 8
-      November 2026. The committed dates are the official ones and run early, Diamer Basha
+      Rogun's phasing follows the MPA since v7, see Overrides in the note; the 2035 date of
+      full development and the 1,660 MW of 2028 are the programme's and want the Barqi
+      Tojik schedule. The committed dates are the official ones and run early, Diamer Basha
       at 2028 above all; start_year in committed_plants.csv overrides them, and the
       operating solar and wind carry GEM's years as given, to be confirmed by the TSOs. The
       23 solar units rated MWp/dc are some 20 % above an AC rating. A run with Kambarata-1
@@ -891,7 +971,7 @@ resources:
     from: extracted/pAvailabilityCustom.csv    # produced by build_hydro.py, rows appended by build_committed.py, build_operating_vre.py and build_operating_dispatchable.py
     work: DONE
     priority: P1
-    source: ["deca_v51", "casa_2020"]
+    source: ["deca_v51", "casa_2020", "ember_2025", "wb_rogun_mpa_2024"]
     confidence: medium
     sheet: >
       HydroPP + Hydro Profile, Reference hydrology
@@ -934,7 +1014,21 @@ resources:
       Kunhar, Keyal Khwar for the Swat and Chitral plants, Warsak for Kurram Tangi,
       Neelum-Jhelum for Jaggran-II, Charvak for Lower Chatkal; the operating hydro of the
       sixth pass, Topalang, Zarchob and Bala-Saruu, takes the capacity-weighted seasons of
-      its zone's existing hydro.
+      its zone's existing hydro. Storage. A battery has no row in pGenDataInput and the
+      completion never reached it, so the sixteen candidates were at zero availability in
+      the runs up to v6, bought and never charged: since the v7 build of 13 November 2026
+      build_hydro.py writes every unit of pStorageDataInput at 1 in every season, the
+      data_test convention. Calibration. The 2020 hydro levels are then brought to an
+      observed generation by mappings/hydro_calibration.csv, the shapes kept: the
+      Pakistani existing fleet from a capacity factor of 0.50 to the 0.41 Ember observed
+      in 2024 and 2025, 41.2 TWh from 11.5 GW, one factor on every existing unit, Dasu,
+      Diamer Bhasha and the committed plants left at their own values; the Tajik fleet in
+      service in 2026, Nurek with two sets off for rehabilitation, Baipaza, the two
+      Sangtudas and Rogun at its present head, from the 16 TWh the table gives it to the
+      22.6 TWh Ember observed in 2025, one factor of about 1.4; and the future Rogun
+      blocks to the 0.435 of the MPA, 14.4 TWh a year from 3,780 MW, from the 0.507 the
+      table carried. The factors and the before and after of each unit are in
+      extracted/hydro_availability_report.csv.
     todo: >
       The derating of an existing unit is a book figure and not a measurement, and the 7
       unmatched Central Asian units rest on a median: per-unit forced and scheduled outage
@@ -943,7 +1037,8 @@ resources:
       their level could not be used. Farhad is carried at 311 MW here against 126 MW in DeCA
       and its DeCA production gives an annual 0.02: the plant identity has to be settled.
       Pakistan, 41 units, and Afghanistan, 15 units, are outside the DeCA perimeter and
-      still rest on the 2020 model: they need the NTDC IGCEP and the DABS fleet. The dry and
+      rest on the 2020 model, the Pakistani hydro level apart, now on Ember: they need the
+      NTDC IGCEP and the DABS fleet. The dry and
       wet hydrologies are in the same sheets, read with --scenario, and wait on the scenario
       step.
   pAvailabilityDefault:
@@ -1330,17 +1425,26 @@ resources:
       Acts only until 2021, so it is inert in a model that starts later.
   pLossFactorInternal:
     name: Transmission losses
+    comment: "Carried to 2050; 5 % on the CASA-1000 HVDC."
     path: trade/pLossFactorInternal.csv
     group: Trade
-    action: keep
-    work: KEEP
+    action: table
+    from: extracted/pLossFactorInternal.csv    # produced by build_trade.py
+    work: DONE
     priority: P3
-    source: ["casa_2020"]
-    vintage: "2020"
+    source: ["casa_2020", "assumed"]
+    vintage: "2020, held to 2050"
     what: >
-      losses by corridor (0.5 % everywhere)
+      losses by directed corridor, share of the flow, 48 pairs
     note: >
-      Uniform inherited value.
+      The 2020 table ran from 2017 to 2030 like the two trade tables beside it, and a year
+      the table does not carry is read as zero: the runs up to v6 moved power without loss
+      from 2031 to 2050. build_trade.py re-bases the 48 pairs on the model years at their
+      last 2020 value since the v7 build of 13 November 2026, 0.005 on an open corridor
+      and 1e-09 on a closed leg, and mappings/losses.csv overrides the pairs it names: the
+      CASA-1000 link TAJ_S to PAK_N and back, 0.05, a DC line of some 1,300 km with a
+      converter station at each end, where the table had the 0.5 % of a 500 kV AC tie.
+      The 0.5 % is a uniform placeholder the TSOs have not confirmed.
   pMaxAnnualTransfer:
     name: Annual transfer cap
     path: trade/pMaxAnnualTransfer.csv
@@ -1544,14 +1648,14 @@ resources:
       neither binding.
   pMaxFuellimitZone:
     name: Fuel supply limit by zone
-    comment: "Extended to 2050."
+    comment: "Extended to 2050; KAZ_N gas cap dropped, Uzbek gas floored at today's burn."
     path: constraint/pMaxFuellimitZone.csv
     group: Constraints
     action: table
     from: extracted/pMaxFuellimitZone.csv    # produced by build_constraints.py
     work: DONE
     priority: P2
-    source: ["deca_v51", "casa_2020"]
+    source: ["deca_v51", "casa_2020", "ember_2025"]
     sheet: >
       UZ > Fuel Availability
     vintage: "2022-2030 stated, held to 2050"
@@ -1568,17 +1672,24 @@ resources:
       66.1 bcm, but domestic demand rises faster and exports are already at zero. The 2026
       to 2029 values interpolate between the 12.7 bcm stated for 2025 and the 12.1 of 2030.
       This will structure the Uzbek expansion, roughly 36 TWh at a modern combined cycle
-      where the fleet needs more. The three other zone rows are the 2020 series held flat.
+      where the fleet needs more. Since the v7 build of 13 November 2026 the series is
+      floored, through the floor_twh column of mappings/fuel_limits.csv, at the 62 TWh the
+      country generated from gas in 2023 (Ember) at the capacity-weighted heat rate of its
+      existing gas fleet: the DeCA figure let the fleet burn for about 56 TWh, less than it
+      burns today, and the v6 run was short of it in every year. Two of the three other
+      zone rows, Pakistani coal, are the 2020 series held flat; the KAZ_N gas row is
+      dropped, see the todo.
     todo: >
-      KAZ_N Gas = 0.1 million MMBtu is not a limit, it is a statement that northern
-      Kazakhstan has no gas at all, and it is what forces the coal expansion there: no gas
-      candidate can run whatever the carbon price. The assumption was defensible in 2020 and
-      is doubtful in 2026, the Saryarka pipeline having reached Nur-Sultan in 2019 and
+      KAZ_N Gas = 0.1 million MMBtu was not a limit, it was a statement that northern
+      Kazakhstan has no gas at all, and it forced the coal expansion there: 14 GW of gas
+      candidates on offer and none able to run, whatever the carbon price. Defensible in
+      2020, doubtful in 2026, the Saryarka pipeline having reached Astana in 2019 and
       Kokshetau since, and the DeCA KZ transport table quoting a delivered gas price in
-      Akmola, 13.3 $/MMBtu on top of the commodity. Raising it needs the Saryarka throughput
-      and the volumes already committed to heat and industry. It is the single most
-      consequential unresolved number left in this model and is kept as it stands until the
-      team decides.
+      Akmola, 13.3 $/MMBtu on top of the commodity. The row is dropped since the v7 build
+      of 13 November 2026: northern gas is limited by its price and by nothing else until
+      the team states the Saryarka throughput and the volumes already committed to heat
+      and industry, which would put a ceiling back. Watch what the v7 run builds there. The
+      most consequential number left open in this model.
   pMaxGenerationByFuel:
     name: Generation share by fuel
     path: constraint/pMaxGenerationByFuel.csv
@@ -1670,16 +1781,16 @@ resources:
       pPlanningReserveMarginZone.
   pPlanningReserveMargin:
     name: Reserve margin by country
-    comment: "15 % for Afghanistan, where the import contracts count; -1 (no requirement) elsewhere, where the zonal margin applies."
+    comment: "15 % for Afghanistan, where the import contracts count; no row elsewhere, where the zonal margin applies."
     path: reserve/pPlanningReserveMargin.csv
     group: Reserves
     action: rows
-    rows: [["AFG", 0.15], ["KAZ", -1], ["KGZ", -1], ["PAK", -1], ["TAJ", -1], ["TUR", -1], ["UZB", -1]]
+    rows: [["AFG", 0.15]]
     work: DECIDE
     priority: P2
     source: ["assumed"]
     what: >
-      margin by country, Afghanistan only; the other six countries carry a placeholder
+      margin by country, Afghanistan only
     note: >
       Since v6 (November 2026) AFG carries 0.15, the margin the five NEPS zones carried in
       pPlanningReserveMarginZone, where they are now 0, so no zone is held to both.
@@ -1691,18 +1802,18 @@ resources:
       import contracts count towards the reserve as firm supply, and the closed export legs
       count for nothing. Caveats: the exporters set no capacity aside for it, the NEPS zones
       are pooled, and the firm units are valued at 1.0 instead of the 0.85 of the zonal
-      rule. The other six countries carry -1, a placeholder meaning no country
-      requirement: input_verification.py stops the run unless every country of zcmap is in
-      this file once one is, and the reader turns 0 into an empty cell (EPS would generate
-      a binding row, a $ condition reads EPS as true). With -1 the right-hand side of
-      base.gms:966 is (1 - 1) times the peak, 0, against a sum of capacities and transfer
-      limits that cannot be negative, so the row holds by construction and those countries
-      stay under their zonal margin only, as before v6. A 0 margin would not do: on the v5
-      solution firm capacity over the coincident peak falls to 0.67 in Kazakhstan, 0.72 in
-      Kyrgyzstan and 0.73 in Uzbekistan by 2045 to 2050, because pCapacityCredit values
-      VRE lower than the Q1 credit of the zonal rule. Any reader of this file outside EPM
-      should take -1 as "not set". The header year is a placeholder, the reader takes the
-      second column. Before v6 the file was empty, the alternative to the zonal margin
+      rule. The other six countries have no row, since the v7 build of 13 November 2026:
+      base.gms:966 generates the country row only where pPlanningReserveMargin(c) is
+      non-zero, so a country absent from the file stays under its zonal margin alone, as
+      before v6. v6 carried -1 for them, a placeholder input_verification.py demanded, the
+      check stopping the run unless every country of zcmap was in the file once one was;
+      the check now accepts a missing country when fApplyZonalPlanningReserve is on and
+      each of its zones carries a zonal margin, and the placeholder is gone. A 0 margin
+      would not do either, the reader turning 0 into an empty cell and EPS generating a
+      binding row: on the v5 solution firm capacity over the coincident peak falls to 0.67
+      in Kazakhstan, 0.72 in Kyrgyzstan and 0.73 in Uzbekistan by 2045 to 2050, because
+      pCapacityCredit values VRE lower than the Q1 credit of the zonal rule. The header
+      year is a placeholder, the reader takes the second column. Before v6 the file was empty, the alternative to the zonal margin
       rather than a duplicate (base.gms:983). Pooling reserves by country would be a
       defensible variant for Kazakhstan and Kyrgyzstan, whose two zones are strongly
       connected; it would relax the model and it is a scenario, not a correction.

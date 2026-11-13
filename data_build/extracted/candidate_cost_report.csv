@@ -72,7 +72,6 @@ TAJ_S_CCGT_Gas_cand,TAJ_S,CCGT,Gas,CCGT,5.98621,5.5266,1.164,0.85,12870,23000,3.
 TAJ_S_CHP_Coal_cand,TAJ_S,CHP,Coal,,9.74898,9.74898,2.3,2.3,31680,31680,12.87,12.87,30,30,,"DeCA carries CHP-Gas and CHP-Biogas and no coal fired CHP at all, so these keep their 2020 costs. Four rows: the candidates of KAZ_N, TAJ_N and TAJ_S, and the Osh project."
 TAJ_S_GT_Gas_cand,TAJ_S,GT,Gas,Gas turbine,9.74898,8.38389,0.776,0.48,11880,24500,7.623,3.4,30,25,100,"DeCA Gas turbine, efficiency 0.406971"
 TAJ_S_ICE_HFO_cand,TAJ_S,ICE,HFO,Combustion Engine,7.58254,7.25958,0.97,0.65,31680,12500,3.96,5,20,25,100,"DeCA Combustion Engine, efficiency 0.47"
-TUR_ST_Coal_cand,TUR,ST,Coal,Supercritical,8.12415,7.39539,2.328,2.25,31680,54000,10.89,2.5,40,35,300,"DeCA Supercritical, efficiency 0.461368"
 TUR_CCGT_Gas_cand,TUR,CCGT,Gas,CCGT,5.98621,5.5266,1.164,0.85,12870,23000,3.465,1.7,30,25,300,"DeCA CCGT, efficiency 0.617378"
 TUR_CHP_Gas_cand,TUR,CHP,Gas,CHP-Gas,9.74898,8.8712,1.358,1.1,12870,30500,8.712,1.8,30,25,100,"DeCA CHP-Gas, efficiency 0.384615"
 TUR_GT_Gas_cand,TUR,GT,Gas,Gas turbine,9.74898,8.38389,0.776,0.48,11880,24500,7.623,3.4,30,25,100,"DeCA Gas turbine, efficiency 0.406971"

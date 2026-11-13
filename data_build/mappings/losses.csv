@@ -1,0 +1,3 @@
+zone1,zone2,loss,source,note
+TAJ_S,PAK_N,0.05,"CASA-1000 project documents: about 1,300 km of 500 kV AC and HVDC with two converter stations","The 2020 table gave this corridor the 0.5 % it gives a neighbouring 500 kV AC tie. A DC link of that length with converters at both ends loses around 5 %."
+PAK_N,TAJ_S,0.05,"CASA-1000 project documents","Same link, return leg, closed in the baseline."

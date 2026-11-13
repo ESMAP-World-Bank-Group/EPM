@@ -1,0 +1,15 @@
+g,column,was,now,note
+KAMBARATA-2_HY_NEW_2031,Status,1,2,"The second 120 MW set of Kambarata-2 is under construction, not operating: the 2020 table dated it 2023 as an existing unit and the November runs counted it from day one. Committed, in service from 2027."
+KAMBARATA-2_HY_NEW_2031,StYr,2023,2027,"Same unit, commissioning year."
+ROGUN_1_HY_NEW_2031,Capacity,600,400,"The two sets in service run at a reduced head while the dam rises. The 2020 table wrote six 600 MW units from 2019 to 2029, 3.6 GW already standing in 2029; DeCA states 400 MW for the plant today and the MPA puts 1,660 MW at the 1,185 m level in 2028 and 3,780 MW at full development in 2035. This row is the plant as it stands."
+ROGUN_2_HY_NEW_2031,Capacity,600,1260,"The increment to 1,660 MW once the reservoir reaches 1,185 m, 400 plus 1,260."
+ROGUN_2_HY_NEW_2031,StYr,2021,2028,Dated 2028 by the MPA; the 2020 table said 2021.
+ROGUN_3_HY_NEW_2031,Capacity,600,530,"Four rows of 530 MW carry the 2,120 MW from 1,660 to 3,780, in 2035."
+ROGUN_3_HY_NEW_2031,StYr,2023,2035,
+ROGUN_4_HY_NEW_2031,Capacity,600,530,
+ROGUN_4_HY_NEW_2031,StYr,2025,2035,
+ROGUN_5_HY_NEW_2031,Capacity,600,530,
+ROGUN_5_HY_NEW_2031,StYr,2027,2035,
+ROGUN_6_HY_NEW_2031,Capacity,600,530,
+ROGUN_6_HY_NEW_2031,StYr,2029,2035,
+TUR_ST_Coal_cand,drop,7500,,"A generic coal candidate the 2020 table offered in every zone. Turkmenistan burns gas and has no coal; the v6 run built 2,064 MW of it against a DeCA gas price that rises from 3.2 to 7.1 $/MMBtu. Removed; the gas price stays as DeCA states it."

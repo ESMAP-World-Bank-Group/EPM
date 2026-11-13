@@ -1,0 +1,14 @@
+country,mode,year,energy_gwh,peak_mw,source,note
+AFG,scale,2024,6820,,"Ember Yearly Electricity Data, Afghanistan electricity demand 2024, generation plus net imports (7.19 TWh in 2023)","The 2020 series carried 11.9 TWh for 2024 and 13.4 for 2026, almost twice the demand the country serves, imports included. The whole series, energy and peak of the five NEPS zones, is scaled to the 2024 level; its growth, 5.5 % a year, is the 2020 model's and stays to be discussed."
+PAK,series,2024,136760,26913,"NTDC IGCEP 2025-35, Table 4-8, Low (business as usual) demand scenario, energy with net metering, country total; the scenario NEPRA retained as the reference case","The 2020 series gave Pakistan 200 TWh in 2026 against 135 in the IGCEP. Energy is the grid demand net of net-metered solar, which the model does not carry on the supply side; the peak is the IGCEP country peak, split over the three zones by their 2020 shares, so zonal diversity is ignored. Extended past 2035 at the 2030-2035 rate, 2.7 % a year."
+PAK,series,2025,133233,26950,"NTDC IGCEP 2025-35, Table 4-8",
+PAK,series,2026,135088,27704,"NTDC IGCEP 2025-35, Table 4-8",
+PAK,series,2027,137514,28480,"NTDC IGCEP 2025-35, Table 4-8",
+PAK,series,2028,140215,29278,"NTDC IGCEP 2025-35, Table 4-8",
+PAK,series,2029,143194,30097,"NTDC IGCEP 2025-35, Table 4-8",
+PAK,series,2030,146454,30940,"NTDC IGCEP 2025-35, Table 4-8",
+PAK,series,2031,149999,31806,"NTDC IGCEP 2025-35, Table 4-8",
+PAK,series,2032,153831,32697,"NTDC IGCEP 2025-35, Table 4-8",
+PAK,series,2033,157955,33613,"NTDC IGCEP 2025-35, Table 4-8",
+PAK,series,2034,162374,34554,"NTDC IGCEP 2025-35, Table 4-8",
+PAK,series,2035,167293,35521,"NTDC IGCEP 2025-35, Table 4-8",

@@ -10,6 +10,7 @@ Reads:
     <reference>/constraint/pMaxFuellimitZone.csv  says nothing
     <target>/y.csv                    the horizon of the new model
     <target>/zcmap.csv                zones to countries
+    extracted/pGenDataInput.csv       the existing fleet, for the heat rate behind a floor
     the DeCA AssumptionBooks          sheets Fuel Availability and Emissions
 
 Writes:
@@ -230,8 +231,37 @@ def old_table(path):
     return out
 
 
+def fleet_heat_rate(fleet_path, table, key, fuel, country_of):
+    """Capacity-weighted heat rate, MMBtu/MWh, of the existing units of a fuel in a
+    zone or a country: what an observed generation of that fuel burnt."""
+    header, rows = read_csv(fleet_path)
+    i = index(header)
+    cap = heat = 0.0
+    for r in rows:
+        z = r[i["z"]].strip()
+        where = z if table == "zone" else country_of.get(z, z)
+        if where != key or r[i["fuel"]].strip() != fuel or r[i["Status"]].strip() != "1":
+            continue
+        mw, hr = num(r[i["Capacity"]]) or 0.0, num(r[i["HeatRate"]])
+        if hr is None or mw <= 0:
+            continue
+        cap += mw
+        heat += mw * hr
+    if cap <= 0:
+        raise ValueError("no existing " + fuel + " unit with a heat rate in " + key)
+    return heat / cap
+
+
 def limits(maps, books_dir, target, reference, horizon):
-    """Rebuild both fuel limit tables on the horizon."""
+    """Rebuild both fuel limit tables on the horizon.
+
+    Three bases: held_flat and deca_gas_power write a series, drop writes nothing and
+    retires a 2020 row for good. A row may also carry floor_twh, an observed yearly
+    generation of that fuel: the series is lifted where it would not even let the
+    existing fleet burn what it burnt, at the fleet's own heat rate. Every 2020 row
+    has to be named by the mapping, dropped ones included, so that none goes missing
+    by accident.
+    """
     m_header, m_rows = read_csv(os.path.join(maps, "fuel_limits.csv"))
     mi = index(m_header)
 
@@ -251,6 +281,8 @@ def limits(maps, books_dir, target, reference, horizon):
 
     gas = {}
     out = {"country": [], "zone": []}
+    covered = {"country": set(), "zone": set()}
+    fleet_path = os.path.join(HERE, "extracted", "pGenDataInput.csv")
     report = []
     for r in m_rows:
         table = r[mi["table"]].strip()
@@ -260,8 +292,16 @@ def limits(maps, books_dir, target, reference, horizon):
         note = r[mi["note"]].strip()
         if table not in out:
             raise ValueError("unknown table " + table + " in fuel_limits.csv")
+        covered[table].add((key, fuel))
+        floor_twh = num(r[mi["floor_twh"]]) if "floor_twh" in mi else None
 
         was = old[table].get((key, fuel))
+        if basis == "drop":
+            if not was:
+                raise KeyError("no 2020 row to drop for " + key + " " + fuel)
+            report.append([table, key, fuel, "dropped, no limit written", "", "",
+                           "{0:.3f}".format(was[max(was)]), "", note])
+            continue
         if basis == "held_flat":
             if not was:
                 raise KeyError("no 2020 series to hold for " + key + " " + fuel)
@@ -282,6 +322,17 @@ def limits(maps, books_dir, target, reference, horizon):
         else:
             raise ValueError("unknown basis " + basis + " for " + key + " " + fuel)
 
+        if floor_twh:
+            rate = fleet_heat_rate(fleet_path, table, key, fuel, country_of)
+            floor = floor_twh * rate      # TWh x MMBtu/MWh = million MMBtu
+            lifted = [y for y in horizon if values[y] < floor]
+            values = dict((y, max(v, floor)) for y, v in values.items())
+            if lifted:
+                why += ("; floored at {0:.1f}, the {1:g} TWh {2} generated at the "
+                        "{3:.2f} MMBtu/MWh of its existing {4} fleet, in {5} of {6} years"
+                        .format(floor, floor_twh, key, rate, fuel, len(lifted),
+                                len(horizon)))
+
         out[table].append([key, fuel] + ["{0:.6g}".format(values[y]) for y in horizon])
         report.append([
             table, key, fuel, why,
@@ -292,9 +343,9 @@ def limits(maps, books_dir, target, reference, horizon):
             if was and was[max(was)] else "",
             note])
 
-    for table, rows_out in out.items():
-        if set((r[0], r[1]) for r in rows_out) != set(old[table]):
-            raise ValueError("the mapping does not cover the same rows as the 2020 "
+    for table in out:
+        if covered[table] != set(old[table]):
+            raise ValueError("the mapping does not name the same rows as the 2020 "
                              + table + " table")
 
     write_csv(os.path.join(HERE, "extracted", "pMaxFuellimit.csv"),

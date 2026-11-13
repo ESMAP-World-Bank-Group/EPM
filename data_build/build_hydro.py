@@ -9,6 +9,9 @@ Reads:
     mappings/availability.csv     the outage rate of a new thermal (tech, fuel) pair
     extracted/pGenDataInput.csv   the fleet, to see whom the table is missing
     extracted/thermal_derating.csv  the DeCA derating of an existing thermal unit
+    extracted/pStorageDataInput.csv  the storage units, written at 1 in every season
+    mappings/hydro_calibration.csv  the hydro fleets brought to an observed generation
+    <target>/zcmap.csv, <target>/y.csv  zones to countries, and the first model year
     <reference>/supply/pAvailabilityCustom.csv   the 2020 values, used as the base
     the DeCA AssumptionBooks                     sheets HydroPP and Hydro Profile
 
@@ -303,9 +306,128 @@ def complete(out, names, fleet_path, report):
     return added
 
 
+def storage_rows(out, names, storage_path, report):
+    """One line at 1 in every season for each storage unit of pStorageDataInput.
+
+    input_treatment.py fills pAvailability from the custom table for the storage units
+    too, and a battery it does not find is a battery at zero, which is what the
+    November runs carried: sixteen candidates the model could buy and never charge.
+    The 1 is the data_test convention for a battery, Storage Battery 1 in every
+    season: a battery has no resource to be available, its losses are in the
+    round-trip efficiency.
+    """
+    if not os.path.isfile(storage_path):
+        return []
+    header, rows = read_csv(storage_path)
+    col = {c.strip(): j for j, c in enumerate(header)}
+    have = set(r[0] for r in out)
+    added = []
+    for r in rows:
+        g = r[0].strip()
+        if g in have:
+            continue
+        added.append([g] + ["1"] * len(names))
+        report.append([g, r[col["z"]].strip(), "", "", "storage", "unit_at_1", "", "",
+                       "1.0000", "a storage unit is available in every season; absent "
+                       "from the table, so at zero, in the November 2026 runs"])
+    return added
+
+
+def calibrate(out, names, season_set, fleet_path, zcmap_path, first_year, cal_path,
+              report):
+    """Scale hydro availability to an observed generation, mappings/hydro_calibration.csv.
+
+    A row's scope is a country, and then every existing hydro unit of it but the ones
+    it excludes, or a list of generators separated by semicolons. With an observed
+    capacity the target is a capacity factor, observed_gwh over observed_mw: a country
+    gets one factor, the target over the capacity-weighted factor of its units in
+    service in the first model year, and a list is brought to the target unit by unit.
+    Without one the target is an energy, and the factor is the observed generation
+    over what the units in service in the first model year deliver at their present
+    availability. The seasonal shape is kept either way: what moves is the level,
+    which is all an annual figure can say. A season pushed above 1 is clipped and
+    reported. Returns the number of units moved.
+    """
+    header, gens = read_csv(fleet_path)
+    col = {c.strip(): j for j, c in enumerate(header)}
+    _, zrows = read_csv(zcmap_path)
+    country_of = dict((r[0].strip(), r[1].strip()) for r in zrows)
+    units = {}
+    for r in gens:
+        if r[col["tech"]].strip() != "HY" or r[col["Status"]].strip() != "1":
+            continue
+        z = r[col["z"]].strip()
+        units[r[0].strip()] = (country_of.get(z, z), z, num(r[col["Capacity"]]) or 0.0,
+                               int(num(r[col["StYr"]]) or 0),
+                               int(num(r[col["RetrYr"]]) or 9999))
+    rows = dict((r[0], r) for r in out)
+    hours = float(sum(h for _, _, h in season_set))
+
+    def cf(g):
+        return annual([float(v) for v in rows[g][1:]], season_set)
+
+    def live(g):
+        return units[g][3] <= first_year < units[g][4]
+
+    header, lines = read_csv(cal_path)
+    ci = {c.strip(): j for j, c in enumerate(header)}
+    moved = 0
+    for ln in lines:
+        scope = ln[ci["scope"]].strip()
+        gwh = float(ln[ci["observed_gwh"]])
+        mw = num(ln[ci["observed_mw"]])
+        exclude = set(x.strip() for x in ln[ci["exclude"]].split(";") if x.strip())
+        named = ";" in scope or scope in units
+        chosen = ([g.strip() for g in scope.split(";") if g.strip()] if named
+                  else sorted(g for g, u in units.items() if u[0] == scope))
+        chosen = [g for g in chosen if g not in exclude]
+        unknown = [g for g in chosen if g not in units or g not in rows]
+        if unknown or not chosen:
+            raise KeyError("hydro_calibration.csv: no existing hydro unit with an "
+                           "availability for " + scope
+                           + (": " + ", ".join(unknown) if unknown else ""))
+        on = [g for g in chosen if live(g)]
+        cap_on = sum(units[g][2] for g in on)
+        if mw:
+            target = gwh * 1e3 / (mw * hours)
+            if named:
+                factors = dict((g, target / cf(g) if cf(g) > 0 else 1.0) for g in chosen)
+                basis = "capacity factor {0:.3f}, unit by unit".format(target)
+            else:
+                have = (sum(cf(g) * units[g][2] for g in on) / cap_on) if cap_on else 0.0
+                if have <= 0:
+                    raise ValueError("no unit of " + scope + " in service in "
+                                     + str(first_year))
+                factors = dict((g, target / have) for g in chosen)
+                basis = ("capacity factor {0:.3f} against {1:.3f} over {2:.0f} MW in "
+                         "service in {3}".format(target, have, cap_on, first_year))
+        else:
+            have = sum(cf(g) * units[g][2] * hours / 1e3 for g in on)
+            if have <= 0:
+                raise ValueError("no unit of " + scope + " in service in " + str(first_year))
+            factors = dict((g, gwh / have) for g in chosen)
+            basis = ("{0:.0f} GWh against {1:.0f} from {2:.0f} MW in service in {3}"
+                     .format(gwh, have, cap_on, first_year))
+        for g in chosen:
+            f = factors[g]
+            was = [float(v) for v in rows[g][1:]]
+            new = [v * f for v in was]
+            clipped = [min(v, 1.0) for v in new]
+            rows[g][1:] = ["{0:.6g}".format(v) for v in clipped]
+            why = "x{0:.3f}, {1}".format(f, basis)
+            if clipped != new:
+                why += "; a season was clipped at 1"
+            report.append([g, units[g][1], "", "", "calibrated", "observed_level",
+                           "{0:.4f}".format(annual(was, season_set)), "",
+                           "{0:.4f}".format(annual(clipped, season_set)), why])
+            moved += 1
+    return moved
+
+
 def main():
     ap = argparse.ArgumentParser(description="Rebuild the seasonal availability.")
     ap.add_argument("--reference", default=os.path.join("epm", "input", "data_casa_2020"))
+    ap.add_argument("--target", default=os.path.join("epm", "input", "data_casa"))
     ap.add_argument("--books", default=os.path.join("..", "data_collection", "Mercados"))
     ap.add_argument("--scenario", default="Reference",
                     help="hydrology block of the Hydro Profile sheet")
@@ -423,6 +545,18 @@ def main():
                            "{0:.4f}".format(annual(values, season_set)), why])
 
     out += complete(out, names, fleet_path, report)
+    stored = storage_rows(out, names, os.path.join(HERE, "extracted",
+                                                   "pStorageDataInput.csv"), report)
+    out += stored
+
+    # Last, the level of the hydro fleets a source observes: the shapes above are
+    # kept, their level is brought to what the plants delivered.
+    target = os.path.join(REPO, args.target)
+    first_year = min(int(r[0]) for r in read_csv(os.path.join(target, "y.csv"))[1]
+                     if r[0].strip())
+    calibrated = calibrate(out, names, season_set, fleet_path,
+                           os.path.join(target, "zcmap.csv"), first_year,
+                           os.path.join(maps, "hydro_calibration.csv"), report)
 
     # The default table is read only for a (zone, tech, fuel) the custom table does
     # not cover unit by unit, which today is none of them: input_treatment fills
@@ -458,6 +592,9 @@ def main():
         len(zones), sum(1 for g, (t, f, z, st) in fleet.items()
                         if st == "1" and for_pair(outage, t, f) is not None
                         and g not in derating)))
+    print("storage    {0} unit(s) written at 1 in every season".format(len(stored)))
+    print("calibrated {0} hydro unit(s) from hydro_calibration.csv, see the report"
+          .format(calibrated))
     print("seasons    " + ", ".join("{0} ({1:.0f} h)".format(q, h)
                                     for q, _, h in season_set))
 

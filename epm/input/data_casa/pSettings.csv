@@ -6,7 +6,7 @@ Activate 8760-hour dispatch chronology,fDispatchMode,0
 PARAMETERS,,
 "Weighted Average Cost of Capital (WACC), %",WACC,0.1
 "Discount rate, %",DR,0.1
-"Cost of unserved energy per MWh, $",VoLL,500
+"Cost of unserved energy per MWh, $",VoLL,1000
 "Cost of reserve shortfall per MW, $",ReserveVoLL,100000
 "Spin Reserve vOLL per MWh, $",SpinReserveVoLL,1000
 "Cost of surplus power per MWh, $",CostSurplus,100
@@ -34,7 +34,7 @@ Include energy efficiency,fEnableEnergyEfficiency,0
 Include CSP optimization,fEnableCSP,0
 Include Storage operation,fEnableStorage,1
 Initial state of charge for batteries (%),InitialSOCforBattery,0.5
-Retire plants on economic grounds,fEnableEconomicRetirement,1
+Retire plants on economic grounds,fEnableEconomicRetirement,0
 Use less detailed demand definition,fUseSimplifiedDemand,1
 Fractional tolerance around system peak load used to identify hours considered ‘near-peak,sPeakLoadProximityThreshold,
 ,,

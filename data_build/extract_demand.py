@@ -31,8 +31,11 @@ peak, so the zones that stay keep their true weight, but it is not written out. 
 is how West Kazakhstan leaves the model without its load being pushed back onto the
 North and the South.
 
-Afghanistan and Pakistan have no 2026 source. They are carried over from the 2020
-model pDemandData and extended at their own growth rate.
+Afghanistan and Pakistan have no DeCA source. They are carried over from the 2020
+model pDemandData, extended at their own growth rate, and then brought to a stated
+level by mappings/demand_calibration.csv: Afghanistan scaled to the Ember 2024 demand,
+Pakistan put on the IGCEP 2025-35 trajectory, split over its three zones by the 2020
+shares. What that step did is in extracted/demand_calibration_report.csv.
 """
 
 import argparse
@@ -181,6 +184,70 @@ def extend(series, years):
     return out
 
 
+def calibrate(rows, mapping, legacy_energy, years, path):
+    """Bring the legacy zones of a country to an observed or published level.
+
+    mappings/demand_calibration.csv, one mode per country. 'scale' holds one year of
+    observed energy: the whole 2020 series of the country, energy and peak alike, is
+    multiplied by the ratio of that energy to the 2020 energy of the same year, so the
+    shape and the growth of the 2020 series stay and only the level moves. 'series'
+    holds a published trajectory of energy and peak: each year is split over the zones
+    of the country by their 2020 shares, and the trajectory is extended past its last
+    year at its own rate. Returns one report row per country and model year.
+    """
+    with io.open(path, encoding="utf-8-sig", newline="") as fh:
+        lines = list(csv.DictReader(fh))
+    by_country = collections.OrderedDict()
+    for ln in lines:
+        by_country.setdefault(ln["country"].strip(), []).append(ln)
+    report = []
+    for country, spec in by_country.items():
+        zones = [m["z"] for m in mapping
+                 if m["country"] == country and not m["workbook"] and in_model(m)]
+        if not zones:
+            raise KeyError("demand_calibration.csv: {} has no legacy zone in "
+                           "zones_demand.csv".format(country))
+        modes = {ln["mode"].strip() for ln in spec}
+        if len(modes) != 1:
+            raise ValueError("demand_calibration.csv: {} mixes modes {}".format(country, modes))
+        mode = modes.pop()
+        before_e = {y: sum(rows[(z, "Energy")][y] for z in zones) for y in years}
+        before_p = {y: sum(rows[(z, "Peak")][y] for z in zones) for y in years}
+        if mode == "scale":
+            ln = spec[0]
+            year, level = int(ln["year"]), float(ln["energy_gwh"])
+            legacy = sum(v for (z, y), v in legacy_energy.items() if z in zones and y == year)
+            if legacy <= 0:
+                raise ValueError("demand_calibration.csv: the 2020 series has no {} for {}"
+                                 .format(year, country))
+            factor = level / legacy
+            for z in zones:
+                for kind in ("Energy", "Peak"):
+                    rows[(z, kind)] = {y: v * factor for y, v in rows[(z, kind)].items()}
+            how = ("x{:.3f}, {:.0f} GWh observed in {} against {:.0f} in the 2020 series"
+                   .format(factor, level, year, legacy))
+        elif mode == "series":
+            e = extend({int(ln["year"]): float(ln["energy_gwh"]) for ln in spec}, years)
+            p = extend({int(ln["year"]): float(ln["peak_mw"]) for ln in spec}, years)
+            for z in zones:
+                rows[(z, "Energy")] = {y: e[y] * rows[(z, "Energy")][y] / before_e[y]
+                                       for y in years}
+                rows[(z, "Peak")] = {y: p[y] * rows[(z, "Peak")][y] / before_p[y]
+                                     for y in years}
+            last = max(int(ln["year"]) for ln in spec)
+            how = ("published series to {}, extended after it at its own rate; zones "
+                   "split by their 2020 shares".format(last))
+        else:
+            raise ValueError("demand_calibration.csv: unknown mode " + mode)
+        for y in years:
+            report.append([country, mode, y, round(before_e[y], 1),
+                           round(sum(rows[(z, "Energy")][y] for z in zones), 1),
+                           round(before_p[y], 1),
+                           round(sum(rows[(z, "Peak")][y] for z in zones), 1),
+                           how if y == years[0] else ""])
+    return report
+
+
 # ── Assembly ──────────────────────────────────────────────────────────────────
 
 def main():
@@ -290,6 +357,9 @@ def main():
         p = extend({y: v for (zz, y), v in legacy_peak.items() if zz == m["z"]}, years)
         rows[(m["z"], "Energy")], rows[(m["z"], "Peak")] = e, p
 
+    calibration = calibrate(rows, mapping, legacy_energy, years,
+                            os.path.join(HERE, "mappings", "demand_calibration.csv"))
+
     order = [m["z"] for m in mapping if in_model(m)]
     dropped = [m["z"] for m in mapping if not in_model(m)]
     path = os.path.join(out_dir, "pDemandForecast.csv")
@@ -300,7 +370,19 @@ def main():
             for kind in ("Energy", "Peak"):
                 w.writerow([z, kind] + [round(rows[(z, kind)][y], 1) for y in years])
 
+    with io.open(os.path.join(out_dir, "demand_calibration_report.csv"), "w",
+                 encoding="utf-8", newline="\n") as fh:
+        w = csv.writer(fh, lineterminator="\n")
+        w.writerow(["country", "mode", "year", "energy_2020_gwh", "energy_gwh",
+                    "peak_2020_mw", "peak_mw", "how"])
+        w.writerows(calibration)
+
     print("Scenario used: {}".format(args.scenario))
+    for r in calibration:
+        if r[7]:
+            print("   {} ({}): {}; {}: {:.1f} TWh and {:.0f} MW against {:.1f} TWh and "
+                  "{:.0f} MW in the 2020 series".format(r[0], r[1], r[7], r[2], r[4] / 1e3,
+                                                        r[6], r[3] / 1e3, r[5]))
     print("\n".join(diag))
     print("\n".join(warnings))
     if dropped:
