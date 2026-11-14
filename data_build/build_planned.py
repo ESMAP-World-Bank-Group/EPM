@@ -256,6 +256,21 @@ def main():
     avail = [r for r in avail if r[0] not in dropped]
 
     # ---- checks on the fleet as written ---------------------------------------------
+    # An override of z, tech or fuel can give a unit a triple no row above has seen, so
+    # the checks made on the added units are made again on the whole fleet: the pair is
+    # one of pTechFuel, a combustible fuel has a price in the country, and the triple has
+    # a capex trajectory, flat like the others when DeCA gives no curve for it
+    # (input_treatment.py refuses a generator whose triple has no row).
+    for r in fleet:
+        g, zone = r[col["g"]], r[col["z"]].strip()
+        tech, fuel = r[col["tech"]].strip(), r[col["fuel"]].strip()
+        if (tech, fuel) not in techfuel:
+            raise KeyError("%s: %s/%s is not a pair of pTechFuel" % (g, tech, fuel))
+        if fuel in COMBUSTIBLE and (model_zones[zone], fuel) not in priced:
+            raise KeyError("%s: no price for %s in %s" % (g, fuel, model_zones[zone]))
+        if (zone, tech, fuel) not in triples:
+            traj.append([zone, tech, fuel] + ["1"] * (len(theader) - 3))
+            triples.add((zone, tech, fuel))
     for rows, c in ((fleet, col), (stor, scol)):
         for r in rows:
             year = int(float(r[c["StYr"]]))

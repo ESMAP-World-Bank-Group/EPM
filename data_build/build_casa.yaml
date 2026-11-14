@@ -467,7 +467,7 @@ resources:
       is the only change worth making.
   pSettings:
     name: Model settings
-    comment: "Six values changed: simplified demand, storage on, contracted trade from 2028, line expansion on, VoLL 1,000 $/MWh, economic retirement off."
+    comment: "Seven values changed: simplified demand, storage on, contracted trade from 2028, line expansion on, VoLL 1,000 $/MWh, economic retirement off, contractual minimum dispatch on."
     path: pSettings.csv
     group: Scope
     action: set
@@ -480,6 +480,7 @@ resources:
       fAllowTransferExpansion: 1
       VoLL: 1000
       fEnableEconomicRetirement: 0
+      fApplyMinGenShareAllHours: 1
     work: REVISE
     priority: P1
     source: ["casa_2020", "assumed"]
@@ -487,9 +488,12 @@ resources:
     what: >
       about 40 model flags and scalars
     note: >
-      The build overrides six of the forty values: fUseSimplifiedDemand = 1, fEnableStorage
-      = 1, sContractedTradeFirstYear = 2028, fAllowTransferExpansion = 1, VoLL = 1000 and
-      fEnableEconomicRetirement = 0.
+      The build overrides seven of the forty values: fUseSimplifiedDemand = 1, fEnableStorage
+      = 1, sContractedTradeFirstYear = 2028, fAllowTransferExpansion = 1, VoLL = 1000,
+      fEnableEconomicRetirement = 0 and, since v9 (November 2026), fApplyMinGenShareAllHours
+      = 1, which turns on eMinGen (base.gms:837) for the seven Pakistani gas units that carry
+      a MinGenShareAllHours in pGenDataInput, the contractual minimums of the IGCEP; no other
+      unit carries one, the default tables leave the column empty.
       The rest are the 2020 values, edited cell by cell. At fUseSimplifiedDemand = 1 the model reads pDemandProfile and pDemandForecast
       and builds pDemandData itself (generate_demand.gms:63); at 0 it would read
       pDemandData, which is empty by design. fEnableStorage gates the storage balance,
@@ -637,13 +641,14 @@ resources:
       - [STOPV, Solar, 0, 1, 11]
       - [Storage, Battery, 0, 0, 16]
       - [ROR, Water, 1, 1, 9]
+      - [ST, Lignite, 0, 0, 17]
     work: REVISE
     priority: P2
     source: ["casa_2020", "epm_resources"]
     confidence: high
     vintage: "2020, two flags corrected in 2026"
     what: >
-      26 technology and fuel pairs
+      27 technology and fuel pairs
     note: >
       main.gms:169 declares the tech and f sets from this table alone, main.gms:598 and 601
       read HourlyVariation and RETechnology to build the VRE and RE sets, and base.gms:811
@@ -654,7 +659,10 @@ resources:
       $/MWh, availability 0.9. HY/Water carried RETechnology 0, so no hydro counted as
       renewable; inert while sMinRenewableSharePct is 0. Four rows are used by no unit and
       are kept: main.gms:604-625 names CSPPlant, PVwSTO, STOPV and ROR literally to build
-      the cs, so, stp and ror sets.
+      the cs, so, stp and ror sets. ST/Lignite added in v9 (November 2026) for the Thar
+      mine-mouth plants of Pakistan, which the 2020 model carried as Coal at the imported
+      coal price: IGCEP 2025-35 Annex B-2 prices Thar lignite at about a third of imported
+      coal (1.69 to 1.76 against 4.7 to 6.5 $/GJ), so the two cannot share a fuel.
     todo: >
       Later step: the DeCA candidate menu has no vocabulary here, CCGT with CCS, coal with
       CCS, ultrasupercritical coal, CCGT on biogas and the dual gas/hydrogen machine. Each
@@ -664,7 +672,19 @@ resources:
     comment: "Standard combustion factors."
     path: pFuelCarbonContent.csv
     group: Scope
-    action: keep
+    action: rows
+    rows:
+      - [Coal, 0.09717]
+      - [Coal_KAZ_S, 0.09717]
+      - [Gas, 0.05306]
+      - [HFO, 0.0751]
+      - [Import, 0]
+      - [LNG, 0.05306]
+      - [Solar, 0]
+      - [UR, 0]
+      - [Water, 0]
+      - [Wind, 0]
+      - [Lignite, 0.09772]
     work: KEEP
     priority: P3
     source: ["casa_2020", "epa_ghg_factors"]
@@ -676,6 +696,8 @@ resources:
       97.17 and residual fuel oil No. 6 75.10 kg CO2 per MMBtu, which are the values of the
       file. Combustion chemistry, so no DeCA book improves them. Coal_KAZ_S carries the same
       factor as Coal, the two being separated by price and transport rather than by carbon.
+      Lignite (v9, Thar) takes the EPA lignite factor, 97.72 kg CO2 per MMBtu; the rows are
+      otherwise the file as it was.
       Import = 0 is an assumption: electricity from outside the 16 zones counts as emitting
       nothing, which flatters an importing zone.
   # ---- Demand ------------------------------------------------------------
@@ -1069,9 +1091,24 @@ resources:
       operating solar and wind carry GEM's years as given, to be confirmed by the TSOs. The
       23 solar units rated MWp/dc are some 20 % above an AC rating. A run with Kambarata-1
       committed is a scenario to add.
-      EPM carries no heat and the must-run lever is unavailable in an expansion run,
-      MinLimitShare being read by no equation and MinGenCommitment guarded by fDispatchMode
-      at base.gms:847. Either a dispatch run, or the heat credited inside the heat rate. A
+      EPM carries no heat, so a CHP must-run is not modelled: either a dispatch run or the
+      heat credited inside the heat rate. Contractual minimums, since v9 (November 2026): the
+      2020 column MinLimitShare, an older name read by no equation, is renamed
+      MinGenShareAllHours by build_fleet.py (every reference value is 0), the one must-run
+      lever of an expansion run (eMinGen, base.gms:837; MinGenCommitment is guarded by
+      fDispatchMode at base.gms:847). IGCEP 2025-35 section 5.3 holds a minimum annual
+      despatch of 50 % at Uch-II, Engro Qadirpur and Foundation, and at the RLNG plants
+      Bhikki, Balloki and Haveli Bahadur Shah until March 2032; mappings/planned_overrides.csv
+      writes 0.5 on those seven rows. EPM has an hourly floor only: the same energy, less
+      seasonal room. The floor holds in every year a unit runs, so each RLNG row stops in
+      2031 and a _FREE copy of the plant (planned_units.csv, Status 1, StYr 2032, same costs,
+      availability and 2041 retirement) runs from 2032 without it. SNPC-I and SNPC-II and
+      BQPS-III (to December 2025) are left out, the first two not being in the table.
+      Costs of the existing Pakistani coal, lignite and nuclear plant, since v9: the twelve
+      rows of IGCEP Annex B-2 take its variable O&M, January 2025 $/MWh brought to 2021
+      dollars with the CPI-U ratio of build_costs.py (x0.8530), and its heat rate, GJ/MWh
+      divided by 1.055056 (planned_overrides.csv), in place of the generic 2020 values; at
+      16.83 $/MWh of VOM Chashma and K-2/K-3 stood behind Thar lignite in the merit order. A
       new Kazakh gas unit pays no fuel transport where an existing one does, transport
       sitting in the VOM of the two existing plants and a candidate having no site: the
       capacity weighted national mean is 3.851 $/MMBtu, some 21 $/MWh on a combined cycle. A
@@ -1394,14 +1431,29 @@ resources:
       19.5 $/MWh, Aksu 19.7 to 18.4, Astana-2 22.5 to 26.9, Angren 24.0 to 47.9, Novo-Angren
       24.3 to 46.3, Bishkek 60.9 to 43.0, Syrdarya 68.0 to 73.1, Mary 57.3 to 40.0, Zhambyl
       67.2 to 50.0. Uzbek coal doubling is the number to challenge.
+      Pakistan, v9 (November 2026): the 2020 values held flat priced RLNG at 8.31 $/MMBtu
+      against 3.30 for coal and left the domestic gas fleet idle. All five Pakistani fuels
+      now take the IGCEP 2025-35 (NTDC, rev. 2, CASA team shared) fuel costs of Annex B-2,
+      January 2025 $/GJ, capacity-weighted over the plants of each class, indexed by Table
+      3-1 (fiscal year read as model year, FY2035 held to 2040) and brought to 2021 dollars
+      with the January 2025 CPI-U, x0.8530. Real 2021 values in 2026, before and after:
+      local gas 6.93 to 4.41, RLNG 8.31 to 11.04, imported coal 3.30 to 4.93, heavy fuel
+      oil 9.54 to 12.48, nuclear 1.18 to 0.57. Thar lignite becomes a fuel of its own,
+      Lignite, at 1.57: the four Thar plants burnt Coal at the imported price in the 2020
+      table. The fuel of eight gas plants follows Annex B-2 (planned_overrides.csv): Engro
+      Qadirpur, Foundation, Uch-I and Uch-II on local gas, KAPCO, FKPCL and BQPS-1 units 5
+      and 6 on RLNG.
     todo: >
       Kazakh and Tajik coal were the first data request and rest since v8 on the Rogun CBA,
       an economic price at export parity: the price Kazakh plants pay is the regulated
       financial one, 2,600 tenge a ton at Ekibastuz (5.7 $/t, the same workbook), a quarter
       of it, which is the dispatch question to put to the team. Uzbek and Kyrgyz coal carry
-      no trajectory, the two DeCA local prices being single 2020 figures. Heavy fuel oil, LNG, and everything
-      Pakistani and Afghan rest on the 2020 model held flat; Pakistan needs the NTDC IGCEP
-      fuel assumptions.
+      no trajectory, the two DeCA local prices being single 2020 figures. Heavy fuel oil and
+      LNG outside Pakistan, and everything Afghan, rest on the 2020 model held flat. The
+      Pakistani coal candidates are priced at imported coal; a Thar candidate would want its
+      own row and the Thar mine expansion schedule. The IGCEP heat rates of the gas plants
+      run some 7 % above the table's, left as they are; the coal, lignite and nuclear rows
+      take the Annex B-2 heat rates since v9 (pGenDataInput paragraph).
   pStorageDataInput:
     name: Storage
     comment: "One four-hour battery candidate per zone, sixteen."

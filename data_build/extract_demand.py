@@ -250,7 +250,7 @@ def observed_hourly(path, shared):
     return out, rows
 
 
-def despike(series, low=0.5, high=1.6, half_window=7):
+def despike(series, low=0.5, high=1.6, half_window=7, jump=1.25):
     """Replace the hours a metering fault left in a series. Returns the hours replaced.
 
     An hour is a fault when it falls below half, or above 1.6 times, the median of the
@@ -260,14 +260,24 @@ def despike(series, low=0.5, high=1.6, half_window=7):
     2022 in the Uzbek and South Kazakh series, fifteen hours at an eighth of the load:
     supply that was lost, not demand that was absent. Such an hour can become the
     trough or the crest of a representative day, so it is replaced by that median.
+
+    An hour is also a fault when it stands more than 1.25 times above both its
+    neighbours, or as far below both: a load does not jump a quarter for one hour and
+    come back. The DeCA South Tajik series holds 3,023 MW at hour 7794 between 1,995 and
+    2,331, 1.3 times its median and 15 % above the next highest hour of the year, which
+    made it the peak of the zone and, through the load factor, of the forecast.
     """
     fixed = []
     clean = list(series)
-    for h in range(len(series)):
-        nb = sorted(series[k] for k in range(h % 24, len(series), 24)
+    n = len(series)
+    for h in range(n):
+        nb = sorted(series[k] for k in range(h % 24, n, 24)
                     if k != h and abs(k - h) <= half_window * 24)
         med = nb[len(nb) // 2]
-        if series[h] < low * med or series[h] > high * med:
+        prev, nxt = series[h - 1], series[(h + 1) % n]
+        isolated = (series[h] > jump * max(prev, nxt)
+                    or series[h] * jump < min(prev, nxt))
+        if series[h] < low * med or series[h] > high * med or isolated:
             clean[h] = med
             fixed.append(h)
     series[:] = clean

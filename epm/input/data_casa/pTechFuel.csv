@@ -25,3 +25,4 @@ PVwSTO,Solar,1,1,11
 STOPV,Solar,0,1,11
 Storage,Battery,0,0,16
 ROR,Water,1,1,9
+ST,Lignite,0,0,17

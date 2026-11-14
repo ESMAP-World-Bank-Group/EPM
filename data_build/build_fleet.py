@@ -358,6 +358,12 @@ def main():
 
     # ---- the fleet, and the candidates that sit in the same table ---------------
     header, rows = read_csv(os.path.join(ref, "pGenDataInput.csv"))
+    # The 2020 table names the hourly minimum share MinLimitShare, the name of an older
+    # template: pGenDataInputHeader.csv knows it as MinGenShareAllHours (eMinGen,
+    # base.gms:837), so under its old name the column was read by no equation. Every
+    # value of the reference is 0 or empty, so the rename changes nothing by itself; it
+    # lets planned_overrides.csv state the contractual minimums of a unit.
+    header = ["MinGenShareAllHours" if c.strip() == "MinLimitShare" else c for c in header]
     col = index(header)
     for need in ("g", "z", "tech", "fuel", "Status", "StYr", "RetrYr", "Life",
                  "Capacity", "Capex", "BuildLimitperYear"):

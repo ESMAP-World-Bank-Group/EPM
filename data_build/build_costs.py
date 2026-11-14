@@ -106,9 +106,11 @@ GJ_TO_MMBTU = 1.0 / 1.055056
 
 # The model is in the dollars of the DeCA books, real 2021. A price stated in another
 # dollar year (column usd_year of fuel_prices.csv) is brought back to 2021 with the US
-# CPI-U annual average, BLS series CUUR0000SA0.
+# CPI-U annual average, BLS series CUUR0000SA0. 2025 is the January 2025 index, not the
+# annual average: the IGCEP 2025-35 fuel costs used for Pakistan are January 2025 prices
+# (the merit order of the plan), so that is the month to deflate from.
 MODEL_USD_YEAR = 2021
-CPI_U = {2021: 270.970, 2024: 313.689}
+CPI_U = {2021: 270.970, 2024: 313.689, 2025: 317.671}
 
 
 def read_csv(path):
@@ -843,9 +845,18 @@ def main():
             note,
         ])
 
-    if set((r[0], r[1]) for r in out) != set(old):
-        raise ValueError("the mapping does not cover the same country and fuel pairs "
-                         "as the 2020 table")
+    # Every 2020 pair must still be priced; a pair the 2020 table did not have is allowed
+    # only on a stated path, since there is nothing to fall back on.
+    pairs = set((r[0], r[1]) for r in out)
+    missing = set(old) - pairs
+    if missing:
+        raise ValueError("the mapping drops 2020 country and fuel pairs: "
+                         + ", ".join(sorted(" ".join(p) for p in missing)))
+    stated_pairs = set((r[0], r[1]) for r in report if r[2].startswith("stated path"))
+    unsourced = pairs - set(old) - stated_pairs
+    if unsourced:
+        raise ValueError("new country and fuel pairs need a stated path: "
+                         + ", ".join(sorted(" ".join(p) for p in unsourced)))
 
     write_csv(os.path.join(HERE, "extracted", "pFuelPrice.csv"),
               ["c", "fuel"] + [str(y) for y in horizon], out)
