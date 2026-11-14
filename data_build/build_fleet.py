@@ -17,7 +17,8 @@ Reads:
     <reference>/supply/pCapexTrajectoriesDefault.csv  idem
     <target>/y.csv                    the horizon of the new model
     <target>/zcmap.csv                zones to countries
-    <target>/load/pDemandForecast.csv used only to share a national rate out by zone
+    extracted/pDemandForecast.csv     from build_demand.py, used only to share a national
+                                      rate out by zone
     the DeCA AssumptionBooks          sheets RenewableMaxEntry and CAPEX
 
 Writes:
@@ -80,6 +81,8 @@ import argparse
 import csv
 import io
 import os
+
+from build_committed import next_model_year
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
@@ -330,12 +333,15 @@ def main():
 
     zc = dict((r[0].strip(), r[1].strip())
               for r in read_csv(os.path.join(tgt, "zcmap.csv"))[1])
-    peak = peaks(os.path.join(tgt, "load", "pDemandForecast.csv"), horizon)
+    # The demand build_demand.py has just written, not the table the previous --apply
+    # deployed: reading the deployed one made a second chain run differ from the first.
+    demand = os.path.join(HERE, "extracted", "pDemandForecast.csv")
+    peak = peaks(demand, horizon)
     # The VRE rule shares a national rate out by zone, so it wants the weights of
     # the end of the run. A thermal rate is a share of the system as it stands
     # today, so it wants the first year: what a country can commission in a year
     # follows from the system it already operates, not from the one it forecasts.
-    peak_now = peaks(os.path.join(tgt, "load", "pDemandForecast.csv"), start)
+    peak_now = peaks(demand, start)
 
     entry, capex = {}, None
     for c in sorted(books):
@@ -633,6 +639,21 @@ def main():
     # ---- the cells a source contradicts ------------------------------------------
     out, overridden = apply_overrides(out, col, os.path.join(HERE, "mappings",
                                                              "unit_overrides.csv"))
+
+    # ---- committed start years on the model years ---------------------------------
+    # EPM forces a committed unit in the model year equal to its StYr and in no other
+    # (main.gms:767): a Status 2 row dated between two model years would never be
+    # built. It moves to the next model year, the first one it runs in full; the move
+    # is reported with the overrides so the source date stays visible.
+    for r in out:
+        if r[col["Status"]].strip() != "2":
+            continue
+        was = int(r[col["StYr"]])
+        now = next_model_year(was, run)
+        if now != was:
+            r[col["StYr"]] = str(now)
+            overridden.append([r[col["g"]], "StYr", str(was), str(now),
+                               "committed start year moved to the next model year"])
 
     # ---- how those costs move ---------------------------------------------------
     cheader, _ = read_csv(os.path.join(ref, "pCapexTrajectoriesDefault.csv"))

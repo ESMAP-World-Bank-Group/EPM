@@ -76,7 +76,8 @@ REPO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)   # python -I leaves the script's folder off sys.path
 
 from build_committed import (read_csv, write_csv, index, records, number, place_key,  # noqa: E402
-                             zone_lookup, retire_year, read_gem, same, COUNTRIES)
+                             zone_lookup, retire_year, read_gem, same, COUNTRIES,
+                             next_model_year)
 
 COUNTRY_CODE = {"Afghanistan": "AFG", "Kazakhstan": "KAZ", "Kyrgyzstan": "KGZ", "Pakistan": "PAK",
                 "Tajikistan": "TAJ", "Turkmenistan": "TUR", "Uzbekistan": "UZB"}
@@ -361,8 +362,7 @@ def main():
         template = by_g.get("%s_%s_%s_cand" % (zone, tech, fuel))
         if template is None:
             raise KeyError("%s: no %s_%s_%s_cand row to copy life and O&M from" % (g, zone, tech, fuel))
-        if year not in years and year > min(years):
-            raise ValueError("%s: start year %d is not a model year" % (g, year))
+        year = next_model_year(year, years)
         own = {"g": g, "z": zone, "tech": tech, "fuel": fuel, "Status": "1", "StYr": str(year),
                "RetrYr": str(retire_year(year, template[col["Life"]])), "Capacity": capacity,
                "UnitSize": "0", "BuildLimitperYear": capacity, "DescreteCap": "0", "Capex": "0"}

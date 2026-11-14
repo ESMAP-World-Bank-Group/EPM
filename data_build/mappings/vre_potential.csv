@@ -1,0 +1,5 @@
+c,book,area,z,grid_capex_musd_per_mw,note
+KGZ,KG,North,KGZ_N,0.2,"Chui, Talas, Naryn and Issyk-Kul oblasts (Zones_Regions sheet of the KG book). Grid cost: an ASSUMPTION of v8, no study prices the reinforcement the Kyrgyz VRE integration work finds binding."
+KGZ,KG,South,KGZ_S,0.2,"Jalal-Abad, Osh and Batken oblasts. Grid cost: the same assumption as the north."
+TAJ,TJ,North,TAJ_N,,"Sughd oblast (Sougd in the TJ book)."
+TAJ,TJ,South,TAJ_S,,"Republican Subordination, Khatlon and Gorno-Badakhshan."

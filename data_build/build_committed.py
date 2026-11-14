@@ -63,7 +63,9 @@ carried as a gas turbine because pTechFuel has no ICE/Gas pair. The zone is GEM'
 city if gem_zones.csv names it, else its province, else the country's default row;
 a replaced row keeps the zone the table gave it. The start year is GEM's, floored at
 2027 since a unit still under construction in August 2026 is not in service in 2026,
-2028 when GEM gives none, and the mapping may set it; it must be a model year. The
+2028 when GEM gives none, and the mapping may set it; a year that is not a model year
+moves to the next one (next_model_year), since EPM forces a committed unit in the
+model year equal to its StYr and in no other (main.gms:767). The
 capacity is GEM's unless the mapping says otherwise. Every column that is not the
 unit's own, costs, heat rate, life, ramp rates, is copied from the unit named in
 cost_from: the zone's generic candidate of the same pair for thermal and renewable
@@ -102,7 +104,7 @@ OWN = ["g", "z", "tech", "fuel", "Status", "StYr", "RetrYr", "Capacity", "UnitSi
 
 FIRST_YEAR = 2027     # under construction in August 2026: not in service in 2026
 DEFAULT_YEAR = 2028   # when GEM gives no start year
-LAST_YEAR = 2051      # RetrYr of anything still standing in 2050
+LAST_YEAR = 2051      # RetrYr cap: past any horizon this model runs, so "never retires"
 COMBUSTIBLE = {"Gas", "Coal", "Coal_KAZ_S", "HFO", "LNG", "UR"}
 VARIABLE = {"PV", "WT"}
 
@@ -198,17 +200,30 @@ def zone_lookup(zones, country, *places):
                    % (places, country))
 
 
+def next_model_year(year, years):
+    """The first model year at or after a commissioning year.
+
+    The model runs every second year from 2026. A unit commissioned in 2027 runs its
+    first full model year in 2028, and EPM forces a committed unit only in the model
+    year equal to its StYr (main.gms:767), so a StYr that is not a model year would let
+    the unit go unbuilt. A year before the first model year is returned unchanged
+    (the unit is existing), and so is a year past the last one (it never enters).
+    """
+    later = [y for y in sorted(years) if y >= year]
+    if year <= min(years) or not later:
+        return year
+    return later[0]
+
+
 def start_year(gem_start, override, years, g):
+    """The source's start year, then the model year it is carried in."""
     if override.strip():
         year = int(override)
     elif gem_start.strip():
         year = max(int(float(gem_start)), FIRST_YEAR)
     else:
         year = DEFAULT_YEAR
-    if year not in years:
-        raise ValueError("%s would start in %d, which is not a model year: set start_year "
-                         "in the mapping to one of %s" % (g, year, sorted(years)))
-    return year
+    return next_model_year(year, years)
 
 
 def retire_year(start, life):

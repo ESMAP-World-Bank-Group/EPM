@@ -42,6 +42,7 @@ import os
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+REPO = os.path.dirname(HERE)
 GENERIC = "_cand"
 
 
@@ -78,8 +79,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--maps", default=os.path.join(HERE, "mappings"))
     ap.add_argument("--extracted", default=os.path.join(HERE, "extracted"))
-    ap.add_argument("--horizon", type=int, default=2050, help="last model year")
+    ap.add_argument("--target", default=os.path.join(REPO, "epm", "input", "data_casa"))
+    ap.add_argument("--horizon", type=int, default=None,
+                    help="last model year; default the last year of <target>/y.csv")
     args = ap.parse_args()
+    if args.horizon is None:
+        _, yrows = read_csv(os.path.join(args.target, "y.csv"))
+        args.horizon = max(int(r[0]) for r in yrows if r and r[0].strip())
 
     out = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8", line_buffering=True)
 

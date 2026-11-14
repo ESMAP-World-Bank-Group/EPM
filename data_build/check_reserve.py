@@ -115,7 +115,7 @@ def main():
     ap = argparse.ArgumentParser(description="Measure the zonal planning reserve.")
     ap.add_argument("--reference", default=os.path.join("epm", "input", "data_casa_2020"))
     ap.add_argument("--target", default=os.path.join("epm", "input", "data_casa"))
-    ap.add_argument("--years", default="2026,2035,2050")
+    ap.add_argument("--years", default="2026,2034,2040")
     args = ap.parse_args()
 
     target = os.path.join(REPO, args.target)

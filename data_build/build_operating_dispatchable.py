@@ -105,7 +105,7 @@ sys.path.insert(0, HERE)   # python -I leaves the script's folder off sys.path
 
 from build_committed import (read_csv, write_csv, index, records, number, place_key,  # noqa: E402
                              zone_lookup, retire_year, read_gem, same, gem_pair, cost_source,
-                             COUNTRIES)
+                             COUNTRIES, next_model_year)
 from build_operating_vre import (COUNTRY_CODE, GEM_COLUMNS as VRE_COLUMNS, GEM_PAIR as VRE_TYPES,  # noqa: E402
                                  NAMED_FROM, POOL_SLACK, MW_TOLERANCE, GENERIC as VRE_GENERIC, ROMAN,
                                  ascii_fold, year_of, close)
@@ -558,8 +558,7 @@ def main():
 
     def add_row(g, zone, tech, fuel, year, capacity, country):
         template, source = template_for(g, zone, tech, fuel)
-        if year not in years and year > min(years):
-            raise ValueError("%s: start year %d is not a model year" % (g, year))
+        year = next_model_year(year, years)
         own = {"g": g, "z": zone, "tech": tech, "fuel": fuel, "Status": "1", "StYr": str(year),
                "RetrYr": str(retire_year(year, template[col["Life"]])), "Capacity": capacity,
                "UnitSize": "0", "BuildLimitperYear": capacity, "DescreteCap": "0", "Capex": "0"}

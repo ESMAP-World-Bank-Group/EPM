@@ -7,6 +7,7 @@ Reads:
     extracted/deca_demand_hourly.csv       8760 h per zone, written by extract_demand.py
     mappings/seasons_months.csv            which months make each season
     mappings/zones_demand.csv              which zones have an hourly source
+    mappings/demand_seasonal_indices.csv   seasonal mean and peak of the legacy zones (Pakistan)
     <target>/zcmap.csv                     the zones of the model
     <reference>/pHours.csv                 the 2020 time structure, for its block widths
     <reference>/load/pDemandData.csv       the only shape Afghanistan and Pakistan have
@@ -239,6 +240,34 @@ def legacy_shapes(reference, inherits):
     return days, uplift
 
 
+def seasonal_indices(path, quarters):
+    """zone -> {season: (mean_index, peak_index)}, out of demand_seasonal_indices.csv.
+
+    The mean index is the season's average load over the annual average; the peak
+    index is the season's highest hour over the same annual average. A zone named in
+    the file must name every season, and its mean indices are brought to an
+    hour-weighted mean of exactly 1, after checking they were within 2 % of it.
+    """
+    if not os.path.exists(path):
+        return {}
+    out = collections.defaultdict(dict)
+    for row in dicts(path):
+        out[row["z"].strip()][row["season"].strip()] = (float(row["mean_index"]),
+                                                        float(row["peak_index"]))
+    hours = dict((q, sum(MONTH_LENGTH[m - 1] for m in ms) * HOURS_PER_DAY)
+                 for q, ms in quarters.items())
+    for z, idx in out.items():
+        if sorted(idx) != sorted(quarters):
+            raise ValueError("demand_seasonal_indices.csv: {0} names {1}, not {2}"
+                             .format(z, sorted(idx), sorted(quarters)))
+        mean = sum(idx[q][0] * hours[q] for q in quarters) / 8760.0
+        if abs(mean - 1.0) > 0.02:
+            raise ValueError("demand_seasonal_indices.csv: the mean indices of {0} "
+                             "average {1:.3f}, not 1".format(z, mean))
+        out[z] = dict((q, (m / mean, p / mean)) for q, (m, p) in idx.items())
+    return out
+
+
 def representative(day_load, groups):
     """Split the days of a season: the peak day alone, then the rest by energy.
 
@@ -377,6 +406,34 @@ def main():
     if unknown:
         raise SystemExit("no source and no 2020 shape for " + ", ".join(unknown))
 
+    # ---- a legacy zone with stated seasonal indices keeps the 2020 day, not its season
+    # The 2020 table has PAK_N and PAK_KAR at their highest in winter (Q1 1.24 of the
+    # annual mean, summer 0.77), the reverse of the NEPRA record (Q1 0.71, Q3b 1.34):
+    # Pakistan is a summer-peaking system, and the CASA-1000 window is built on it.
+    # The hour-of-day shape of each season stays the 2020 one; its level is set to the
+    # stated mean index, and the peak day is lifted until its highest hour reaches the
+    # stated peak index, so the seasonal energy and the seasonal peak are both sourced.
+    indices = seasonal_indices(os.path.join(HERE, "mappings", "demand_seasonal_indices.csv"),
+                               quarters)
+    stray = [z for z in indices if z not in legacy]
+    if stray:
+        raise SystemExit("demand_seasonal_indices.csv names zones that are not legacy: "
+                         + ", ".join(stray))
+    peak_lift = {}
+    q_hours = dict((q, sum(MONTH_LENGTH[m - 1] for m in ms) * HOURS_PER_DAY)
+                   for q, ms in quarters.items())
+    for z in indices:
+        # the annual mean of the 2020 shape keeps the profile in MW, for the report
+        level = sum(sum(legacy_days[z][q]) / float(HOURS_PER_DAY) * q_hours[q]
+                    for q in quarters) / 8760.0
+        for q in quarters:
+            day = legacy_days[z][q]
+            mean_index, peak_index = indices[z][q]
+            base = [v * mean_index * level / (sum(day) / float(HOURS_PER_DAY)) for v in day]
+            legacy_days[z][q] = base
+            peak_lift[(z, q)] = max(1.0, peak_index * level / max(base))
+        uplift[z] = max(peak_lift[(z, q)] for q in quarters)
+
     # ---- the representative days, chosen on the zones that have an hourly source
     system = [sum(series[z][h] for z in sourced) for h in range(8760)]
     # Which day of a season is its peak day is not the same question as how much power
@@ -410,7 +467,12 @@ def main():
                     series[z][day * HOURS_PER_DAY:(day + 1) * HOURS_PER_DAY])
             for z in legacy:
                 shape = legacy_days[z][q]
-                factor = uplift[z] if k == 1 else 1.0
+                if k > 1:
+                    factor = 1.0
+                elif z in indices:
+                    factor = peak_lift[(z, q)]
+                else:
+                    factor = uplift[z]
                 profile[z][(q, d)] = [v * factor for v in shape]
             report.append([q, d, days, date_of(day, month_of_day), len(group),
                            "peak day" if k == 1 else "median day of the group"])

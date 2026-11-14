@@ -1,0 +1,12 @@
+from,to,earliest,max_lines,mw_per_line,musd_per_line,life,status,source,note
+KGZ_N,KAZ_S,2030,1,1415,71,50,3,rogun_transfer_2025,"Kemin-Almaty 500 kV, cross-border candidate of the April 2025 file."
+TAJ_N,UZB,2030,1,1415,71,50,3,rogun_transfer_2025,"Second 500 kV Tajik north-Tashkent circuit, beyond the committed Syrdarya-Sughd line already in corridors.csv."
+TAJ_N,KGZ_S,2030,1,400,273,50,3,rogun_transfer_2025,"Tajik north-Kyrgyz south reinforcement, 400 MW at 273 M$, the costliest megawatt of the list."
+TAJ_S,UZB,2030,1,1715,83.1,50,3,rogun_transfer_2025,"Second 500 kV Tajik south-Surkhandarya circuit, beyond the committed Regar-Surkhan line."
+KAZ_S,UZB,2036,1,1415,34.5,50,3,rogun_transfer_2025,"Shymkent-Tashkent additional circuit, earliest 2035 in the file, the 2036 model year."
+TUR,UZB,2040,2,1415,64.9,50,3,rogun_transfer_2025,"Two candidates of the file, Takhiyatosh and Bukhara, 1,415 MW and 64.9 M$ each, earliest 2040, carried as two lines of one corridor."
+TAJ_N,TAJ_S,2030,2,1500,75,50,3,rogun_transfer_2025,"Generic single-circuit 500 kV, Tajik North-South (the double circuit, 3,000 MW at 127.5 M$, is two of them at a lower cost; the single is kept, to stay conservative). Lead time 2 years: 2029 in the file, the 2030 model year."
+KGZ_N,KGZ_S,2030,2,1500,150,50,3,rogun_transfer_2025,"Generic single-circuit 500 kV, Kyrgyz North-South, lead time 3 years."
+KAZ_N,KAZ_S,2034,2,1250,450,50,3,rogun_transfer_2025,"Generic single-circuit 500 kV, Kazakh North-South, 450 M$ for some 1,000 km; lead time 7 years, so not before the 2034 model year."
+PAK_S,PAK_N,2030,20,1000,550,50,3,ntdc_igcep_2025,"IGCEP 2025 South-to-North candidate, 550 $/kW up to 20,000 MW from July 2028, written as lines of 1,000 MW at 550 M$; the 2030 model year."
+PAK_S,PAK_KAR,2030,3,1000,170,50,3,ntdc_igcep_2025,"IGCEP 2025 NGC-to-KE candidate, 170 $/kW from July 2028, written as lines of 1,000 MW at 170 M$; the 2030 model year."

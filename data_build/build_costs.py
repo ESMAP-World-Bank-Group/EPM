@@ -9,7 +9,8 @@ Reads:
     mappings/thermal_candidates.csv   which DeCA candidate line each (tech, fuel) reads
     <reference>/supply/pFuelPrice.csv the 2020 table, used where DeCA says nothing
     <target>/y.csv                    the horizon of the new model
-    <target>/supply/pGenDataInput.csv the heat rates, to price a fuel quoted per MWh
+    extracted/pGenDataInput.csv       from build_fleet.py: the heat rates, to price a fuel
+                                      quoted per MWh
     the DeCA AssumptionBooks          sheets Fuel Prices, Thermal PP and
                                       Thermal PP Candidates
 
@@ -76,11 +77,18 @@ everywhere, so mappings/fuel_prices.csv says row by row where it goes:
                                   is carried instead by the ratio of the 2020 model,
                                   which is the only sourced statement of it.
 
-WHAT IS NOT REBUILT. Heavy fuel oil and LNG are priced nowhere in DeCA, Kazakh and Tajik
-coal have no local price in their own books, and Pakistan and Afghanistan are outside
-the DeCA perimeter altogether. Those rows keep their 2020 series with the last stated
-year held flat, which is an assumption of no real change and is written as such in the
-report rather than hidden in a number.
+STATED PATHS. Kazakh and Tajik coal have no local price in their own books, and Tajik
+gas is Uzbek pipeline gas that the TJ book prices on the Chinese netback. Since v8 those
+rows take the economic prices of the Rogun CBA (Fuel Price Forecast_Rogun_Final.xlsx),
+written into the series column of the mapping with the dollar year they are stated in,
+constant 2024, and brought back to the real 2021 dollars of the DeCA books with the US
+CPI-U. The model is not moved to 2025 dollars: the capex comes from the same DeCA books
+as the fuels, and moving the fuels alone would break the ratio between the two.
+
+WHAT IS NOT REBUILT. Heavy fuel oil and LNG are priced nowhere in DeCA, and Pakistan and
+Afghanistan are outside the DeCA perimeter altogether. Those rows keep their 2020 series
+with the last stated year held flat, which is an assumption of no real change and is
+written as such in the report rather than hidden in a number.
 """
 
 import argparse
@@ -95,6 +103,12 @@ BOOK = "20250306_DeCA - AssumptionBook - {}_V5.1_Clean.xlsx"
 
 # 1 GJ = 0.947817 MMBtu
 GJ_TO_MMBTU = 1.0 / 1.055056
+
+# The model is in the dollars of the DeCA books, real 2021. A price stated in another
+# dollar year (column usd_year of fuel_prices.csv) is brought back to 2021 with the US
+# CPI-U annual average, BLS series CUUR0000SA0.
+MODEL_USD_YEAR = 2021
+CPI_U = {2021: 270.970, 2024: 313.689}
 
 
 def read_csv(path):
@@ -712,7 +726,9 @@ def main():
         old[(r[0].strip(), r[1].strip())] = series
 
     # The heat rate of each fuel, to price anything DeCA quotes per MWh of electricity.
-    gen_header, gen_rows = read_csv(os.path.join(target, "supply", "pGenDataInput.csv"))
+    # Read from the table build_fleet.py has just written, not from the deployed one, so
+    # that a second chain run reproduces the first.
+    gen_header, gen_rows = read_csv(os.path.join(HERE, "extracted", "pGenDataInput.csv"))
     gi = index(gen_header)
     heat = {}
     for r in gen_rows:
@@ -748,7 +764,28 @@ def main():
         note = r[pi["note"]].strip()
 
         adder = 0.0
-        if book and dfuel:
+        stated = r[pi["series"]].strip() if "series" in pi else ""
+        if stated:
+            # A path stated by another study, in $/MMBtu, "2024:4.5628;2026:4.7471".
+            # Read like the 2020 series: each value holds until the next one, so the
+            # mapping states every model year it means to set.
+            path = {}
+            for part in stated.split(";"):
+                if part.strip():
+                    y, v = part.split(":")
+                    path[int(y)] = float(v)
+            usd = int(r[pi["usd_year"]].strip() or MODEL_USD_YEAR)
+            if usd not in CPI_U:
+                raise KeyError("no CPI-U for {0}, add it to CPI_U".format(usd))
+            deflate = CPI_U[MODEL_USD_YEAR] / CPI_U[usd]
+            series = held_flat(path, horizon)
+            values = {y: series[y] * ratio * deflate for y in horizon}
+            source = "stated path, {0} USD".format(usd)
+            if usd != MODEL_USD_YEAR:
+                source += " to {0} by CPI-U x{1:.4f}".format(MODEL_USD_YEAR, deflate)
+            if ratio != 1.0:
+                source += ", ratio {0:g}".format(ratio)
+        elif book and dfuel:
             if unit in ("local_mmbtu", "local_mwh_e"):
                 # The price DeCA adopted for its own plants rather than the seaborne
                 # benchmark of the Fuel Prices sheet. One 2020 figure, so the series is
@@ -817,9 +854,11 @@ def main():
                "last_2020_value", "ratio_to_2020", "note"], report)
 
     from_deca = sum(1 for r in report if r[2].startswith("DeCA"))
+    from_path = sum(1 for r in report if r[2].startswith("stated path"))
     print("horizon    {0} to {1}, {2} years".format(horizon[0], horizon[-1], len(horizon)))
-    print("rows       {0}, of which {1} rebuilt from DeCA and {2} held from 2020".format(
-        len(out), from_deca, len(out) - from_deca))
+    print("rows       {0}, of which {1} rebuilt from DeCA, {2} on a stated path and {3} "
+          "held from 2020".format(len(out), from_deca, from_path,
+                                  len(out) - from_deca - from_path))
     print("transport  " + ", ".join(
         "{0} {1} {2:.3f}".format(cc, f, v)
         for cc in sorted(transport) for f, v in sorted(transport[cc].items())))

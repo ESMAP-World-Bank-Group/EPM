@@ -1,0 +1,3 @@
+z,file,sheet,first_row,source,note
+KGZ_N,EPM/Data request/KG/2025 KG hourly demand North.xlsx,Лист1,3,"NESK via the Ministry of Energy, data request 2025: hourly demand of the North zone, 2025, 365 days x 24 h","11.95 TWh, peak 2,231 MW, load factor 0.612. The DeCA 2021 profile gave 0.545: its winter evenings were too sharp for the year the dispatcher actually ran."
+KGZ_S,EPM/Data request/KG/2025 KG hourly demand South.xlsx,Лист1,3,"NESK via the Ministry of Energy, data request 2025: hourly demand of the South zone, 2025, 365 days x 24 h","6.69 TWh, peak 1,296 MW, load factor 0.589 (DeCA 0.509). Country 18.64 TWh, coincident peak 3,474 MW on 24 January at 18:00."

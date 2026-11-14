@@ -31,6 +31,18 @@ peak, so the zones that stay keep their true weight, but it is not written out. 
 is how West Kazakhstan leaves the model without its load being pushed back onto the
 North and the South.
 
+Before step 3 the hourly series are corrected, in this order. A zone named in
+mappings/demand_hourly_sources.csv takes the metered series of its utility in place of
+the DeCA profile (Kyrgyzstan, NESK 2025, read under --shared). Every 8760 h series is
+cleared of its metering faults (despike). A country named in
+mappings/demand_monthly_shapes.csv has its months brought to the stated monthly
+energy (Tajikistan, the MEWR latent demand, unserved energy included, whose winter
+the DeCA 2021 series does not show).
+
+The level of the DeCA countries can also be restated, country by country, in
+mappings/demand_calibration.csv (series mode): the profile then gives the zonal split
+and, where the source states no peak, the peak through its load factor.
+
 Afghanistan and Pakistan have no DeCA source. They are carried over from the 2020
 model pDemandData, extended at their own growth rate, and then brought to a stated
 level by mappings/demand_calibration.csv: Afghanistan scaled to the Ember 2024 demand,
@@ -166,7 +178,13 @@ def in_model(m):
 
 
 def extend(series, years):
-    """Extend a series at the compound rate of its last five years."""
+    """Fill a series on the model years.
+
+    A year between two stated years is interpolated at the compound rate between them,
+    which is how the published trajectories are built (the Rogun CBA states one year in
+    five); a year past the last is extended at the compound rate of the last five
+    years; a year before the first takes the first value.
+    """
     known = sorted(series)
     if not known:
         return {y: 0.0 for y in years}
@@ -179,21 +197,120 @@ def extend(series, years):
             out[y] = series[y]
         elif y < known[0]:
             out[y] = series[known[0]]
-        else:
+        elif y > last:
             out[y] = series[last] * (1.0 + rate) ** (y - last)
+        else:
+            lo = max(k for k in known if k < y)
+            hi = min(k for k in known if k > y)
+            out[y] = series[lo] * (series[hi] / series[lo]) ** (float(y - lo) / (hi - lo))
     return out
 
 
-def calibrate(rows, mapping, legacy_energy, years, path):
-    """Bring the legacy zones of a country to an observed or published level.
+# ── Hourly series: observed replacements, cleaning, monthly shape ─────────────
+
+MONTH_LENGTH = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+MONTH_OF_HOUR = [m for m, n in enumerate(MONTH_LENGTH, 1) for _ in range(24 * n)]
+
+
+def read_csv_dicts(path):
+    with io.open(path, encoding="utf-8-sig", newline="") as fh:
+        return [r for r in csv.DictReader(fh) if any((v or "").strip() for v in r.values())]
+
+
+def observed_hourly(path, shared):
+    """zone -> 8760 MW, read from the metered series named in demand_hourly_sources.csv.
+
+    Each row names a workbook relative to --shared (the CASA team shared folder), the
+    sheet, and the first data row; a data row holds the date in its first column and
+    the 24 hourly values after it. A series that does not come to 8760 hours is
+    refused: the calendar of the model is a 365 day year.
+    """
+    rows = read_csv_dicts(path) if os.path.exists(path) else []
+    if rows and not shared:
+        raise SystemExit("demand_hourly_sources.csv names {} zone(s); pass --shared, the "
+                         "CASA team shared folder".format(len(rows)))
+    out = {}
+    for r in rows:
+        z = r["z"].strip()
+        wb = openpyxl.load_workbook(os.path.join(shared, r["file"].strip()),
+                                    read_only=True, data_only=True)
+        ws = wb[r["sheet"].strip()]
+        values = []
+        for row in ws.iter_rows(min_row=int(r["first_row"]), values_only=True):
+            if row[0] is None:
+                continue
+            hours = [float(v) for v in row[1:25] if isinstance(v, (int, float))]
+            if len(hours) != 24:
+                raise ValueError("{}: a day of {} hours in {}".format(z, len(hours), r["file"]))
+            values += hours
+        wb.close()
+        if len(values) != 8760:
+            raise ValueError("{}: {} hours in {}, not 8760".format(z, len(values), r["file"]))
+        out[z] = values
+    return out, rows
+
+
+def despike(series, low=0.5, high=1.6, half_window=7):
+    """Replace the hours a metering fault left in a series. Returns the hours replaced.
+
+    An hour is a fault when it falls below half, or above 1.6 times, the median of the
+    same hour of the day over the fifteen days around it: the DeCA Tajik series carries
+    a whole night at 30 MW on 26 October in the North and single hours at zero or a
+    tenth of the load in both zones. The same test catches the blackout of 25 January
+    2022 in the Uzbek and South Kazakh series, fifteen hours at an eighth of the load:
+    supply that was lost, not demand that was absent. Such an hour can become the
+    trough or the crest of a representative day, so it is replaced by that median.
+    """
+    fixed = []
+    clean = list(series)
+    for h in range(len(series)):
+        nb = sorted(series[k] for k in range(h % 24, len(series), 24)
+                    if k != h and abs(k - h) <= half_window * 24)
+        med = nb[len(nb) // 2]
+        if series[h] < low * med or series[h] > high * med:
+            clean[h] = med
+            fixed.append(h)
+    series[:] = clean
+    return fixed
+
+
+def monthly_reshape(hourly, zones, monthly):
+    """Bring the months of a country's hourly series to a stated monthly shape.
+
+    Every hour of month m, in every zone of the country, is multiplied by one factor,
+    the stated share of m in the year over the share the series gives it; the annual
+    energy, the split between zones and the shape inside each month stay. Returns the
+    twelve factors.
+    """
+    total = [sum(hourly[z][h] for z in zones for h in range(8760) if MONTH_OF_HOUR[h] == m)
+             for m in range(1, 13)]
+    grand, target = sum(total), sum(monthly)
+    factors = [(monthly[m] / target) / (total[m] / grand) for m in range(12)]
+    for z in zones:
+        hourly[z] = [v * factors[MONTH_OF_HOUR[h] - 1] for h, v in enumerate(hourly[z])]
+    return factors
+
+
+def calibrate(rows, mapping, legacy_energy, hourly, years, path):
+    """Bring the zones of a country to an observed or published level.
 
     mappings/demand_calibration.csv, one mode per country. 'scale' holds one year of
     observed energy: the whole 2020 series of the country, energy and peak alike, is
     multiplied by the ratio of that energy to the 2020 energy of the same year, so the
-    shape and the growth of the 2020 series stay and only the level moves. 'series'
-    holds a published trajectory of energy and peak: each year is split over the zones
-    of the country by their 2020 shares, and the trajectory is extended past its last
-    year at its own rate. Returns one report row per country and model year.
+    shape and the growth of the 2020 series stay and only the level moves; it applies
+    to the legacy zones only. 'series' holds a published trajectory of energy, and of
+    peak where the source states one; the years between two stated ones are
+    interpolated at their compound rate, those past the last extended at its own.
+
+    A legacy country (Afghanistan, Pakistan) splits each year over its zones by their
+    2020 shares, energy and peak alike, and needs the peak. A country with an hourly
+    profile splits the energy by the profile shares, every zone of the country counted,
+    the ones out of perimeter included, so the zones that stay keep their true weight.
+    Its zonal peaks come from the profile: the stated country peak times the zone's own
+    peak over the coincident one, or, where no peak is stated, the zonal energy over
+    the zone's load factor, so energy, peak and shape stay consistent and
+    generate_demand.gms has nothing to stretch. Returns one report row per country and
+    model year.
     """
     with io.open(path, encoding="utf-8-sig", newline="") as fh:
         lines = list(csv.DictReader(fh))
@@ -202,17 +319,25 @@ def calibrate(rows, mapping, legacy_energy, years, path):
         by_country.setdefault(ln["country"].strip(), []).append(ln)
     report = []
     for country, spec in by_country.items():
-        zones = [m["z"] for m in mapping
-                 if m["country"] == country and not m["workbook"] and in_model(m)]
+        legacy = [m["z"] for m in mapping
+                  if m["country"] == country and not m["workbook"] and in_model(m)]
+        profiled = [m["z"] for m in mapping if m["country"] == country and m["workbook"]]
+        if legacy and profiled:
+            raise ValueError("demand_calibration.csv: {} mixes legacy and profiled zones"
+                             .format(country))
+        zones = legacy or profiled
         if not zones:
-            raise KeyError("demand_calibration.csv: {} has no legacy zone in "
-                           "zones_demand.csv".format(country))
+            raise KeyError("demand_calibration.csv: {} has no zone in zones_demand.csv"
+                           .format(country))
         modes = {ln["mode"].strip() for ln in spec}
         if len(modes) != 1:
             raise ValueError("demand_calibration.csv: {} mixes modes {}".format(country, modes))
         mode = modes.pop()
         before_e = {y: sum(rows[(z, "Energy")][y] for z in zones) for y in years}
         before_p = {y: sum(rows[(z, "Peak")][y] for z in zones) for y in years}
+        if mode == "scale" and profiled:
+            raise ValueError("demand_calibration.csv: 'scale' is for legacy zones, {} has "
+                             "a profile; state a series".format(country))
         if mode == "scale":
             ln = spec[0]
             year, level = int(ln["year"]), float(ln["energy_gwh"])
@@ -227,23 +352,50 @@ def calibrate(rows, mapping, legacy_energy, years, path):
             how = ("x{:.3f}, {:.0f} GWh observed in {} against {:.0f} in the 2020 series"
                    .format(factor, level, year, legacy))
         elif mode == "series":
+            stated = sorted(int(ln["year"]) for ln in spec)
             e = extend({int(ln["year"]): float(ln["energy_gwh"]) for ln in spec}, years)
-            p = extend({int(ln["year"]): float(ln["peak_mw"]) for ln in spec}, years)
-            for z in zones:
-                rows[(z, "Energy")] = {y: e[y] * rows[(z, "Energy")][y] / before_e[y]
-                                       for y in years}
-                rows[(z, "Peak")] = {y: p[y] * rows[(z, "Peak")][y] / before_p[y]
-                                     for y in years}
-            last = max(int(ln["year"]) for ln in spec)
-            how = ("published series to {}, extended after it at its own rate; zones "
-                   "split by their 2020 shares".format(last))
+            peaks = {int(ln["year"]): float(ln["peak_mw"]) for ln in spec
+                     if (ln.get("peak_mw") or "").strip()}
+            if peaks and len(peaks) != len(spec):
+                raise ValueError("demand_calibration.csv: {} states a peak for some years "
+                                 "only".format(country))
+            if legacy and not peaks:
+                raise ValueError("demand_calibration.csv: legacy {} needs its peak"
+                                 .format(country))
+            p = extend(peaks, years) if peaks else None
+            if legacy:
+                for z in zones:
+                    rows[(z, "Energy")] = {y: e[y] * rows[(z, "Energy")][y] / before_e[y]
+                                           for y in years}
+                    rows[(z, "Peak")] = {y: p[y] * rows[(z, "Peak")][y] / before_p[y]
+                                         for y in years}
+                split = "zones split by their 2020 shares"
+            else:
+                n = len(hourly[zones[0]])
+                coincident = max(sum(hourly[z][h] for z in zones) for h in range(n))
+                for z in zones:
+                    share = sum(hourly[z]) / sum(sum(hourly[zz]) for zz in zones)
+                    rows[(z, "Energy")] = {y: e[y] * share for y in years}
+                    if p:
+                        rows[(z, "Peak")] = {y: p[y] * max(hourly[z]) / coincident
+                                             for y in years}
+                    else:
+                        rows[(z, "Peak")] = {y: e[y] * share * 1e3 * max(hourly[z])
+                                             / sum(hourly[z]) for y in years}
+                split = ("zones split by the profile; peak {}".format(
+                    "stated, zones by their own peak over the coincident one" if p else
+                    "from the load factor of each zone's profile"))
+            how = ("series stated in {}, interpolated between, extended after at its own "
+                   "rate; {}".format(", ".join(str(y) for y in stated), split))
         else:
             raise ValueError("demand_calibration.csv: unknown mode " + mode)
+        kept = [z for z in zones if in_model(next(m for m in mapping if m["z"] == z))]
         for y in years:
             report.append([country, mode, y, round(before_e[y], 1),
                            round(sum(rows[(z, "Energy")][y] for z in zones), 1),
                            round(before_p[y], 1),
                            round(sum(rows[(z, "Peak")][y] for z in zones), 1),
+                           round(sum(rows[(z, "Energy")][y] for z in kept), 1),
                            how if y == years[0] else ""])
     return report
 
@@ -257,6 +409,9 @@ def main():
                     help="DeCA scenario taken as the reference (Reference | Net Zero)")
     ap.add_argument("--target", default=os.path.join(REPO, "epm", "input", "data_casa"))
     ap.add_argument("--reference", default=os.path.join(REPO, "epm", "input", "data_casa_2020"))
+    ap.add_argument("--shared", default=None,
+                    help="CASA team shared folder, root of the files named in "
+                         "mappings/demand_hourly_sources.csv")
     args = ap.parse_args()
 
     out_dir = os.path.join(HERE, "extracted")
@@ -300,6 +455,33 @@ def main():
         cols = [c for c in m["profile_columns"].split(";") if c]
         series = profiles[m["workbook"]]
         hourly[m["z"]] = [sum(series[c][h] for c in cols) for h in range(len(series[cols[0]]))]
+
+    # metered series replace the DeCA profile where the country sent one
+    observed, observed_rows = observed_hourly(
+        os.path.join(HERE, "mappings", "demand_hourly_sources.csv"), args.shared)
+    for z, values in observed.items():
+        if z not in hourly:
+            raise KeyError("demand_hourly_sources.csv: {} has no DeCA profile to replace"
+                           .format(z))
+        hourly[z] = values
+
+    # metering faults out, on every series of 8760 hours
+    cleaned = {z: despike(v) for z, v in hourly.items() if len(v) == 8760}
+
+    # stated monthly shapes, one per country
+    shapes = read_csv_dicts(os.path.join(HERE, "mappings", "demand_monthly_shapes.csv"))
+    reshaped = {}
+    for r in shapes:
+        country = r["country"].strip()
+        zones_c = [m["z"] for m in mapping if m["country"] == country and m["workbook"]]
+        if not zones_c or any(len(hourly[z]) != 8760 for z in zones_c):
+            raise ValueError("demand_monthly_shapes.csv: {} has no 8760 h series"
+                             .format(country))
+        monthly = [float(v) for v in r["monthly_gwh"].split(";")]
+        if len(monthly) != 12:
+            raise ValueError("demand_monthly_shapes.csv: {} needs 12 months".format(country))
+        reshaped[country] = monthly_reshape(hourly, zones_c, monthly)
+
     with io.open(os.path.join(out_dir, "deca_demand_hourly.csv"), "w",
                  encoding="utf-8", newline="\n") as fh:
         w = csv.writer(fh, lineterminator="\n")
@@ -357,7 +539,7 @@ def main():
         p = extend({y: v for (zz, y), v in legacy_peak.items() if zz == m["z"]}, years)
         rows[(m["z"], "Energy")], rows[(m["z"], "Peak")] = e, p
 
-    calibration = calibrate(rows, mapping, legacy_energy, years,
+    calibration = calibrate(rows, mapping, legacy_energy, hourly, years,
                             os.path.join(HERE, "mappings", "demand_calibration.csv"))
 
     order = [m["z"] for m in mapping if in_model(m)]
@@ -373,16 +555,27 @@ def main():
     with io.open(os.path.join(out_dir, "demand_calibration_report.csv"), "w",
                  encoding="utf-8", newline="\n") as fh:
         w = csv.writer(fh, lineterminator="\n")
-        w.writerow(["country", "mode", "year", "energy_2020_gwh", "energy_gwh",
-                    "peak_2020_mw", "peak_mw", "how"])
+        w.writerow(["country", "mode", "year", "energy_before_gwh", "energy_gwh",
+                    "peak_before_mw", "peak_mw", "energy_in_model_gwh", "how"])
         w.writerows(calibration)
 
     print("Scenario used: {}".format(args.scenario))
+    for r in observed_rows:
+        z = r["z"].strip()
+        print("   {}: metered series, {:.2f} TWh, peak {:.0f} MW, {}".format(
+            z, sum(hourly[z]) / 1e6, max(hourly[z]), r["file"].strip()))
+    for z in sorted(cleaned):
+        if cleaned[z]:
+            print("   {}: {} metering fault hour(s) replaced by the same-hour median"
+                  .format(z, len(cleaned[z])))
+    for country, factors in reshaped.items():
+        print("   {}: months brought to the stated shape, factors {}".format(
+            country, " ".join("{:.2f}".format(f) for f in factors)))
     for r in calibration:
-        if r[7]:
+        if r[8]:
             print("   {} ({}): {}; {}: {:.1f} TWh and {:.0f} MW against {:.1f} TWh and "
-                  "{:.0f} MW in the 2020 series".format(r[0], r[1], r[7], r[2], r[4] / 1e3,
-                                                        r[6], r[3] / 1e3, r[5]))
+                  "{:.0f} MW before".format(r[0], r[1], r[8], r[2], r[4] / 1e3,
+                                            r[6], r[3] / 1e3, r[5]))
     print("\n".join(diag))
     print("\n".join(warnings))
     if dropped:

@@ -90,6 +90,15 @@ sources:
       25 sheets (5 themes x 5 countries), already pre-filled with the cleaned 2020
       data, zones as free-text labels. Pre-filled is not validated. Covers NEITHER Afghanistan NOR
       Pakistan.
+  epm_resources:
+    name: EPM default resource tables (epm/resources)
+    date: 2025
+    access: public
+    grade: secondary
+    covers: []
+    note: >
+      The technology and fuel defaults shipped with the model code, pTechFuel.csv among
+      them; generic, not country data.
 
   epmresults_legacy:
     name: EPMRESULTS.xlsx
@@ -254,8 +263,10 @@ sources:
     note: >
       The Pakistani planning document, approved by NEPRA. Read since the v7 build for its
       Table 4-8, the demand forecast in three scenarios, of which the Low business-as-usual
-      case was retained as the reference: energy with net metering and peak by year, 2024
-      to 2035. Its fleet, committed plants and candidates would replace the 2020 table for
+      case was retained as the reference: peak by year, 2024 to 2035, and since v8 the NGC
+      base energy plus the K-Electric energy with net metering, IGCEP carrying the NGC net
+      metering on the supply side (section 4.4.2, Table 4-2) and the K-Electric one on the
+      demand side (Table 4-3). Its fleet, committed plants and candidates would replace the 2020 table for
       Pakistan and are the next thing to take from it.
   wb_rogun_mpa_2024:
     name: Rogun HPP, Multiphase Programmatic Approach, World Bank
@@ -267,6 +278,84 @@ sources:
       The programme document of the Rogun financing. Read since the v7 build for the
       phasing of the plant: 1,660 MW at the 1,185 m reservoir level by 2028, 3,780 MW at
       full development in 2035, and about 14.4 TWh a year at that stage.
+  casa1000_ppa:
+    name: CASA-1000 PPA quantities, four flows
+    date: 2026
+    access: internal_wb
+    grade: primary
+    covers: [AFG, KGZ, PAK, TAJ]
+    note: >
+      CASA_PPA_Quantities_All_4_Flows.xlsx, CASA team shared. Minimum and additional
+      quantities, GWh a year, for Tajikistan and the Kyrgyz Republic towards Pakistan and
+      Afghanistan, contract years 1 to 15 with an expected year 1 in 2028. Read since the
+      v8 build of November 2026 for the contracted volumes, minimum plus additional, in
+      place of the 2020 table, which carried 0.985 of the same totals with year 1 in 2022.
+  rogun_cba_2026:
+    name: Rogun HPP completion, economic analysis (CBA), August 2026
+    date: 2026-08
+    access: internal_wb
+    grade: primary
+    covers: [TAJ, UZB, KAZ]
+    note: >
+      Rogun_Updated_CBA_Aug 2026_Final_V1.xlsx and the report beside it, CASA team shared,
+      EPM/Data request/TJ. Read since the v8 build for the Tajik demand projection (Table
+      5), the Rogun export contracts to Uzbekistan and Kazakhstan (Inputs sheet; delivery
+      April-September up to 2036 and every month from 2037, Table 14) and the Rogun
+      commissioning schedule.
+  rogun_transfer_2025:
+    name: Transfer limits, assumptions for the Rogun analysis, April 2025
+    date: 2025-04-15
+    access: internal_wb
+    grade: primary
+    covers: [KAZ, KGZ, TAJ, TUR, UZB, AFG]
+    note: >
+      Transfer Limits_Assumptions for Rogun Analysis_15 Apr 2025.xlsx, CASA team shared,
+      Rogun input files. Existing transfer capacities by direction, committed lines with
+      their year (Syrdarya-Sughd and Regar-Surkhan 500 kV in 2030, the CASA-1000 package in
+      2029) and the cross-border and domestic candidates with cost and earliest year. Read
+      since the v8 build for the CAPS corridors and the candidate lines. The NTC
+      estimation of the CASA team (Xavier - NTC/01-Zonal Interconnections-v1.0.xlsx) was
+      read beside it: it counts the 2024-25 Tajik-Uzbek 500 kV lines as in service, 896 and
+      2,696 MW against 450 and 1,000 here, a difference left to discuss.
+  mewr_2025:
+    name: MEWR Tajikistan, power balance 2025
+    date: 2025
+    access: internal_wb
+    grade: primary
+    covers: [TAJ]
+    note: >
+      2025, MEWR Tajikistan Power balance.xlsx, CASA team shared. Final demand by month,
+      2024 and 2025, unserved energy included. Read since the v8 build for the monthly
+      shape of the Tajik demand, the latent one, winter above summer.
+  nesk_2025:
+    name: NESK hourly demand 2025, Kyrgyz Republic
+    date: 2025
+    access: internal_wb
+    grade: primary
+    covers: [KGZ]
+    note: >
+      Hourly demand of the North and South zones, 2025, from the Ministry of Energy (data
+      request, CASA team shared, EPM/Data request/KG). Read since the v8 build for the
+      Kyrgyz profile and the 2025 level, 18.6 TWh.
+  nepra_soi:
+    name: NEPRA State of Industry Reports 2024 and 2025
+    date: 2025
+    access: public
+    grade: primary
+    covers: [PAK]
+    note: >
+      Monthly energy and system peak of the NTDC system and of K-Electric, FY23-24 and
+      FY24-25 (Tables 10, 13 and 57). Read since the v8 build for the seasonal indices of
+      the Pakistani demand.
+  wb_kg_vre_task4:
+    name: World Bank Kyrgyz VRE integration study, Task 4
+    date: 2024
+    access: internal_wb
+    grade: primary
+    covers: [KGZ]
+    note: >
+      Kyrgyz Studies, CASA team shared (MRC, 2024). Read since the v8 build for the demand
+      growth of its base scenario, 2.5 % a year, applied to the 2025 metered level.
   assumed:
     name: Assumption
     date: 2026
@@ -341,16 +430,20 @@ resources:
     path: y.csv
     group: Scope
     action: rows
-    rows: [2026, 2027, 2028, 2029, 2030, 2031, 2032, 2033, 2034, 2035, 2040, 2045, 2050]
+    rows: [2026, 2028, 2030, 2032, 2034, 2036, 2038, 2040]
     work: EXTEND
     priority: P1
     source: ["assumed"]
     confidence: high
     what: >
-      13 model years, 2026 to 2050
+      8 model years, 2026 to 2040, every second year
     note: >
-      Horizon 2026-2050: yearly to 2035, then 2040, 2045 and 2050, so 13 years. The yearly
-      step covers the Rogun ramp-up. pWeightYear is derived from the gaps (main.gms:718).
+      Horizon 2026-2040 every second year, 8 years (v8, decision of 14 November 2026; v7
+      ran 13 years to 2050). pWeightYear is derived from the gaps (main.gms:718): 1 for
+      2026, 2 for every later year, each standing for itself and the year before it. A
+      committed unit is forced only in the model year equal to its StYr (main.gms:767), so
+      every start year in the fleet must be a model year: an odd commissioning year moves
+      to the next model year, the first one the unit runs in full.
     todo: >
       Done, step 1.
   zcmap:
@@ -374,7 +467,7 @@ resources:
       is the only change worth making.
   pSettings:
     name: Model settings
-    comment: "Five values changed: simplified demand, storage on, contracted trade from 2027, VoLL 1,000 $/MWh, economic retirement off."
+    comment: "Six values changed: simplified demand, storage on, contracted trade from 2028, line expansion on, VoLL 1,000 $/MWh, economic retirement off."
     path: pSettings.csv
     group: Scope
     action: set
@@ -383,7 +476,8 @@ resources:
     set:
       fUseSimplifiedDemand: 1
       fEnableStorage: 1
-      sContractedTradeFirstYear: 2027
+      sContractedTradeFirstYear: 2028
+      fAllowTransferExpansion: 1
       VoLL: 1000
       fEnableEconomicRetirement: 0
     work: REVISE
@@ -393,8 +487,9 @@ resources:
     what: >
       about 40 model flags and scalars
     note: >
-      The build overrides five of the forty values: fUseSimplifiedDemand = 1, fEnableStorage
-      = 1, sContractedTradeFirstYear = 2027, VoLL = 1000 and fEnableEconomicRetirement = 0.
+      The build overrides six of the forty values: fUseSimplifiedDemand = 1, fEnableStorage
+      = 1, sContractedTradeFirstYear = 2028, fAllowTransferExpansion = 1, VoLL = 1000 and
+      fEnableEconomicRetirement = 0.
       The rest are the 2020 values, edited cell by cell. At fUseSimplifiedDemand = 1 the model reads pDemandProfile and pDemandForecast
       and builds pDemandData itself (generate_demand.gms:63); at 0 it would read
       pDemandData, which is empty by design. fEnableStorage gates the storage balance,
@@ -402,9 +497,13 @@ resources:
       candidates are read and never enter an equation. sContractedTradeFirstYear is the
       year from which base.gms:1042 enforces the contracted equality on the flagged
       corridors. The 2020 model wrote 2022, so the August run delivered the CASA-1000
-      volumes in 2026, a year before the DC link is in service; at 2027 the three
-      contracted flows are free in 2026 and bound from 2027, in step with the 2027 anchor
-      of the link in mappings/corridors.csv. Changed in the November 2026 build. VoLL and
+      volumes in 2026, before the DC link is in service. 2027 in the November 2026
+      build, 2028 since the v8 build: year 1 of the CASA-1000 PPA is expected in 2028 (the
+      April 2025 transfer file says 2029), 2027 is no longer a model year, and the Rogun
+      export contracts bind from the same year; every contract is free in 2026, in step
+      with the 2028 anchor of the link in mappings/corridors.csv. fAllowTransferExpansion
+      = 1 since the v8 build lets the model build the eleven candidate lines of
+      pNewTransmission; at 0 main.gms:955 pushes their earliest year to 2500. VoLL and
       economic retirement, changed in the v7 build of 13 November 2026. The 2020 model
       priced unserved energy at 500 $/MWh, low for the region: at that price a shortfall of
       a few hundred hours a year costs less than the peaker or the line that would cover it,
@@ -638,12 +737,17 @@ resources:
       observed in 2024, generation plus net imports, where the 2020 series carried 11.9 TWh
       for that year and 13.4 for 2026, almost twice the demand the country serves; the
       shape and the 5.5 % a year growth of the 2020 series stay. Pakistan is put on the
-      NTDC IGCEP 2025-35 trajectory, Table 4-8, Low business-as-usual scenario, energy with
-      net metering, the case NEPRA retained as the reference: 135 TWh and 27.7 GW in 2026
-      against the 200 TWh of the 2020 series, 167 TWh and 35.5 GW in 2035, extended past
-      2035 at the 2030-2035 rate of 2.7 % a year and split over the three zones by their
-      2020 shares. The energy is net of net-metered solar, which the model does not carry on
-      the supply side, and the zonal peaks ignore diversity. The before and after by year
+      NTDC IGCEP 2025-35 trajectory, Table 4-8, Low business-as-usual scenario, the case
+      NEPRA retained as the reference, extended past 2035 at the rate of its last years and
+      split over the three zones by their 2020 shares; the zonal peaks ignore diversity.
+      IGCEP carries the NGC net metering, 8,120 MW by FY2035, on the supply side and the
+      K-Electric net metering on the demand side (section 4.4.2). Since v8 the model does
+      the same, the NGC net metering being plants of planned_units.csv: the energy is the
+      NGC base energy plus the K-Electric energy with net metering, 140.5 TWh in 2026 and
+      179.3 in 2035, with the IGCEP country peak, 27.7 and 35.5 GW, which net metering does
+      not lower (Chart 4-3). The v7 build took the country energy with net metering, 135.1
+      and 167.3 TWh, net of it; kept beside the net-metering plants it counted them twice,
+      5.4 TWh in 2026 and 12.0 in 2035, until the v8e run of 14 November 2026. The before and after by year
       is in extracted/demand_calibration_report.csv.
     todo: >
       Later step: add the DeCA Net Zero scenario as a variant. Afghanistan: the growth rate
@@ -733,21 +837,35 @@ resources:
     path: supply/pGenDataInput.csv
     group: Fleet
     action: table
-    from: extracted/pGenDataInput.csv    # build_fleet.py, build_costs.py, build_hydro.py, build_committed.py, build_operating_vre.py, build_operating_dispatchable.py, build_zone_cap.py, in that order
+    from: extracted/pGenDataInput.csv    # build_fleet.py, build_costs.py, build_hydro.py, build_committed.py, build_operating_vre.py, build_operating_dispatchable.py, build_planned.py, build_zone_cap.py, build_vre_potential.py, in that order
     work: FILL
     priority: P1
-    source: ["deca_v51", "gem_gipt", "casa_2020", "assumed", "wb_rogun_mpa_2024"]
+    source: ["deca_v51", "gem_gipt", "casa_2020", "assumed", "wb_rogun_mpa_2024", "rogun_cba_2026", "ntdc_igcep_2025", "wb_kg_vre_task4"]
     confidence: medium
     sheet: >
-      RenewableMaxEntry and CAPEX of the five books, tech_lifetime.csv and
+      RenewableMaxEntry, CAPEX and the renewable candidates sheet (RenewablePP in KG,
+      Renewable PP Candidates in TJ) of the books, tech_lifetime.csv and
       fleet_retirement.csv, over the 2020 table
     vintage: "2022 base, retirement rebuilt 2026, construction and operating units as of August 2026, zero-MW rows filled and Afghan build cap November 2026"
     what: >
       power plants: capacity, status, heat rate, costs, 594 units, 42 of them committed, 98 of them operating solar and wind and 25 operating thermal and hydro from GEM, 6 of the table's zero-MW rows filled from GEM
     note: >
-      Seven passes, run in order: build_fleet.py, build_costs.py, build_hydro.py,
-      build_committed.py, build_operating_vre.py, build_operating_dispatchable.py and
-      build_zone_cap.py, all driven by mappings/. Retirement. The 2020 schedule, min(max(StYr + Life, 2023), 2031), carried
+      Nine passes, run in order: build_fleet.py, build_costs.py, build_hydro.py,
+      build_committed.py, build_operating_vre.py, build_operating_dispatchable.py,
+      build_planned.py, build_zone_cap.py and build_vre_potential.py, all driven by
+      mappings/. Resource caps, since v8 (November 2026): build_vre_potential.py holds the
+      solar and wind candidates of the four Kyrgyz and Tajik zones to the resource DeCA
+      states per oblast and yield tier (REZoning), less what operating and committed units
+      already occupy at the horizon, through mappings/vre_potential.csv. Five of the eight
+      zone and technology pairs are held below the cap the connection rate gave them:
+      southern Kyrgyz solar to 2.8 GW where v7 built 5.8, Kyrgyz wind to 577 MW in the
+      north and 495 in the south, northern Tajik solar to 1.1 GW and southern Tajik wind
+      to 219 MW; northern Kyrgyz solar, southern Tajik solar and northern Tajik wind keep
+      their speed caps, 11.1, 13.4 and 4.1 GW, under resources of 17.3, 16.9 and 4.3. The same pass
+      adds 0.2 million USD per MW to the Kyrgyz solar and wind candidates for the grid, an
+      ASSUMPTION: the Kyrgyz VRE integration study (Task 4) finds the grid binding and
+      prices no reinforcement. The adder follows the solar and wind cost curves of
+      pCapexTrajectoriesDefault down, where a grid cost would not. Retirement. The 2020 schedule, min(max(StYr + Life, 2023), 2031), carried
       to 2050 wiped 66 GW in one year, Nurek, Toktogul and Ekibastuz included, leaving 375
       MW standing in 2050. It is rebuilt from an operating life per technology,
       mappings/tech_lifetime.csv, floored at the start year plus four, with anything still
@@ -849,7 +967,7 @@ resources:
       Karaganda conversions, the post-conversion state of units the table carries; captive
       units at Zhezkazgan, Aktobe and Sheikhupura; two Pakistani biomass units with no fuel
       in the model; the Herat wind phase that overlaps NEPS_HERAT_WT; and Rogun, 2400 MW,
-      which the table phases itself as ROGUN_1 to 6, since v7 on the dates of the MPA, see
+      which the table phases itself as ROGUN_1 to 4, since v8 on the dates of the CBA, see
       Overrides below. Kambarata-1. The
       1860 MW dam GEM holds under construction for 2034 was at Status 1 from 2032 in the
       2020 table, forced in at no cost, and committed for 2034 at its DeCA cost in the first
@@ -921,11 +1039,20 @@ resources:
       the table a source contradicts, since the v7 build of 13 November 2026, one line per
       cell, and extracted/unit_override_report.csv says what each replaced. Rogun: the 2020
       table wrote six 600 MW sets from 2019 to 2029, 3.6 GW standing in 2029 and dispatched
-      from 2026 at 0.507 availability, where DeCA states 400 MW for the plant today and the
-      Rogun MPA (World Bank, 2024) puts 1,660 MW at the 1,185 m level in 2028 and 3,780 MW
-      at full development in 2035: ROGUN_1 carries the 400 MW in service, ROGUN_2 the
-      1,260 MW increment of 2028 and ROGUN_3 to 6 four blocks of 530 MW in 2035, all at
-      Status 1 with a dated StYr, which main.gms:861 fixes in from that year. Kambarata-2:
+      from 2026 at 0.507 availability. The v7 build followed the MPA (World Bank, 2024);
+      since v8 the phasing is that of the Rogun CBA of August 2026, 800 MW installed in
+      2026, 1,260 in 2028, 2,520 in 2030 and 3,780 at full development in 2032: ROGUN_1
+      carries the 800 MW in service, ROGUN_2 the 460 MW increment of 2028, ROGUN_3 and 4
+      1,260 MW each in 2030 and 2032, ROGUN_5 and 6 dropped, all at Status 1 with a dated
+      StYr, which main.gms:861 fixes in from that year. Pakistani hydro candidates: the
+      2020 table opened every one in the first year a candidate may enter; since v8 each
+      named among the 45 hydro candidates of the IGCEP 2025-35 (rev. 2, Annexure B-5)
+      takes its earliest date of availability as StYr, in mappings/planned_overrides.csv:
+      Madyan, Taunsa and Keyal Khwar 2029, Chakothi-Hattian 2030, Rajdhani 2031, Azad
+      Pattan, Kohala, Mahl, Sharmai and Lower Spat Gah 2032, Kaigah, Kalam-Asrit and
+      Asrit-Kedam 2033; the six the IGCEP does not list, Sehra, Karrang, Shogosin, Kotli,
+      Lower Palas and Akhori, take 2036, the first model year after its horizon, as Bunji
+      already did, an assumption. Kambarata-2:
       the second 120 MW set, KAMBARATA-2_HY_NEW_2031, was an existing unit from 2023 in the
       table and is under construction, committed for 2027. Turkmenistan: the generic
       supercritical coal candidate TUR_ST_Coal_cand is removed, the country having no coal,
@@ -935,9 +1062,9 @@ resources:
       The DeCA heat rate is an electrical efficiency. For a CHP that over-prices the unit:
       Astana-2 at 0.208 sends most of its fuel to district heat, and 16.40 MMBtu/MWh charges
       all of it to electricity where the flat 11.23 of 2020 implicitly credited the heat.
-      Rogun's phasing follows the MPA since v7, see Overrides in the note; the 2035 date of
-      full development and the 1,660 MW of 2028 are the programme's and want the Barqi
-      Tojik schedule. The committed dates are the official ones and run early, Diamer Basha
+      Rogun's phasing follows the CBA since v8, see Overrides in the note; the 2032 date of
+      full development is the analysis's and wants the Barqi Tojik schedule. The 2036 of
+      the six Pakistani candidates absent from the IGCEP wants the next IGCEP. The committed dates are the official ones and run early, Diamer Basha
       at 2028 above all; start_year in committed_plants.csv overrides them, and the
       operating solar and wind carry GEM's years as given, to be confirmed by the TSOs. The
       23 solar units rated MWp/dc are some 20 % above an AC rating. A run with Kambarata-1
@@ -953,9 +1080,9 @@ resources:
       which is what DeCA states. On the existing fleet, DeCA carries 136 units and 51.9 GW
       where this table has 31.5 GW of Central Asian plant: Dushanbe-2 is 400 MW and
       Dushanbe-1 86 MW filled from GEM and retiring in 2030, Bishkek is 666 MW against 812,
-      Turkmenistan 5.8 GW against 7.7. A fleet question for the TSOs. DeCA also caps its renewable
-      candidates by oblast in Renewable PP Candidates, which is a resource limit and not a
-      connection rate, stated per oblast rather than per zone. Every operating unit of GEM
+      Turkmenistan 5.8 GW against 7.7. A fleet question for the TSOs. The DeCA resource caps by oblast
+      are applied since v8 in Kyrgyzstan and Tajikistan only; the KZ, UZ and TM books carry
+      the same sheet, one mapping line per Area each. Every operating unit of GEM
       is now read; still outside the table: Attock Gen, 160 MW of 2009, within the IRENA
       tolerance for Pakistan, Astana-2 unit 5 and Topar units 1 and 2R, which the Astana-2
       and Karaganda aggregates cover. Nandipur is filled at GEM's 567 MW gross where the
@@ -1018,16 +1145,27 @@ resources:
       completion never reached it, so the sixteen candidates were at zero availability in
       the runs up to v6, bought and never charged: since the v7 build of 13 November 2026
       build_hydro.py writes every unit of pStorageDataInput at 1 in every season, the
-      data_test convention. Calibration. The 2020 hydro levels are then brought to an
+      data_test convention. Those rows still never reached the solve: main.gms:285 loads
+      pAvailabilityInput(g,q) before main.gms:287 adds the storage units to g, so GAMS
+      filtered them out at load, and the v7 run warned that 22 units had no availability
+      and would not dispatch. Since the v8 run of 14 November 2026,
+      restore_storage_availability in input_treatment.py copies them back from input.gdx
+      after the merge; the clean fix is to move that load below the $loadM in main.gms. Calibration. The 2020 hydro levels are then brought to an
       observed generation by mappings/hydro_calibration.csv, the shapes kept: the
       Pakistani existing fleet from a capacity factor of 0.50 to the 0.41 Ember observed
       in 2024 and 2025, 41.2 TWh from 11.5 GW, one factor on every existing unit, Dasu,
       Diamer Bhasha and the committed plants left at their own values; the Tajik fleet in
-      service in 2026, Nurek with two sets off for rehabilitation, Baipaza, the two
-      Sangtudas and Rogun at its present head, from the 16 TWh the table gives it to the
-      22.6 TWh Ember observed in 2025, one factor of about 1.4; and the future Rogun
-      blocks to the 0.435 of the MPA, 14.4 TWh a year from 3,780 MW, from the 0.507 the
-      table carried. The factors and the before and after of each unit are in
+      service in 2026, Nurek with two sets off for rehabilitation, Baipaza and the two
+      Sangtudas, to the 22.6 TWh Ember observed in 2025, one factor of 1.225; Rogun on its
+      own row above it, the four stages to the 0.435 of the MPA, 14.4 TWh a year from
+      3,780 MW, from the 0.507 the table carried. ROGUN_1, in service in 2026, is held out
+      of the Tajik row: it keeps the MPA level and its 3,048 GWh come off the 22.6 TWh
+      before the others are scaled. Until the v8 build it sat in the Tajik row and took
+      the factor of 1.4 there, so the full plant gave 15.7 TWh. A unit runs through its
+      RetrYr (main.gms:882): since the v8 run of 14 November 2026 the calibration counts
+      it in service that year too, which brings Nurek 3, retiring in 2026, back into the
+      fleet the 22.6 TWh is spread over; without it the factor was 1.32 and the Tajik
+      fleet gave 23.8 TWh in 2026. The factors and the before and after of each unit are in
       extracted/hydro_availability_report.csv.
     todo: >
       The derating of an existing unit is a book figure and not a measurement, and the 7
@@ -1207,11 +1345,12 @@ resources:
     from: extracted/pFuelPrice.csv    # produced by build_costs.py
     work: DONE
     priority: P1
-    source: ["deca_v51", "casa_2020"]
+    source: ["deca_v51", "casa_2020", "rogun_cba_2026"]
     confidence: medium
     sheet: >
-      Fuel Prices for gas and nuclear, Thermal PP column Local Fuel Costs Adopted for coal
-    vintage: "2024-2060 real 2021 USD, read on 2026-2050"
+      Fuel Prices for gas and nuclear, Thermal PP column Local Fuel Costs Adopted for coal;
+      Fuel Price Forecast_Rogun_Final.xlsx for Tajik gas and coal and Kazakh coal
+    vintage: "2024-2060 real 2021 USD, read on 2026-2040; Rogun CBA constant 2024 USD brought to 2021"
     what: >
       fuel prices by country, fuel and year
     note: >
@@ -1236,8 +1375,19 @@ resources:
       per plant in KG. Reconverted and capacity weighted: 3.438 $/MMBtu for Angren against
       1.202 in 2020, and 2.684 for Kyrgyzstan against 4.280. Both are delivered prices, so
       no transport is added and no calorific value assumed. Kazakh and Tajik coal have no
-      DeCA price, those books leaving the column empty: they keep the 2020 series held flat,
-      which preserves the 1.467 delivered ratio between northern and southern Kazakhstan.
+      DeCA price, those books leaving the column empty. Since v8 (November 2026) they and
+      Tajik gas take the economic prices of the Rogun CBA, Fuel Price Forecast_Rogun_Final
+      .xlsx, through the series and usd_year columns of mappings/fuel_prices.csv: Ekibastuz
+      1.433 $/MMBtu in 2024 at Xinjiang export parity, +1 % a year real, for KAZ Coal, and
+      the same times 1.4667 for Coal_KAZ_S, the delivered north to south ratio of the 2020
+      model; Tajik coal 3.185 at the opportunity cost of Ekibastuz coal delivered to
+      Uzbekistan, +1 %; Tajik gas 4.563, the Uzbek export netback plus the UZB-TAJ pipeline,
+      +2 %, in place of the DeCA TJ series that converges on the Chinese netback (7.7 in
+      2030). The CBA states constant 2024 dollars; they are brought to the real 2021
+      dollars of the DeCA books with the US CPI-U, x0.8638, so Ekibastuz enters at 1.263 in
+      2026 against 0.858 in 2020, Tajik gas at 4.10 and Tajik coal at 2.81. The model
+      stays in 2021 dollars rather than moving to 2025: the capex comes from the same DeCA
+      books, and moving the fuels alone would break the ratio between the two.
       Kazakh gas transport is not here either, running 0 to 13.3 $/MMBtu, a spread wider
       than the commodity: the two Kazakh gas plants take their own through VOM, see
       pGenDataInput. Short-run marginal cost in 2026, before and after: Ekibastuz 19.7 to
@@ -1245,10 +1395,11 @@ resources:
       24.3 to 46.3, Bishkek 60.9 to 43.0, Syrdarya 68.0 to 73.1, Mary 57.3 to 40.0, Zhambyl
       67.2 to 50.0. Uzbek coal doubling is the number to challenge.
     todo: >
-      Kazakh and Tajik coal are the first data request: neither book states a local price,
-      so both rest on a 2020 figure held flat to 2050, and the Kazakh one prices roughly 10
-      GW of the fleet. Coal carries no trajectory anywhere, the two DeCA local prices being
-      single 2020 figures and the other two held flat. Heavy fuel oil, LNG, and everything
+      Kazakh and Tajik coal were the first data request and rest since v8 on the Rogun CBA,
+      an economic price at export parity: the price Kazakh plants pay is the regulated
+      financial one, 2,600 tenge a ton at Ekibastuz (5.7 $/t, the same workbook), a quarter
+      of it, which is the dispatch question to put to the team. Uzbek and Kyrgyz coal carry
+      no trajectory, the two DeCA local prices being single 2020 figures. Heavy fuel oil, LNG, and everything
       Pakistani and Afghan rest on the 2020 model held flat; Pakistan needs the NTDC IGCEP
       fuel assumptions.
   pStorageDataInput:
@@ -1317,14 +1468,14 @@ resources:
   # ---- Trade -------------------------------------------------------------
   pTransferLimit:
     name: Interconnection capacity
-    comment: "Line ratings rebuilt corridor by corridor."
+    comment: "Line ratings rebuilt corridor by corridor; CAPS from the April 2025 Rogun transfer file, Pakistan from the IGCEP."
     path: trade/pTransferLimit.csv
     group: Trade
     action: table
     from: extracted/pTransferLimit.csv         # produced by build_trade.py
     work: DONE
     priority: P1
-    source: ["deca_v51", "casa_2020", "tso_request"]
+    source: ["rogun_transfer_2025", "ntdc_igcep_2025", "casa1000_ppa", "deca_v51", "casa_2020"]
     confidence: medium
     sheet: >
       TJ > Exchanges ; KZ > Exchanges with non CA countries
@@ -1351,16 +1502,34 @@ resources:
       nothing the other way today; the v4 run had Afghanistan a net exporter of 5 to 9
       TWh a year from 2030 through them. The links inside Afghanistan and the import
       legs are unchanged; CASA-1000 keeps its representation.
-      The Kyrgyz-Tajik AC section keeps its 700 MW from 2026, no source in hand dating it
-      otherwise; the volumes contracted across it move to 2027 through pSettings. The
-      season set now
-      comes from seasons_months.csv like every other seasonal resource, so the file can no
-      longer drift from pHours.
+      The season set comes from seasons_months.csv like every other seasonal resource, so
+      the file can no longer drift from pHours.
+      Since the v8 build of November 2026 the CAPS corridors take the existing capacities
+      and committed lines of the April 2025 transfer file of the Rogun analysis, by
+      direction, in place of the 2020 values: Kazakh North-South 2,100 MW, KAZ_S-KGZ_N
+      1,300 each way (2,300 in 2020), KAZ_S-UZB 1,200 each way, Kyrgyz North-South 1,850,
+      Fergana to the Kyrgyz south 1,150, UZB to Afghanistan 450, Turkmenistan to Uzbekistan
+      1,100 (Bukhara one-way) with 120 MW more in May-September, 100 back. Tajikistan, where
+      the 2020 file was most generous: North-South 830 MW (1,400 in 2020), the Uzbek borders
+      450 in the north and 1,000 in the south until the committed Syrdarya-Sughd and Regar-
+      Surkhan 500 kV lines, 1,517 MW each, in 2030; Datka-Sughd 500 MW each way. CASA-1000
+      enters in 2028 as a package: the DC link, 1,300 MW towards Pakistan in May-September
+      and closed outside the PPA window, the Tajik North-South section, +1,300 MW, and the
+      one-way 500 MW from the Kyrgyz south. The anchors are 2026, 2028 and 2030. Pakistan
+      from the IGCEP 2025 and the Tractebel VRE study for NTDC: South to North about 7,000
+      MW (the Midlands-South 500 kV AC and the Matiari-Lahore HVDC), North to South 3,000,
+      the national grid to K-Electric 2,050 from 2028 (KKI line); 1,500 and 700 in 2020.
+      Read beside the CASA team NTC estimation (Xavier - NTC/01-Zonal Interconnections-
+      v1.0.xlsx): it agrees on Kazakhstan and the Kazakh-Uzbek border, has 1,100 on KAZ_S-
+      KGZ_N, 2,000 on the Kyrgyz North-South, 1,075 on KGZ_S-UZB and counts the 2024-25
+      Tajik-Uzbek 500 kV lines as in service, 896 MW in the north and 2,696 in the south.
     todo: >
-      Two gaps left, both needing an external answer: the intra-CAPS NTCs rest on the 2020
-      model alone, TSO request pending, and the Surkhan to Puli-Khumri 500 kV between
-      Uzbekistan and Afghanistan is in no source we hold, so UZB to NEPS_UZB stays at 400
-      MW.
+      To discuss with the Tajik and Uzbek teams: whether the 2024-25 Tajik-Uzbek 500 kV
+      lines are in service (the CASA team NTC estimation) or committed for 2030 (the April
+      2025 file, kept), which moves the Tajik winter imports by 1,000 to 2,000 MW; and
+      CASA-1000 in 2028 or 2029. The Surkhan to Puli-Khumri 500 kV between Uzbekistan and
+      Afghanistan is in no source we hold. The summer of the Takhiyatosh lines is taken
+      as May-September.
   pContractedTradeFlag:
     name: Contracted trade, corridors
     path: trade/pContractedTradeFlag.csv
@@ -1368,7 +1537,7 @@ resources:
     action: table
     from: extracted/pContractedTradeFlag.csv    # produced by build_trade.py
     priority: P1
-    source: ["casa_2020"]
+    source: ["casa1000_ppa", "rogun_cba_2026"]
     confidence: low
     what: >
       contracted corridors, by season
@@ -1380,9 +1549,17 @@ resources:
       rows, Q3a and Q3b for each leg, where there were five on the single 2020 summer. Two
       of the five legs carry no volume on purpose, so the contracted equality reads zero and
       holds the counter-flow shut, which is how the 2020 model suppressed them.
+      Since the v8 build two Rogun legs join them: TAJ_S to UZB on April-September, the
+      export contracts to Uzbekistan and Kazakhstan, and UZB to TAJ_S on May-September,
+      without a volume. April-September takes April out of the March-April season: a
+      contract window may cut a season, the season being flagged with the April share of
+      the volume only; a corridor window still may not. March-April is left open on the
+      return leg, the months Tajikistan still imports from Uzbekistan. Fifteen rows.
     todo: >
-      Done. The build refuses a window that takes part of a season, so a later re-cut of the
-      year stops the build rather than moving the contract silently.
+      The flag carries no year, so the Rogun window cannot widen to the whole year from
+      2037 here: the winter part goes to pMinImport. With the return legs open in winter
+      and in March-April, a floor or an April share can be met by a counter-flow; the
+      results are checked net.
   pContractedTradeEnergy:
     name: Contracted trade, volumes
     path: trade/pContractedTradeEnergy.csv
@@ -1391,25 +1568,33 @@ resources:
     from: extracted/pContractedTradeEnergy.csv   # produced by build_trade.py
     work: DONE
     priority: P1
-    source: ["casa_2020", "assumed"]
-    confidence: low
-    vintage: "2022-2030 held to 2050"
+    source: ["casa1000_ppa", "rogun_cba_2026", "assumed"]
+    confidence: medium
+    vintage: "2026 to 2042-2044, year by year"
     what: >
       contracted energy GWh by corridor
     note: >
-      Re-based on the model years. The volumes stopped at 2030, so the contract disappeared
-      from 2031 on, a year GAMS reads as zero; the 2030 value is now held to 2050, which
-      assumes the contract is renewed. The three flows total 4343 GWh over the window
-      against a 4434 GWh plateau in the PPA note. The May-September total is shared between
-      Q3a and Q3b pro rata by days, 61 against 92, the contracted equality of base.gms being
-      written season by season: KGZ_S to TAJ_N goes from 1595 GWh on one season to 636 and
-      959 on two. The seasons of the reference table are ignored on the way in, only the
-      pair and the yearly total being kept. The 2026 column stays in the table and is read
-      by no equation: the year from which the equality binds is sContractedTradeFirstYear
-      in pSettings, moved from 2022 to 2027 by the November 2026 build, so the contracted
-      flows start with the DC link.
+      Since the v8 build of November 2026 the volumes come from mappings/contract_volumes.csv,
+      one line per leg, contract component and year, in place of the 2020 table. CASA-1000:
+      the PPA workbook, minimum plus additional quantities, year 1 in 2028; TAJ_S to PAK_N
+      the Tajik and Kyrgyz sales to Pakistan, 3,759 GWh in 2028 and 3,328 in 2040; KGZ_S to
+      TAJ_N the Kyrgyz share of both flows, 1,258 to 1,541 GWh; TAJ_S to NEPS_TAJ the
+      Afghan sales, 313 to 997 GWh. The 2020 table carried 0.985 of the same totals with
+      year 1 in 2022, held from 2030. The contracted equality pins the whole flow of a leg,
+      so the Afghan leg also carries the existing Sangtuda-Kunduz PPA, 188 MW flat over the
+      window, 690 GWh, an assumption: without it the summer imports of northern
+      Afghanistan would be held to the CASA tap. Rogun: the CBA export contracts to
+      Uzbekistan and Kazakhstan, both on TAJ_S to UZB, 2,123 GWh in 2028, 5,357 in 2036,
+      6,013 from 2037, April-September up to 2036 and every month from 2037; for the all-
+      year years the flagged seasons take their share of the year by days and the winter
+      goes to pMinImport. The Kazakh volume is enforced on the Tajik border only, the
+      onward flow from Uzbekistan being left to the model. Each window total is shared
+      between its seasons pro rata by the days of the window in each. The 2026 column is
+      read by no equation: the equality binds from sContractedTradeFirstYear, 2028.
     todo: >
-      No contract schedule in hand: the flows are held flat from 2030 to 2050.
+      To discuss: the 188 MW bilateral component of the Afghan leg, which has no schedule
+      in hand; the onward Kazakh leg of the Rogun contracts; CASA-1000 year 1 in 2028 (PPA
+      workbook) or 2029 (April 2025 transfer file).
   pHistoricalTradeFlag:
     name: Historical trade cap
     path: trade/pHistoricalTradeFlag.csv
@@ -1457,38 +1642,65 @@ resources:
     what: >
       annual trade cap by corridor
     todo: >
-      8 corridors only. Check consistency with the new NTCs. The table has no year index,
-      so the 2027 start of CASA-1000 cannot be written here; the cap on TAJ_S to PAK_N is
-      inert in 2026 anyway, the corridor being closed that year in pTransferLimit.
+      Inert: eHistoricalAnnualTransferLimit (base.gms:1030) binds only with
+      fApplyHistoricalTradeLimit and up to sHistoricalTradeLastYear, 2021, before the first
+      model year. Its 103 GWh on KGZ_S to TAJ_N would otherwise contradict the CASA-1000
+      contract. Kept for the record.
   pNewTransmission:
     name: Candidate lines
+    comment: "Eleven candidate lines since v8: the April 2025 Rogun file for CAPS, the IGCEP for Pakistan."
     path: trade/pNewTransmission.csv
     group: Trade
-    action: keep
-    work: DECIDE
+    action: table
+    from: extracted/pNewTransmission.csv       # produced by build_trade.py
+    work: DONE
     priority: P2
-    source: ["mercados_plexos"]
+    source: ["rogun_transfer_2025", "ntdc_igcep_2025"]
+    confidence: medium
+    vintage: "2025"
     what: >
       candidate lines for construction
+    note: >
+      Built since the v8 build of November 2026 from mappings/transmission_candidates.csv,
+      with fAllowTransferExpansion = 1 in pSettings. Status 3, candidate, life 50 years.
+      The cross-border candidates of the April 2025 Rogun file, with their earliest year
+      moved to the next model year: Kemin-Almaty KGZ_N-KAZ_S, a second TAJ_N-UZB and
+      TAJ_S-UZB circuit and TAJ_N-KGZ_S from 2030, KAZ_S-UZB from 2036, two Turkmen-Uzbek
+      lines in 2040; UZB-KGZ_S is left out, the file giving it no cost. Its generic single-
+      circuit 500 kV lines on the three national North-South corridors, two lines each,
+      Kazakhstan not before 2034. Pakistan from the IGCEP 2025: South to North at 550 $/kW
+      up to 20,000 MW and the national grid to K-Electric at 170 $/kW, from 2030, in lines
+      of 1,000 MW. The lines already decided are not here but dated ratings in
+      pTransferLimit, CASA-1000 included, their cost being sunk or outside the model. The
+      builds are integer (vBuildTransmissionLine) and symmetric. A quirk of base.gms:744 to
+      know when reading the cost: the annuity exponent sums the lives over every neighbour
+      of the zone, so a line is annualised close to a perpetuity, WACC times capital, a few
+      percent below its 50-year annuity.
     todo: >
-      Empty means a frozen grid. To test reinforcements, including a CASA-1000 phase 2, it
-      has to be filled. CASA-1000 itself is not written here as a committed line: the model
-      carries it as a dated rating in pTransferLimit, closed in 2026 and 1000 MW from 2027
-      towards Pakistan only, the return direction closed in every year since 8 November
-      2026, which is the same thing without a capital cost, that cost being sunk.
+      UZB-KGZ_S, 1,415 MW from 2035, has no cost in the file. The Pakistani candidates are
+      priced per kW by the IGCEP and cut here into 1,000 MW lines.
   pMinImport:
     name: Minimum imports
-    comment: "Alternative to the contracted trade tables if a firm offtake is needed."
+    comment: "The winter part of the Rogun export contracts from 2037, as a floor on the flow."
     path: trade/pMinImport.csv
     group: Trade
-    action: keep
-    work: SKIP
-    priority: P3
-    source: []
+    action: table
+    from: extracted/pMinImport.csv             # produced by build_trade.py
+    work: DONE
+    priority: P2
+    source: ["rogun_cba_2026"]
+    confidence: medium
+    vintage: "2037-2044"
     what: >
-      mandatory minimum import
-    todo: >
-      Alternative to pContractedTrade should a firm offtake be needed.
+      mandatory minimum flow by directed corridor and year, MW
+    note: >
+      Written since the v8 build by build_trade.py for the contract components that run
+      every month, where the contract flag, which has no year, cannot follow: the Rogun
+      exports to Uzbekistan and Kazakhstan from 2037, 6,013 GWh a year, a floor of 686 MW
+      on TAJ_S to UZB in every hour of 2038 and 2040, written 0.05 to 0.15 MW under the flat
+      rate so that the rounding of the seasonal shares never sets it against the
+      contracted equality. The row reads as a floor on the flow from zone1 to zone2
+      (base.gms:1017).
   pExtTransferLimit:
     name: Capacity to external zones
     comment: "External links to Russia, Iran, China and India."
@@ -1625,8 +1837,8 @@ resources:
     from: extracted/pMaxFuellimit.csv    # produced by build_constraints.py
     work: DONE
     priority: P2
-    source: ["casa_2020"]
-    vintage: "2020 series, carried to 2050"
+    source: ["casa_2020", "template_2026", "pak_planning"]
+    vintage: "2020 series, carried to 2040; Tajik gas from the team template, Pakistani gas on the PEO 2021-2030 decline"
     what: >
       supply limit by country and fuel, million MMBtu
     note: >
@@ -1634,21 +1846,31 @@ resources:
       2026 to 2050, and base.gms:817 writes the constraint only where the value is strictly
       positive, so every limit vanished past 2030 while fApplyFuelConstraint stayed on, with
       nothing crashing. Rebuilt by build_constraints.py from mappings/fuel_limits.csv, which
-      carries the nine rows of the two tables one by one. All five country rows are the 2020
-      series held flat past its last year: DeCA states a national fuel availability nowhere
-      and Pakistan and Afghanistan are outside its perimeter. The Uzbek coal line is the one
+      carries the nine rows of the two tables one by one. DeCA states a national fuel
+      availability nowhere and Pakistan and Afghanistan are outside its perimeter, so the
+      country rows start from the 2020 series held flat past its last year. Two move since
+      v8 (November 2026). Tajik gas is what the pipeline from Uzbekistan can carry, 400
+      million m3 a year to 2029 and 1 bcm from 2030, row 28 Rogun Pipeline capacity of the
+      Fuel Prices & Limits_TAJ sheet of the team EPM template, 14.4 then 36 million MMBtu
+      (basis bcm_steps), in place of the 100.2 of 2020 that no source supports. Pakistani
+      domestic gas declines from the 648.4 of the 2020 model on the path of Pakistani
+      domestic gas consumption, 942 in 2021 to 593 in 2030, -37 % (Ministry of Planning,
+      Pakistan Energy Outlook 2021-2030, 2022, as cited in Table 20 of the CASA-1000
+      Project Monitoring Mission of June 2023), interpolated and held flat after 2030 (the
+      scale column): 515 in 2026, 408 from 2030. Neither binds the existing fleet: the v7
+      run burnt at most 6 million MMBtu of Tajik and 58 of Pakistani domestic gas. The Uzbek coal line is the one
       place DeCA could have spoken and is not used: its Fuel Availability sheet states coal
       for power in M m3, a volume, and converting it would need a density and a calorific
       value the book never states.
     todo: >
-      Pakistani gas and LNG both rest on 2020 and both want the NTDC IGCEP: indigenous
-      Pakistani gas is on a declining path a flat line does not represent, and the LNG row
-      is a regasification terminal limit rather than a resource one, so holding it flat
-      forbids any new terminal. Kyrgyz and Tajik gas are import contracts of the 2020 model,
-      neither binding.
+      Pakistani gas and LNG both want the NTDC IGCEP: the domestic decline is a national
+      consumption trend applied to a power-sector ceiling whose 2024 jump in the 2020
+      series is unexplained, and the LNG row is a regasification terminal limit rather than
+      a resource one, so holding it flat forbids any new terminal. Kyrgyz gas is the import
+      contract of the 2020 model, not binding.
   pMaxFuellimitZone:
     name: Fuel supply limit by zone
-    comment: "Extended to 2050; KAZ_N gas cap dropped, Uzbek gas floored at today's burn."
+    comment: "KAZ_N gas cap dropped; Uzbek gas floored at today's burn and stated to 2030 only."
     path: constraint/pMaxFuellimitZone.csv
     group: Constraints
     action: table
@@ -1676,7 +1898,11 @@ resources:
       floored, through the floor_twh column of mappings/fuel_limits.csv, at the 62 TWh the
       country generated from gas in 2023 (Ember) at the capacity-weighted heat rate of its
       existing gas fleet: the DeCA figure let the fleet burn for about 56 TWh, less than it
-      burns today, and the v6 run was short of it in every year. Two of the three other
+      burns today, and the v6 run was short of it in every year. Since v8 (November 2026)
+      the limit stops after 2030, the until column writing 0, which base.gms:829 reads as
+      no constraint: the Concept Note is a 2020-2030 document and the team template states
+      the limit to 2030, so the DeCA hold to 2060 is not carried. An ASSUMPTION to watch,
+      Uzbek gas for power being unconstrained from 2032. Two of the three other
       zone rows, Pakistani coal, are the 2020 series held flat; the KAZ_N gas row is
       dropped, see the todo.
     todo: >
@@ -1708,13 +1934,15 @@ resources:
   # ---- Reserves ----------------------------------------------------------
   pPlanningReserveMarginZone:
     name: Reserve margin by zone
-    comment: "Margin unchanged at 15 %; the five Afghan NEPS zones move to the country margin."
+    comment: "15 %, 10 % in Kyrgyzstan since v8; the five Afghan NEPS zones move to the country margin."
     path: reserve/pPlanningReserveMarginZone.csv
     group: Reserves
     action: set
     key: z
     value: value
     set:
+      KGZ_N: 0.10
+      KGZ_S: 0.10
       NEPS_AFG: 0
       NEPS_HERAT: 0
       NEPS_TAJ: 0
@@ -1722,10 +1950,10 @@ resources:
       NEPS_UZB: 0
     work: DECIDE
     priority: P2
-    source: ["assumed"]
-    vintage: "2020"
+    source: ["assumed", "wb_kg_vre_task4"]
+    vintage: "2020; Kyrgyzstan v8"
     what: >
-      reserve margin, 15 % on each of the 16 zones
+      reserve margin, 15 % on the zones, 10 % on the two Kyrgyz ones
     note: >
       The 0.15 does not move; what it is applied to does. base.gms:1005 counts the firm
       capacity of a zone at the availability of each unit in the flagged season alone, and
@@ -1748,6 +1976,13 @@ resources:
       2.6 B$ of penalty for a 1.6 to 2.3 GW shortfall every year. The country equation,
       base.gms:966, adds the inbound transfer limit from other countries' zones when
       fCountIntercoForReserves is 1, which is the one-way import contract as it is.
+      Kyrgyzstan, since v8 (November 2026): 10 % on KGZ_N and KGZ_S, the planning margin the
+      Kyrgyz VRE integration study (Task 4) holds the system within, against the 15 % with
+      no source applied everywhere else. The same study sizes the spinning reserve on the
+      largest unit, 300 MW and 470 MW once Kambarata-1 runs; it is not carried, because
+      fApplyCountrySpinReserveConstraint writes eSpinningReserveLim for every unit of every
+      country (base.gms:944), a solve the model's own comment puts at three times as long,
+      and would want a ResLimShare per unit that no source gives.
     todo: >
       A team call rather than a data gap. The 0.15 has no source: defensible as a
       placeholder, not in a published result, and the same number is applied to a Pakistani

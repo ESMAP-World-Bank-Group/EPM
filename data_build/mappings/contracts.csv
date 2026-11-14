@@ -1,6 +1,8 @@
 from,to,months,source,note
-KGZ_S,TAJ_N,"5,6,7,8,9",casa1000_ppa,"CASA-1000 upstream leg. Kyrgyz summer surplus wheeled into the Tajik north; volumes in the reference table."
+KGZ_S,TAJ_N,"5,6,7,8,9",casa1000_ppa,"CASA-1000 upstream leg. Kyrgyz summer surplus wheeled into the Tajik north; volumes in contract_volumes.csv."
 TAJ_N,KGZ_S,"5,6,7,8,9",casa1000_ppa,"Return leg, deliberately without a volume: the equality then reads zero and holds the counter-flow shut for the whole window."
-TAJ_S,NEPS_TAJ,"5,6,7,8,9",casa1000_ppa,"Afghan tap of CASA-1000 at Sangtuda-Kunduz."
+TAJ_S,NEPS_TAJ,"5,6,7,8,9",casa1000_ppa,"Afghan tap of CASA-1000 at Sangtuda-Kunduz, together with the existing bilateral PPA on the same line: the equality pins the whole flow of the corridor, so both are in the volume."
 TAJ_S,PAK_N,"5,6,7,8,9",casa1000_ppa,"CASA-1000 DC link Sangtuda-Nowshera, the take-or-pay of the project."
 PAK_N,TAJ_S,"5,6,7,8,9",casa1000_ppa,"Return leg, deliberately without a volume: see TAJ_N to KGZ_S."
+TAJ_S,UZB,"4,5,6,7,8,9",rogun_cba_2026,"Rogun export contracts to Uzbekistan and Kazakhstan, April-September up to 2036. The window takes April out of the March-April season: that season is flagged and carries the April share of the volume only. From 2037 the contracts run all year: the build adds the winter part as a minimum flow (pMinImport)."
+UZB,TAJ_S,"5,6,7,8,9",rogun_cba_2026,"Return leg of the Rogun contracts, without a volume, May-September only: March-April stays open, the months Tajikistan still imports from Uzbekistan."

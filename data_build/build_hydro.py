@@ -10,6 +10,7 @@ Reads:
     extracted/pGenDataInput.csv   the fleet, to see whom the table is missing
     extracted/thermal_derating.csv  the DeCA derating of an existing thermal unit
     extracted/pStorageDataInput.csv  the storage units, written at 1 in every season
+    mappings/hydro_shapes.csv     observed monthly generation, the seasonal shape of a fleet
     mappings/hydro_calibration.csv  the hydro fleets brought to an observed generation
     <target>/zcmap.csv, <target>/y.csv  zones to countries, and the first model year
     <reference>/supply/pAvailabilityCustom.csv   the 2020 values, used as the base
@@ -344,8 +345,10 @@ def calibrate(out, names, season_set, fleet_path, zcmap_path, first_year, cal_pa
     service in the first model year, and a list is brought to the target unit by unit.
     Without one the target is an energy, and the factor is the observed generation
     over what the units in service in the first model year deliver at their present
-    availability. The seasonal shape is kept either way: what moves is the level,
-    which is all an annual figure can say. A season pushed above 1 is clipped and
+    availability; an excluded unit in service then keeps its own level and its energy
+    is taken off the observed figure first. Rows apply in file order, so a unit held
+    out of a country row is set by a row above it. The seasonal shape is kept either
+    way: what moves is the level, which is all an annual figure can say. A season pushed above 1 is clipped and
     reported. Returns the number of units moved.
     """
     header, gens = read_csv(fleet_path)
@@ -367,7 +370,9 @@ def calibrate(out, names, season_set, fleet_path, zcmap_path, first_year, cal_pa
         return annual([float(v) for v in rows[g][1:]], season_set)
 
     def live(g):
-        return units[g][3] <= first_year < units[g][4]
+        # RetrYr is the last year a unit runs: main.gms:882 fixes its capacity while
+        # RetrYr >= y, over the zero main.gms:864 writes, with economic retirement off.
+        return units[g][3] <= first_year <= units[g][4]
 
     header, lines = read_csv(cal_path)
     ci = {c.strip(): j for j, c in enumerate(header)}
@@ -402,12 +407,20 @@ def calibrate(out, names, season_set, fleet_path, zcmap_path, first_year, cal_pa
                 basis = ("capacity factor {0:.3f} against {1:.3f} over {2:.0f} MW in "
                          "service in {3}".format(target, have, cap_on, first_year))
         else:
+            # An excluded unit in service in the first model year is part of what the
+            # source observed: it keeps the level an earlier row gave it, and its
+            # energy comes off the observed figure before the others are scaled.
+            held = sorted(g for g in exclude if g in units and g in rows and live(g))
+            held_gwh = sum(cf(g) * units[g][2] * hours / 1e3 for g in held)
             have = sum(cf(g) * units[g][2] * hours / 1e3 for g in on)
-            if have <= 0:
-                raise ValueError("no unit of " + scope + " in service in " + str(first_year))
-            factors = dict((g, gwh / have) for g in chosen)
+            if have <= 0 or gwh <= held_gwh:
+                raise ValueError("no unit of " + scope + " in service in " + str(first_year)
+                                 + " to carry the observed energy")
+            factors = dict((g, (gwh - held_gwh) / have) for g in chosen)
             basis = ("{0:.0f} GWh against {1:.0f} from {2:.0f} MW in service in {3}"
                      .format(gwh, have, cap_on, first_year))
+            if held:
+                basis += ", less {0:.0f} GWh held by {1}".format(held_gwh, ", ".join(held))
         for g in chosen:
             f = factors[g]
             was = [float(v) for v in rows[g][1:]]
@@ -422,6 +435,75 @@ def calibrate(out, names, season_set, fleet_path, zcmap_path, first_year, cal_pa
                            "{0:.4f}".format(annual(clipped, season_set)), why])
             moved += 1
     return moved
+
+
+def shape(out, names, season_set, fleet_path, zcmap_path, shapes_path, report):
+    """Give hydro units an observed seasonal shape, mappings/hydro_shapes.csv.
+
+    A row carries twelve monthly generations, January to December, in GWh, and a
+    scope: a country, and then every hydro unit of it whatever its status, or a list
+    of generator patterns separated by semicolons (fnmatch, case-sensitive). A unit
+    named by a pattern takes that row and not its country's. The months become one
+    index per season, the mean power of the season over the mean power of the year,
+    and the unit keeps its annual level: season s gets level x index_s, the index
+    normalised so that its hour-weighted mean is exactly one. The level is what
+    hydro_calibration.csv then moves, and the shape survives it. A season pushed above
+    1 is clipped and reported. Returns the number of units reshaped.
+    """
+    import fnmatch
+    if not os.path.isfile(shapes_path):
+        return 0
+    header, gens = read_csv(fleet_path)
+    col = {c.strip(): j for j, c in enumerate(header)}
+    _, zrows = read_csv(zcmap_path)
+    country_of = dict((r[0].strip(), r[1].strip()) for r in zrows)
+    hydro = dict((r[0].strip(), (country_of.get(r[col["z"]].strip(), r[col["z"]].strip()),
+                                 r[col["z"]].strip()))
+                 for r in gens if r[col["tech"]].strip() == "HY")
+    rows = dict((r[0], r) for r in out)
+
+    header, lines = read_csv(shapes_path)
+    ci = {c.strip(): j for j, c in enumerate(header)}
+    chosen = {}
+    for ln in lines:
+        scope = ln[ci["scope"]].strip()
+        monthly = [float(x) for x in ln[ci["monthly_gwh"]].split(";")]
+        if len(monthly) != 12 or min(monthly) < 0 or sum(monthly) <= 0:
+            raise ValueError("hydro_shapes.csv: twelve non-negative months expected "
+                             "for " + scope)
+        index = [v / annual(to_seasons(monthly, season_set), season_set)
+                 for v in to_seasons(monthly, season_set)]
+        named = scope not in set(c for c, _ in hydro.values())
+        if named:
+            pats = [p.strip() for p in scope.split(";") if p.strip()]
+            hits = sorted(g for g in hydro if g in rows
+                          and any(fnmatch.fnmatchcase(g, p) for p in pats))
+        else:
+            hits = sorted(g for g, (c, _) in hydro.items() if c == scope and g in rows)
+        if not hits:
+            raise KeyError("hydro_shapes.csv: no hydro unit with an availability for "
+                           + scope)
+        for g in hits:
+            if named or g not in chosen or not chosen[g][2]:
+                if named and g in chosen and chosen[g][2]:
+                    raise ValueError("hydro_shapes.csv: " + g + " is named by two rows")
+                chosen[g] = (scope, index, named)
+
+    for g in sorted(chosen):
+        scope, index, _ = chosen[g]
+        was = [float(v) for v in rows[g][1:]]
+        level = annual(was, season_set)
+        new = [level * i for i in index]
+        clipped = [min(v, 1.0) for v in new]
+        rows[g][1:] = ["{0:.6g}".format(v) for v in clipped]
+        why = "shape of {0}: {1}".format(
+            scope, " / ".join("{0} {1:.2f}".format(q, i) for q, i in zip(names, index)))
+        if clipped != new:
+            why += "; a season was clipped at 1"
+        report.append([g, hydro[g][1], "", "", "shaped", "observed_shape",
+                       "{0:.4f}".format(level), "",
+                       "{0:.4f}".format(annual(clipped, season_set)), why])
+    return len(chosen)
 
 
 def main():
@@ -554,6 +636,9 @@ def main():
     target = os.path.join(REPO, args.target)
     first_year = min(int(r[0]) for r in read_csv(os.path.join(target, "y.csv"))[1]
                      if r[0].strip())
+    shaped = shape(out, names, season_set, fleet_path,
+                   os.path.join(target, "zcmap.csv"),
+                   os.path.join(maps, "hydro_shapes.csv"), report)
     calibrated = calibrate(out, names, season_set, fleet_path,
                            os.path.join(target, "zcmap.csv"), first_year,
                            os.path.join(maps, "hydro_calibration.csv"), report)
@@ -593,6 +678,7 @@ def main():
                         if st == "1" and for_pair(outage, t, f) is not None
                         and g not in derating)))
     print("storage    {0} unit(s) written at 1 in every season".format(len(stored)))
+    print("shaped     {0} hydro unit(s) from hydro_shapes.csv".format(shaped))
     print("calibrated {0} hydro unit(s) from hydro_calibration.csv, see the report"
           .format(calibrated))
     print("seasons    " + ", ".join("{0} ({1:.0f} h)".format(q, h)

@@ -171,6 +171,29 @@ def held_flat(series, wanted):
     return out
 
 
+def points(text):
+    """{year: value} from "2024:0.4;2030:1.0", the way fuel_limits.csv writes a path."""
+    out = {}
+    for part in text.split(";"):
+        if part.strip():
+            y, v = part.split(":")
+            out[int(y)] = float(v)
+    if not out:
+        raise ValueError("empty path " + repr(text))
+    return out
+
+
+def steps(series, wanted):
+    """A series on the years wanted, each stated value holding until the next one.
+
+    A pipeline or a terminal does not grow by interpolation: it has one capacity until
+    the day the next string is commissioned. Before the first stated year the first
+    value applies.
+    """
+    stated = sorted(series)
+    return {y: series[max([s for s in stated if s <= y] or [stated[0]])] for y in wanted}
+
+
 def read_gas_for_power(path):
     """{year: bcm} of gas available for electricity, from a Fuel Availability sheet."""
     import openpyxl
@@ -255,12 +278,22 @@ def fleet_heat_rate(fleet_path, table, key, fuel, country_of):
 def limits(maps, books_dir, target, reference, horizon):
     """Rebuild both fuel limit tables on the horizon.
 
-    Three bases: held_flat and deca_gas_power write a series, drop writes nothing and
-    retires a 2020 row for good. A row may also carry floor_twh, an observed yearly
-    generation of that fuel: the series is lifted where it would not even let the
-    existing fleet burn what it burnt, at the fleet's own heat rate. Every 2020 row
-    has to be named by the mapping, dropped ones included, so that none goes missing
-    by accident.
+    Four bases: held_flat, deca_gas_power and bcm_steps write a series, drop writes
+    nothing and retires a 2020 row for good. bcm_steps reads the column series, a path
+    in bcm such as "2024:0.4;2030:1.0", each value holding until the next. Three
+    optional columns then shape the series, in this order:
+
+        scale      a path of multipliers, "2021:1;2030:0.6295", interpolated between
+                   its points and flat outside them, for a source that states a trend
+                   rather than a level;
+        floor_twh  an observed yearly generation of that fuel: the series is lifted
+                   where it would not even let the existing fleet burn what it burnt,
+                   at the fleet's own heat rate;
+        until      the last year the limit is stated for: later years are written 0,
+                   which base.gms:817 reads as no constraint at all.
+
+    Every 2020 row has to be named by the mapping, dropped ones included, so that none
+    goes missing by accident.
     """
     m_header, m_rows = read_csv(os.path.join(maps, "fuel_limits.csv"))
     mi = index(m_header)
@@ -319,8 +352,23 @@ def limits(maps, books_dir, target, reference, horizon):
             values = {y: bcm[y] * MMBTU_PER_BCM for y in horizon}
             why = ("DeCA gas for power, {0:.1f} bcm in {1} at {2:g} million MMBtu per "
                    "bcm".format(bcm[horizon[-1]], horizon[-1], MMBTU_PER_BCM))
+        elif basis == "bcm_steps":
+            path = points(r[mi["series"]])
+            bcm = steps(path, horizon)
+            values = {y: bcm[y] * MMBTU_PER_BCM for y in horizon}
+            why = "stated capacity in bcm, " + ", ".join(
+                "{0:g} from {1}".format(path[y], y) for y in sorted(path))
         else:
             raise ValueError("unknown basis " + basis + " for " + key + " " + fuel)
+
+        scale = r[mi["scale"]].strip() if "scale" in mi else ""
+        if scale:
+            index_path = points(scale)
+            factor = held_flat(index_path, horizon)
+            values = {y: values[y] * factor[y] for y in horizon}
+            why += ("; scaled by the path " + scale + ", {0:.3f} in {1} to {2:.3f} in {3}"
+                    .format(factor[horizon[0]], horizon[0], factor[horizon[-1]],
+                            horizon[-1]))
 
         if floor_twh:
             rate = fleet_heat_rate(fleet_path, table, key, fuel, country_of)
@@ -332,6 +380,14 @@ def limits(maps, books_dir, target, reference, horizon):
                         "{3:.2f} MMBtu/MWh of its existing {4} fleet, in {5} of {6} years"
                         .format(floor, floor_twh, key, rate, fuel, len(lifted),
                                 len(horizon)))
+
+        until = num(r[mi["until"]]) if "until" in mi else None
+        if until:
+            freed = [y for y in horizon if y > until]
+            values = dict((y, 0.0 if y > until else v) for y, v in values.items())
+            if freed:
+                why += ("; stated to {0:g} only, so no limit from {1} (0 is no "
+                        "constraint at base.gms:817)".format(until, freed[0]))
 
         out[table].append([key, fuel] + ["{0:.6g}".format(values[y]) for y in horizon])
         report.append([

@@ -1,0 +1,16 @@
+z,season,mean_index,peak_index,source,note
+PAK_N,Q1,0.711,1.274,"NEPRA State of Industry 2024 and 2025 (FY23-24, FY24-25): mean from Table 10 less the K-Electric purchases (Table 13); peak from Table 57, system peak with load management, over the Table 10 annual mean","Monthly NTDC system, prepared by the epm-c1 session. Summer peak, the 2020 shape had it nearly flat."
+PAK_N,Q2,0.829,1.491,,
+PAK_N,Q3a,1.257,1.891,,
+PAK_N,Q3b,1.344,1.973,,
+PAK_N,Q4,0.821,1.505,,
+PAK_S,Q1,0.711,1.274,"NEPRA State of Industry 2024 and 2025 (FY23-24, FY24-25): mean from Table 10 less the K-Electric purchases (Table 13); peak from Table 57, system peak with load management, over the Table 10 annual mean","No series of its own: the NTDC system, K-Electric excluded, is PAK_N and PAK_S together, so PAK_S takes the same indices."
+PAK_S,Q2,0.829,1.491,,
+PAK_S,Q3a,1.257,1.891,,
+PAK_S,Q3b,1.344,1.973,,
+PAK_S,Q4,0.821,1.505,,
+PAK_KAR,Q1,0.694,1.014,"NEPRA State of Industry 2024 and 2025 (FY23-24, FY24-25): mean from Table 13, K-Electric total; peak from one peak-to-mean ratio calibrated on the K-Electric annual peak, 3,568 and 3,707 MW","K-Electric, prepared by the epm-c1 session; the peak is one calibrated ratio, not a monthly series."
+PAK_KAR,Q2,0.937,1.37,,
+PAK_KAR,Q3a,1.224,1.79,,
+PAK_KAR,Q3b,1.171,1.712,,
+PAK_KAR,Q4,1.032,1.509,,

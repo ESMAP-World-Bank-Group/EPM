@@ -1,15 +1,44 @@
 g,column,value,source,note
 KAMBARATA-2_HY_NEW_2031,Status,2,"Kyrgyz Ministry of Energy, Kambarata-2 second unit, works contracted in 2024","The second 120 MW set of Kambarata-2 is under construction, not operating: the 2020 table dated it 2023 as an existing unit and the November runs counted it from day one. Committed, in service from 2027."
-KAMBARATA-2_HY_NEW_2031,StYr,2027,"Kyrgyz Ministry of Energy, Kambarata-2 second unit","Same unit, commissioning year."
-ROGUN_1_HY_NEW_2031,Capacity,400,"DeCA TJ book, HydroPP sheet, Rogun 400 MW; Rogun MPA (World Bank, 2024)","The two sets in service run at a reduced head while the dam rises. The 2020 table wrote six 600 MW units from 2019 to 2029, 3.6 GW already standing in 2029; DeCA states 400 MW for the plant today and the MPA puts 1,660 MW at the 1,185 m level in 2028 and 3,780 MW at full development in 2035. This row is the plant as it stands."
-ROGUN_2_HY_NEW_2031,Capacity,1260,"Rogun MPA (World Bank, 2024): 1,660 MW at the 1,185 m level by 2028","The increment to 1,660 MW once the reservoir reaches 1,185 m, 400 plus 1,260."
-ROGUN_2_HY_NEW_2031,StYr,2028,"Rogun MPA (World Bank, 2024)","Dated 2028 by the MPA; the 2020 table said 2021."
-ROGUN_3_HY_NEW_2031,Capacity,530,"Rogun MPA (World Bank, 2024): 3,780 MW at full development, 2035","Four rows of 530 MW carry the 2,120 MW from 1,660 to 3,780, in 2035."
-ROGUN_3_HY_NEW_2031,StYr,2035,"Rogun MPA (World Bank, 2024)",
-ROGUN_4_HY_NEW_2031,Capacity,530,"Rogun MPA (World Bank, 2024)",
-ROGUN_4_HY_NEW_2031,StYr,2035,"Rogun MPA (World Bank, 2024)",
-ROGUN_5_HY_NEW_2031,Capacity,530,"Rogun MPA (World Bank, 2024)",
-ROGUN_5_HY_NEW_2031,StYr,2035,"Rogun MPA (World Bank, 2024)",
-ROGUN_6_HY_NEW_2031,Capacity,530,"Rogun MPA (World Bank, 2024)",
-ROGUN_6_HY_NEW_2031,StYr,2035,"Rogun MPA (World Bank, 2024)",
-TUR_ST_Coal_cand,drop,,"DeCA TM book: no coal plant and no coal resource in Turkmenistan","A generic coal candidate the 2020 table offered in every zone. Turkmenistan burns gas and has no coal; the v6 run built 2,064 MW of it against a DeCA gas price that rises from 3.2 to 7.1 $/MMBtu. Removed; the gas price stays as DeCA states it."
+KAMBARATA-2_HY_NEW_2031,StYr,2029,"Kyrgyz Ministry of Energy, response to the EPM generation template (CASA team shared, Rogun input files)","The second 120 MW set, committed for 2029: in service in 2030, the next model year."
+TUR_ST_Coal_cand,drop,,DeCA TM book: no coal plant and no coal resource in Turkmenistan,"A generic coal candidate the 2020 table offered in every zone. Turkmenistan burns gas and has no coal; the v6 run built 2,064 MW of it against a DeCA gas price that rises from 3.2 to 7.1 $/MMBtu. Removed; the gas price stays as DeCA states it."
+ROGUN_1_HY_NEW_2031,Capacity,800,"Rogun CBA, August 2026 (TJ data request): installed capacity 800 MW in 2026, 1,260 in 2028, 2,520 in 2030, 3,780 at full development in 2032","The two units in service at the reduced head of 2026. Replaces the v7 phasing taken from the 2024 MPA (400 / 1,660 / 3,780 MW in 2026 / 2028 / 2035)."
+ROGUN_2_HY_NEW_2031,Capacity,460,"Rogun CBA, August 2026 (TJ data request): installed capacity 800 MW in 2026, 1,260 in 2028, 2,520 in 2030, 3,780 at full development in 2032","The increment from 800 to 1,260 MW."
+ROGUN_2_HY_NEW_2031,StYr,2028,"Rogun CBA, August 2026 (TJ data request): installed capacity 800 MW in 2026, 1,260 in 2028, 2,520 in 2030, 3,780 at full development in 2032",
+ROGUN_3_HY_NEW_2031,Capacity,1260,"Rogun CBA, August 2026 (TJ data request): installed capacity 800 MW in 2026, 1,260 in 2028, 2,520 in 2030, 3,780 at full development in 2032","The increment from 1,260 to 2,520 MW."
+ROGUN_3_HY_NEW_2031,StYr,2030,"Rogun CBA, August 2026 (TJ data request): installed capacity 800 MW in 2026, 1,260 in 2028, 2,520 in 2030, 3,780 at full development in 2032",
+ROGUN_4_HY_NEW_2031,Capacity,1260,"Rogun CBA, August 2026 (TJ data request): installed capacity 800 MW in 2026, 1,260 in 2028, 2,520 in 2030, 3,780 at full development in 2032","The increment from 2,520 to 3,780 MW, full development."
+ROGUN_4_HY_NEW_2031,StYr,2032,"Rogun CBA, August 2026 (TJ data request): installed capacity 800 MW in 2026, 1,260 in 2028, 2,520 in 2030, 3,780 at full development in 2032",
+ROGUN_5_HY_NEW_2031,drop,,"Rogun CBA, August 2026 (TJ data request): installed capacity 800 MW in 2026, 1,260 in 2028, 2,520 in 2030, 3,780 at full development in 2032",The four 2020 rows beyond the first two carried 600 MW each; the CBA phasing needs four rows in all.
+ROGUN_6_HY_NEW_2031,drop,,"Rogun CBA, August 2026 (TJ data request): installed capacity 800 MW in 2026, 1,260 in 2028, 2,520 in 2030, 3,780 at full development in 2032",
+NUREK_NUREK1-_REHAB_HY_NEW_2031,Capacity,375,Nurek HPP Rehabilitation Project (World Bank): units uprated from 335 to 375 MW,The 2020 table wrote 333 MW per rehabilitated unit.
+NUREK_NUREK2-_REHAB_HY_NEW_2031,Capacity,375,Nurek HPP Rehabilitation Project (World Bank): units uprated from 335 to 375 MW,The 2020 table wrote 333 MW per rehabilitated unit.
+NUREK_NUREK3-_REHAB_HY_NEW_2031,Capacity,375,Nurek HPP Rehabilitation Project (World Bank): units uprated from 335 to 375 MW,The 2020 table wrote 333 MW per rehabilitated unit.
+NUREK_NUREK4-_REHAB_HY_NEW_2031,Capacity,375,Nurek HPP Rehabilitation Project (World Bank): units uprated from 335 to 375 MW,The 2020 table wrote 333 MW per rehabilitated unit.
+NUREK_NUREK5-_REHAB_HY_NEW_2031,Capacity,375,Nurek HPP Rehabilitation Project (World Bank): units uprated from 335 to 375 MW,The 2020 table wrote 333 MW per rehabilitated unit.
+NUREK_6-REHAB_HY_NEW_2031,Capacity,375,Nurek HPP Rehabilitation Project (World Bank): units uprated from 335 to 375 MW,The 2020 table wrote 333 MW per rehabilitated unit.
+NUREK_7-REHAB_HY_NEW_2031,Capacity,375,Nurek HPP Rehabilitation Project (World Bank): units uprated from 335 to 375 MW,The 2020 table wrote 333 MW per rehabilitated unit.
+NUREK_9-REHAB_HY_NEW_2031,Capacity,375,Nurek HPP Rehabilitation Project (World Bank): units uprated from 335 to 375 MW,The 2020 table wrote 333 MW per rehabilitated unit.
+SHUROB_HY_NEW_2031,z,TAJ_S,"Rogun CBA databook, August 2026, New Gen sheet (2023 USD)","Shurob is on the Vakhsh below Nurek: the southern zone, with Nurek and Rogun. The 2020 table put it in TAJ_N."
+SHUROB_HY_NEW_2031,Capacity,862,"Rogun CBA databook, August 2026, New Gen sheet (2023 USD)",
+SHUROB_HY_NEW_2031,Capex,2.582,"Rogun CBA databook, August 2026, New Gen sheet (2023 USD)","2,581,588 $/MW."
+SHUROB_HY_NEW_2031,StYr,2036,"Rogun CBA databook, August 2026, New Gen sheet (2023 USD)","Storage hydro, nine years from 2026 by the databook lead time: first model year 2036."
+Sanobad_HY_NEW_2031,Capacity,208,"Rogun CBA databook, August 2026, New Gen sheet (2023 USD)",
+Sanobad_HY_NEW_2031,Capex,2.675,"Rogun CBA databook, August 2026, New Gen sheet (2023 USD)","2,675,001 $/MW."
+Sanobad_HY_NEW_2031,StYr,2032,"Rogun CBA databook, August 2026, New Gen sheet (2023 USD)","Run of river, six years from 2026 by the databook lead time: first model year 2032."
+FANDARYA_HY_NEW_2031,Capex,2.770,"Rogun CBA databook, August 2026, New Gen sheet (2023 USD)","2,769,881 $/MW; the 2020 row said 1.67."
+YAVAN_HY_NEW_2031,Capex,2.474,"Rogun CBA databook, August 2026, New Gen sheet (2023 USD)","2,474,192 $/MW; the 2020 row said 2.03."
+Moskov_HY_NEW_2031,drop,,"Rogun CBA databook, August 2026, New Gen sheet (2023 USD)","Not in the databook's list of new generation, nor in the 2025 MEWR power balance; a 2020 placeholder."
+Jumar_HY_NEW_2031,drop,,"Rogun CBA databook, August 2026, New Gen sheet (2023 USD)","Same: 2,000 MW on the Panj with no project behind it in the CBA."
+Garms _Garms  __HY_NEW_2031,drop,,"Rogun CBA databook, August 2026, New Gen sheet (2023 USD)",Same.
+Shtien _Shtien  __HY_NEW_2031,drop,,"Rogun CBA databook, August 2026, New Gen sheet (2023 USD)",Same.
+TOKTOGUL_HY_2031,Capacity,1440,"Kyrgyz Ministry of Energy, response to the EPM generation template (CASA team shared, Rogun input files)","1,200 MW before the rehabilitation, 1,440 MW after it."
+UCH-KURGANSK_HY_2020,Capacity,180,"Kyrgyz Ministry of Energy, response to the EPM generation template (CASA team shared, Rogun input files)",
+UCH-KURGANSK_HY_NEW_2031,Status,2,"Kyrgyz Ministry of Energy, response to the EPM generation template (CASA team shared, Rogun input files)","The 36 MW extension, committed, not the 220 MW existing unit of the 2020 table."
+UCH-KURGANSK_HY_NEW_2031,Capacity,36,"Kyrgyz Ministry of Energy, response to the EPM generation template (CASA team shared, Rogun input files)",
+UCH-KURGANSK_HY_NEW_2031,StYr,2027,"Kyrgyz Ministry of Energy, response to the EPM generation template (CASA team shared, Rogun input files)","Moved to 2028, the next model year."
+KAMBARATA-2_HY_2031,z,KGZ_S,"Kyrgyz Ministry of Energy, response to the EPM generation template (CASA team shared, Rogun input files)",Kambarata-2 sits on the Naryn above Toktogul and feeds the southern grid.
+KAMBARATA-2_HY_NEW_2031,z,KGZ_S,"Kyrgyz Ministry of Energy, response to the EPM generation template (CASA team shared, Rogun input files)",
+KAMBARATA-1_HY_NEW_2031,z,KGZ_S,"Kambarata-1 HPP MPA, World Bank, June 2026","On the Naryn above Kambarata-2 and Toktogul: the southern zone, as the ministry writes it."
+KAMBARATA-1_HY_NEW_2031,Capex,2.06,"Kambarata-1 HPP MPA, World Bank, June 2026",The MPA's cost per MW; the 2020 row said 1.57.
+BISHKEK_CHP_2023,Capacity,390,"Kyrgyz VRE integration study, hydro and solar coordination v2.0 (MRC Turkey, Sep 2023), pp.12-15: Bishkek CHP-1 falling to 390 MW by 2036","The part of the plant still standing in 2036; the 2020 table carried 666 MW. Three blocks of 151, 60 and 60 MW that retire in 2035, 2031 and 2029 are added by build_planned.py with the same costs."

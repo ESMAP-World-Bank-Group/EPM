@@ -1,44 +1,47 @@
-from,to,months,2026,2027,2030,2050,source,note
-KAZ_N,KAZ_S,all,2300,2300,2300,2300,casa_2020,
-KAZ_S,KAZ_N,all,2300,2300,2300,2300,casa_2020,
-KAZ_S,KGZ_N,all,2300,2300,2300,2300,casa_2020,
-KAZ_S,UZB,all,1000,1000,1000,1000,casa_2020,
-KGZ_N,KAZ_S,all,1300,1300,1300,1300,casa_2020,
-KGZ_N,KGZ_S,all,1000,1000,1000,1000,casa_2020,
-KGZ_S,KGZ_N,all,1900,1900,1900,1900,casa_2020,
-KGZ_S,TAJ_N,all,700,700,700,700,casa_2020,"Datka-Sughd 500 kV, the AC section of the CASA-1000 scheme between the Kyrgyz south and the Tajik north. The 2020 model rates it 700 MW from its first year and no source in hand dates it otherwise, so the rating stays from 2026; only the volumes contracted across it move to 2027 with the rest of CASA-1000, through sContractedTradeFirstYear."
-KGZ_S,UZB,all,1700,1700,1700,1700,casa_2020,
-NEPS_AFG,NEPS_TAJ,all,400,400,400,400,casa_2020,
-NEPS_AFG,NEPS_UZB,all,400,400,400,400,casa_2020,
-NEPS_AFG,TUR,all,1e-09,1e-09,1e-09,1e-09,casa_2020,"Export leg out of Afghanistan, closed in every year since the November 2026 build v5, decision of 9 November 2026: the link carries imports to Afghanistan under contract and nothing flows the other way today; the v4 run sent up to 500 MW of Afghan candidate output through it from 2030."
-NEPS_HERAT,NEPS_TKM,all,1e-09,1e-09,350,350,casa_2020,
-NEPS_TAJ,NEPS_AFG,all,400,400,400,400,casa_2020,
-NEPS_TAJ,TAJ_S,all,1e-09,1e-09,1e-09,1e-09,casa_2020,"Export leg out of Afghanistan, closed in every year since the November 2026 build v5, decision of 9 November 2026: the link carries imports to Afghanistan under contract and nothing flows the other way today; the v4 run sent up to 450 MW of Afghan candidate output through it from 2030."
-NEPS_TKM,NEPS_HERAT,all,1e-09,1e-09,350,350,casa_2020,
-NEPS_TKM,NEPS_UZB,all,400,400,400,400,casa_2020,
-NEPS_TKM,TUR,all,1e-09,1e-09,1e-09,1e-09,casa_2020,"Export leg out of Afghanistan, closed in every year since the November 2026 build v5, decision of 9 November 2026: the link carries imports to Afghanistan under contract and nothing flows the other way today; the v4 run sent up to 80 MW of Afghan candidate output through it from 2030. Return leg of the swap above."
-NEPS_UZB,NEPS_AFG,all,400,400,400,400,casa_2020,
-NEPS_UZB,NEPS_TKM,all,400,400,400,400,casa_2020,
-NEPS_UZB,UZB,all,1e-09,1e-09,1e-09,1e-09,casa_2020,"Export leg out of Afghanistan, closed in every year since the November 2026 build v5, decision of 9 November 2026: the link carries imports to Afghanistan under contract and nothing flows the other way today; the v4 run sent up to 400 MW of Afghan candidate output through it from 2030."
-PAK_KAR,PAK_S,all,700,700,700,700,casa_2020,
-PAK_N,PAK_S,all,1500,1500,1500,1500,casa_2020,
-PAK_N,TAJ_S,all,1e-09,1e-09,1e-09,1e-09,deca_v51,"Return direction of the CASA-1000 DC link, closed in every year since the November 2026 build, decision of 8 November 2026: no contract supports a flow from Pakistan to Tajikistan, and the August and first November runs sent 500 to 1000 GWh a year that way in 2035 and 2050 on no commercial basis. Opening it is a scenario, not the baseline."
-PAK_S,PAK_KAR,all,700,700,700,700,casa_2020,
-PAK_S,PAK_N,all,1500,1500,1500,1500,casa_2020,
-TAJ_N,KGZ_S,all,700,700,700,700,casa_2020,"Same AC section, return direction, 700 MW as in the 2020 model."
-TAJ_N,TAJ_S,all,1400,1400,1400,1400,casa_2020,
-TAJ_N,UZB,all,400,400,400,400,casa_2020,
-TAJ_S,NEPS_TAJ,all,188,188,188,188,deca_v51,"Sangtuda-Kunduz 220 kV, existing PPA, 188 MW all year."
-TAJ_S,PAK_N,all,1e-09,1000,1000,1000,deca_v51,"CASA-1000 DC link Sangtuda-Nowshera, 1000 MW from 2027. Closed at the 2026 anchor: the link was not in commercial service in 2026, and the August build had it carrying power from the first year of the run. The 2020 file carried 1300 MW, which is the rating of the whole link including the Afghan tap."
-TAJ_S,TAJ_N,all,1400,1400,1400,1400,casa_2020,
-TAJ_S,UZB,all,800,800,800,800,casa_2020,
-TUR,NEPS_AFG,all,500,500,500,500,casa_2020,
-TUR,NEPS_TKM,all,1080,1080,1080,1080,casa_2020,Directions swapped back: the 2020 file capped this way at 80 MW while pMaxAnnualTransfer requires 2100 GWh/y through it.
-TUR,UZB,all,300,300,300,300,casa_2020,
-UZB,KAZ_S,all,1700,1700,1700,1700,casa_2020,
-UZB,KGZ_S,all,1400,1400,1400,1400,casa_2020,
-UZB,NEPS_UZB,all,400,400,400,400,casa_2020,
-UZB,TAJ_N,all,900,900,900,900,casa_2020,
-UZB,TAJ_S,all,300,300,300,300,casa_2020,
-UZB,TUR,all,300,300,300,300,casa_2020,
-TAJ_S,NEPS_TAJ,"5,6,7,8,9",338,638,638,638,deca_v51,"May-September window: 188 MW PPA + 150 MW seasonal = 338 MW in 2026, + 300 MW CASA-1000 Afghan tap = 638 MW from 2027, when the DC link enters service."
+from,to,months,2026,2028,2030,source,note
+KAZ_N,KAZ_S,all,2100,2100,2100,rogun_transfer_2025,"Kazakh North-South, 2,100 MW each way in the April 2025 transfer file of the Rogun analysis and in the NTC estimation of the CASA team (L-530, L-532, L-539 and two 220 kV). The 2020 model had 2,300."
+KAZ_S,KAZ_N,all,2100,2100,2100,rogun_transfer_2025,Same corridor.
+KAZ_S,KGZ_N,all,1300,1300,1300,rogun_transfer_2025,"1,300 MW each way in the April 2025 file. The 2020 model had 2,300 this way, more than the 500 kV line and its 220 kV companions can carry; the CASA team NTC estimation has 1,100."
+KAZ_S,UZB,all,1200,1200,1200,rogun_transfer_2025,"1,200 MW each way, April 2025 file and CASA team NTC estimation alike (L-501 Tashkent-Shymkent and two 220 kV). The 2020 model had 1,000 this way and 1,700 back."
+KGZ_N,KAZ_S,all,1300,1300,1300,rogun_transfer_2025,Same corridor.
+KGZ_N,KGZ_S,all,1850,1850,1850,rogun_transfer_2025,"Kyrgyz North-South, 1,850 MW each way in the April 2025 file (2,000 in the CASA team NTC estimation, the autotransformers of Frunze and Kemin). The 2020 model had 1,000 this way and 1,900 back."
+KGZ_S,KGZ_N,all,1850,1850,1850,rogun_transfer_2025,Same corridor.
+KGZ_S,TAJ_N,all,500,1000,1000,rogun_transfer_2025,"Datka-Sughd 500 kV. 500 MW today, plus the 500 MW one-way of CASA-1000 towards Tajikistan from 2028 (the April 2025 file dates the CASA-1000 package 2029, the PPA workbook 2028, the year kept). The 2020 model rated it 700 MW from its first year."
+KGZ_S,UZB,all,1700,1700,1700,rogun_transfer_2025,"1,700 MW towards Uzbekistan in the April 2025 file, as in the 2020 model. The CASA team NTC estimation has 1,075 (the 500 kV Lochin-Datka and the Alay-Sokin pair)."
+NEPS_AFG,NEPS_TAJ,all,400,400,400,casa_2020,
+NEPS_AFG,NEPS_UZB,all,400,400,400,casa_2020,
+NEPS_AFG,TUR,all,1e-09,1e-09,1e-09,casa_2020,"Export leg out of Afghanistan, closed in every year since the November 2026 build v5, decision of 9 November 2026: the link carries imports to Afghanistan under contract and nothing flows the other way today; the v4 run sent up to 500 MW of Afghan candidate output through it from 2030."
+NEPS_HERAT,NEPS_TKM,all,1e-09,1e-09,350,casa_2020,
+NEPS_TAJ,NEPS_AFG,all,400,400,400,casa_2020,
+NEPS_TAJ,TAJ_S,all,1e-09,1e-09,1e-09,casa_2020,"Export leg out of Afghanistan, closed in every year since the November 2026 build v5, decision of 9 November 2026: the link carries imports to Afghanistan under contract and nothing flows the other way today; the v4 run sent up to 450 MW of Afghan candidate output through it from 2030."
+NEPS_TKM,NEPS_HERAT,all,1e-09,1e-09,350,casa_2020,
+NEPS_TKM,NEPS_UZB,all,400,400,400,casa_2020,
+NEPS_TKM,TUR,all,1e-09,1e-09,1e-09,casa_2020,"Export leg out of Afghanistan, closed in every year since the November 2026 build v5, decision of 9 November 2026: the link carries imports to Afghanistan under contract and nothing flows the other way today; the v4 run sent up to 80 MW of Afghan candidate output through it from 2030. Return leg of the swap above."
+NEPS_UZB,NEPS_AFG,all,400,400,400,casa_2020,
+NEPS_UZB,NEPS_TKM,all,400,400,400,casa_2020,
+NEPS_UZB,UZB,all,1e-09,1e-09,1e-09,casa_2020,"Export leg out of Afghanistan, closed in every year since the November 2026 build v5, decision of 9 November 2026: the link carries imports to Afghanistan under contract and nothing flows the other way today; the v4 run sent up to 400 MW of Afghan candidate output through it from 2030."
+PAK_KAR,PAK_S,all,700,700,700,casa_2020,"K-Electric towards the national grid. The IGCEP plans the flow the other way only; the 2020 rating is kept."
+PAK_N,PAK_S,all,3000,3000,3000,ntdc_igcep_2025,"North towards South, the Midlands-South 500 kV AC corridor, about 3,000 MW (Tractebel VRE integration study for NTDC, 2022-23); the Matiari-Lahore HVDC, 4,000 MW, runs South to North only. The 2020 model had 1,500."
+PAK_N,TAJ_S,all,1e-09,1e-09,1e-09,deca_v51,"Return direction of the CASA-1000 DC link, closed in every year since the November 2026 build, decision of 8 November 2026: no contract supports a flow from Pakistan to Tajikistan, and the August and first November runs sent 500 to 1000 GWh a year that way in 2035 and 2050 on no commercial basis. Opening it is a scenario, not the baseline."
+PAK_S,PAK_KAR,all,700,2050,2050,ntdc_igcep_2025,"National grid towards K-Electric: 2,050 MW from the KKI line (IGCEP 2025, a fixed NGC export to KE of 2,050 MW), placed in the 2028 model year; 700 MW before, the 2020 rating."
+PAK_S,PAK_N,all,7000,7000,7000,ntdc_igcep_2025,"South towards North, about 7,000 MW: the Midlands-South 500 kV AC, some 3,000 MW, and the Matiari-Lahore HVDC, 4,000 MW (Tractebel VRE integration study for NTDC; IGCEP 2025). The 2020 model had 1,500, which kept the southern wind, coal and nuclear out of the northern load."
+TAJ_N,KGZ_S,all,500,500,500,rogun_transfer_2025,"Same AC section, return direction: 500 MW, the CASA-1000 addition being one-way towards Tajikistan."
+TAJ_N,TAJ_S,all,830,2130,2130,rogun_transfer_2025,"Tajik North-South, 830 MW (800 in the CASA team NTC estimation, L-518), plus the 1,300 MW of the CASA-1000 North-South section from 2028. The 2020 model had 1,400 from its first year."
+TAJ_N,UZB,all,450,450,1967,rogun_transfer_2025,"450 MW today, plus the committed 500 kV Syrdarya-Sughd line, 1,517 MW, in 2030 (April 2025 file). The CASA team NTC estimation counts the 2024 lines as in service, 896 MW: to discuss."
+TAJ_S,NEPS_TAJ,all,188,188,188,deca_v51,"Sangtuda-Kunduz 220 kV, existing PPA, 188 MW all year."
+TAJ_S,PAK_N,all,1e-09,1e-09,1e-09,casa1000_ppa,"CASA-1000 DC link Sangtuda-Nowshera. Closed outside the May-September window: the PPA sells summer energy only and the Tajik winter has none to spare. See the override below."
+TAJ_S,TAJ_N,all,830,2130,2130,rogun_transfer_2025,Same corridor.
+TAJ_S,UZB,all,1000,1000,2517,rogun_transfer_2025,"1,000 MW today, plus the committed 500 kV Regar-Surkhan line, 1,517 MW, in 2030 (April 2025 file). The CASA team NTC estimation counts the 2024-25 lines as in service, 2,696 MW: to discuss."
+TUR,NEPS_AFG,all,500,500,500,casa_2020,
+TUR,NEPS_TKM,all,1080,1080,1080,casa_2020,Directions swapped back: the 2020 file capped this way at 80 MW while pMaxAnnualTransfer requires 2100 GWh/y through it.
+TUR,UZB,all,1100,1100,1100,rogun_transfer_2025,"Turkmenistan towards Uzbekistan: 1,000 MW at Bukhara (one way) and 100 MW at Takhiyatosh, plus 120 MW more at Takhiyatosh in summer, below (April 2025 file). The CASA team NTC estimation has the Bukhara 1,000 both ways. The 2020 model had 300."
+UZB,KAZ_S,all,1200,1200,1200,rogun_transfer_2025,Same corridor as KAZ_S to UZB.
+UZB,KGZ_S,all,1150,1150,1150,rogun_transfer_2025,"1,150 MW from the Fergana valley towards the Kyrgyz south (April 2025 file); 1,075 in the CASA team NTC estimation. The 2020 model had 1,400."
+UZB,NEPS_UZB,all,450,450,450,rogun_transfer_2025,"Uzbekistan towards northern Afghanistan, 450 MW (April 2025 file); the 2020 model had 400."
+UZB,TAJ_N,all,450,450,1967,rogun_transfer_2025,Same corridor as TAJ_N to UZB.
+UZB,TAJ_S,all,1000,1000,2517,rogun_transfer_2025,Same corridor as TAJ_S to UZB. The 2020 model had 300 this way.
+UZB,TUR,all,100,100,100,rogun_transfer_2025,"Takhiyatosh only, the Bukhara line being one-way; plus the summer 120 MW below."
+TAJ_S,NEPS_TAJ,"5,6,7,8,9",338,638,638,deca_v51,"May-September window: 188 MW PPA + 150 MW seasonal = 338 MW in 2026, + 300 MW CASA-1000 Afghan tap = 638 MW from 2028, when the DC link enters service."
+TAJ_S,PAK_N,"5,6,7,8,9",1e-09,1300,1300,casa1000_ppa,"CASA-1000 DC link, 1,300 MW over the May-September window of the PPA from 2028 (PPA workbook, expected year; 2029 in the April 2025 file). Closed in 2026: the link was not in commercial service. The Afghan tap is carried on TAJ_S to NEPS_TAJ."
+TUR,UZB,"5,6,7,8,9",1220,1220,1220,rogun_transfer_2025,"Summer: the 120 MW Tuyamuyun lines at Takhiyatosh, 'only in summer period'; the summer is taken as May-September."
+UZB,TUR,"5,6,7,8,9",220,220,220,rogun_transfer_2025,Same summer lines.
