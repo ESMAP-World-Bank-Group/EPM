@@ -46,8 +46,8 @@ sources:
     grade: secondary
     covers: [AFG, KAZ, KGZ, PAK, TAJ, TUR, UZB]
     note: >
-      Only source for Afghanistan and Pakistan: that is why the build starts from a
-      copy rather than from a blank slate. Port validated (demand, generation,
+      Base of the build, still the main source for Afghanistan: the build starts from a
+      copy rather than from a blank slate, Pakistan moving to the IGCEP 2025-35 from v7 on. Port validated (demand, generation,
       unserved energy and corridors identical to the legacy run). The 2020 assumptions
       are stale and the load profile is of 2013 vintage. Covers 16 zones and 7
       countries over 2017-2030.
@@ -266,8 +266,9 @@ sources:
       case was retained as the reference: peak by year, 2024 to 2035, and since v8 the NGC
       base energy plus the K-Electric energy with net metering, IGCEP carrying the NGC net
       metering on the supply side (section 4.4.2, Table 4-2) and the K-Electric one on the
-      demand side (Table 4-3). Its fleet, committed plants and candidates would replace the 2020 table for
-      Pakistan and are the next thing to take from it.
+      demand side (Table 4-3). Since v9 its Annex B-2 also gives the Pakistani fuel prices, the
+      variable O&M and heat rates of the existing coal, lignite and nuclear plants, and section
+      5.3 the contractual minimums; Annex B-1 added China HUBCO to the fleet.
   wb_rogun_mpa_2024:
     name: Rogun HPP, Multiphase Programmatic Approach, World Bank
     date: 2024
@@ -862,7 +863,7 @@ resources:
     from: extracted/pGenDataInput.csv    # build_fleet.py, build_costs.py, build_hydro.py, build_committed.py, build_operating_vre.py, build_operating_dispatchable.py, build_planned.py, build_zone_cap.py, build_vre_potential.py, in that order
     work: FILL
     priority: P1
-    source: ["deca_v51", "gem_gipt", "casa_2020", "assumed", "wb_rogun_mpa_2024", "rogun_cba_2026", "ntdc_igcep_2025", "wb_kg_vre_task4"]
+    source: ["ntdc_igcep_2025", "deca_v51", "gem_gipt", "casa_2020", "assumed", "wb_rogun_mpa_2024", "rogun_cba_2026", "wb_kg_vre_task4"]
     confidence: medium
     sheet: >
       RenewableMaxEntry, CAPEX and the renewable candidates sheet (RenewablePP in KG,
@@ -1382,7 +1383,7 @@ resources:
     from: extracted/pFuelPrice.csv    # produced by build_costs.py
     work: DONE
     priority: P1
-    source: ["deca_v51", "casa_2020", "rogun_cba_2026"]
+    source: ["ntdc_igcep_2025", "deca_v51", "casa_2020", "rogun_cba_2026"]
     confidence: medium
     sheet: >
       Fuel Prices for gas and nuclear, Thermal PP column Local Fuel Costs Adopted for coal;
