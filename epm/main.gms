@@ -282,9 +282,11 @@ $load pDemandData pDemandForecast pDemandProfile pEnergyEfficiencyFactor sReleva
 $load pFuelCarbonContent pCarbonPrice pEmissionsCountry pEmissionsTotal pFuelPrice
 
 * Load constraints and technical data
-$load pMaxFuellimit pMaxFuellimitZone pMaxGenerationByFuel pTransferLimit pLossFactorInternal pVREProfile pVREgenProfile pAvailabilityInput pEvolutionAvailability
+$load pMaxFuellimit pMaxFuellimitZone pMaxGenerationByFuel pTransferLimit pLossFactorInternal pVREProfile
 * Use $loadM to merge storage units into set g (first dimension of pStorageDataInput)
 $loadM g<pStorageDataInput.Dim1
+* Plant-level parameters are loaded after the merge: $load drops rows outside g, storage rows included
+$load pVREgenProfile pAvailabilityInput pEvolutionAvailability
 $load pStorageDataInput pStorageDataInputDefault pStorageDataInputGeneric pCSPData pCapexTrajectories pSpinningReserveReqCountry pSpinningReserveReqSystem 
 $load pPlanningReserveMargin
 $load pPlanningReserveMarginZone, pReserveSeasonFlag

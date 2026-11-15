@@ -1,0 +1,5 @@
+z,tech,fuel,hosting_mw,source,note
+KGZ_N,PV,Solar,1100,wb_kg_vre_task4,"WB Kyrgyz VRE integration study, Task 4 (MRC, draft December 2023), generation plan of its load flow and N-1 analyses to 2040: NESK connection conditions plus Kongorchok, all in the north, on line by 2028: Issyk-Kul 300, Tonskoe 500, Balykchy 100, Kongorchok 150, Toru-Aygyr 50 MW."
+KGZ_N,WT,Wind,200,wb_kg_vre_task4,"WB Kyrgyz VRE integration study, Task 4 (MRC, draft December 2023), generation plan of its load flow and N-1 analyses to 2040: NESK connection conditions plus Kongorchok, all in the north, on line by 2028: Tonskoe wind 200 MW."
+KGZ_S,PV,Solar,0,wb_kg_vre_task4,"No solar in the south in the Task 4 plan: none studied, none held."
+KGZ_S,WT,Wind,0,wb_kg_vre_task4,"No wind in the south in the Task 4 plan: none studied, none held."

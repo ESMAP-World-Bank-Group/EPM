@@ -374,54 +374,6 @@ def merge_storage_into_gendata(gams):
         f"with {n_headers} common header(s) into pGenDataInput."
     )
 
-    restore_storage_availability(gams, db, {k[0] for k in storage_keys_set})
-
-
-def restore_storage_availability(gams, db, storage_units, source="input.gdx"):
-    """Take back the availability rows of storage units dropped at load time.
-
-    main.gms loads pAvailabilityInput(g,q) before `$loadM g<pStorageDataInput.Dim1`
-    adds the storage units to g, so their rows of the availability CSV fall outside
-    the domain and are filtered out. pAvailability is then 0 for every storage unit
-    and eMaxCF holds its discharge at zero. input.gdx still carries the CSV as read:
-    the storage rows are copied from it, a row already loaded taking precedence.
-    """
-    if "pAvailabilityInput" not in db or not storage_units:
-        return
-    if not os.path.exists(source):
-        gams.printLog(f"[storage_merge] {source} not found: storage availability not restored.")
-        return
-
-    raw = gt.Container()
-    raw.read(source, symbols=["pAvailabilityInput"])
-    raw_records = raw["pAvailabilityInput"].records
-    if raw_records is None or raw_records.empty:
-        return
-
-    current = db["pAvailabilityInput"].records
-    columns = list(current.columns) if current is not None else ["g", "q", "value"]
-    raw_records = raw_records.copy()
-    raw_records.columns = columns
-    take = raw_records[raw_records[columns[0]].astype(str).isin(storage_units)]
-    if take.empty:
-        return
-
-    if current is not None and not current.empty:
-        loaded = set(current[columns[0]].astype(str))
-        take = take[~take[columns[0]].astype(str).isin(loaded)]
-        if take.empty:
-            return
-        merged = pd.concat([current, take], ignore_index=True)
-    else:
-        merged = take
-
-    db.data["pAvailabilityInput"].setRecords(merged)
-    db.write(gams.db, ["pAvailabilityInput"], eps_to_zero=False)
-    gams.printLog(
-        f"[storage_merge] Restored {take[columns[0]].nunique()} storage unit(s) "
-        f"and {len(take)} row(s) of pAvailabilityInput from {source}."
-    )
-
 
 def run_input_treatment(gams,
                         fill_missing_hydro_availability: bool = False,

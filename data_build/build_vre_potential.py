@@ -25,11 +25,22 @@ scaled down by the same factor: the yearly rates are left as they are, and the p
 row keeps its share of the room so the higher DeCA rate can still be used after 2031.
 A zone whose room is nil gets caps of 0: the rows stay in the table and cannot build.
 
+GRID HOSTING. mappings/vre_grid_hosting.csv may also hold a zone and technology to the
+solar or wind its grid has been shown to carry, operating, committed and new together.
+The resource is then read as the lesser of the two. Kyrgyzstan, since v10 (November
+2026): the WB Kyrgyz VRE integration study, Task 4 (MRC, draft of December 2023), runs
+its load flow and N-1 analyses to 2040 on one plan, the NESK connection conditions plus
+Kongorchok, 1,100 MW of solar and 200 MW of wind, all in the north and all on line by
+2028, and finds that plan feasible with the reinforcements it lists. Nothing beyond it
+and nothing in the south is studied, so the north is held to it and the south to zero.
+
 GRID COST. A row of the mapping may also carry grid_capex_musd_per_mw, a connection and
-reinforcement cost added to the Capex of the zone's solar and wind candidates. It is an
-ASSUMPTION, the v8 value of 0.2 million USD per MW for Kyrgyzstan being stated by no
-study: the Kyrgyz VRE integration work finds the grid the binding constraint on solar
-and wind but prices no reinforcement. Two caveats. The adder rides on
+reinforcement cost added to the Capex of the zone's solar and wind candidates. For
+Kyrgyzstan, since v10, it is the network programme of Task 5 of the same study (v1.2,
+Table 11): 670 million USD over 2023-2040, less the 118.7 million USD of the Kambarata-1
+500 kV connection, spread over the 1,300 MW of solar and wind Task 4 integrates, 0.42
+million USD per MW. It is an upper bound, since demand growth drives part of that
+programme; v8 and v9 carried 0.2, an assumption with no source. Two caveats. The adder rides on
 pCapexTrajectoriesDefault, so it falls with the solar and wind cost curves where a grid
 cost would not. And the pass must stay idempotent although it adds: the Capex it finds
 has to be the one the 2020 reference table gives the zone's generic candidate (the
@@ -141,6 +152,17 @@ def main():
             raise ValueError("two grid costs for " + z + " in vre_potential.csv")
         grid[z] = add
 
+    hosting = {}
+    hpath = os.path.join(args.maps, "vre_grid_hosting.csv")
+    if os.path.exists(hpath):
+        hh, hrows = read_csv(hpath)
+        hc = index(hh)
+        for r in hrows:
+            key = (r[hc["z"]].strip(), r[hc["tech"]].strip(), r[hc["fuel"]].strip())
+            if key in hosting:
+                raise ValueError("vre_grid_hosting.csv names {0} twice".format(key))
+            hosting[key] = float(r[hc["hosting_mw"]])
+
     rh, refs = read_csv(os.path.join(args.reference, "supply", "pGenDataInput.csv"))
     rc = index(rh)
     ref_capex = dict((r[rc["g"]].strip(), fnum(r[rc["Capex"]])) for r in refs)
@@ -163,8 +185,14 @@ def main():
         retr = r[gc["RetrYr"]].strip()
         return not retr or fnum(retr) > horizon
 
+    unknown = set(hosting) - set(resource)
+    if unknown:
+        raise KeyError("vre_grid_hosting.csv names pairs with no resource: {0}".format(sorted(unknown)))
+
     report = []
-    for (z, tech, fuel), potential in sorted(resource.items()):
+    for (z, tech, fuel), deca in sorted(resource.items()):
+        grid_mw = hosting.get((z, tech, fuel))
+        potential = deca if grid_mw is None else min(deca, grid_mw)
         same = [r for r in gens if r[gc["z"]] == z and r[gc["tech"]] == tech
                 and r[gc["fuel"]] == fuel]
         installed = sum(fnum(r[gc["Capacity"]]) for r in same
@@ -195,25 +223,27 @@ def main():
                                  .format(g, now, base, add))
             capex.append(fnum(r[gc["Capex"]]))
 
-        report.append([z, tech, fuel, "{0:.1f}".format(potential),
+        report.append([z, tech, fuel, "{0:.1f}".format(deca),
+                       "" if grid_mw is None else "{0:.1f}".format(grid_mw),
                        "{0:.1f}".format(installed), "{0:.1f}".format(room),
                        "{0:.1f}".format(before), "{0:.1f}".format(after),
                        "{0:.4f}".format(factor), "{0:g}".format(add),
                        "{0:g}".format(max(capex)), ";".join(r[gc["g"]] for r in cands)])
-        out.write("{0} {1}: resource {2:.0f} MW, installed {3:.0f}, room {4:.0f}; "
+        out.write("{0} {1}: resource {2:.0f} MW{9}, installed {3:.0f}, room {4:.0f}; "
                   "candidate caps {5:.0f} -> {6:.0f} MW; capex {7:g} M$/MW (grid +{8:g})\n"
-                  .format(z, tech, potential, installed, room, before, after,
-                          max(capex), add))
+                  .format(z, tech, deca, installed, room, before, after,
+                          max(capex), add,
+                          "" if grid_mw is None else ", grid hosting {0:.0f}".format(grid_mw)))
 
     write_csv(os.path.join(args.extracted, "pGenDataInput.csv"), gh, gens)
     write_csv(os.path.join(args.extracted, "vre_potential_report.csv"),
-              ["z", "tech", "fuel", "resource_mw", "installed_mw", "room_mw",
+              ["z", "tech", "fuel", "resource_mw", "grid_hosting_mw", "installed_mw", "room_mw",
                "candidate_cap_before_mw", "candidate_cap_after_mw", "factor",
                "grid_capex_musd_per_mw", "capex_musd_per_mw", "rows"],
               report)
     out.write("VRE potential: {0} zone-technology pairs, {1} held below their speed-"
               "derived cap\n".format(len(report),
-                                     sum(1 for r in report if float(r[8]) < 1.0)))
+                                     sum(1 for r in report if float(r[9]) < 1.0)))
 
 
 if __name__ == "__main__":

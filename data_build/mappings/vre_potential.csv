@@ -1,5 +1,5 @@
 c,book,area,z,grid_capex_musd_per_mw,note
-KGZ,KG,North,KGZ_N,0.2,"Chui, Talas, Naryn and Issyk-Kul oblasts (Zones_Regions sheet of the KG book). Grid cost: an ASSUMPTION of v8, no study prices the reinforcement the Kyrgyz VRE integration work finds binding."
-KGZ,KG,South,KGZ_S,0.2,"Jalal-Abad, Osh and Batken oblasts. Grid cost: the same assumption as the north."
-TAJ,TJ,North,TAJ_N,,"Sughd oblast (Sougd in the TJ book)."
+KGZ,KG,North,KGZ_N,0.42,"Chui, Talas, Naryn and Issyk-Kul oblasts (Zones_Regions sheet of the KG book). Grid cost: Task 5 of the WB Kyrgyz VRE integration study (v1.2, Table 11), 670 MUSD of network over 2023-2040 less the 118.7 MUSD Kambarata-1 connection, over the 1,300 MW of solar and wind Task 4 integrates: 0.42 MUSD/MW, an upper bound (demand growth drives part of it)."
+KGZ,KG,South,KGZ_S,0.42,"Jalal-Abad, Osh and Batken oblasts. Grid cost: the same as the north."
+TAJ,TJ,North,TAJ_N,,Sughd oblast (Sougd in the TJ book).
 TAJ,TJ,South,TAJ_S,,"Republican Subordination, Khatlon and Gorno-Badakhshan."

@@ -356,7 +356,20 @@ sources:
     covers: [KGZ]
     note: >
       Kyrgyz Studies, CASA team shared (MRC, 2024). Read since the v8 build for the demand
-      growth of its base scenario, 2.5 % a year, applied to the 2025 metered level.
+      growth of its base scenario, 2.5 % a year, applied to the 2025 metered level, and since
+      v10 for the solar and wind its grid analyses carry to 2040: 1,100 MW of solar and 200 MW
+      of wind, all in the north (mappings/vre_grid_hosting.csv).
+  wb_kg_vre_task5:
+    name: World Bank Kyrgyz VRE integration study, Task 5
+    date: 2024
+    access: internal_wb
+    grade: primary
+    covers: [KGZ]
+    note: >
+      Kyrgyz Studies, CASA team shared (MRC, v1.2). Cost estimates of the network programme
+      Task 4 finds needed, Table 11: 670 million USD over 2023-2040, 118.7 of it the
+      Kambarata-1 500 kV connection. Read since v10 for the grid cost of the Kyrgyz solar and
+      wind candidates, 0.42 million USD per MW (mappings/vre_potential.csv).
   assumed:
     name: Assumption
     date: 2026
@@ -863,7 +876,7 @@ resources:
     from: extracted/pGenDataInput.csv    # build_fleet.py, build_costs.py, build_hydro.py, build_committed.py, build_operating_vre.py, build_operating_dispatchable.py, build_planned.py, build_zone_cap.py, build_vre_potential.py, in that order
     work: FILL
     priority: P1
-    source: ["ntdc_igcep_2025", "deca_v51", "gem_gipt", "casa_2020", "assumed", "wb_rogun_mpa_2024", "rogun_cba_2026", "wb_kg_vre_task4"]
+    source: ["ntdc_igcep_2025", "deca_v51", "gem_gipt", "casa_2020", "assumed", "wb_rogun_mpa_2024", "rogun_cba_2026", "wb_kg_vre_task4", "wb_kg_vre_task5"]
     confidence: medium
     sheet: >
       RenewableMaxEntry, CAPEX and the renewable candidates sheet (RenewablePP in KG,
@@ -879,16 +892,23 @@ resources:
       mappings/. Resource caps, since v8 (November 2026): build_vre_potential.py holds the
       solar and wind candidates of the four Kyrgyz and Tajik zones to the resource DeCA
       states per oblast and yield tier (REZoning), less what operating and committed units
-      already occupy at the horizon, through mappings/vre_potential.csv. Five of the eight
+      already occupy at the horizon, through mappings/vre_potential.csv. On resource alone, five of the eight
       zone and technology pairs are held below the cap the connection rate gave them:
       southern Kyrgyz solar to 2.8 GW where v7 built 5.8, Kyrgyz wind to 577 MW in the
       north and 495 in the south, northern Tajik solar to 1.1 GW and southern Tajik wind
       to 219 MW; northern Kyrgyz solar, southern Tajik solar and northern Tajik wind keep
-      their speed caps, 11.1, 13.4 and 4.1 GW, under resources of 17.3, 16.9 and 4.3. The same pass
-      adds 0.2 million USD per MW to the Kyrgyz solar and wind candidates for the grid, an
-      ASSUMPTION: the Kyrgyz VRE integration study (Task 4) finds the grid binding and
-      prices no reinforcement. The adder follows the solar and wind cost curves of
-      pCapexTrajectoriesDefault down, where a grid cost would not. Retirement. The 2020 schedule, min(max(StYr + Life, 2023), 2031), carried
+      their speed caps, 11.1, 13.4 and 4.1 GW, under resources of 17.3, 16.9 and 4.3. Grid
+      hosting, since v10 (November 2026): the same pass then holds all four Kyrgyz pairs to the solar
+      and wind the Kyrgyz VRE integration study (Task 4) carries through its load flow and
+      N-1 analyses to 2040, 1,100 MW of solar and 200 MW of wind in the north and none in the
+      south (mappings/vre_grid_hosting.csv), which leaves 75 MW of solar and 100 MW of wind
+      to the northern candidates beyond the 1,025 and 100 MW operating and committed; v9d
+      built none of them. And it adds 0.42 million USD per MW to the Kyrgyz solar and wind
+      candidates for the grid: the Task 5 network programme, 670 million USD less the 118.7
+      of the Kambarata-1 connection, over the 1,300 MW Task 4 integrates, an upper bound
+      since demand drives part of it (v8 and v9 carried 0.2, with no source). The adder
+      follows the solar and wind cost curves of pCapexTrajectoriesDefault down, where a grid
+      cost would not. Retirement. The 2020 schedule, min(max(StYr + Life, 2023), 2031), carried
       to 2050 wiped 66 GW in one year, Nurek, Toktogul and Ekibastuz included, leaving 375
       MW standing in 2050. It is rebuilt from an operating life per technology,
       mappings/tech_lifetime.csv, floored at the start year plus four, with anything still
