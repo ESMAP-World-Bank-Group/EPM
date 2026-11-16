@@ -25,11 +25,12 @@ book are left alone: a measurement outranks a terrain model.
 
 AND WHERE ONE MONTH CANNOT GET THERE, THE YEAR TAKES ONE MULTIPLIER. A zone whose year is
 within MAX_STRETCH of the stated level but one of whose months is not (southern
-Kazakhstan: x1.5 on the year, its summer at a third of DeCA's) is scaled whole, on one
-factor that lands the annual mean exactly and leaves Renewables.ninja's seasons as they
-are. build_vre.py then puts each season back on its DeCA level, and falls back season by
-season where the days would need more than its own bound. Until v12 such a zone kept the
-2020 day, the same hours every day of the year, and its wind ran as baseload.
+Kazakhstan: x1.73 on the year once the hours above 1 are clipped, its summer at a
+third of DeCA's) is scaled whole, on one factor that lands the annual mean exactly and
+leaves Renewables.ninja's seasons as they are. build_vre.py then puts each season back
+on its DeCA level, and falls back season by season where the days would need more than
+its own bound. Until v12 such a zone kept the 2020 day, the same hours every day of the
+year, and its wind ran as baseload.
 
 WHY THE RESCALE IS HERE AND NOT IN build_vre.py. Two consumers need the corrected series,
 not one. build_vre.py reads it to build pVREProfile on the demand's own representative
