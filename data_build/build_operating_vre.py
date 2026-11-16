@@ -37,7 +37,8 @@ zone's profile doing the work; pVREProfile has PV and WT for all 16 zones.
 THE RULES. The perimeter is the committed step's: the seven countries, Status
 'operating', GEM types 'utility-scale solar' and 'wind'; a unit GEM flags as captive,
 or the mapping skips as captive, is left out; a unit whose place gem_zones.csv sends
-to 'out', Mangystau, Atyrau, Aktobe, is Kazakh West and left out. The zone is the
+to 'out', Mangystau, Atyrau, West Kazakhstan, is Kazakh West and left out (Aktobe
+is in the North zone of the UES and in KAZ_N since v11). The zone is the
 first of GEM's city, district and province the table names, else the country's
 default row, and the mapping may set it, as it does for two farms GEM leaves
 unplaced. The start year is GEM's and must be set by the mapping when GEM gives none.

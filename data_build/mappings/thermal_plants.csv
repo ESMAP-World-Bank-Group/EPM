@@ -1,21 +1,26 @@
 g,book,deca_plant,note
 ABADAN _CITY-1_CHP_2023,TM,TMBezmeyinTG,
-ABADAN _CITY-2_CCGT_2028,TM,TMCCGT_Akhal,
-ABADAN _CITY-2_CCGT_2031,TM,TMCCGT_Akhal,
+ABADAN _CITY-2_CCGT_2028,TM,TMBezmeyinTG,"a 123 MW gas turbine of 1998 (GEM Abadan unit 1-2), not a combined cycle: was TMCCGT_Akhal, DeCA's planned Akhal combined cycle"
 ABADAN _CITY-2_GT_2031,TM,TMBezmeyinTG,
 AHAL_GT_2031,TM,TMAhal____TG,
+AKSHABULAK_GT_deca,KZ,KZ_GTPP Akshabulak,added by planned_units.csv
 AKSUSKAYA_ST_2023,KZ,KZ_TPP Aksu Eurasian Energy Corporation,
-ALMATY-1_CHP_2023,,,DeCA carries CHP-1 AlES as a gas plant at the same 145 MW while the model burns coal there; the fuel has to be settled before the efficiency can be taken
+AKTOBEMUNAYFINANCE_GT56_deca,KZ,KZ_GTPP-56 AktobeMunayFinance,added by planned_units.csv
+AKTOBEMUNAYGAS_GT45_deca,KZ,KZ_GTPP-45 AktobeMunayGas,added by planned_units.csv
+AKTOBE_CHP_deca,KZ,KZ_Aktobe CHP,added by planned_units.csv
+ALMATY-1_CHP_2023,KZ,KZ_CHP-1 AlES Almaty Electric Stations,"on gas since v11e, as DeCA carries it; unit_overrides.csv sets the fuel"
 ALMATY-2_CHP_2023,KZ,KZ_CHP-2 AlES Almaty Electric Stations,
 ALMATY-3_CHP_2023,KZ,KZ_CHP-3 AlES Almaty Electric Stations,
 ANGREN_ST_2023,UZ,UZAngren__TV,
 ANGREN_ST_2031,UZ,UZAngren__TV,
+ARBZ_GT_deca,KZ,KZ_GPS ARBZ,added by planned_units.csv
 ASHGABAT_GT_2031,TM,TMAshgabatTG,
 ASTANA-2_CHP_2023,KZ,KZ_CHP-2 Astana-Energia,
 ASTANA-2_CHP_2031,KZ,KZ_CHP-2 Astana-Energia,
+ASTANA_2_6_CHP_gem,KZ,KZ_CHP-2 Astana-Energia,"the sixth block of Astana-2, 120 MW of 2021, added from GEM; with the table's two rows it makes DeCA's 600 MW"
 AVAZA_GT_2031,TM,TMAvaza___TG,
 BALKANABAD-2_GT_2031,TM,TMBalkanabTG,
-BALKHASH _ULKEN_CHP_NEW_2031,,,"the Balkhash Ulken project, which DeCA does not carry at all"
+BALKHASH_KAZAKHMYS_CHP_deca,KZ,KZ_CHP Balhash KazakhMys,added by planned_units.csv
 BISHKEK_CHP_2023,KG,KGBishkek_CO,
 DASHOGUZ _VELAYAT_CHP_2031,TM,TMDashoguzTG,
 DERWEZE_GT_2031,TM,TMDerveze_TG,
@@ -27,14 +32,19 @@ EKIBASTUZ-1_ST_2024,KZ,KZ_Ekibastuz GRES-1,
 EKIBASTUZ-2_ST_2030,KZ,KZ_Ekibastuz GRES-2,
 EKIBASTUZ-2_ST_2031,KZ,KZ_Ekibastuz GRES-2,
 EKIBASTUZ-2_ST_NEW_2031,KZ,KZ_Ekibastuz GRES-3,"the third unit of the site, which DeCA carries as a project"
+EKIBASTUZ_1_1_ST_gem,KZ,KZ_Ekibastuz GRES-1 C,"unit 1 of Ekibastuz-1, restored, added from GEM at 540 MW; DeCA carries it apart, 500 MW committed for 2024"
 FERGANA_CHP_2023,,,"the model burns heavy fuel oil at Fergana, DeCA gas; the fuel has to be settled before the efficiency can be taken"
 KARAGANDA _HPS-1_ST_2031,KZ,KZ_GRES 1 Karaganda Bassel Group,
 KARAGANDA _HPS-2_CHP_2023,KZ,KZ_GRES 2 Karaganda KazakhMys,
-KARAGANDA _TPS-2_CHP_2023,,,"no counterpart in DeCA, which carries only CHP-1 and CHP-3 at Karaganda Energo Center"
+KARAGANDA _TPS-2_CHP_2023,KZ,KZ_CHP-2 Arcelor Mittal Temirtau,"TPS-2 is ArcelorMittal Temirtau's CHP-2, GEM's Karaganda-2 power station, 435 MW in both"
 KARAGANDA _TPS-3_CHP_2023,KZ,KZ_CHP-3 Karaganda Energo Center,
 KARAGANDA _TPS-3_CHP_2031,KZ,KZ_CHP-3 Karaganda Energo Center,
+KARATOBE_GT_deca,KZ,KZ_GPES Karatobe,added by planned_units.csv
+KAZCHROME_GT_deca,KZ,KZ_TNK KazChrome,added by planned_units.csv
 KAZ_N_CHP_2023,,,"a residual aggregate of the small northern CHPs, not a plant, so no DeCA row can be attached"
-KAZ_S_CHP_2023,,,"a residual aggregate of the small southern CHPs, not a plant, so no DeCA row can be attached"
+KAZ_S_CHP_2023,KZ,KZ_CHP-4 TarazEnergoCentre,"a residual aggregate of the small southern gas CHPs, Taraz, Kyzylorda, Kentau and CASC; Taraz stands for them: the 0.363 efficiency of all five, its gas transport at their weighted mean (5.24 against 5.25 $/MMBtu), its derating the nearest to theirs (0.575 against 0.633)"
+KOSTANAY_KTEK_CHP_deca,KZ,KZ_CHP Kostanay GKP KTEK,added by planned_units.csv
+KUMKOL_GT_deca,KZ,KZ_GTPP Kumkol PKKR,added by planned_units.csv
 LEBAP_GT_2031,TM,TMLebap___TG,
 MARY_CHP_2023,TM,TMMary_1__TV,
 MARY_GT_2031,TM,TMMary_2__TG,
@@ -43,6 +53,7 @@ NAVOI_ST_2023,UZ,UZNavoi___TV,
 NAVOI_ST_NEW_2031,UZ,UZNavoi___TV,
 NOVO-ANGREN_ST_2030,UZ,UZNovoAngrTV,
 NOVO-ANGREN_ST_2031,UZ,UZNovoAngrTV,
+OIL_GAS_PS_GT_deca,KZ,KZ_Oil and gas Power Stations,added by planned_units.csv
 PAVLODAR-1_CHP_2023,KZ,KZ_CHP-1 Pavlodar - Aluminium Kazakhstan,
 PAVLODAR-1_CHP_2031,KZ,KZ_CHP-1 Pavlodar - Aluminium Kazakhstan,
 PAVLODAR-2_CHP_2023,KZ,KZ_CHP-2 PavlodarEnergo,
@@ -50,6 +61,7 @@ PAVLODAR-3_CHP_2023,KZ,KZ_CHP-3 PavlodarEnergo,
 PAVLODAR-3_CHP_2031,KZ,KZ_CHP-3 PavlodarEnergo,
 PETROPAVLOVSK-2_CHP_2023,KZ,KZ_CHP SevkazEnergo Petropavlovsk,
 PETROPAVLOVSK-2_CHP_2031,KZ,KZ_CHP SevkazEnergo Petropavlovsk,
+RUDNY_SSGPO_CHP_deca,KZ,KZ_CHP Rudenskaya SSGPO,added by planned_units.csv
 SYRDARYA_ST_2023,UZ,UZSyrdarinTV,
 TAKHIATASH_ST_2023,UZ,UZTakhiataTV,
 TAKHIATASH_ST_2027,UZ,UZTakhiataTV,
@@ -57,9 +69,11 @@ TAKHIATASH_ST_2029,UZ,UZTakhiataTV,
 TAKHIATASH_ST_NEW_2031,UZ,UZTakhiataTV,
 TASHKENT_CHP_2031,UZ,UZTashkentCO,
 TASHKENT_ST_2023,UZ,UZTashkentTV,keyed on the assigned name: DeCA gives the steam and the combined cycle the same generator name
-TCHIMKENT-3_CHP_2023,KZ,KZ_CHP Shymkent,"DeCA gives it a combined cycle efficiency of 0.560, far above the 0.304 the model assumed"
+TCHIMKENT-3_CHP_2023,KZ,KZ_CHP-3 EnergoOrtalyk,"Shymkent TPS-3 is EnergoOrtalyk's CHP-3, 160 MW in DeCA as in the table; until v11e it was matched to KZ_CHP Shymkent, the 486 MW combined cycle committed for 2025, another plant (TCHIMKENT_CHP_NEW_committed)"
+TEMIRTAU_PVS_CHP_deca,KZ,KZ_CHP Arcelor Mittall Temirtau,added by planned_units.csv
 TOLIMARJON_CCGT_2031,UZ,UZTalimardCC,
 TOLIMARJON_ST_2031,UZ,UZTalimardTV,
+TOPAR_3R_CHP_gem,KZ,KZ_GRES 2 Karaganda KazakhMys,"Topar unit 3R, 130 MW of 2025, added from GEM on top of DeCA's 643 MW"
 TURKMENBASHI _REFINERY_GT_2031,TM,TMTurkmenbCO,
 TURKMENBASHI-1_ST_2024,TM,TMTurkmenbCO,
 TURKMENBASHI-1_ST_2026,TM,TMTurkmenbCO,
@@ -67,5 +81,6 @@ UST-KAMENOGORSK _TETS_CHP_2023,KZ,KZ_CHP Ust-Kamenogorsk,
 UST-KAMENOGORSK _TETS_CHP_2031,KZ,KZ_CHP Ust-Kamenogorsk,
 WATAN_GT_2031,TM,TMVatan___TG,
 YAVAN_CHP_2023,,,"no counterpart in DeCA, which carries only the two Dushanbe plants in Tajikistan"
-ZHAMBYL_ST_2023,KZ,KZ_Zhambyl GRES,"DeCA lists it on mazut, the model on gas; the capacity matches to the MW so the efficiency is taken and the fuel left alone"
+ZHAMBYL_ST_2023,KZ,KZ_Zhambyl GRES,"DeCA lists it on mazut, the model on gas; the efficiency is taken and the fuel left alone. With ZHAMBYL_ST_2031 the plant makes DeCA's 1,230 MW since v11e"
 ZHAMBYL_ST_2031,KZ,KZ_Zhambyl GRES,
+ZHEZKAZGAN_CHP_deca,KZ,KZ_CHP Zhezkazgan KazakhMys,added by planned_units.csv

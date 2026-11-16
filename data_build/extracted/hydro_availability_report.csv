@@ -1,42 +1,41 @@
 g,z,book,deca_plant,method,applied,annual_2020,annual_deca,annual_new,note
 ABADAN _CITY-1_CHP_2023,TUR,,,thermal,deca_outage,0.8500,0.768248,0.7682,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of TM TMBezmeyinTG, 0.768248 available"
-ABADAN _CITY-2_CCGT_2028,TUR,,,thermal,deca_outage,0.8500,0.9,0.9000,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of TM TMCCGT_Akhal, 0.9 available"
-AKSUSKAYA_ST_2023,KAZ_N,,,thermal,deca_outage,0.8500,0.767706,0.7677,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_TPP Aksu Eurasian Energy Corporation, 0.767706 available"
-ALMATY-1_CHP_2023,KAZ_S,,,thermal,deca_outage,0.8500,0.722015,0.7220,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of median of the 136 thermal units of the five DeCA books, 0.722015 available"
+ABADAN _CITY-2_CCGT_2028,TUR,,,thermal,deca_outage,0.8500,0.768248,0.7682,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of TM TMBezmeyinTG, 0.768248 available"
+AKSUSKAYA_ST_2023,KAZ_N,,,thermal,deca_outage,0.8500,0.853007,0.8530,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_TPP Aksu Eurasian Energy Corporation, 0.853007 available"
+ALMATY-1_CHP_2023,KAZ_S,,,thermal,deca_outage,0.8500,0.522968,0.5230,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_CHP-1 AlES Almaty Electric Stations, 0.522968 available"
 ALMATY-2_CHP_2023,KAZ_S,,,thermal,deca_outage,0.8500,0.711243,0.7112,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_CHP-2 AlES Almaty Electric Stations, 0.711243 available"
-ALMATY-3_CHP_2023,KAZ_S,,,thermal,deca_outage,0.8500,0.717232,0.7172,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_CHP-3 AlES Almaty Electric Stations, 0.717232 available"
+ALMATY-3_CHP_2023,KAZ_S,,,thermal,deca_outage,0.8500,0.796925,0.7969,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_CHP-3 AlES Almaty Electric Stations, 0.796925 available"
 ANGREN_ST_2023,UZB,,,thermal,deca_outage,0.8500,0.572519,0.5725,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of UZ UZAngren__TV, 0.572519 available"
 ASTANA-2_CHP_2023,KAZ_N,,,thermal,deca_outage,0.8500,0.565868,0.5659,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_CHP-2 Astana-Energia, 0.565868 available"
 BISHKEK_CHP_2023,KGZ_N,,,thermal,deca_outage,0.3085,0.465517,0.4655,"was 0.308528, 0.308528, 0.308528, 0.308528, 0.308528, now the derating of KG KGBishkek_CO, 0.465517 available"
 DUSHANBE-1_CHP_2023,TAJ_S,,,thermal,deca_outage,0.8500,0.522727,0.5227,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of TJ TJDushamb1CO, 0.522727 available"
-FERGANA_CHP_2023,UZB,,,thermal,deca_outage,0.8500,0.722015,0.7220,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of median of the 136 thermal units of the five DeCA books, 0.722015 available"
+FERGANA_CHP_2023,UZB,,,thermal,deca_outage,0.8500,0.801,0.8010,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of median of the 136 thermal units of the five DeCA books, 0.801 available"
 KAPCHAGAY_HY_2031,KAZ_S,KZ,HPP Kapshagayskaya,deca_profile,deca_profile,0.2618,,0.4231,
 KARAGANDA _HPS-2_CHP_2023,KAZ_N,,,thermal,deca_outage,0.8500,0.741205,0.7412,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_GRES 2 Karaganda KazakhMys, 0.741205 available"
-KARAGANDA _TPS-2_CHP_2023,KAZ_N,,,thermal,deca_outage,0.8500,0.722015,0.7220,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of median of the 136 thermal units of the five DeCA books, 0.722015 available"
+KARAGANDA _TPS-2_CHP_2023,KAZ_N,,,thermal,deca_outage,0.8500,0.519298,0.5193,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_CHP-2 Arcelor Mittal Temirtau, 0.519298 available"
 KARAGANDA _TPS-3_CHP_2023,KAZ_N,,,thermal,deca_outage,0.8500,0.564986,0.5650,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_CHP-3 Karaganda Energo Center, 0.564986 available"
-KAZ_N_CHP_2023,KAZ_N,,,thermal,deca_outage,0.8500,0.722015,0.7220,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of median of the 136 thermal units of the five DeCA books, 0.722015 available"
-KAZ_S_CHP_2023,KAZ_S,,,thermal,deca_outage,0.8500,0.722015,0.7220,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of median of the 136 thermal units of the five DeCA books, 0.722015 available"
+KAZ_N_CHP_2023,KAZ_N,,,thermal,deca_outage,0.8500,0.801,0.8010,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of median of the 136 thermal units of the five DeCA books, 0.801 available"
+KAZ_S_CHP_2023,KAZ_S,,,thermal,deca_outage,0.8500,0.574938,0.5749,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_CHP-4 TarazEnergoCentre, 0.574938 available"
 MARY_CHP_2023,TUR,,,thermal,deca_outage,0.8500,0.732461,0.7325,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of TM TMMary_1__TV, 0.732461 available"
 NAVOI_ST_2023,UZB,,,thermal,deca_outage,0.8500,0.631579,0.6316,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of UZ UZNavoi___TV, 0.631579 available"
-PAVLODAR-1_CHP_2023,KAZ_N,,,thermal,deca_outage,0.8500,0.581821,0.5818,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_CHP-1 Pavlodar - Aluminium Kazakhstan, 0.581821 available"
-PAVLODAR-2_CHP_2023,KAZ_N,,,thermal,deca_outage,0.8500,0.711749,0.7117,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_CHP-2 PavlodarEnergo, 0.711749 available"
+PAVLODAR-1_CHP_2023,KAZ_N,,,thermal,deca_outage,0.8500,0.646468,0.6465,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_CHP-1 Pavlodar - Aluminium Kazakhstan, 0.646468 available"
+PAVLODAR-2_CHP_2023,KAZ_N,,,thermal,deca_outage,0.8500,0.790832,0.7908,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_CHP-2 PavlodarEnergo, 0.790832 available"
 PAVLODAR-3_CHP_2023,KAZ_N,,,thermal,deca_outage,0.8500,0.55412,0.5541,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_CHP-3 PavlodarEnergo, 0.55412 available"
-PETROPAVLOVSK-2_CHP_2023,KAZ_N,,,thermal,deca_outage,0.8500,0.714636,0.7146,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_CHP SevkazEnergo Petropavlovsk, 0.714636 available"
+PETROPAVLOVSK-2_CHP_2023,KAZ_N,,,thermal,deca_outage,0.8500,0.79404,0.7940,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_CHP SevkazEnergo Petropavlovsk, 0.79404 available"
 SYRDARYA_ST_2023,UZB,,,thermal,deca_outage,0.8500,0.862208,0.8622,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of UZ UZSyrdarinTV, 0.862208 available"
 TAKHIATASH_ST_2023,UZB,,,thermal,deca_outage,0.8500,0.75,0.7500,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of UZ UZTakhiataTV, 0.75 available"
 TAKHIATASH_ST_2027,UZB,,,thermal,deca_outage,0.8500,0.75,0.7500,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of UZ UZTakhiataTV, 0.75 available"
 TAKHIATASH_ST_2029,UZB,,,thermal,deca_outage,0.8500,0.75,0.7500,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of UZ UZTakhiataTV, 0.75 available"
-TCHIMKENT-3_CHP_2023,KAZ_S,,,thermal,deca_outage,0.8500,0.7209,0.7209,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_CHP Shymkent, 0.7209 available"
+TCHIMKENT-3_CHP_2023,KAZ_S,,,thermal,deca_outage,0.8500,0.770733,0.7707,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_CHP-3 EnergoOrtalyk, 0.770733 available"
 TURKMENBASHI-1_ST_2024,TUR,,,thermal,deca_outage,0.8500,0.385714,0.3857,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of TM TMTurkmenbCO, 0.385714 available"
 TURKMENBASHI-1_ST_2026,TUR,,,thermal,deca_outage,0.8500,0.385714,0.3857,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of TM TMTurkmenbCO, 0.385714 available"
 UST-KAMENOGORSK _TETS_CHP_2023,KAZ_N,,,thermal,deca_outage,0.8500,0.764712,0.7647,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_CHP Ust-Kamenogorsk, 0.764712 available"
-YAVAN_CHP_2023,TAJ_S,,,thermal,deca_outage,0.8500,0.722015,0.7220,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of median of the 136 thermal units of the five DeCA books, 0.722015 available"
-ZHAMBYL_ST_2023,KAZ_S,,,thermal,deca_outage,0.8500,0.757642,0.7576,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_Zhambyl GRES, 0.757642 available"
-EKIBASTUZ-1_ST_2023,KAZ_N,,,thermal,deca_outage,0.8500,0.765332,0.7653,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_Ekibastuz GRES-1, 0.765332 available"
-EKIBASTUZ-1_ST_2024,KAZ_N,,,thermal,deca_outage,0.8500,0.765332,0.7653,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_Ekibastuz GRES-1, 0.765332 available"
+YAVAN_CHP_2023,TAJ_S,,,thermal,deca_outage,0.8500,0.801,0.8010,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of median of the 136 thermal units of the five DeCA books, 0.801 available"
+ZHAMBYL_ST_2023,KAZ_S,,,thermal,deca_outage,0.8500,0.841824,0.8418,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_Zhambyl GRES, 0.841824 available"
+EKIBASTUZ-1_ST_2023,KAZ_N,,,thermal,deca_outage,0.8500,0.850369,0.8504,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_Ekibastuz GRES-1, 0.850369 available"
+EKIBASTUZ-1_ST_2024,KAZ_N,,,thermal,deca_outage,0.8500,0.850369,0.8504,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_Ekibastuz GRES-1, 0.850369 available"
 EKIBASTUZ-2_ST_2030,KAZ_N,,,thermal,deca_outage,0.8500,0.789836,0.7898,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_Ekibastuz GRES-2, 0.789836 available"
 ABADAN _CITY-2_GT_2031,TUR,,,thermal,deca_outage,0.8500,0.768248,0.7682,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of TM TMBezmeyinTG, 0.768248 available"
-ABADAN _CITY-2_CCGT_2031,TUR,,,thermal,deca_outage,0.8500,0.9,0.9000,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of TM TMCCGT_Akhal, 0.9 available"
 AHAL_GT_2031,TUR,,,thermal,deca_outage,0.8500,0.653788,0.6538,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of TM TMAhal____TG, 0.653788 available"
 UZB_HY_2031,UZB,,,keep_2020,keep_2020,0.4770,,0.4770,
 ANDIJAN-1_HY_2031,UZB,UZ,Andijan HPP,deca_level,deca_level,0.4718,0.5811,0.5811,
@@ -46,12 +45,11 @@ ASTANA-2_CHP_2031,KAZ_N,,,thermal,deca_outage,0.8500,0.565868,0.5659,"was 0.85, 
 AVAZA_GT_2031,TUR,,,thermal,deca_outage,0.8500,0.84583,0.8458,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of TM TMAvaza___TG, 0.84583 available"
 BAIPAZA_HY_2031,TAJ_S,TJ,Baypazinskaya HPP,deca_level,deca_level,0.4058,0.3689,0.3689,
 BALKANABAD-2_GT_2031,TUR,,,thermal,deca_outage,0.7816,0.70917,0.7092,"was 0.85, 0.440762, 0.85, 0.85, 0.85, now the derating of TM TMBalkanabTG, 0.70917 available"
-BALKHASH _ULKEN_CHP_NEW_2031,KAZ_S,,,thermal,deca_outage,0.8010,0.722015,0.7220,"was 0.85, 0.556621, 0.85, 0.85, 0.85, now the derating of median of the 136 thermal units of the five DeCA books, 0.722015 available"
 CHARVAK_HY_2031,UZB,UZ,Chavark HPP,deca_level,deca_level,0.6003,0.3428,0.3428,
 DASHOGUZ _VELAYAT_CHP_2031,TUR,,,thermal,deca_outage,0.8004,0.830606,0.8306,"was 0.85, 0.553135, 0.85, 0.85, 0.85, now the derating of TM TMDashoguzTG, 0.830606 available"
 DERWEZE_GT_2031,TUR,,,thermal,deca_outage,0.8004,0.873592,0.8736,"was 0.85, 0.553135, 0.85, 0.85, 0.85, now the derating of TM TMDerveze_TG, 0.873592 available"
-DUSHANBE-2_CHP_2031,TAJ_S,,,thermal,deca_outage,0.8004,0.81,0.8100,"was 0.85, 0.553135, 0.85, 0.85, 0.85, now the derating of TJ TJDushamb2CO, 0.81 available"
-DUSHANBE-2_CHP_NEW_2031,TAJ_S,,,thermal,deca_outage,0.8004,0.81,0.8100,"was 0.85, 0.553135, 0.85, 0.85, 0.85, now the derating of TJ TJDushamb2CO, 0.81 available"
+DUSHANBE-2_CHP_2031,TAJ_S,,,thermal,deca_outage,0.8004,0.9,0.9000,"was 0.85, 0.553135, 0.85, 0.85, 0.85, now the derating of TJ TJDushamb2CO, 0.9 available"
+DUSHANBE-2_CHP_NEW_2031,TAJ_S,,,thermal,deca_outage,0.8004,0.9,0.9000,"was 0.85, 0.553135, 0.85, 0.85, 0.85, now the derating of TJ TJDushamb2CO, 0.9 available"
 EKIBASTUZ-2_ST_2031,KAZ_N,,,thermal,deca_outage,0.8004,0.789836,0.7898,"was 0.85, 0.553135, 0.85, 0.85, 0.85, now the derating of KZ KZ_Ekibastuz GRES-2, 0.789836 available"
 EKIBASTUZ-2_ST_NEW_2031,KAZ_N,,,thermal,deca_outage,0.8004,0.607566,0.6076,"was 0.85, 0.553135, 0.85, 0.85, 0.85, now the derating of KZ KZ_Ekibastuz GRES-3, 0.607566 available"
 GAZALKENT_HY_2031,UZB,UZ,Gazalkent HP,deca_level,deca_level,0.4609,0.3976,0.3976,
@@ -65,16 +63,16 @@ MARY_GT_2031,TUR,,,thermal,deca_outage,0.8004,0.732461,0.7325,"was 0.85, 0.55313
 MOYNAK_HY_2031,KAZ_S,KZ,HPP Moynakskaya,deca_profile,deca_profile,0.3135,,0.4145,
 NAVOI_ST_NEW_2031,UZB,,,thermal,deca_outage,0.8004,0.631579,0.6316,"was 0.85, 0.553135, 0.85, 0.85, 0.85, now the derating of UZ UZNavoi___TV, 0.631579 available"
 NAVOI_CCGT_2031,UZB,,,thermal,deca_outage,0.8004,0.84728,0.8473,"was 0.85, 0.553135, 0.85, 0.85, 0.85, now the derating of UZ UZNavCCGT1CC, 0.84728 available"
-PAVLODAR-1_CHP_2031,KAZ_N,,,thermal,deca_outage,0.8004,0.581821,0.5818,"was 0.85, 0.553135, 0.85, 0.85, 0.85, now the derating of KZ KZ_CHP-1 Pavlodar - Aluminium Kazakhstan, 0.581821 available"
+PAVLODAR-1_CHP_2031,KAZ_N,,,thermal,deca_outage,0.8004,0.646468,0.6465,"was 0.85, 0.553135, 0.85, 0.85, 0.85, now the derating of KZ KZ_CHP-1 Pavlodar - Aluminium Kazakhstan, 0.646468 available"
 PAVLODAR-3_CHP_2031,KAZ_N,,,thermal,deca_outage,0.8500,0.55412,0.5541,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_CHP-3 PavlodarEnergo, 0.55412 available"
-PETROPAVLOVSK-2_CHP_2031,KAZ_N,,,thermal,deca_outage,0.8500,0.714636,0.7146,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_CHP SevkazEnergo Petropavlovsk, 0.714636 available"
+PETROPAVLOVSK-2_CHP_2031,KAZ_N,,,thermal,deca_outage,0.8500,0.79404,0.7940,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_CHP SevkazEnergo Petropavlovsk, 0.79404 available"
 SANGTUDA-1_HY_2031,TAJ_S,TJ,Sangtuda-1 HPP,deca_level,deca_level,0.3575,0.3259,0.3259,
 SANGTUDA-2_HY_2031,TAJ_S,TJ,Sangtuda-2 HPP,deca_level,deca_level,0.4733,0.3201,0.3201,
 SHAMALDYSAI_HY_2031,KGZ_S,KG,Shamaldy HPP,deca_level,deca_level,0.5000,0.429,0.4290,
 SHARDARINSKYA_HY_2031,KAZ_S,KZ,HPP Shardaryinskaya,keep_2020,keep_2020,0.5131,,0.5131,
 SHULBINSKAYA_HY_2031,KAZ_N,KZ,HPP AES Shulbinskaya,deca_profile,deca_profile,0.3968,,0.3323,
 TAKHIATASH_ST_NEW_2031,UZB,,,thermal,deca_outage,0.8500,0.75,0.7500,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of UZ UZTakhiataTV, 0.75 available"
-TASHKENT_CHP_2031,UZB,,,thermal,deca_outage,0.8500,0.783947,0.7839,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of UZ UZTashkentCO, 0.783947 available"
+TASHKENT_CHP_2031,UZB,,,thermal,deca_outage,0.8500,0.871053,0.8711,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of UZ UZTashkentCO, 0.871053 available"
 TASH-KUMYR_HY_2031,KGZ_S,KG,TashKum HPP,deca_level,deca_level,0.4837,0.3945,0.3945,
 TOKTOGUL_HY_2031,KGZ_S,KG,Toktogul HPP,deca_level,deca_level,0.5309,0.325,0.3250,
 TOLIMARJON_ST_2031,UZB,,,thermal,deca_outage,0.8500,0.82125,0.8213,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of UZ UZTalimardTV, 0.82125 available"
@@ -84,7 +82,7 @@ TYUYAMUYUNSKAYA_HY_2031,UZB,UZ,Tuyamuyun,deca_level,deca_level,0.4917,0.435,0.43
 UST-KAMENOGORSK _HPP_HY_2031,KAZ_N,KZ,HPP AES Ust-Kamenogorskaya,deca_profile,deca_profile,0.3968,,0.5648,
 UST-KAMENOGORSK _TETS_CHP_2031,KAZ_N,,,thermal,deca_outage,0.8500,0.764712,0.7647,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_CHP Ust-Kamenogorsk, 0.764712 available"
 WATAN_GT_2031,TUR,,,thermal,deca_outage,0.8500,0.822756,0.8228,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of TM TMVatan___TG, 0.822756 available"
-ZHAMBYL_ST_2031,KAZ_S,,,thermal,deca_outage,0.8500,0.757642,0.7576,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_Zhambyl GRES, 0.757642 available"
+ZHAMBYL_ST_2031,KAZ_S,,,thermal,deca_outage,0.8500,0.841824,0.8418,"was 0.85, 0.85, 0.85, 0.85, 0.85, now the derating of KZ KZ_Zhambyl GRES, 0.841824 available"
 ALLAI _KHWAR_HY_2031,PAK_N,,,keep_2020,keep_2020,0.4434,,0.4434,
 PAK_N_HY_2031,PAK_N,,,keep_2020,keep_2020,0.5543,,0.5543,
 PAK_N_HY_NEW_2031,PAK_N,,,keep_2020,keep_2020,0.5543,,0.5543,
@@ -326,7 +324,6 @@ DASHTIJUM_HY_NEW_2031,TAJ_S,,,shaped,observed_shape,0.4273,,0.4273,shape of TAJ:
 FANDARYA_HY_NEW_2031,TAJ_N,,,shaped,observed_shape,0.3559,,0.3559,shape of TAJ: Q1 1.04 / Q2 0.88 / Q3a 1.11 / Q3b 1.09 / Q4 0.81
 GOLOVNAYA_HY_2031,TAJ_S,,,shaped,observed_shape,0.3571,,0.3571,shape of TAJ: Q1 1.04 / Q2 0.88 / Q3a 1.11 / Q3b 1.09 / Q4 0.81
 KAIRAKKUM_HY_2031,TAJ_N,,,shaped,observed_shape,0.6566,,0.6566,shape of TAJ: Q1 1.04 / Q2 0.88 / Q3a 1.11 / Q3b 1.09 / Q4 0.81
-Kokcha_HY_NEW_2031,TAJ_S,,,shaped,observed_shape,0.5427,,0.5427,shape of TAJ: Q1 1.04 / Q2 0.88 / Q3a 1.11 / Q3b 1.09 / Q4 0.81
 NUREK-2_HY_NEW_2031,TAJ_S,,,shaped,observed_shape,0.4265,,0.4265,shape of NUREK*: Q1 0.92 / Q2 0.61 / Q3a 1.15 / Q3b 1.48 / Q4 0.64
 NUREK_1_HY_2022,TAJ_S,,,shaped,observed_shape,0.4265,,0.4265,shape of NUREK*: Q1 0.92 / Q2 0.61 / Q3a 1.15 / Q3b 1.48 / Q4 0.64
 NUREK_2_HY_2019,TAJ_S,,,shaped,observed_shape,0.4265,,0.4265,shape of NUREK*: Q1 0.92 / Q2 0.61 / Q3a 1.15 / Q3b 1.48 / Q4 0.64
@@ -345,7 +342,6 @@ NUREK_NUREK2-_REHAB_HY_NEW_2031,TAJ_S,,,shaped,observed_shape,0.4265,,0.4265,sha
 NUREK_NUREK3-_REHAB_HY_NEW_2031,TAJ_S,,,shaped,observed_shape,0.4265,,0.4265,shape of NUREK*: Q1 0.92 / Q2 0.61 / Q3a 1.15 / Q3b 1.48 / Q4 0.64
 NUREK_NUREK4-_REHAB_HY_NEW_2031,TAJ_S,,,shaped,observed_shape,0.4265,,0.4265,shape of NUREK*: Q1 0.92 / Q2 0.61 / Q3a 1.15 / Q3b 1.48 / Q4 0.64
 NUREK_NUREK5-_REHAB_HY_NEW_2031,TAJ_S,,,shaped,observed_shape,0.4265,,0.4265,shape of NUREK*: Q1 0.92 / Q2 0.61 / Q3a 1.15 / Q3b 1.48 / Q4 0.64
-Oburdon _Oburdon  __HY_NEW_2031,TAJ_N,,,shaped,observed_shape,0.4909,,0.4909,shape of TAJ: Q1 1.04 / Q2 0.88 / Q3a 1.11 / Q3b 1.09 / Q4 0.81
 ROGUN_1_HY_NEW_2031,TAJ_S,,,shaped,observed_shape,0.5069,,0.5069,shape of ROGUN_*: Q1 0.47 / Q2 0.64 / Q3a 1.53 / Q3b 1.66 / Q4 0.62
 ROGUN_2_HY_NEW_2031,TAJ_S,,,shaped,observed_shape,0.5069,,0.5069,shape of ROGUN_*: Q1 0.47 / Q2 0.64 / Q3a 1.53 / Q3b 1.66 / Q4 0.62
 ROGUN_3_HY_NEW_2031,TAJ_S,,,shaped,observed_shape,0.5069,,0.5069,shape of ROGUN_*: Q1 0.47 / Q2 0.64 / Q3a 1.53 / Q3b 1.66 / Q4 0.62
@@ -353,10 +349,7 @@ ROGUN_4_HY_NEW_2031,TAJ_S,,,shaped,observed_shape,0.5069,,0.5069,shape of ROGUN_
 SANGTUDA-1_HY_2031,TAJ_S,,,shaped,observed_shape,0.3259,,0.3259,shape of TAJ: Q1 1.04 / Q2 0.88 / Q3a 1.11 / Q3b 1.09 / Q4 0.81
 SANGTUDA-2_HY_2031,TAJ_S,,,shaped,observed_shape,0.3201,,0.3201,shape of TAJ: Q1 1.04 / Q2 0.88 / Q3a 1.11 / Q3b 1.09 / Q4 0.81
 SHUROB_HY_NEW_2031,TAJ_S,,,shaped,observed_shape,0.4253,,0.4253,shape of TAJ: Q1 1.04 / Q2 0.88 / Q3a 1.11 / Q3b 1.09 / Q4 0.81
-Sangiston _Sangiston  __HY_NEW_2031,TAJ_N,,,shaped,observed_shape,0.5276,,0.5276,shape of TAJ: Q1 1.04 / Q2 0.88 / Q3a 1.11 / Q3b 1.09 / Q4 0.81
-Sangvor __HY_NEW_2031,TAJ_S,,,shaped,observed_shape,0.6585,,0.6585,shape of TAJ: Q1 1.04 / Q2 0.88 / Q3a 1.11 / Q3b 1.09 / Q4 0.81
 Sanobad_HY_NEW_2031,TAJ_S,,,shaped,observed_shape,0.9936,,0.9457,shape of TAJ: Q1 1.04 / Q2 0.88 / Q3a 1.11 / Q3b 1.09 / Q4 0.81; a season was clipped at 1
-Urfatin _Urfatin  __HY_NEW_2031,TAJ_S,,,shaped,observed_shape,0.6707,,0.6707,shape of TAJ: Q1 1.04 / Q2 0.88 / Q3a 1.11 / Q3b 1.09 / Q4 0.81
 YAVAN_HY_NEW_2031,TAJ_N,,,shaped,observed_shape,0.4086,,0.4086,shape of TAJ: Q1 1.04 / Q2 0.88 / Q3a 1.11 / Q3b 1.09 / Q4 0.81
 ALLAI _KHWAR_HY_2031,PAK_N,,,calibrated,observed_level,0.4434,,0.3568,"x0.805, capacity factor 0.409 against 0.508 over 10973 MW in service in 2026"
 CHASHMA_HY_2031,PAK_N,,,calibrated,observed_level,0.6494,,0.5226,"x0.805, capacity factor 0.409 against 0.508 over 10973 MW in service in 2026"
@@ -372,33 +365,32 @@ PATRIND_HY_2031,PAK_N,,,calibrated,observed_level,0.4814,,0.3874,"x0.805, capaci
 TARBELA-IV_HY_NEW_2031,PAK_N,,,calibrated,observed_level,0.3109,,0.2502,"x0.805, capacity factor 0.409 against 0.508 over 10973 MW in service in 2026"
 TARBELA_HY_2031,PAK_N,,,calibrated,observed_level,0.4969,,0.3998,"x0.805, capacity factor 0.409 against 0.508 over 10973 MW in service in 2026"
 WARSAK_HY_2031,PAK_N,,,calibrated,observed_level,0.4138,,0.3330,"x0.805, capacity factor 0.409 against 0.508 over 10973 MW in service in 2026"
-ROGUN_1_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.5069,,0.4349,"x0.858, capacity factor 0.435, unit by unit"
-ROGUN_2_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.5069,,0.4349,"x0.858, capacity factor 0.435, unit by unit"
-ROGUN_3_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.5069,,0.4349,"x0.858, capacity factor 0.435, unit by unit"
-ROGUN_4_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.5069,,0.4349,"x0.858, capacity factor 0.435, unit by unit"
-BAIPAZA_HY_2031,TAJ_S,,,calibrated,observed_level,0.3689,,0.4521,"x1.225, 22550 GWh against 15915 from 4526 MW in service in 2026, less 3048 GWh held by ROGUN_1_HY_NEW_2031"
-GOLOVNAYA_HY_2031,TAJ_S,,,calibrated,observed_level,0.3571,,0.4376,"x1.225, 22550 GWh against 15915 from 4526 MW in service in 2026, less 3048 GWh held by ROGUN_1_HY_NEW_2031"
-KAIRAKKUM_HY_2031,TAJ_N,,,calibrated,observed_level,0.6566,,0.8046,"x1.225, 22550 GWh against 15915 from 4526 MW in service in 2026, less 3048 GWh held by ROGUN_1_HY_NEW_2031"
-NUREK-2_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.4265,,0.5226,"x1.225, 22550 GWh against 15915 from 4526 MW in service in 2026, less 3048 GWh held by ROGUN_1_HY_NEW_2031"
-NUREK_1_HY_2022,TAJ_S,,,calibrated,observed_level,0.4265,,0.5226,"x1.225, 22550 GWh against 15915 from 4526 MW in service in 2026, less 3048 GWh held by ROGUN_1_HY_NEW_2031"
-NUREK_2_HY_2019,TAJ_S,,,calibrated,observed_level,0.4265,,0.5226,"x1.225, 22550 GWh against 15915 from 4526 MW in service in 2026, less 3048 GWh held by ROGUN_1_HY_NEW_2031"
-NUREK_3_HY_2023,TAJ_S,,,calibrated,observed_level,0.4265,,0.5226,"x1.225, 22550 GWh against 15915 from 4526 MW in service in 2026, less 3048 GWh held by ROGUN_1_HY_NEW_2031"
-NUREK_4_HY_2024,TAJ_S,,,calibrated,observed_level,0.4265,,0.5226,"x1.225, 22550 GWh against 15915 from 4526 MW in service in 2026, less 3048 GWh held by ROGUN_1_HY_NEW_2031"
-NUREK_5_HY_2020,TAJ_S,,,calibrated,observed_level,0.4265,,0.5226,"x1.225, 22550 GWh against 15915 from 4526 MW in service in 2026, less 3048 GWh held by ROGUN_1_HY_NEW_2031"
-NUREK_6-REHAB_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.4265,,0.5226,"x1.225, 22550 GWh against 15915 from 4526 MW in service in 2026, less 3048 GWh held by ROGUN_1_HY_NEW_2031"
-NUREK_6_HY_2025,TAJ_S,,,calibrated,observed_level,0.4265,,0.5226,"x1.225, 22550 GWh against 15915 from 4526 MW in service in 2026, less 3048 GWh held by ROGUN_1_HY_NEW_2031"
-NUREK_7-REHAB_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.4265,,0.5226,"x1.225, 22550 GWh against 15915 from 4526 MW in service in 2026, less 3048 GWh held by ROGUN_1_HY_NEW_2031"
-NUREK_7_HY_2021,TAJ_S,,,calibrated,observed_level,0.4265,,0.5226,"x1.225, 22550 GWh against 15915 from 4526 MW in service in 2026, less 3048 GWh held by ROGUN_1_HY_NEW_2031"
-NUREK_8_HY_2031,TAJ_S,,,calibrated,observed_level,0.4265,,0.5226,"x1.225, 22550 GWh against 15915 from 4526 MW in service in 2026, less 3048 GWh held by ROGUN_1_HY_NEW_2031"
-NUREK_9-REHAB_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.4265,,0.5226,"x1.225, 22550 GWh against 15915 from 4526 MW in service in 2026, less 3048 GWh held by ROGUN_1_HY_NEW_2031"
-NUREK_9_HY_2026,TAJ_S,,,calibrated,observed_level,0.4265,,0.5226,"x1.225, 22550 GWh against 15915 from 4526 MW in service in 2026, less 3048 GWh held by ROGUN_1_HY_NEW_2031"
-NUREK_NUREK1-_REHAB_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.4265,,0.5226,"x1.225, 22550 GWh against 15915 from 4526 MW in service in 2026, less 3048 GWh held by ROGUN_1_HY_NEW_2031"
-NUREK_NUREK2-_REHAB_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.4265,,0.5226,"x1.225, 22550 GWh against 15915 from 4526 MW in service in 2026, less 3048 GWh held by ROGUN_1_HY_NEW_2031"
-NUREK_NUREK3-_REHAB_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.4265,,0.5226,"x1.225, 22550 GWh against 15915 from 4526 MW in service in 2026, less 3048 GWh held by ROGUN_1_HY_NEW_2031"
-NUREK_NUREK4-_REHAB_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.4265,,0.5226,"x1.225, 22550 GWh against 15915 from 4526 MW in service in 2026, less 3048 GWh held by ROGUN_1_HY_NEW_2031"
-NUREK_NUREK5-_REHAB_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.4265,,0.5226,"x1.225, 22550 GWh against 15915 from 4526 MW in service in 2026, less 3048 GWh held by ROGUN_1_HY_NEW_2031"
-SANGTUDA-1_HY_2031,TAJ_S,,,calibrated,observed_level,0.3259,,0.3993,"x1.225, 22550 GWh against 15915 from 4526 MW in service in 2026, less 3048 GWh held by ROGUN_1_HY_NEW_2031"
-SANGTUDA-2_HY_2031,TAJ_S,,,calibrated,observed_level,0.3201,,0.3923,"x1.225, 22550 GWh against 15915 from 4526 MW in service in 2026, less 3048 GWh held by ROGUN_1_HY_NEW_2031"
+NUREK-2_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.4265,,0.4899,"x1.149, capacity factor 0.490, unit by unit; on its path in pEvolutionAvailability, 2026 13079 GWh from 2665 MW, +14.4%, 2028 14144 GWh from 2815 MW, +17.1%, 2030 14333 GWh from 2965 MW, +12.6%, the level from 2030"
+NUREK_1_HY_2022,TAJ_S,,,calibrated,observed_level,0.4265,,0.4899,"x1.149, capacity factor 0.490, unit by unit"
+NUREK_2_HY_2019,TAJ_S,,,calibrated,observed_level,0.4265,,0.4899,"x1.149, capacity factor 0.490, unit by unit"
+NUREK_3_HY_2023,TAJ_S,,,calibrated,observed_level,0.4265,,0.4899,"x1.149, capacity factor 0.490, unit by unit; on its path in pEvolutionAvailability, 2026 13079 GWh from 2665 MW, +14.4%, 2028 14144 GWh from 2815 MW, +17.1%, 2030 14333 GWh from 2965 MW, +12.6%, the level from 2030"
+NUREK_4_HY_2024,TAJ_S,,,calibrated,observed_level,0.4265,,0.4899,"x1.149, capacity factor 0.490, unit by unit; on its path in pEvolutionAvailability, 2026 13079 GWh from 2665 MW, +14.4%, 2028 14144 GWh from 2815 MW, +17.1%, 2030 14333 GWh from 2965 MW, +12.6%, the level from 2030"
+NUREK_5_HY_2020,TAJ_S,,,calibrated,observed_level,0.4265,,0.4899,"x1.149, capacity factor 0.490, unit by unit"
+NUREK_6-REHAB_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.4265,,0.4899,"x1.149, capacity factor 0.490, unit by unit; on its path in pEvolutionAvailability, 2026 13079 GWh from 2665 MW, +14.4%, 2028 14144 GWh from 2815 MW, +17.1%, 2030 14333 GWh from 2965 MW, +12.6%, the level from 2030"
+NUREK_6_HY_2025,TAJ_S,,,calibrated,observed_level,0.4265,,0.4899,"x1.149, capacity factor 0.490, unit by unit; on its path in pEvolutionAvailability, 2026 13079 GWh from 2665 MW, +14.4%, 2028 14144 GWh from 2815 MW, +17.1%, 2030 14333 GWh from 2965 MW, +12.6%, the level from 2030"
+NUREK_7-REHAB_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.4265,,0.4899,"x1.149, capacity factor 0.490, unit by unit; on its path in pEvolutionAvailability, 2026 13079 GWh from 2665 MW, +14.4%, 2028 14144 GWh from 2815 MW, +17.1%, 2030 14333 GWh from 2965 MW, +12.6%, the level from 2030"
+NUREK_7_HY_2021,TAJ_S,,,calibrated,observed_level,0.4265,,0.4899,"x1.149, capacity factor 0.490, unit by unit"
+NUREK_8_HY_2031,TAJ_S,,,calibrated,observed_level,0.4265,,0.4899,"x1.149, capacity factor 0.490, unit by unit; on its path in pEvolutionAvailability, 2026 13079 GWh from 2665 MW, +14.4%, 2028 14144 GWh from 2815 MW, +17.1%, 2030 14333 GWh from 2965 MW, +12.6%, the level from 2030"
+NUREK_9-REHAB_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.4265,,0.4899,"x1.149, capacity factor 0.490, unit by unit; on its path in pEvolutionAvailability, 2026 13079 GWh from 2665 MW, +14.4%, 2028 14144 GWh from 2815 MW, +17.1%, 2030 14333 GWh from 2965 MW, +12.6%, the level from 2030"
+NUREK_9_HY_2026,TAJ_S,,,calibrated,observed_level,0.4265,,0.4899,"x1.149, capacity factor 0.490, unit by unit; on its path in pEvolutionAvailability, 2026 13079 GWh from 2665 MW, +14.4%, 2028 14144 GWh from 2815 MW, +17.1%, 2030 14333 GWh from 2965 MW, +12.6%, the level from 2030"
+NUREK_NUREK1-_REHAB_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.4265,,0.4899,"x1.149, capacity factor 0.490, unit by unit; on its path in pEvolutionAvailability, 2026 13079 GWh from 2665 MW, +14.4%, 2028 14144 GWh from 2815 MW, +17.1%, 2030 14333 GWh from 2965 MW, +12.6%, the level from 2030"
+NUREK_NUREK2-_REHAB_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.4265,,0.4899,"x1.149, capacity factor 0.490, unit by unit; on its path in pEvolutionAvailability, 2026 13079 GWh from 2665 MW, +14.4%, 2028 14144 GWh from 2815 MW, +17.1%, 2030 14333 GWh from 2965 MW, +12.6%, the level from 2030"
+NUREK_NUREK3-_REHAB_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.4265,,0.4899,"x1.149, capacity factor 0.490, unit by unit; on its path in pEvolutionAvailability, 2026 13079 GWh from 2665 MW, +14.4%, 2028 14144 GWh from 2815 MW, +17.1%, 2030 14333 GWh from 2965 MW, +12.6%, the level from 2030"
+NUREK_NUREK4-_REHAB_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.4265,,0.4899,"x1.149, capacity factor 0.490, unit by unit; on its path in pEvolutionAvailability, 2026 13079 GWh from 2665 MW, +14.4%, 2028 14144 GWh from 2815 MW, +17.1%, 2030 14333 GWh from 2965 MW, +12.6%, the level from 2030"
+NUREK_NUREK5-_REHAB_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.4265,,0.4899,"x1.149, capacity factor 0.490, unit by unit; on its path in pEvolutionAvailability, 2026 13079 GWh from 2665 MW, +14.4%, 2028 14144 GWh from 2815 MW, +17.1%, 2030 14333 GWh from 2965 MW, +12.6%, the level from 2030"
+ROGUN_1_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.5069,,0.4349,"x0.858, capacity factor 0.435, unit by unit; on its path in pEvolutionAvailability, 2026 2083 GWh from 800 MW, -31.7%, 2028 5110 GWh from 1260 MW, +6.5%, 2030 8699 GWh from 2520 MW, -9.4%, 2032 10979 GWh from 3780 MW, -23.8%, 2034 13260 GWh from 3780 MW, -7.9%, the level from 2035"
+ROGUN_2_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.5069,,0.4349,"x0.858, capacity factor 0.435, unit by unit; on its path in pEvolutionAvailability, 2026 2083 GWh from 800 MW, -31.7%, 2028 5110 GWh from 1260 MW, +6.5%, 2030 8699 GWh from 2520 MW, -9.4%, 2032 10979 GWh from 3780 MW, -23.8%, 2034 13260 GWh from 3780 MW, -7.9%, the level from 2035"
+ROGUN_3_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.5069,,0.4349,"x0.858, capacity factor 0.435, unit by unit; on its path in pEvolutionAvailability, 2026 2083 GWh from 800 MW, -31.7%, 2028 5110 GWh from 1260 MW, +6.5%, 2030 8699 GWh from 2520 MW, -9.4%, 2032 10979 GWh from 3780 MW, -23.8%, 2034 13260 GWh from 3780 MW, -7.9%, the level from 2035"
+ROGUN_4_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.5069,,0.4349,"x0.858, capacity factor 0.435, unit by unit; on its path in pEvolutionAvailability, 2026 2083 GWh from 800 MW, -31.7%, 2028 5110 GWh from 1260 MW, +6.5%, 2030 8699 GWh from 2520 MW, -9.4%, 2032 10979 GWh from 3780 MW, -23.8%, 2034 13260 GWh from 3780 MW, -7.9%, the level from 2035"
+BAIPAZA_HY_2031,TAJ_S,,,calibrated,observed_level,0.3689,,0.4482,"x1.215, capacity factor 0.448, unit by unit"
+SANGTUDA-1_HY_2031,TAJ_S,,,calibrated,observed_level,0.3259,,0.4650,"x1.427, capacity factor 0.465, unit by unit"
+SANGTUDA-2_HY_2031,TAJ_S,,,calibrated,observed_level,0.3201,,0.4602,"x1.438, capacity factor 0.460, unit by unit"
+GOLOVNAYA_HY_2031,TAJ_S,,,calibrated,observed_level,0.3571,,0.8187,"x2.293, 23600 GWh against 751 from 240 MW in service in 2026, less 21879 GWh held by BAIPAZA_HY_2031, KAIRAKKUM_HY_2031, NUREK-2_HY_NEW_2031, NUREK_3_HY_2023, NUREK_4_HY_2024, NUREK_6_HY_2025, NUREK_7-REHAB_HY_NEW_2031, NUREK_8_HY_2031, NUREK_9_HY_2026, NUREK_NUREK2-_REHAB_HY_NEW_2031, NUREK_NUREK5-_REHAB_HY_NEW_2031, ROGUN_1_HY_NEW_2031, SANGTUDA-1_HY_2031, SANGTUDA-2_HY_2031"
 ATBASH_HY_2010,KGZ_N,,,calibrated,observed_level,0.4355,,0.5429,"x1.247, 13370 GWh against 10725 from 3270 MW in service in 2026"
 KAMBARATA-2_HY_2031,KGZ_S,,,calibrated,observed_level,0.5377,,0.6703,"x1.247, 13370 GWh against 10725 from 3270 MW in service in 2026"
 KURPSAI_HY_2031,KGZ_S,,,calibrated,observed_level,0.3753,,0.4678,"x1.247, 13370 GWh against 10725 from 3270 MW in service in 2026"
@@ -406,3 +398,15 @@ SHAMALDYSAI_HY_2031,KGZ_S,,,calibrated,observed_level,0.4290,,0.5349,"x1.247, 13
 TASH-KUMYR_HY_2031,KGZ_S,,,calibrated,observed_level,0.3945,,0.4918,"x1.247, 13370 GWh against 10725 from 3270 MW in service in 2026"
 TOKTOGUL_HY_2031,KGZ_S,,,calibrated,observed_level,0.3250,,0.4052,"x1.247, 13370 GWh against 10725 from 3270 MW in service in 2026"
 UCH-KURGANSK_HY_2020,KGZ_S,,,calibrated,observed_level,0.5200,,0.6483,"x1.247, 13370 GWh against 10725 from 3270 MW in service in 2026"
+ANDIJAN-1_HY_2031,UZB,,,calibrated,observed_level,0.5811,,0.4529,"x0.779, capacity factor 0.347 against 0.445 over 2131 MW in service in 2026"
+CHARVAK_HY_2031,UZB,,,calibrated,observed_level,0.3428,,0.2672,"x0.779, capacity factor 0.347 against 0.445 over 2131 MW in service in 2026"
+FARKHAD_HY_2031,UZB,,,calibrated,observed_level,0.5758,,0.4488,"x0.779, capacity factor 0.347 against 0.445 over 2131 MW in service in 2026"
+GAZALKENT_HY_2031,UZB,,,calibrated,observed_level,0.3976,,0.3099,"x0.779, capacity factor 0.347 against 0.445 over 2131 MW in service in 2026"
+KHODZHIKENT_HY_2031,UZB,,,calibrated,observed_level,0.3874,,0.3020,"x0.779, capacity factor 0.347 against 0.445 over 2131 MW in service in 2026"
+TYUYAMUYUNSKAYA_HY_2031,UZB,,,calibrated,observed_level,0.4350,,0.3391,"x0.779, capacity factor 0.347 against 0.445 over 2131 MW in service in 2026"
+UZB_HY_2031,UZB,,,calibrated,observed_level,0.4770,,0.3718,"x0.779, capacity factor 0.347 against 0.445 over 2131 MW in service in 2026"
+SHUROB_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.4253,,0.4105,"x0.965, capacity factor 0.411, unit by unit"
+FANDARYA_HY_NEW_2031,TAJ_N,,,calibrated,observed_level,0.3559,,0.4735,"x1.330, capacity factor 0.474, unit by unit"
+YAVAN_HY_NEW_2031,TAJ_N,,,calibrated,observed_level,0.4086,,0.6784,"x1.660, capacity factor 0.678, unit by unit"
+Sanobad_HY_NEW_2031,TAJ_S,,,calibrated,observed_level,0.9457,,0.6783,"x0.683, capacity factor 0.678, unit by unit"
+AYNI _(ZARAFSHAN)_HY_NEW_2031,TAJ_N,,,calibrated,observed_level,0.4545,,0.3500,"x0.770, capacity factor 0.350, unit by unit"

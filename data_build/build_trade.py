@@ -8,6 +8,7 @@ Reads:
     mappings/corridors.csv               one line per directed corridor, hand-edited
     mappings/contracts.csv               one line per contracted leg: its window of months
     mappings/contract_volumes.csv        the contracted energy, by leg, component and year
+    mappings/historical_trade.csv        the corridors held to an observed annual volume
     mappings/transmission_candidates.csv the lines the model may build
     <target>/y.csv                       the model years
     <reference>/trade/pLossFactorInternal.csv   the 2020 losses, 49 directed pairs
@@ -18,6 +19,8 @@ Writes:
     extracted/pContractedTradeFlag.csv   same
     extracted/pContractedTradeEnergy.csv same
     extracted/pMinImport.csv             same: the all-year part of a contract
+    extracted/pHistoricalTradeFlag.csv   same: the corridors of historical_trade.csv
+    extracted/pMaxAnnualTransfer.csv     same: their annual cap, GWh
     extracted/pNewTransmission.csv       same
     extracted/pLossFactorInternal.csv    same, re-based on the model years
 
@@ -52,6 +55,14 @@ year of its component and is zero before the first.
 
 A leg flagged without any volume gets no energy record: the equality then reads zero
 and holds the counter-flow shut over the window, as the 2020 model did.
+
+THE HISTORICAL CAP CALIBRATES THE FIRST MODEL YEAR ON OBSERVED TRADE.
+eHistoricalAnnualTransferLimit (base.gms) holds the annual flow of a flagged corridor
+under pMaxAnnualTransfer in every year up to sHistoricalTradeLastYear, a pSettings
+value set in build_casa.yaml. A flagged corridor without a value would be held at zero,
+so the flag and the value are written from the same mapping and nothing else is
+flagged. A cap is an upper bound only, and one above what the corridor can carry in
+the first model year is refused, a unit slip being the likelier reading.
 
 The 1e-09 convention comes from the 2020 model: the GAMS reader turns a plain 0 into
 a missing record, so a closed corridor is written as a value small enough to be zero
@@ -328,6 +339,31 @@ def main():
     write_csv(os.path.join(out_dir, "pContractedTradeEnergy.csv"), energy)
     write_csv(os.path.join(out_dir, "pMinImport.csv"), floors)
 
+    # ---- historical annual caps --------------------------------------------
+    _hhead, hrows = read_csv(os.path.join(maps, "historical_trade.csv"))
+    hflags = [["zone1", "zone2", "value"]]
+    caps = [["zone1", "zone2", "value"]]
+    for r in hrows:
+        key = (r[0].strip(), r[1].strip())
+        if key not in base:
+            raise ValueError("historical cap {} is on no corridor of corridors.csv".format(key))
+        if any((c[0], c[1]) == key for c in caps[1:]):
+            raise ValueError("historical cap {} declared twice".format(key))
+        gwh = float(r[2])
+        if gwh <= 0:
+            raise ValueError("historical cap {}: {} GWh. A closed corridor is closed in "
+                             "corridors.csv, not here".format(key, r[2]))
+        # What the corridor can carry in the first model year, season by season.
+        reach = sum(float(value_at(override.get((key, s), base[key]), cols, years[0]))
+                    * season_days[s] * 24 / 1e3 for s in season_names)
+        if gwh > reach:
+            raise ValueError("historical cap {}: {} GWh, above the {:.0f} GWh the corridor "
+                             "can carry in {}".format(key, r[2], reach, years[0]))
+        hflags.append([key[0], key[1], 1])
+        caps.append([key[0], key[1], number(gwh)])
+    write_csv(os.path.join(out_dir, "pHistoricalTradeFlag.csv"), hflags)
+    write_csv(os.path.join(out_dir, "pMaxAnnualTransfer.csv"), caps)
+
     # ---- candidate lines ---------------------------------------------------
     thead, trows = read_csv(os.path.join(maps, "transmission_candidates.csv"))
     ti = {name.strip(): j for j, name in enumerate(thead)}
@@ -384,11 +420,14 @@ def main():
     print("Contracts: {} legs flagged on {} rows, {} carrying a volume on {} rows, "
           "{} with an all-year floor".format(len(crows), len(flags) - 1, contracted,
                                             len(energy) - 1, len(floors) - 1))
+    print("Historical caps: {} corridors, {} GWh in all, up to sHistoricalTradeLastYear"
+          .format(len(caps) - 1, number(sum(float(c[2]) for c in caps[1:]))))
     print("Candidate lines: {}".format(len(lines) - 1))
     print("Losses: {} directed pairs on the model years, {} overridden by losses.csv"
           .format(len(loss) - 1, len(loss_of)))
     print("Written: pTransferLimit, pContractedTradeFlag, pContractedTradeEnergy, "
-          "pMinImport, pNewTransmission, pLossFactorInternal")
+          "pMinImport, pHistoricalTradeFlag, pMaxAnnualTransfer, pNewTransmission, "
+          "pLossFactorInternal")
 
 
 if __name__ == "__main__":

@@ -11,8 +11,9 @@ Reads:
     extracted/thermal_derating.csv  the DeCA derating of an existing thermal unit
     extracted/pStorageDataInput.csv  the storage units, written at 1 in every season
     mappings/hydro_shapes.csv     observed monthly generation, the seasonal shape of a fleet
-    mappings/hydro_calibration.csv  the hydro fleets brought to an observed generation
-    <target>/zcmap.csv, <target>/y.csv  zones to countries, and the first model year
+    mappings/hydro_calibration.csv  the hydro fleets brought to an observed generation,
+                                    and the energy path of the plants not there yet
+    <target>/zcmap.csv, <target>/y.csv  zones to countries, and the model years
     <reference>/supply/pAvailabilityCustom.csv   the 2020 values, used as the base
     the DeCA AssumptionBooks                     sheets HydroPP and Hydro Profile
 
@@ -24,6 +25,7 @@ thermal sheets.
 Writes:
     extracted/pAvailabilityCustom.csv        taken as is by the build
     extracted/pAvailabilityDefault.csv       idem
+    extracted/pEvolutionAvailability.csv     idem, the yearly factor of the units on a path
     extracted/hydro_availability_report.csv  what each unit was given, and why
 
 THE THERMAL SIDE IS A FOURTH METHOD, deca_outage, and it asks a different question of
@@ -40,9 +42,11 @@ is a typo and not an assumption.
 
 AN EXISTING UNIT IS WRITTEN AT ITS OWN DERATING, because DeCA states an Available
 capacity beside the Installed capacity of every plant it carries and the gap between
-the two is the plant's condition, unit by unit. thermal_derating.csv holds the ratio,
-already multiplied by the 0.90: 0.4655 for Bishkek, whose 812 MW book capacity is
-available at 420, against 0.90 for the second Dushanbe set. Ignoring it would have
+the two is the plant's condition, unit by unit. thermal_derating.csv holds the ratio
+with the 0.90 of outage in it once: multiplied in where DeCA states an available
+capacity of its own, 0.4655 for Bishkek, whose 812 MW book capacity is available at
+420; left alone where the book computes the available capacity net of the outage
+already, 0.90 for the second Dushanbe set (build_costs.read_thermal). Ignoring it would have
 told the model that a Soviet CHP nobody has maintained since 1991 and a 2018 combined
 cycle are the same machine. The 2020 model wrote 0.85 everywhere and named no source;
 BISHKEK_CHP_2023 alone sat at 0.3085, which was the right instinct -- a real derating
@@ -334,110 +338,246 @@ def storage_rows(out, names, storage_path, report):
     return added
 
 
-def calibrate(out, names, season_set, fleet_path, zcmap_path, first_year, cal_path,
+def scaled(values, f):
+    """Seasonal values times f, a season capped at 1."""
+    return [min(v * f, 1.0) for v in values]
+
+
+def settle(parts, target, f, season_set):
+    """The factor that brings sum(weight x annual(values x factor, capped at 1)) to target.
+
+    parts is [(weight, seasonal values)] and f the closed-form factor, the target over
+    the uncapped sum. It stands when no season it scales goes above 1, so a row that
+    does not reach 1 keeps the arithmetic it always had. Otherwise the capped sum,
+    which rises with the factor, is bisected between f and the factor that puts every
+    season at 1, and a target above what every season at 1 delivers is refused.
+    """
+    parts = [(w, v) for w, v in parts if w > 0]
+    if all(max(v) * f <= 1.0 for _, v in parts):
+        return f
+
+    def total(x):
+        return sum(w * annual(scaled(v, x), season_set) for w, v in parts)
+
+    top = 1.0 / min(x for _, v in parts for x in v if x > 0)
+    if total(top) < target * (1.0 - 1e-9):
+        raise ValueError("{0:.6g} is more than these units deliver with every season "
+                         "at 1, {1:.6g}".format(target, total(top)))
+    lo, hi = f, top
+    for _ in range(100):
+        mid = 0.5 * (lo + hi)
+        if total(mid) < target:
+            lo = mid
+        else:
+            hi = mid
+    return hi
+
+
+def knots(text):
+    """'year:GWh;year:GWh' -> [(year, GWh)], the years rising."""
+    out = []
+    for item in text.split(";"):
+        if item.strip():
+            year, value = item.split(":")
+            out.append((int(year), float(value)))
+    if any(b[0] <= a[0] for a, b in zip(out, out[1:])):
+        raise ValueError("hydro_calibration.csv: the years of a series must rise, " + text)
+    return out
+
+
+def along(points, year):
+    """The series at a year, linear between its knots, None outside them."""
+    if not points or year < points[0][0] or year > points[-1][0]:
+        return None
+    for (y0, v0), (y1, v1) in zip(points, points[1:]):
+        if y0 <= year <= y1:
+            return v0 + (v1 - v0) * (year - y0) / float(y1 - y0)
+    return points[0][1]
+
+
+def calibrate(out, names, season_set, fleet_path, zcmap_path, years, cal_path, raw,
               report):
     """Scale hydro availability to an observed generation, mappings/hydro_calibration.csv.
 
     A row's scope is a country, and then every existing hydro unit of it but the ones
-    it excludes, or a list of generators separated by semicolons. With an observed
-    capacity the target is a capacity factor, observed_gwh over observed_mw: a country
-    gets one factor, the target over the capacity-weighted factor of its units in
-    service in the first model year, and a list is brought to the target unit by unit.
-    Without one the target is an energy, and the factor is the observed generation
-    over what the units in service in the first model year deliver at their present
-    availability; an excluded unit in service then keeps its own level and its energy
-    is taken off the observed figure first. Rows apply in file order, so a unit held
-    out of a country row is set by a row above it. The seasonal shape is kept either
-    way: what moves is the level, which is all an annual figure can say. A season pushed above 1 is clipped and
-    reported. Returns the number of units moved.
+    it excludes, or a list of generator patterns separated by semicolons (fnmatch,
+    case-sensitive), which may name a unit of any status; exclude takes patterns too.
+    With an observed capacity the target is a capacity factor, observed_gwh over
+    observed_mw: a country gets one factor, the target over the capacity-weighted
+    factor of its units in service in the first model year, and a list is brought to
+    the target unit by unit. Without one the target is an energy, and the factor is
+    the observed generation over what the units in service in the first model year
+    deliver at their present availability; an excluded unit in service then keeps its
+    own level, its path factor of that year included, and its energy is taken off the
+    observed figure first. Rows apply in file order, so a unit held out of a country
+    row is set by a row above it. The seasonal shape is kept either way: what moves is
+    the level, which is all an annual figure can say. The factor scales the shape as
+    hydro_shapes.csv gave it, before any season was clipped, and it is solved with the
+    seasons capped at 1, so a unit that reaches 1 in a season still meets its target.
+
+    A row may also carry a series, year:GWh pairs separated by semicolons: the energy
+    of the scope in the years before it reaches the level above, its sets being
+    rehabilitated one at a time or its reservoir still filling. For a model year inside
+    the series, the units of the scope in service that year get one factor that brings
+    their energy to the series, interpolated linearly between its knots; it is written
+    to pEvolutionAvailability, and input_treatment.py multiplies their availability by
+    one plus it. Outside the series the factor is 0 and the level holds.
+
+    Returns the number of units moved, and generator -> {model year: factor}.
     """
+    import fnmatch
+    first_year = min(years)
     header, gens = read_csv(fleet_path)
     col = {c.strip(): j for j, c in enumerate(header)}
     _, zrows = read_csv(zcmap_path)
     country_of = dict((r[0].strip(), r[1].strip()) for r in zrows)
-    units = {}
+    hydro = {}
     for r in gens:
-        if r[col["tech"]].strip() != "HY" or r[col["Status"]].strip() != "1":
+        if r[col["tech"]].strip() != "HY":
             continue
         z = r[col["z"]].strip()
-        units[r[0].strip()] = (country_of.get(z, z), z, num(r[col["Capacity"]]) or 0.0,
+        hydro[r[0].strip()] = (country_of.get(z, z), z, num(r[col["Capacity"]]) or 0.0,
                                int(num(r[col["StYr"]]) or 0),
-                               int(num(r[col["RetrYr"]]) or 9999))
+                               int(num(r[col["RetrYr"]]) or 9999),
+                               r[col["Status"]].strip())
+    units = dict((g, u) for g, u in hydro.items() if u[5] == "1")
+    countries = set(u[0] for u in units.values())
     rows = dict((r[0], r) for r in out)
     hours = float(sum(h for _, _, h in season_set))
+    moved, evol = 0, {}
 
-    def cf(g):
-        return annual([float(v) for v in rows[g][1:]], season_set)
+    def now(g):
+        return [float(v) for v in rows[g][1:]]
 
-    def live(g):
+    def live(g, year=first_year):
         # RetrYr is the last year a unit runs: main.gms:882 fixes its capacity while
         # RetrYr >= y, over the zero main.gms:864 writes, with economic retirement off.
-        return units[g][3] <= first_year <= units[g][4]
+        return hydro[g][3] <= year <= hydro[g][4]
+
+    def hit(g, patterns):
+        return any(fnmatch.fnmatchcase(g, p) for p in patterns)
+
+    def delivered(g, year=first_year):
+        # GWh in a year at the unit's availability, its path factor of the year included
+        f = 1.0 + evol.get(g, {}).get(year, 0.0)
+        return annual(scaled(now(g), f), season_set) * hydro[g][2] * hours / 1e3
 
     header, lines = read_csv(cal_path)
     ci = {c.strip(): j for j, c in enumerate(header)}
-    moved = 0
     for ln in lines:
         scope = ln[ci["scope"]].strip()
         gwh = float(ln[ci["observed_gwh"]])
         mw = num(ln[ci["observed_mw"]])
-        exclude = set(x.strip() for x in ln[ci["exclude"]].split(";") if x.strip())
-        named = ";" in scope or scope in units
-        chosen = ([g.strip() for g in scope.split(";") if g.strip()] if named
-                  else sorted(g for g, u in units.items() if u[0] == scope))
-        chosen = [g for g in chosen if g not in exclude]
-        unknown = [g for g in chosen if g not in units or g not in rows]
+        exclude = [x.strip() for x in ln[ci["exclude"]].split(";") if x.strip()]
+        path = knots(ln[ci["series"]]) if "series" in ci else []
+        named = scope not in countries
+        if named:
+            patterns = [p.strip() for p in scope.split(";") if p.strip()]
+            unknown = [p for p in patterns if not any(hit(g, [p]) for g in hydro)]
+            chosen = sorted(g for g in hydro if hit(g, patterns))
+        else:
+            unknown = []
+            chosen = sorted(g for g, u in units.items() if u[0] == scope)
+        chosen = [g for g in chosen if not hit(g, exclude)]
+        unknown += [g for g in chosen if g not in rows]
         if unknown or not chosen:
-            raise KeyError("hydro_calibration.csv: no existing hydro unit with an "
-                           "availability for " + scope
-                           + (": " + ", ".join(unknown) if unknown else ""))
+            raise KeyError("hydro_calibration.csv: no hydro unit with an availability "
+                           "for " + scope + (": " + ", ".join(unknown) if unknown else ""))
+        again = [g for g in chosen if g in evol]
+        if again:
+            raise ValueError("hydro_calibration.csv: " + scope + " moves " + ", ".join(again)
+                             + ", which a row above has put on a path")
+        base = dict((g, raw.get(g) or now(g)) for g in chosen)
+
+        def level(g):
+            return annual(base[g], season_set)
+
         on = [g for g in chosen if live(g)]
-        cap_on = sum(units[g][2] for g in on)
+        cap_on = sum(hydro[g][2] for g in on)
         if mw:
             target = gwh * 1e3 / (mw * hours)
             if named:
-                factors = dict((g, target / cf(g) if cf(g) > 0 else 1.0) for g in chosen)
+                factors = dict((g, settle([(1.0, base[g])], target, target / level(g),
+                                          season_set) if level(g) > 0 else 1.0)
+                               for g in chosen)
                 basis = "capacity factor {0:.3f}, unit by unit".format(target)
             else:
-                have = (sum(cf(g) * units[g][2] for g in on) / cap_on) if cap_on else 0.0
+                have = (sum(level(g) * hydro[g][2] for g in on) / cap_on) if cap_on else 0.0
                 if have <= 0:
                     raise ValueError("no unit of " + scope + " in service in "
                                      + str(first_year))
-                factors = dict((g, target / have) for g in chosen)
+                f = settle([(hydro[g][2], base[g]) for g in on], target * cap_on,
+                           target / have, season_set)
+                factors = dict((g, f) for g in chosen)
                 basis = ("capacity factor {0:.3f} against {1:.3f} over {2:.0f} MW in "
                          "service in {3}".format(target, have, cap_on, first_year))
         else:
             # An excluded unit in service in the first model year is part of what the
             # source observed: it keeps the level an earlier row gave it, and its
             # energy comes off the observed figure before the others are scaled.
-            held = sorted(g for g in exclude if g in units and g in rows and live(g))
-            held_gwh = sum(cf(g) * units[g][2] * hours / 1e3 for g in held)
-            have = sum(cf(g) * units[g][2] * hours / 1e3 for g in on)
+            held = sorted(g for g in units if hit(g, exclude) and g in rows and live(g)
+                          and (named or units[g][0] == scope))
+            held_gwh = sum(delivered(g) for g in held)
+            have = sum(level(g) * hydro[g][2] * hours / 1e3 for g in on)
             if have <= 0 or gwh <= held_gwh:
                 raise ValueError("no unit of " + scope + " in service in " + str(first_year)
                                  + " to carry the observed energy")
-            factors = dict((g, (gwh - held_gwh) / have) for g in chosen)
+            f = settle([(hydro[g][2] * hours / 1e3, base[g]) for g in on], gwh - held_gwh,
+                       (gwh - held_gwh) / have, season_set)
+            factors = dict((g, f) for g in chosen)
             basis = ("{0:.0f} GWh against {1:.0f} from {2:.0f} MW in service in {3}"
                      .format(gwh, have, cap_on, first_year))
             if held:
                 basis += ", less {0:.0f} GWh held by {1}".format(held_gwh, ", ".join(held))
+
+        done = []
         for g in chosen:
             f = factors[g]
-            was = [float(v) for v in rows[g][1:]]
-            new = [v * f for v in was]
+            was = now(g)
+            new = [v * f for v in base[g]]
             clipped = [min(v, 1.0) for v in new]
             rows[g][1:] = ["{0:.6g}".format(v) for v in clipped]
+            raw[g] = [float("{0:.6g}".format(v)) for v in new]
             why = "x{0:.3f}, {1}".format(f, basis)
             if clipped != new:
-                why += "; a season was clipped at 1"
-            report.append([g, units[g][1], "", "", "calibrated", "observed_level",
+                why += "; a season reached 1, the factor solved with it capped"
+            done.append((g, was, clipped, why))
+
+        tail = ""
+        if path:
+            steps, said = [], []
+            for year in years:
+                energy = along(path, year)
+                if energy is None:
+                    steps.append(0.0)
+                    continue
+                running = [g for g in chosen if live(g, year)]
+                parts = [(hydro[g][2] * hours / 1e3, now(g)) for g in running]
+                plain = sum(w * annual(v, season_set) for w, v in parts)
+                if plain <= 0:
+                    raise ValueError("hydro_calibration.csv: no unit of " + scope
+                                     + " in service in " + str(year) + " for its series")
+                step = settle(parts, energy, energy / plain, season_set) - 1.0
+                step = 0.0 if abs(step) < 1e-9 else step
+                steps.append(step)
+                said.append("{0} {1:.0f} GWh from {2:.0f} MW, {3:+.1%}".format(
+                    year, energy, sum(hydro[g][2] for g in running), step))
+            for g in chosen:
+                if any(live(g, year) for year in years):
+                    evol[g] = dict(zip(years, steps))
+            tail = ("; on its path in pEvolutionAvailability, " + ", ".join(said)
+                    + ", the level from " + str(path[-1][0]))
+
+        for g, was, clipped, why in done:
+            report.append([g, hydro[g][1], "", "", "calibrated", "observed_level",
                            "{0:.4f}".format(annual(was, season_set)), "",
-                           "{0:.4f}".format(annual(clipped, season_set)), why])
+                           "{0:.4f}".format(annual(clipped, season_set)),
+                           why + (tail if g in evol else "")])
             moved += 1
-    return moved
+    return moved, evol
 
 
-def shape(out, names, season_set, fleet_path, zcmap_path, shapes_path, report):
+def shape(out, names, season_set, fleet_path, zcmap_path, shapes_path, raw, report):
     """Give hydro units an observed seasonal shape, mappings/hydro_shapes.csv.
 
     A row carries twelve monthly generations, January to December, in GWh, and a
@@ -448,7 +588,9 @@ def shape(out, names, season_set, fleet_path, zcmap_path, shapes_path, report):
     and the unit keeps its annual level: season s gets level x index_s, the index
     normalised so that its hour-weighted mean is exactly one. The level is what
     hydro_calibration.csv then moves, and the shape survives it. A season pushed above
-    1 is clipped and reported. Returns the number of units reshaped.
+    1 is clipped and reported; the shape before the clip goes into raw, which is what
+    the calibration scales, so that a level brought down puts the season back under 1
+    where it belongs. Returns the number of units reshaped.
     """
     import fnmatch
     if not os.path.isfile(shapes_path):
@@ -496,6 +638,7 @@ def shape(out, names, season_set, fleet_path, zcmap_path, shapes_path, report):
         new = [level * i for i in index]
         clipped = [min(v, 1.0) for v in new]
         rows[g][1:] = ["{0:.6g}".format(v) for v in clipped]
+        raw[g] = [float("{0:.6g}".format(v)) for v in new]
         why = "shape of {0}: {1}".format(
             scope, " / ".join("{0} {1:.2f}".format(q, i) for q, i in zip(names, index)))
         if clipped != new:
@@ -634,14 +777,15 @@ def main():
     # Last, the level of the hydro fleets a source observes: the shapes above are
     # kept, their level is brought to what the plants delivered.
     target = os.path.join(REPO, args.target)
-    first_year = min(int(r[0]) for r in read_csv(os.path.join(target, "y.csv"))[1]
-                     if r[0].strip())
+    years = sorted(int(r[0]) for r in read_csv(os.path.join(target, "y.csv"))[1]
+                   if r[0].strip())
+    raw = {}
     shaped = shape(out, names, season_set, fleet_path,
                    os.path.join(target, "zcmap.csv"),
-                   os.path.join(maps, "hydro_shapes.csv"), report)
-    calibrated = calibrate(out, names, season_set, fleet_path,
-                           os.path.join(target, "zcmap.csv"), first_year,
-                           os.path.join(maps, "hydro_calibration.csv"), report)
+                   os.path.join(maps, "hydro_shapes.csv"), raw, report)
+    calibrated, evol = calibrate(out, names, season_set, fleet_path,
+                                 os.path.join(target, "zcmap.csv"), years,
+                                 os.path.join(maps, "hydro_calibration.csv"), raw, report)
 
     # The default table is read only for a (zone, tech, fuel) the custom table does
     # not cover unit by unit, which today is none of them: input_treatment fills
@@ -662,6 +806,13 @@ def main():
     write_csv(os.path.join(HERE, "extracted", "hydro_availability_report.csv"),
               ["g", "z", "book", "deca_plant", "method", "applied",
                "annual_2020", "annual_deca", "annual_new", "note"], report)
+    # Every model year is written, a 0 included. input_treatment.py interpolates the
+    # factor between the years it is given and holds the last one to the horizon, so a
+    # blank year would carry the factor of the year before it; the reader keeps a 0 as
+    # a record (EPS), and 1 + 0 leaves the availability where it is.
+    write_csv(os.path.join(HERE, "extracted", "pEvolutionAvailability.csv"),
+              ["g"] + [str(y) for y in years],
+              [[g] + ["{0:.6g}".format(evol[g][y]) for y in years] for g in sorted(evol)])
 
     thermal = [r for r in report if r[5] == "deca_outage"]
     hydro = [r for r in report if r[5] not in ("fleet_default", "deca_outage")]
@@ -681,6 +832,8 @@ def main():
     print("shaped     {0} hydro unit(s) from hydro_shapes.csv".format(shaped))
     print("calibrated {0} hydro unit(s) from hydro_calibration.csv, see the report"
           .format(calibrated))
+    print("path       {0} hydro unit(s) on an energy path, written to "
+          "pEvolutionAvailability.csv".format(len(evol)))
     print("seasons    " + ", ".join("{0} ({1:.0f} h)".format(q, h)
                                     for q, _, h in season_set))
 

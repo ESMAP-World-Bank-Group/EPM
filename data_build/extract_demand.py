@@ -37,7 +37,17 @@ the DeCA profile (Kyrgyzstan, NESK 2025, read under --shared). Every 8760 h seri
 cleared of its metering faults (despike). A country named in
 mappings/demand_monthly_shapes.csv has its months brought to the stated monthly
 energy (Tajikistan, the MEWR latent demand, unserved energy included, whose winter
-the DeCA 2021 series does not show).
+the DeCA 2021 series does not show). Last, after deca_demand_hourly.csv is written as
+measured, a book named in mappings/demand_zone_split.csv has its zones weighted to the
+consumption its utility observed by zone, one factor per zone, and the book keeps its
+total (Kazakhstan since v11f, November 2026: KEGOC 2025, North 60.6, South 24.6 and
+West 14.8 percent, against 64.4, 22.7 and 12.9 in the DeCA profile, which left the
+North 4.7 TWh too heavy in 2026 and the South 2.3 too light). Where the book also
+states each zone's demand at the hour of the national peak, each series is then
+stretched about its mean to that observed peak-hour ratio, energy and hour order kept
+(Kazakhstan since v11g: KEGOC, 27 December 2025 at 18:00, North 10,645, South 4,403
+and West 2,492 MW; the DeCA South stood 1.351 times its mean at that hour, KEGOC
+measured 1.259, and the South's own peak came out 4,967 MW in 2026).
 
 The level of the DeCA countries can also be restated, country by country, in
 mappings/demand_calibration.csv (series mode): the profile then gives the zonal split
@@ -301,6 +311,106 @@ def monthly_reshape(hourly, zones, monthly):
     return factors
 
 
+def zone_split(path, mapping, hourly, shaped):
+    """Weight the zones of a book to the consumption its utility observed by zone.
+
+    mappings/demand_zone_split.csv gives one year of consumption per zone. The series of
+    each zone of the book is multiplied by one factor, the observed share over the share
+    of the series, in place: every zone keeps its hourly shape and the book its total,
+    and the energy shares, the zonal peaks and the coincident peak taken from the series
+    afterwards carry the observed weights. Every zone of the book needs a row, a zone
+    out of perimeter included, since it takes its share of the national energy too, and
+    the rows of a book name one year. A country whose months demand_monthly_shapes.csv
+    restates cannot take a split as well: the factors would move its months again.
+
+    A book whose rows all state peak_mw, each zone's demand at the hour of the national
+    peak of that year, then has each series brought to that observed ratio of peak-hour
+    demand over mean demand (peak_stretch): the zone keeps its energy and the order of
+    its hours, only the distance between its highs and lows moves.
+    Returns {book: (year, source, {zone: factor}, {zone: stretch} or None)}.
+    """
+    by_z = {}
+    for r in read_csv_dicts(path) if os.path.exists(path) else []:
+        z = r["z"].strip()
+        m = next((m for m in mapping if m["z"] == z), None)
+        if z in by_z:
+            raise ValueError("demand_zone_split.csv: {} given twice".format(z))
+        if not (r.get("source") or "").strip():
+            raise ValueError("demand_zone_split.csv: {} names no source".format(z))
+        if m is None or not m["workbook"] or z not in hourly:
+            raise KeyError("demand_zone_split.csv: {} has no profiled series in zones_demand.csv"
+                           .format(z))
+        if m["country"] in shaped:
+            raise ValueError("demand_zone_split.csv: {} has its months restated in "
+                             "demand_monthly_shapes.csv; one of the two".format(m["country"]))
+        if float(r["gwh"]) <= 0:
+            raise ValueError("demand_zone_split.csv: {} needs a consumption above zero".format(z))
+        by_z[z] = r
+    done = {}
+    for code in sorted({m["workbook"] for m in mapping if m["z"] in by_z}):
+        zones = [m["z"] for m in mapping if m["workbook"] == code]
+        missing = [z for z in zones if z not in by_z]
+        if missing:
+            raise KeyError("demand_zone_split.csv: book {} has no row for {}"
+                           .format(code, ", ".join(missing)))
+        stated = {by_z[z]["year"].strip() for z in zones}
+        if len(stated) != 1:
+            raise ValueError("demand_zone_split.csv: book {} mixes the years {}"
+                             .format(code, ", ".join(sorted(stated))))
+        observed = sum(float(by_z[z]["gwh"]) for z in zones)
+        total = sum(sum(hourly[z]) for z in zones)
+        factors = {}
+        for z in zones:
+            factors[z] = (float(by_z[z]["gwh"]) / observed) / (sum(hourly[z]) / total)
+            hourly[z] = [v * factors[z] for v in hourly[z]]
+        peaks = [(by_z[z].get("peak_mw") or "").strip() for z in zones]
+        stretch = None
+        if any(peaks):
+            if not all(peaks):
+                raise ValueError("demand_zone_split.csv: book {} states peak_mw for some "
+                                 "zones only".format(code))
+            stretch = peak_stretch(hourly, zones, {
+                z: float(by_z[z]["peak_mw"]) / (float(by_z[z]["gwh"]) * 1e3 / 8760.0)
+                for z in zones})
+        sources = sorted({by_z[z]["source"].strip() for z in zones})
+        done[code] = (stated.pop(), "; ".join(sources), factors, stretch)
+    return done
+
+
+def peak_stretch(hourly, zones, ratio, rounds=10):
+    """Bring each zone of a book to an observed ratio of its demand at the national
+    peak hour over its mean demand, in place.
+
+    Each series becomes a x series + (1 - a) x mean: the mean, hence the energy, and the
+    order of the hours stay, and a is set so that the national peak hour lands on the
+    ratio. It is the same affine stretch generate_demand.gms applies when a stated peak
+    and energy disagree, done here so that the peak written out is the observed one.
+    The national peak hour is taken again on the stretched series until it stays put.
+    Returns {zone: a}.
+    """
+    base = {z: list(hourly[z]) for z in zones}
+    n = len(base[zones[0]])
+    mean = {z: sum(base[z]) / n for z in zones}
+    hour = max(range(n), key=lambda h: sum(base[z][h] for z in zones))
+    for _ in range(rounds):
+        a = {}
+        for z in zones:
+            gap = base[z][hour] - mean[z]
+            if gap <= 0 or ratio[z] <= 1:
+                raise ValueError("demand_zone_split.csv: {} needs its peak-hour demand above "
+                                 "its mean, in the series and in the source".format(z))
+            a[z] = (ratio[z] - 1.0) * mean[z] / gap
+            hourly[z] = [a[z] * v + (1.0 - a[z]) * mean[z] for v in base[z]]
+            if min(hourly[z]) <= 0:
+                raise ValueError("demand_zone_split.csv: the stretch of {} (a {:.3f}) takes "
+                                 "an hour below zero".format(z, a[z]))
+        moved = max(range(n), key=lambda h: sum(hourly[z][h] for z in zones))
+        if moved == hour:
+            return a
+        hour = moved
+    raise ValueError("demand_zone_split.csv: the national peak hour does not settle")
+
+
 def calibrate(rows, mapping, legacy_energy, hourly, years, path):
     """Bring the zones of a country to an observed or published level.
 
@@ -500,6 +610,10 @@ def main():
             for h, v in enumerate(hourly[z], 1):
                 w.writerow([z, h, round(v, 3)])
 
+    # observed zonal weights, after the file above, which keeps the series as measured
+    split = zone_split(os.path.join(HERE, "mappings", "demand_zone_split.csv"), mapping, hourly,
+                       {r["country"].strip() for r in shapes})
+
     # ---- pDemandForecast
     legacy_energy, legacy_peak = legacy_demand(args.reference)
     rows, diag, warnings = {}, [], []
@@ -536,11 +650,19 @@ def main():
             ratio = pk[z["z"]] / coincident        # own peak / coincident peak
             rows[(z["z"], "Energy")] = {y: e_country.get(y, 0.0) * share for y in years}
             rows[(z["z"], "Peak")] = {y: p_country.get(y, 0.0) * ratio for y in years}
-        diag.append("   {}  share {} | coincidence {:.2f} | profile base {:.1f} TWh vs DeCA {} {:.1f} TWh"
+        diag.append("   {}  share {} | coincidence {:.2f} | profile base {:.1f} TWh vs DeCA {} {:.1f} TWh{}"
                     .format(code, " / ".join("{} {:.1f}%".format(z["z"], 100 * tot[z["z"]] / grand)
                                              for z in zones),
                             sum(pk.values()) / coincident, grand / 1e6, base,
-                            e_country[base] / 1e3))
+                            e_country[base] / 1e3,
+                            " | weighted to the {} split, {}{}".format(
+                                split[code][0], " ".join("{} x{:.4f}".format(z, f) for z, f
+                                                         in sorted(split[code][2].items())),
+                                "; stretched to the observed peak hour, {}".format(
+                                    " ".join("{} a {:.3f}".format(z, a) for z, a
+                                             in sorted(split[code][3].items())))
+                                if split[code][3] else "")
+                            if code in split else ""))
 
     for m in mapping:
         if m["workbook"] or not in_model(m):

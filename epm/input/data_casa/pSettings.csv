@@ -20,7 +20,7 @@ Activate exchange between internal zone,fEnableInternalExchange,1
 Remove transfer limits between internal zone,fRemoveInternalTransferLimit,0
 Allow expansion of transfer limits,fAllowTransferExpansion,1
 Cap annual flow at observed volumes (v7.9 eHistoricalflow),fApplyHistoricalTradeLimit,1
-Last year the historical trade cap applies (v7.9 pHistyear),sHistoricalTradeLastYear,2021
+Last year the historical trade cap applies (v7.9 pHistyear),sHistoricalTradeLastYear,2026
 Force contracted seasonal flow (v7.9 econtractflow),fApplyContractedTrade,1
 First year contracted volumes apply,sContractedTradeFirstYear,2028
 EXTERNAL,,

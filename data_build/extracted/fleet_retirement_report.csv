@@ -5,7 +5,7 @@ AKSUSKAYA_ST_2023,KAZ_N,ST,Coal,1932,1973,2023,2033,60,"commissioned 1973, 60 ye
 ALMATY-1_CHP_2023,KAZ_S,CHP,Coal_KAZ_S,145,1967,2023,2030,60,"past its life already, held to the floor year"
 ALMATY-2_CHP_2023,KAZ_S,CHP,Coal_KAZ_S,469,1986,2023,2027,60,"dated decision: Almaty CHP-2 is being converted to gas: Global Energy Monitor flags the new combined cycle and two gas turbines, 558 MW, as the replacement of the six coal units this row carries, and dates the coal units' retirement 2026. The gas units are committed from 2027 in committed_plants.csv and the coal stops the same year, so the site is never counted twice and never empty. The 60-year rule would have kept the coal to 2046."
 ALMATY-3_CHP_2023,KAZ_S,CHP,Coal_KAZ_S,132,1964,2023,2027,60,"dated decision: Same conversion at Almaty CHP-3: two combined cycles, 540 MW, replace the four coal units of 1962 to 1965 this row carries. The rule had floored its retirement at 2030; GEM dates it 2026, the replacement being committed from 2027."
-ANGREN_ST_2023,UZB,ST,Coal,400,1961,2023,2030,60,"past its life already, held to the floor year"
+ANGREN_ST_2023,UZB,ST,Coal,400,1961,2023,2027,60,"dated decision: Same programme (TASHKENT_ST_2023): the old coal units of the Angren TPP, 400 MW from 1961; the 2016 unit is ANGREN_ST_2031."
 ASTANA-2_CHP_2023,KAZ_N,CHP,Coal,221,1981,2023,2041,60,reaches the end of the run still standing
 ATLAS _POWER_ICE_2029,PAK_N,ICE,HFO,214,2009,2029,2039,30,"commissioned 2009, 30 years of life"
 BIN _QASIM_ST_2023,PAK_KAR,ST,Gas,350,1983,2023,2038,55,"commissioned 1983, 55 years of life"
@@ -56,7 +56,7 @@ PETROPAVLOVSK-2_CHP_2023,KAZ_N,CHP,Coal,338,1965,2023,2030,60,"past its life alr
 RAIWIND _JPGL_ICE_2023,PAK_N,ICE,HFO,0,2000,2023,2030,30,"commissioned 2000, 30 years of life"
 RAIWIND _SEPCOL_ICE_2023,PAK_N,ICE,HFO,0,1999,2023,2026,30,"dated decision: Southern Electric Power Project (SEPCOL, 117 MW) retired in 2022 per Global Energy Monitor. The row is already held at 0 MW; the dated stop records the decision and keeps a later fill from bringing it back."
 ROUSCH_CCGT_2029,PAK_S,CCGT,LNG,395,1999,2029,2026,35,"dated decision: Rousch (395 MW in the row, 450 MW gross in Global Energy Monitor): PPA terminated in October 2024 with Hub, Lalpir and Pakgen, which the build already leaves at 0 MW. Idle since; retired in the first model year."
-SYRDARYA_ST_2023,UZB,ST,Gas,3000,1978,2023,2033,55,"commissioned 1978, 55 years of life"
+SYRDARYA_ST_2023,UZB,ST,Gas,3000,1978,2023,2041,55,"dated decision: Six of the ten Syrdarya units were rebuilt by Power Machines, 3 and 4 in 2019, 5 and 6 in 2020, 9 and 10 in 2021, each from 300 to 325 MW, the operator expecting at least 20 more years of service (kun.uz, 7 October 2021). This row is those six units, 1,950 MW (unit_overrides.csv), standing at the end of the run; the 55-year rule had closed the whole plant in 2033. The four units not part of the rebuild are SYRDARYA_ST_B1_2023, added by build_planned.py, which runs for the last time in 2027 with the phase-out programme (TASHKENT_ST_2023)."
 TAKAKHIL_ICE_2030,NEPS_AFG,ICE,HFO,108,2010,2030,2040,30,"commissioned 2010, 30 years of life"
 TAKHIATASH_ST_2023,UZB,ST,Gas,100,1966,2023,2030,55,"past its life already, held to the floor year"
 TAKHIATASH_ST_2027,UZB,ST,Gas,200,1987,2027,2041,55,reaches the end of the run still standing
@@ -171,7 +171,7 @@ BUKHTARMASKAYA_HY_2031,KAZ_N,HY,Water,675,1962,2031,2041,99,never retires on age
 FARKHAD_HY_2031,UZB,HY,Water,311,1949,2031,2041,99,never retires on age
 GOLOVNAYA_HY_2031,TAJ_S,HY,Water,240,1963,2031,2041,99,never retires on age
 KAIRAKKUM_HY_2031,TAJ_N,HY,Water,126,1957,2031,2041,99,never retires on age
-TASHKENT_ST_2023,UZB,ST,Gas,1800,1968,2023,2030,55,"past its life already, held to the floor year"
+TASHKENT_ST_2023,UZB,ST,Gas,1800,1968,2023,2027,55,"dated decision: Uzbekistan decommissions or puts in conservation 23 thermal units, 3,257 MW, in 2025-2027 at the Syrdarya, Talimarjan, Angren, Novo-Angren, Tashkent and Navoi TPPs and the Fergana CHP (Presidential Decree of 30 January 2025, Resolution of 27 February 2025; UzDaily, 25 March 2025), and publishes no unit list. This row is the old steam of the Tashkent TPP, 1,800 MW from 1968; the 2016 unit is TASHKENT_CHP_2031. With SYRDARYA_ST_B1_2023, 1,050 MW, and ANGREN_ST_2023, 400 MW, it makes 3,250 MW, the programme's total, all running for the last time in 2027, its last year, so in the 2026 model year and not in 2028. Since v11g (November 2026); the life rule had held the three to its 2030 floor, and Uzbek capacity fell 4.4 GW between 2030 and 2032 instead of with the programme. NAVOI_ST_2023, 1,060 MW from 1970, and TAKHIATASH_ST_2023, 100 MW from 1966, stay on that floor: the programme's total is already reached."
 NOVO-ANGREN_ST_2030,UZB,ST,Coal,1440,1987,2030,2041,60,reaches the end of the run still standing
 NOVO-ANGREN_ST_2031,UZB,ST,Coal,240,2000,2031,2041,60,reaches the end of the run still standing
 KARACHI _KARACHI NPP _(KANUPP)_ST_2023,PAK_KAR,ST,UR,0,1972,2023,2032,60,"commissioned 1972, 60 years of life"
@@ -193,7 +193,7 @@ HAVELI _HAVELI BAHADUR _SHAH_CCGT_NEW_2031,PAK_N,CCGT,Gas,0,2018,2031,2041,35,re
 GOLEN _GOL_HY_NEW_2031,PAK_N,HY,Water,526,2021,2031,2041,99,never retires on age
 NEELUM-JHELUM_HY_NEW_2031,PAK_N,HY,Water,969,2026,2031,2041,99,never retires on age
 TARBELA-IV_HY_NEW_2031,PAK_N,HY,Water,1410,2026,2031,2041,99,never retires on age
-NUREK_1_HY_2022,TAJ_S,HY,Water,270,1972,2025,2025,53,"dated decision: Nurek is rehabilitated unit by unit. This row is the unit before rehabilitation and it stops when the unit goes off for works; NUREK_NUREK1-_REHAB_HY_NEW_2031 brings it back at 333 MW. Keeping the dated stop is what prevents the plant from being counted twice. (life set to 53 years, the stop being dated)"
+NUREK_1_HY_2022,TAJ_S,HY,Water,270,1972,2025,2025,53,"dated decision: Nurek is rehabilitated unit by unit. This row is the unit before rehabilitation and it stops when the unit goes off for works; NUREK_NUREK1-_REHAB_HY_NEW_2031 brings it back at 375 MW (unit_overrides.csv). Keeping the dated stop is what prevents the plant from being counted twice. (life set to 53 years, the stop being dated)"
 NUREK_2_HY_2019,TAJ_S,HY,Water,270,1972,2022,2022,50,"dated decision: Same staged rehabilitation, replaced by NUREK_NUREK2-_REHAB_HY_NEW_2031. (life set to 50 years, the stop being dated)"
 NUREK_3_HY_2023,TAJ_S,HY,Water,300,1973,2026,2026,53,"dated decision: Same staged rehabilitation, replaced by NUREK_NUREK3-_REHAB_HY_NEW_2031. (life set to 53 years, the stop being dated)"
 NUREK_4_HY_2024,TAJ_S,HY,Water,300,1976,2027,2027,51,"dated decision: Same staged rehabilitation, replaced by NUREK_NUREK4-_REHAB_HY_NEW_2031. (life set to 51 years, the stop being dated)"

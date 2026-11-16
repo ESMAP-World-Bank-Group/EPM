@@ -8,6 +8,8 @@ Usage, from the repository root, after build_operating_vre.py and before build_t
 Reads:
   data_build/mappings/operating_dispatchable.csv  the hand decisions: pool, duplicate, commission, fill, table, new, skip
   data_build/mappings/gem_zones.csv               GEM city, district or province -> model zone, one * default per country
+  data_build/mappings/thermal_plants.csv          fleet unit -> DeCA plant, for the units added (build_costs.read_decks)
+  --books, the DeCA AssumptionBooks, Thermal PP sheets
   data_build/extracted/pGenDataInput.csv          the fleet as build_operating_vre.py left it
   data_build/extracted/pAvailabilityCustom.csv    one row per fleet unit
   data_build/extracted/pCapexTrajectoriesDefault.csv
@@ -44,11 +46,24 @@ copies the row of the candidate it copies its costs from, a new machine; a hydro
 takes the capacity-weighted seasons of the zone's existing hydro, the country's when
 the zone has none.
 
+DeCA COSTS. Since v11e (November 2026) a unit added whose name thermal_plants.csv
+matches to a DeCA plant takes that plant's heat rate, VOM and derating, as the units
+of the 2020 table do in build_costs.py and through the same function, deca_cost: the
+heat rate from the plant's efficiency, DeCA's VOM where it departs from its default
+and the template's otherwise, a Kazakh gas plant's own transport on top, and the
+plant's flat derating as availability. Until then the sixth block of Astana-2, 120 MW
+of coal of 2021, and Topar 3R ran on the 9.75 heat rate of the candidate they copy,
+where DeCA gives Astana-2 16.40. The 57 MW Aktobe unit of 2023 is left out of the
+mapping: a Siemens SGT-800 that took the plant past the 118 MW DeCA carries, it keeps
+the costs of the combined-cycle candidate it copies. A template whose VOM carries a
+Kazakh gas plant's own transport is refused: the unit would pay another plant's
+pipeline.
+
 THE RULES. The perimeter is the committed step's: the seven countries, Status
 'operating'; a captive unit is left out unless the mapping decides it, Topar 3R
 replacing a unit of a plant the table carries, as is a unit whose place gem_zones.csv
-sends to 'out', Kazakh West, Aktobe included. A GEM type with no pair in pTechFuel,
-bioenergy, is skipped and listed. The zone is the first of GEM's city, district and
+sends to 'out', Kazakh West (Aktobe region has been in KAZ_N since v11). A GEM type with
+no pair in pTechFuel, bioenergy, is skipped and listed. The zone is the first of GEM's city, district and
 province the table names, else the country's default, and the mapping may set it, as
 it does for the Karachi plants GEM places in Sindh. De-duplication against the
 inherited table is strict and reported in full. By name: a unit whose name tokens,
@@ -72,8 +87,10 @@ capacity. Units of 50 MW and more keep a name, <PLANT[_UNIT]>_<TECH>_gem; smalle
 ones are pooled per zone, technology and start year as <ZONE>_<TECH>_gem_<year>.
 
 THE OLDER UNITS. A unit started before 2020 is in the table already, under its own
-name or inside an aggregate, and is never added unless the mapping declares it new,
-Turakurgan unit 1. It is matched only, after the units of the window so that their
+name or inside an aggregate, and is never added unless the mapping declares it new:
+Turakurgan unit 1, China Power Hub's two coal units at Hub and Mary-3, the 1,574 MW
+combined cycle of 2018 the name match had read as part of the older Mary rows. Every
+other one is matched only, after the units of the window so that their
 matches do not move: a duplicate of a Status 1 row of its country and family whose
 capacity is within 35 % of the unit or of its whole plant, Dushanbe-2's four units
 inside the 400 MW of DUSHANBE-2_CHP_2031; else, where the table holds a row of its
@@ -83,8 +100,10 @@ table held Haveli Bahadur Shah, Bhikki, Nandipur and Guddu's 747 MW combined cyc
 3.7 GW running since 2014 to 2018, at 0 MW, and the mapping names the row each fills,
 with the fuel where the table's is stale, Nandipur on RLNG. A unit matching neither
 is 'table', assumed inside it under another name, and the IRENA check noted in
-build_casa.yaml bounds the error. The mapping may skip a unit GEM still lists as
-operating, the Hub, Lalpir and Pakgen oil plants whose contracts ended in 2024.
+build_casa.yaml bounds the error, by country only: Mary-3 hid behind a phantom Abadan
+row until a plant-by-plant tally against GEM found it. The mapping may skip a unit GEM
+still lists as operating, the Hub, Lalpir and Pakgen oil plants whose contracts ended
+in 2024.
 
 THE REPORT. Every GEM row with its fate, added, pooled, commissioned, filled,
 duplicate, table, pool-covered, out, captive or skip, the row it matched or the match the capacity
@@ -109,6 +128,7 @@ from build_committed import (read_csv, write_csv, index, records, number, place_
 from build_operating_vre import (COUNTRY_CODE, GEM_COLUMNS as VRE_COLUMNS, GEM_PAIR as VRE_TYPES,  # noqa: E402
                                  NAMED_FROM, POOL_SLACK, MW_TOLERANCE, GENERIC as VRE_GENERIC, ROMAN,
                                  ascii_fold, year_of, close)
+from build_costs import read_decks, deca_plant, carries_transport, deca_cost  # noqa: E402
 
 ADD_FROM = 2020        # the 2020 table holds what ran before: GEM units started this year or later, or undated,
                        # are added when nothing matches them; older ones fill or duplicate a row, or are 'table'
@@ -328,11 +348,14 @@ def main():
     ap.add_argument("--target", default=os.path.join("epm", "input", "data_casa"))
     ap.add_argument("--gem", required=True,
                     help="the GEM Global Integrated Power Tracker, xlsx or csv; run under python -I")
+    ap.add_argument("--books", default=os.path.join("..", "data_collection", "Mercados"),
+                    help="the DeCA AssumptionBooks, relative to the repository root, as for build_costs.py")
     args = ap.parse_args()
 
     maps = os.path.join(HERE, "mappings")
     extracted = os.path.join(HERE, "extracted")
     target = os.path.join(REPO, args.target)
+    thermal_map, decks = read_decks(maps, args.books)
 
     zones = {}
     for r in records(os.path.join(maps, "gem_zones.csv")):
@@ -558,15 +581,33 @@ def main():
 
     def add_row(g, zone, tech, fuel, year, capacity, country):
         template, source = template_for(g, zone, tech, fuel)
+        held = deca_plant(thermal_map, decks, template[col["g"]])
+        if held is not None and carries_transport(held[0], held[2], template[col["fuel"]]):
+            raise ValueError("%s: the VOM of %s carries the gas transport of %s %s, which a unit copying it "
+                             "would pay as its own" % (g, source, held[0], held[1]))
         year = next_model_year(year, years)
         own = {"g": g, "z": zone, "tech": tech, "fuel": fuel, "Status": "1", "StYr": str(year),
                "RetrYr": str(retire_year(year, template[col["Life"]])), "Capacity": capacity,
                "UnitSize": "0", "BuildLimitperYear": capacity, "DescreteCap": "0", "Capex": "0"}
         row = [own[name] if name in own else template[col[name]] for name in header]
+        matched = deca_plant(thermal_map, decks, g)
+        if matched is not None:
+            cc, plant, stated = matched
+            base = float(template[col["VOM"]]) if template[col["VOM"]].strip() else 0.0
+            hr, vom, _term, _why = deca_cost(cc, plant, stated, fuel, base, "the VOM of " + source)
+            row[col["HeatRate"]] = "{0:.4f}".format(hr)
+            row[col["VOM"]] = "{0:.4f}".format(vom)
+            if stated[3] is None:
+                raise ValueError("%s: DeCA %s %s states no available capacity to derate it by" % (g, cc, plant))
+            source += "; heat rate, VOM and availability from DeCA %s %s" % (cc, plant)
         fleet.append(row)
         by_g[g] = row
         if tech == "HY":
             seasons = hydro_seasons(zone, country)
+        elif matched is not None:
+            # An existing unit takes its plant's derating, as build_hydro.py gives the
+            # units of the 2020 table, flat; build_planned.py shapes it for maintenance.
+            seasons = ["{0:.6g}".format(matched[2][3])] * (len(aheader) - 1)
         elif template[col["g"]] in avail_by_g:
             seasons = list(avail_by_g[template[col["g"]]][1:])
         else:

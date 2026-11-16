@@ -63,14 +63,19 @@ TRANSPORT. DeCA carries a per-plant fuel transport cost in $/MMBtu, and it is th
 that turns a border price into a delivered one. It is not equally trustworthy
 everywhere, so mappings/fuel_prices.csv says row by row where it goes:
 
-    Uzbekistan and Turkmenistan   one national constant, 1.866 and 0.140. Nothing is
-                                  lost by carrying it in the fuel price.
+    Uzbekistan and Turkmenistan   one national constant, 1.866 and 0.140. Carried in
+                                  the fuel price until v10; since v11 the gas of both
+                                  is on the Rogun path below, a price at the point of
+                                  use, and the adder is not put on top.
     Kazakh gas                    genuinely regional, 0 at Atyrau on the gas fields to
                                   13.3 in Akmola at the end of the pipeline, which is
                                   larger than the commodity itself. A national mean
                                   would be meaningless, so it is not in the price at
-                                  all: each of the two Kazakh gas plants takes its own
-                                  through its VOM.
+                                  all: each Kazakh gas plant matched to DeCA takes its
+                                  own through its VOM. Since v11e (November 2026) the
+                                  units build_operating_dispatchable.py and
+                                  build_planned.py write after this script take theirs
+                                  the same way, through deca_cost below.
     Kazakh coal                   not used. The column puts the Almaty CHPs at zero
                                   although they burn Ekibastuz coal hauled 1200 km, so
                                   it is not a haulage cost. The north/south differential
@@ -84,6 +89,11 @@ written into the series column of the mapping with the dollar year they are stat
 constant 2024, and brought back to the real 2021 dollars of the DeCA books with the US
 CPI-U. The model is not moved to 2025 dollars: the capex comes from the same DeCA books
 as the fuels, and moving the fuels alone would break the ratio between the two.
+Since v11 the gas of Kazakhstan, Kyrgyzstan, Turkmenistan and Uzbekistan takes the
+same Rogun series, so that the whole region is priced by one study and one convention:
+the DeCA books converge each country on the Chinese netback by 2030, which nearly
+doubled the Kazakh price between 2026 and 2030. The Kazakh plant transport stays in
+the VOM of each plant, as above.
 
 WHAT IS NOT REBUILT. Heavy fuel oil and LNG are priced nowhere in DeCA, and Pakistan and
 Afghanistan are outside the DeCA perimeter altogether. Those rows keep their 2020 series
@@ -317,17 +327,32 @@ DECA_DEFAULT_VOM = 3.4        # the value DeCA writes where it has nothing to sa
 
 
 def read_thermal(path):
-    """{assigned name: (efficiency, vom, transport, derating)} from a Thermal PP sheet.
+    """{assigned name: (efficiency, vom, transport, derating, basis)} from a Thermal PP sheet.
 
     THE DERATING IS THE SECOND CAPACITY COLUMN. DeCA states an installed capacity and,
     beside it, an available capacity, and the two differ for most of the fleet: Bishkek
     is 812 MW installed and 420 available, Turkmenbashi 420 and 180, Angren 393 and
-    250. That is not the outage rate, which sits three columns further right in
-    Forced and Scheduled Outage Rate and is 0.05 each for every unit of all five
-    books; it is what an ageing plant can actually put on the bars. The two multiply:
-    a unit is derated to its available capacity and then out of service a tenth of the
-    time. Returned as one number per plant, available / installed x (1 - forced -
-    scheduled), so that whoever uses it cannot apply half of it.
+    250. The outage rates sit further right, Forced and Scheduled Outage Rate, 0.05
+    each for every unit of all five books, their sum in Total Unavailability.
+
+    WHETHER THE TWO MULTIPLY DEPENDS ON THE ROW. Tested row by row in v11e (November
+    2026), the available capacity of 50 of the 136 rows -- 48 Kazakh, the second
+    Dushanbe set, the small Tashkent CHP -- is the book's own arithmetic, installed x
+    (1 - self consumption) x (1 - total unavailability), to half a percent: Ekibastuz
+    GRES-1 states 2976.3 MW available for 3500 installed, and the formula, on its 5.51%
+    self consumption and 0.10 total unavailability, gives 2976.3. There the outage is
+    already inside the number, and taking 0.90 off it again, as this function did until
+    then, removed a second tenth from Ekibastuz-1, Aksu, Zhambyl, Petropavlovsk,
+    Pavlodar-1 and -2, Almaty-3, Shymkent, Dushanbe-2 and Tashkent. On the other rows
+    the available capacity is a figure of DeCA's own -- Bishkek's 420, Astana-2's 377
+    against 443 by the formula -- or net of the self consumption only, and the outage
+    is still to be applied: a unit derated to its available capacity is then out of
+    service a tenth of the time. Returned as one number per plant, so that whoever uses
+    it cannot apply half of it: available / installed where the outage is already in
+    ("net"), times (1 - forced - scheduled) where it is not ("stated").
+
+    Self Consumption is a share in four books and a percent in the Uzbek one, read as a
+    percent above 1.
 
     It is a RATIO and that matters, the mapping from model units to DeCA plants not
     being one to one: 17 DeCA plants are split across several rows of this model, so
@@ -352,20 +377,101 @@ def read_thermal(path):
     c_avail = col["Available capacity (MW)"]
     c_fo = col["Forced Outage Rate"]
     c_so = col["Scheduled Outage Rate"]
+    c_self = col["Self Consumption"]
+    c_tot = col["Total Unavailability"]
     out = {}
     for r in rows[h + 1:]:
         name = r[c_name]
         if not isinstance(name, str) or not name.strip():
             continue
         inst, avail = num(r[c_inst]), num(r[c_avail])
-        up = 1.0 - (num(r[c_fo]) or 0.0) - (num(r[c_so]) or 0.0)
-        derate = None
+        outage = (num(r[c_fo]) or 0.0) + (num(r[c_so]) or 0.0)
+        total = num(r[c_tot])
+        if total is None:
+            total = outage
+        own = num(r[c_self]) or 0.0
+        if own > 1.0:
+            own /= 100.0
+        derate, basis = None, None
         if inst and avail is not None:
             # Uzbekistan states an available capacity above the installed one for two
             # units, which is a book error and not a plant that exceeds its rating.
-            derate = min(avail / inst, 1.0) * up
-        out[name.strip()] = (num(r[c_eff]), num(r[c_vom]), num(r[c_tr]), derate)
+            derate = min(avail / inst, 1.0)
+            if abs(avail - inst * (1.0 - own) * (1.0 - total)) <= 0.005 * inst:
+                basis = "net"
+            else:
+                derate *= 1.0 - outage
+                basis = "stated"
+        out[name.strip()] = (num(r[c_eff]), num(r[c_vom]), num(r[c_tr]), derate, basis)
     return out
+
+
+def read_decks(maps, books_dir):
+    """The match of mappings/thermal_plants.csv, {g: (book, deca_plant)}, and the
+    Thermal PP sheets it points at, {book: read_thermal}.
+
+    Shared since v11e (November 2026) with build_operating_dispatchable.py and
+    build_planned.py. They write thermal units after this script has run, and until
+    then those units kept the heat rate, VOM and availability of the row they copy: the
+    sixth block of Astana-2, 120 MW of coal, ran on the 9.75 heat rate of a candidate
+    where DeCA gives the plant 16.40.
+    """
+    m_header, m_rows = read_csv(os.path.join(maps, "thermal_plants.csv"))
+    mi = index(m_header)
+    by_g = {}
+    for r in m_rows:
+        by_g[r[0].strip()] = (r[mi["book"]].strip(), r[mi["deca_plant"]].strip())
+    decks = {}
+    for cc in sorted(set(r[mi["book"]].strip() for r in m_rows if r[mi["book"]].strip())):
+        decks[cc] = read_thermal(os.path.join(REPO, books_dir, BOOK.format(cc)))
+    return by_g, decks
+
+
+def deca_plant(by_g, decks, g):
+    """(book, plant, the read_thermal tuple) of a unit the mapping matches to a DeCA
+    plant; None for a unit it does not name or names with a blank book."""
+    cc, plant = by_g.get(g, ("", ""))
+    if not cc:
+        return None
+    if plant not in decks[cc]:
+        raise KeyError("the mapping points at a plant the book does not carry: "
+                       + cc + " " + plant)
+    return cc, plant, decks[cc][plant]
+
+
+def carries_transport(cc, stated, fuel):
+    """True where deca_cost puts the plant's own fuel transport into the VOM: a Kazakh
+    plant on gas whose row states a transport cost."""
+    return cc == "KZ" and fuel.strip().lower().startswith("gas") and bool(stated[2])
+
+
+def deca_cost(cc, plant, stated, fuel, base_vom, base_from):
+    """(heat rate, VOM, transport term, why) of a unit matched to a DeCA plant.
+
+    The heat rate comes from the plant's efficiency. The VOM is DeCA's where it departs
+    from its own default, else base_vom, which base_from names in the why. On Kazakh gas
+    the plant's own transport, over its own heat rate, goes on top. The three scripts
+    that write a thermal unit share this function, so that a unit costs the same
+    whichever of them writes it.
+    """
+    eff, vom_deca, tr = stated[:3]
+    if not eff:
+        raise ValueError("no efficiency stated for " + cc + " " + plant)
+    hr = BTU_PER_MWH / eff
+    base = base_vom or 0.0
+    why = []
+    if vom_deca is not None and abs(vom_deca - DECA_DEFAULT_VOM) > 1e-9:
+        base = vom_deca
+        why.append("DeCA states {0:.3f}".format(vom_deca))
+    else:
+        why.append(base_from + " kept, DeCA sits at its own default")
+    vom, term = base, ""
+    if carries_transport(cc, stated, fuel):
+        add = tr * hr
+        vom = base + add
+        term = "{0:.3f}".format(add)
+        why.append("transport {0:.3f} $/MMBtu over {1:.3f} MMBtu/MWh".format(tr, hr))
+    return hr, vom, term, why
 
 
 def thermal(maps, books_dir, target, reference):
@@ -385,16 +491,11 @@ def thermal(maps, books_dir, target, reference):
 
     KAZAKH GAS TRANSPORT lands here rather than in pFuelPrice, because it is the one
     genuinely regional fuel cost in the region, 0 on the Atyrau gas fields to 13.3 at
-    the end of the pipeline in Akmola. A national mean would be meaningless: the model
-    carries two Kazakh gas plants and they sit at opposite ends of that range. Each
-    takes its own, converted to $/MWh by its own heat rate.
+    the end of the pipeline in Akmola. A national mean would be meaningless: the gas
+    plants the model matches run from 0.37 $/MMBtu at Zhambyl to 5.75 at Almaty. Each
+    takes its own, converted to $/MWh by its own heat rate (deca_cost).
     """
-    m_header, m_rows = read_csv(os.path.join(maps, "thermal_plants.csv"))
-    mi = index(m_header)
-
-    decks = {}
-    for cc in sorted(set(r[mi["book"]].strip() for r in m_rows if r[mi["book"]].strip())):
-        decks[cc] = read_thermal(os.path.join(REPO, books_dir, BOOK.format(cc)))
+    by_g, decks = read_decks(maps, books_dir)
 
     path = os.path.join(HERE, "extracted", "pGenDataInput.csv")
     if not os.path.exists(path):
@@ -408,48 +509,25 @@ def thermal(maps, books_dir, target, reference):
     base_vom = {r[0].strip(): num(r[gi["VOM"]]) for r in ref_rows}
     base_hr = {r[0].strip(): num(r[gi["HeatRate"]]) for r in ref_rows}
 
-    by_g = {}
-    for r in m_rows:
-        by_g[r[0].strip()] = (r[mi["book"]].strip(), r[mi["deca_plant"]].strip())
-
     report, touched = [], 0
     for r in rows:
         g = r[0].strip()
         if g not in by_g:
             continue
-        cc, plant = by_g[g]
         # Read the before from the 2020 reference, so the report says the same
         # thing on a second run as on the first.
         hr_old = base_hr.get(g, num(r[gi["HeatRate"]]))
         vom_old = base_vom.get(g, num(r[gi["VOM"]]))
-        if not cc:
+        matched = deca_plant(by_g, decks, g)
+        if matched is None:
             report.append([g, "", "",
                            "{0:.4f}".format(hr_old or 0), "{0:.4f}".format(hr_old or 0),
                            "{0:.3f}".format(vom_old or 0), "{0:.3f}".format(vom_old or 0),
                            "", "kept, the mapping says why"])
             continue
-        if plant not in decks[cc]:
-            raise KeyError("the mapping points at a plant the book does not carry: "
-                           + cc + " " + plant)
-        eff, vom_deca, tr, _derate = decks[cc][plant]
-        if not eff:
-            raise ValueError("no efficiency stated for " + cc + " " + plant)
-
-        hr_new = BTU_PER_MWH / eff
-        base = base_vom.get(g, vom_old) or 0.0
-        why = []
-        if vom_deca is not None and abs(vom_deca - DECA_DEFAULT_VOM) > 1e-9:
-            base = vom_deca
-            why.append("DeCA states {0:.3f}".format(vom_deca))
-        else:
-            why.append("2020 value kept, DeCA sits at its own default")
-        vom_new = base
-        term = ""
-        if cc == "KZ" and r[gi["fuel"]].strip().lower().startswith("gas") and tr:
-            add = tr * hr_new
-            vom_new = base + add
-            term = "{0:.3f}".format(add)
-            why.append("transport {0:.3f} $/MMBtu over {1:.3f} MMBtu/MWh".format(tr, hr_new))
+        cc, plant, stated = matched
+        hr_new, vom_new, term, why = deca_cost(cc, plant, stated, r[gi["fuel"]],
+                                               vom_old, "2020 value")
 
         r[gi["HeatRate"]] = "{0:.4f}".format(hr_new)
         r[gi["VOM"]] = "{0:.4f}".format(vom_new)
@@ -468,8 +546,8 @@ def thermal(maps, books_dir, target, reference):
     # Written here and not there because the sheet and the mapping are already open
     # here, and read there because availability is that file's subject. RUN ORDER IS
     # THEREFORE build_fleet.py, THIS, THEN build_hydro.py.
-    every = sorted(d for deck in decks.values() for (_e, _v, _t, d) in deck.values()
-                   if d is not None)
+    every = sorted(s[3] for deck in decks.values() for s in deck.values()
+                   if s[3] is not None)
     if not every:
         raise ValueError("no book states an available capacity, the derating is empty")
     mid = every[len(every) // 2] if len(every) % 2 else (
@@ -485,8 +563,14 @@ def thermal(maps, books_dir, target, reference):
     drows = []
     for g in sorted(by_g):
         cc, plant = by_g[g]
-        d = decks[cc][plant][3] if cc and plant in decks.get(cc, {}) else None
-        if d is not None:
+        stated = decks[cc][plant] if cc and plant in decks.get(cc, {}) else None
+        d = stated[3] if stated is not None else None
+        if d is not None and stated[4] == "net":
+            drows.append([g, "{0:.6g}".format(d), cc + " " + plant,
+                          "available over installed capacity; the book computes the "
+                          "available capacity net of the forced and scheduled outage "
+                          "already, so nothing more is taken off"])
+        elif d is not None:
             drows.append([g, "{0:.6g}".format(d), cc + " " + plant,
                           "available over installed capacity, times one less the "
                           "forced and scheduled outage rates"])
@@ -505,8 +589,11 @@ def thermal(maps, books_dir, target, reference):
     print("thermal    {0} units in the mapping, {1} rebuilt from DeCA".format(
         len(by_g), touched))
     own = sum(1 for r in drows if not r[2].startswith("median"))
-    print("derating   {0} unit(s), {1} on their own DeCA plant, {2} on the median "
-          "{3:.4f}".format(len(drows), own, len(drows) - own, mid))
+    net = sum(1 for r in drows if "nothing more is taken off" in r[3])
+    books = sum(1 for deck in decks.values() for s in deck.values() if s[4] == "net")
+    print("derating   {0} unit(s), {1} on their own DeCA plant ({2} of them on a plant whose "
+          "available capacity is net of the outage already, {3} such rows in the books), "
+          "{4} on the median {5:.4f}".format(len(drows), own, net, books, len(drows) - own, mid))
     return report
 
 
