@@ -16,7 +16,7 @@ TAJ_S,PV,deca,rescaled,,0.2215,0.1695,0.1695,x0.44-1.07
 TUR,PV,deca,rescaled,,0.1932,0.1627,0.1627,x0.43-1.12
 UZB,PV,deca,rescaled,,0.1942,0.1880,0.1880,x0.59-1.16
 KAZ_N,WT,deca,rescaled,,0.5440,0.4156,0.4156,x0.58-0.98
-KAZ_S,WT,deca,kept 2020 construction,month 5 cannot reach its stated factor,0.2726,0.4156,,
+KAZ_S,WT,deca,rescaled on the year,month 5 cannot reach its stated factor,0.2726,0.4156,0.4156,x1.73-1.73
 KGZ_N,WT,deca,kept 2020 construction,would need x2.4,0.1417,0.3351,,
 KGZ_S,WT,deca,kept 2020 construction,would need x4.3,0.0780,0.3351,,
 NEPS_AFG,WT,atlas_p90,kept 2020 construction,would need x2.1,0.1438,0.2961,,

@@ -23,6 +23,14 @@ level_source = atlas_p90 in the mapping and take their height from the atlas, ke
 2020's month-to-month shape because the atlas has no calendar to offer. Zones with a DeCA
 book are left alone: a measurement outranks a terrain model.
 
+AND WHERE ONE MONTH CANNOT GET THERE, THE YEAR TAKES ONE MULTIPLIER. A zone whose year is
+within MAX_STRETCH of the stated level but one of whose months is not (southern
+Kazakhstan: x1.5 on the year, its summer at a third of DeCA's) is scaled whole, on one
+factor that lands the annual mean exactly and leaves Renewables.ninja's seasons as they
+are. build_vre.py then puts each season back on its DeCA level, and falls back season by
+season where the days would need more than its own bound. Until v12 such a zone kept the
+2020 day, the same hours every day of the year, and its wind ran as baseload.
+
 WHY THE RESCALE IS HERE AND NOT IN build_vre.py. Two consumers need the corrected series,
 not one. build_vre.py reads it to build pVREProfile on the demand's own representative
 days; the Poncelet clustering in pre-analysis/representative_days reads it to choose those
@@ -176,7 +184,8 @@ def rescale_zone(rows, monthly):
     neither what Renewables.ninja measured nor what DeCA claims, and nobody reading it
     later would be able to say which it was meant to be. When every month lands, the
     annual mean is exactly the stated one by construction, and that is the only outcome
-    this returns.
+    this returns. On None, main() tries one multiplier on the whole year, which lands the
+    annual mean just as exactly.
     """
     out, scales = [], []
     for month in range(1, 13):
@@ -243,14 +252,22 @@ def main():
                 continue
 
             out, scales = rescale_zone(rows, monthly)
+            action, reason = "rescaled", ""
             if out is None:
-                kept("month {0} cannot reach its stated factor".format(scales))
-                continue
+                # One multiplier on the whole year, see the module docstring.
+                reason = "month {0} cannot reach its stated factor".format(scales)
+                scale = vre.fit_scale([r[3] for r in rows], [1.0] * len(rows), wanted,
+                                      MAX_STRETCH)
+                if scale is None:
+                    kept(reason)
+                    continue
+                out = [(m, d, h, min(v * scale, 1.0)) for m, d, h, v in rows]
+                scales, action = [scale], "rescaled on the year"
 
             rescaled[zone] = out
             order.append(zone)
             after = sum(v for _, _, _, v in out) / len(out)
-            report.append([zone, tech, origin, "rescaled", "",
+            report.append([zone, tech, origin, action, reason,
                            "{0:.4f}".format(before), "{0:.4f}".format(wanted),
                            "{0:.4f}".format(after),
                            "x{0:.2f}-{1:.2f}".format(min(scales), max(scales))])

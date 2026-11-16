@@ -186,10 +186,14 @@ sources:
       mountain zones near zero, is physically right but not usable as a level.
       build_vre_hourly.py rescales each zone, technology and month onto the stated DeCA
       factor and writes PV_casa.csv and WT_casa.csv beside the untouched _rninja files; 25
-      of the 32 series land within the twofold bound, the seven that fail are wind in
-      mountain zones and keep the 2020 construction. build_vre.py then reads each block off
+      of the 32 series land within the twofold bound month by month, and since v12
+      (November 2026) a 26th, the wind of KAZ_S, takes one multiplier on its year, x1.73,
+      its summer months being out of reach; the six that fail are wind in mountain zones
+      and keep the 2020 construction. build_vre.py then reads each block off
       the calendar day it stands for, from extracted/demand_report.csv, so 111 of the 160
-      zone-seasons carry real days. Coordinates come from build_vre_coords.py, no plant of
+      zone-seasons carry real days. Both scripts run after build_demand.py on every
+      rebuild since v12: from v8 to v11 the blocks still stood on the August 2026 days,
+      nine of the fifteen dates apart from the demand's. Coordinates come from build_vre_coords.py, no plant of
       the fleet carrying a latitude: solar at the zone centroid, wind at the atlas site,
       each series relabelled into the timezone of its own point. Resolution is half a
       degree, which cannot resolve a Pamir or Hindu Kush ridge: at the atlas best ground of
@@ -730,7 +734,9 @@ resources:
       = 1, which turns on eMinGen (base.gms:837) for the seven Pakistani gas units that carry
       a MinGenShareAllHours in pGenDataInput, the contractual minimums of the IGCEP, and
       since v11c (November 2026) for the four rows of Bishkek CHP-1, 150 MW in every hour
-      for the heat of the capital (mappings/heat_led_chp.csv); no other unit carries one,
+      for the heat of the capital (mappings/heat_led_chp.csv), and since v12 for the 35
+      Kazakh CHP units existing or committed, 0.2 in every hour
+      (mappings/planned_overrides.csv); no other unit carries one,
       the default tables leave the column empty. Since v11 (November
       2026), sHistoricalTradeLastYear = 2026: the annual caps of pMaxAnnualTransfer bind in
       the first model year (eHistoricalAnnualTransferLimit, base.gms:1030).
@@ -1449,7 +1455,13 @@ resources:
       every hour, the summer hot-water load of the capital rounded down
       (mappings/heat_led_chp.csv, build_planned.py; kg_bishkek_chp_2026); without it the
       v11b run left the plant idle from 2028 to 2032 behind the new gas units. A block
-      retired takes its share of the floor with it. Contractual minimums, since v9 (November 2026): the
+      retired takes its share of the floor with it. Since v12 (November 2026) the 35
+      Kazakh CHP units existing or committed, 9.1 GW, carry 0.2
+      (mappings/planned_overrides.csv): Agora Energiewende (2025) puts the minimum load of
+      Kazakh coal units at 70 % of nominal and the CHPs as less flexible still, district
+      heat being their first job. EPM holds one floor for every hour of the year, so this is
+      the summer one, Bishkek's 0.23 rounded down; the winter floor of 50 to 70 % would need
+      a seasonal floor that base.gms lacks. The CHP candidate keeps 0. Contractual minimums, since v9 (November 2026): the
       2020 column MinLimitShare, an older name read by no equation, is renamed
       MinGenShareAllHours by build_fleet.py (every reference value is 0), the one must-run
       lever of an expansion run (eMinGen, base.gms:837; MinGenCommitment is guarded by
@@ -1619,7 +1631,11 @@ resources:
       gives the 1,850 MW of 2023-2025, 4.1 TWh a year. build_planned.py, once every unit is
       in place, writes one availability in every season, 0.7042, which keeps the shape of
       the profile (mappings/vre_calibration.csv, rows in extracted/planned_report.csv); the
-      wind candidates keep 1, new machines on the same resource.
+      wind candidates keep 1, new machines on the same resource. The existing Kazakh wind
+      the same way since v12 (November 2026): 1.76 GW in KAZ_N and KAZ_S ran at the DeCA
+      0.416 of their profiles, 6.4 TWh in 2026 in the v11g run, against the 0.385 Ember
+      gives for 2024 and 2025 and Samruk-Energy for 2025 zone by zone; availability
+      0.9263.
       Kazakh thermal, since v11f (November 2026). On its book deratings and the summer
       maintenance the existing Kazakh thermal fleet in service in 2026 could make far more
       than it did in 2025: the steam plants and CHPs of the North 86.17 TWh against the
