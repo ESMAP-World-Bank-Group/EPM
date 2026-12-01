@@ -250,6 +250,8 @@ Parameters
   pYearlyInterchangeExternal(z, *, y)                     'Annual external trade [GWh] per zone'
   pYearlyInterchangeExternalCountry(c, *, y)              'Annual external trade [GWh] per country'
   pHourlyInterchangeExternalCountry(c, y, q, d, *, t)     'Hourly external trade [MW] per country'
+  pHourlyFlow(z, z2, y, q, d, t)                          'Hourly flow [MW] on each internal line, from z to z2'
+  pHourlyFlowExternal(z, zext, y, q, d, *, t)             'Hourly flow [MW] at each external interconnection, Imports or Exports'
 
   pInterchangeExternalExports(z, zext, y)                 'Annual exports [GWh] from zone z to external zone zext'
   pInterchangeExternalImports(zext, z, y)                 'Annual imports [GWh] from external zone zext to zone z'
@@ -1151,6 +1153,12 @@ pHourlyInterchangeExternal(z, y, q, d, "Imports", t) =
 pHourlyInterchangeExternal(z, y, q, d, "Exports", t) =
   sum(zext, vYearlyExportExternal.l(z, zext, q, d, t, y));
 
+* Hourly flow on each line [MW]: internal lines by direction, external interconnections by neighbour
+pHourlyFlow(sTopology(z, z2), y, q, d, t) = vFlow.l(z, z2, q, d, t, y);
+
+pHourlyFlowExternal(z, zext, y, q, d, "Imports", t) = vYearlyImportExternal.l(z, zext, q, d, t, y);
+pHourlyFlowExternal(z, zext, y, q, d, "Exports", t) = vYearlyExportExternal.l(z, zext, q, d, t, y);
+
 * Annual interchange with external zones [GWh]
 pYearlyInterchangeExternal(z, thrd, y) =
   sum((q, d, t), pHourlyInterchangeExternal(z, y, q, d, thrd, t) * pHours(q, d, t)) / 1e3;
@@ -1518,6 +1526,7 @@ $ifThenI.reportshort %REPORTSHORT% == 0
       pReserveSpinningPlantZone, pReserveSpinningPlantCountry, pReserveMarginCountry,
 * 6. INTERCONNECTIONS
       pInterchange, pInterconUtilization, pCongestionShare,
+      pHourlyFlow, pHourlyFlowExternal,
       pInterchangeExternalExports, pInterchangeExternalImports, pNetImport,
       pExtTransferLimit, pTradePrice, pTradePriceExport,
 * 7. EMISSIONS
@@ -1566,6 +1575,7 @@ $elseIfI.reportshort %REPORTSHORT% == 2
       pInterchange, pInterconUtilization, pLossesTransmission, pInterchangeCountry, pLossesTransmissionCountry,
       pCongestionShare,
       pHourlyInterchangeExternal, pYearlyInterchangeExternal, pYearlyInterchangeExternalCountry, pHourlyInterchangeExternalCountry,
+      pHourlyFlow, pHourlyFlowExternal,
       pInterchangeExternalExports, pInterchangeExternalImports, pInterconUtilizationExternalExports, pInterconUtilizationExternalImports,
       pNetImport,
       pExtTransferLimit, pTradePrice, pTradePriceExport,
