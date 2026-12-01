@@ -17,5 +17,5 @@ CSPPlant,0,1
 OffshoreWind,1,1
 OnshoreWind,1,1
 BiomassPlant,0,1
-Waste2Energy,0,1
+WTE,0,1
 ImportTransmission,0,0

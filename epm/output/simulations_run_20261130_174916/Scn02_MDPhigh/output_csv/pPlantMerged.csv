@@ -1,0 +1,2047 @@
+c,z,attribute,y,tech,f,techfuel,g,uni,value
+GMR,Gulhifalhu,CapacityPlant,2025,ICE,Diesel,Diesel,DG1_GF,,0.26
+GMR,Gulhifalhu,CapacityPlant,2025,ICE,Diesel,Diesel,DG2_GF,,0.26
+GMR,Gulhifalhu,CapacityPlant,2025,ICE,Diesel,Diesel,DG3_GF,,1.0
+GMR,Gulhifalhu,CapacityPlant,2025,ICE,Diesel,Diesel,DG4_GF,,0.1
+GMR,Gulhifalhu,CapacityPlant,2025,ICE,Diesel,Diesel,DG5_GF,,0.54
+GMR,Gulhifalhu,CapacityPlant,2026,ICE,Diesel,Diesel,DG1_GF,,0.26
+GMR,Gulhifalhu,CapacityPlant,2026,ICE,Diesel,Diesel,DG2_GF,,0.26
+GMR,Gulhifalhu,CapacityPlant,2026,ICE,Diesel,Diesel,DG3_GF,,1.0
+GMR,Gulhifalhu,CapacityPlant,2026,ICE,Diesel,Diesel,DG4_GF,,0.1
+GMR,Gulhifalhu,CapacityPlant,2026,ICE,Diesel,Diesel,DG5_GF,,0.54
+GMR,Gulhifalhu,CapacityPlant,2027,ICE,Diesel,Diesel,DG1_GF,,0.26
+GMR,Gulhifalhu,CapacityPlant,2027,ICE,Diesel,Diesel,DG2_GF,,0.26
+GMR,Gulhifalhu,CapacityPlant,2027,ICE,Diesel,Diesel,DG3_GF,,1.0
+GMR,Gulhifalhu,CapacityPlant,2027,ICE,Diesel,Diesel,DG4_GF,,0.1
+GMR,Gulhifalhu,CapacityPlant,2027,ICE,Diesel,Diesel,DG5_GF,,0.54
+GMR,Gulhifalhu,CapacityPlant,2028,ICE,Diesel,Diesel,DG1_GF,,0.26
+GMR,Gulhifalhu,CapacityPlant,2028,ICE,Diesel,Diesel,DG2_GF,,0.26
+GMR,Gulhifalhu,CapacityPlant,2028,ICE,Diesel,Diesel,DG3_GF,,1.0
+GMR,Gulhifalhu,CapacityPlant,2028,ICE,Diesel,Diesel,DG4_GF,,0.1
+GMR,Gulhifalhu,CapacityPlant,2028,ICE,Diesel,Diesel,DG5_GF,,0.54
+GMR,Gulhifalhu,CapacityPlant,2029,ICE,Diesel,Diesel,DG1_GF,,0.26
+GMR,Gulhifalhu,CapacityPlant,2029,ICE,Diesel,Diesel,DG2_GF,,0.26
+GMR,Gulhifalhu,CapacityPlant,2029,ICE,Diesel,Diesel,DG3_GF,,1.0
+GMR,Gulhifalhu,CapacityPlant,2029,ICE,Diesel,Diesel,DG4_GF,,0.1
+GMR,Gulhifalhu,CapacityPlant,2029,ICE,Diesel,Diesel,DG5_GF,,0.54
+GMR,Gulhifalhu,CapacityPlant,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 1_GF,,8.0
+GMR,Gulhifalhu,CapacityPlant,2030,ICE,Diesel,Diesel,DG1_GF,,0.26
+GMR,Gulhifalhu,CapacityPlant,2030,ICE,Diesel,Diesel,DG2_GF,,0.26
+GMR,Gulhifalhu,CapacityPlant,2030,ICE,Diesel,Diesel,DG3_GF,,1.0
+GMR,Gulhifalhu,CapacityPlant,2030,ICE,Diesel,Diesel,DG4_GF,,0.1
+GMR,Gulhifalhu,CapacityPlant,2030,ICE,Diesel,Diesel,DG5_GF,,0.54
+GMR,Gulhifalhu,CapacityPlant,2030,OffshoreWind,Wind,Offshore Wind,Wind Site 1_GF,,8.0
+GMR,Gulhifalhu,CapacityPlant,2035,ICE,Diesel,Diesel,DG1_GF,,0.26
+GMR,Gulhifalhu,CapacityPlant,2035,ICE,Diesel,Diesel,DG2_GF,,0.26
+GMR,Gulhifalhu,CapacityPlant,2035,ICE,Diesel,Diesel,DG3_GF,,1.0
+GMR,Gulhifalhu,CapacityPlant,2035,ICE,Diesel,Diesel,DG4_GF,,0.1
+GMR,Gulhifalhu,CapacityPlant,2035,ICE,Diesel,Diesel,DG5_GF,,0.54
+GMR,Gulhifalhu,CapacityPlant,2035,OffshoreWind,Wind,Offshore Wind,Wind Site 1_GF,,8.0
+GMR,Gulhifalhu,CapacityPlant,2040,OffshoreWind,Wind,Offshore Wind,Wind Site 1_GF,,8.0
+GMR,Gulhifalhu,CapacityPlant,2045,OffshoreWind,Wind,Offshore Wind,Wind Site 1_GF,,8.0
+GMR,Gulhifalhu,CapacityPlant,2050,OffshoreWind,Wind,Offshore Wind,Wind Site 1_GF,,8.0
+GMR,Gulhifalhu,CostsPlant,2025,ICE,Diesel,Diesel,DG1_GF,Fixed O&M: $m,0.0105247240799999
+GMR,Gulhifalhu,CostsPlant,2025,ICE,Diesel,Diesel,DG2_GF,Fixed O&M: $m,0.0105247240799999
+GMR,Gulhifalhu,CostsPlant,2025,ICE,Diesel,Diesel,DG3_GF,Fixed O&M: $m,0.0404797079999999
+GMR,Gulhifalhu,CostsPlant,2025,ICE,Diesel,Diesel,DG3_GF,Variable Cost: $m,0.0774605799999999
+GMR,Gulhifalhu,CostsPlant,2025,ICE,Diesel,Diesel,DG4_GF,Fixed O&M: $m,0.0040479708
+GMR,Gulhifalhu,CostsPlant,2025,ICE,Diesel,Diesel,DG5_GF,Fixed O&M: $m,0.02185904232
+GMR,Gulhifalhu,CostsPlant,2026,ICE,Diesel,Diesel,DG1_GF,Fixed O&M: $m,0.0105247240799999
+GMR,Gulhifalhu,CostsPlant,2026,ICE,Diesel,Diesel,DG2_GF,Fixed O&M: $m,0.0105247240799999
+GMR,Gulhifalhu,CostsPlant,2026,ICE,Diesel,Diesel,DG3_GF,Fixed O&M: $m,0.0404797079999999
+GMR,Gulhifalhu,CostsPlant,2026,ICE,Diesel,Diesel,DG3_GF,Variable Cost: $m,0.0813361132778898
+GMR,Gulhifalhu,CostsPlant,2026,ICE,Diesel,Diesel,DG4_GF,Fixed O&M: $m,0.0040479708
+GMR,Gulhifalhu,CostsPlant,2026,ICE,Diesel,Diesel,DG5_GF,Fixed O&M: $m,0.02185904232
+GMR,Gulhifalhu,CostsPlant,2027,ICE,Diesel,Diesel,DG1_GF,Fixed O&M: $m,0.0105247240799999
+GMR,Gulhifalhu,CostsPlant,2027,ICE,Diesel,Diesel,DG2_GF,Fixed O&M: $m,0.0105247240799999
+GMR,Gulhifalhu,CostsPlant,2027,ICE,Diesel,Diesel,DG3_GF,Fixed O&M: $m,0.0404797079999999
+GMR,Gulhifalhu,CostsPlant,2027,ICE,Diesel,Diesel,DG3_GF,Variable Cost: $m,0.0886007532378844
+GMR,Gulhifalhu,CostsPlant,2027,ICE,Diesel,Diesel,DG4_GF,Fixed O&M: $m,0.0040479708
+GMR,Gulhifalhu,CostsPlant,2027,ICE,Diesel,Diesel,DG5_GF,Fixed O&M: $m,0.02185904232
+GMR,Gulhifalhu,CostsPlant,2028,ICE,Diesel,Diesel,DG1_GF,Fixed O&M: $m,0.0105247240799999
+GMR,Gulhifalhu,CostsPlant,2028,ICE,Diesel,Diesel,DG2_GF,Fixed O&M: $m,0.0105247240799999
+GMR,Gulhifalhu,CostsPlant,2028,ICE,Diesel,Diesel,DG3_GF,Fixed O&M: $m,0.0404797079999999
+GMR,Gulhifalhu,CostsPlant,2028,ICE,Diesel,Diesel,DG4_GF,Fixed O&M: $m,0.0040479708
+GMR,Gulhifalhu,CostsPlant,2028,ICE,Diesel,Diesel,DG5_GF,Fixed O&M: $m,0.02185904232
+GMR,Gulhifalhu,CostsPlant,2029,ICE,Diesel,Diesel,DG1_GF,Fixed O&M: $m,0.0105247240799999
+GMR,Gulhifalhu,CostsPlant,2029,ICE,Diesel,Diesel,DG2_GF,Fixed O&M: $m,0.0105247240799999
+GMR,Gulhifalhu,CostsPlant,2029,ICE,Diesel,Diesel,DG3_GF,Fixed O&M: $m,0.0404797079999999
+GMR,Gulhifalhu,CostsPlant,2029,ICE,Diesel,Diesel,DG4_GF,Fixed O&M: $m,0.0040479708
+GMR,Gulhifalhu,CostsPlant,2029,ICE,Diesel,Diesel,DG5_GF,Fixed O&M: $m,0.02185904232
+GMR,Gulhifalhu,CostsPlant,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 1_GF,Investment costs: $m,1.133729918941426
+GMR,Gulhifalhu,CostsPlant,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 1_GF,Fixed O&M: $m,0.45424018184
+GMR,Gulhifalhu,CostsPlant,2030,ICE,Diesel,Diesel,DG1_GF,Fixed O&M: $m,0.0105247240799999
+GMR,Gulhifalhu,CostsPlant,2030,ICE,Diesel,Diesel,DG2_GF,Fixed O&M: $m,0.0105247240799999
+GMR,Gulhifalhu,CostsPlant,2030,ICE,Diesel,Diesel,DG3_GF,Fixed O&M: $m,0.0404797079999999
+GMR,Gulhifalhu,CostsPlant,2030,ICE,Diesel,Diesel,DG4_GF,Fixed O&M: $m,0.0040479708
+GMR,Gulhifalhu,CostsPlant,2030,ICE,Diesel,Diesel,DG5_GF,Fixed O&M: $m,0.02185904232
+GMR,Gulhifalhu,CostsPlant,2030,ICE,Diesel,Diesel,DG5_GF,Spinning Reserve Cost: $m,1.3932e-05
+GMR,Gulhifalhu,CostsPlant,2030,OffshoreWind,Wind,Offshore Wind,Wind Site 1_GF,Investment costs: $m,1.133729918941426
+GMR,Gulhifalhu,CostsPlant,2030,OffshoreWind,Wind,Offshore Wind,Wind Site 1_GF,Fixed O&M: $m,0.45424018184
+GMR,Gulhifalhu,CostsPlant,2035,ICE,Diesel,Diesel,DG1_GF,Fixed O&M: $m,0.0105247240799999
+GMR,Gulhifalhu,CostsPlant,2035,ICE,Diesel,Diesel,DG2_GF,Fixed O&M: $m,0.0105247240799999
+GMR,Gulhifalhu,CostsPlant,2035,ICE,Diesel,Diesel,DG3_GF,Fixed O&M: $m,0.0404797079999999
+GMR,Gulhifalhu,CostsPlant,2035,ICE,Diesel,Diesel,DG4_GF,Fixed O&M: $m,0.0040479708
+GMR,Gulhifalhu,CostsPlant,2035,ICE,Diesel,Diesel,DG5_GF,Fixed O&M: $m,0.02185904232
+GMR,Gulhifalhu,CostsPlant,2035,OffshoreWind,Wind,Offshore Wind,Wind Site 1_GF,Investment costs: $m,1.133729918941426
+GMR,Gulhifalhu,CostsPlant,2035,OffshoreWind,Wind,Offshore Wind,Wind Site 1_GF,Fixed O&M: $m,0.45424018184
+GMR,Gulhifalhu,CostsPlant,2040,OffshoreWind,Wind,Offshore Wind,Wind Site 1_GF,Investment costs: $m,1.133729918941426
+GMR,Gulhifalhu,CostsPlant,2040,OffshoreWind,Wind,Offshore Wind,Wind Site 1_GF,Fixed O&M: $m,0.45424018184
+GMR,Gulhifalhu,CostsPlant,2045,OffshoreWind,Wind,Offshore Wind,Wind Site 1_GF,Investment costs: $m,1.133729918941426
+GMR,Gulhifalhu,CostsPlant,2045,OffshoreWind,Wind,Offshore Wind,Wind Site 1_GF,Fixed O&M: $m,0.45424018184
+GMR,Gulhifalhu,CostsPlant,2050,OffshoreWind,Wind,Offshore Wind,Wind Site 1_GF,Investment costs: $m,1.133729918941426
+GMR,Gulhifalhu,CostsPlant,2050,OffshoreWind,Wind,Offshore Wind,Wind Site 1_GF,Fixed O&M: $m,0.45424018184
+GMR,Gulhifalhu,EnergyPlant,2025,ICE,Diesel,Diesel,DG3_GF,,0.4000000000000003
+GMR,Gulhifalhu,EnergyPlant,2026,ICE,Diesel,Diesel,DG3_GF,,0.4174386919999998
+GMR,Gulhifalhu,EnergyPlant,2027,ICE,Diesel,Diesel,DG3_GF,,0.4519527700000004
+GMR,Gulhifalhu,EnergyPlant,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 1_GF,,21.05712560000001
+GMR,Gulhifalhu,EnergyPlant,2030,OffshoreWind,Wind,Offshore Wind,Wind Site 1_GF,,9.6153261058486
+GMR,Gulhifalhu,NewCapacityPlant,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 1_GF,,8.0
+GMR,Gulhifalhu,PlantAnnualLCOE,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 1_GF,,75.41248178628072
+GMR,Gulhifalhu,PlantAnnualLCOE,2030,OffshoreWind,Wind,Offshore Wind,Wind Site 1_GF,,165.14989541701874
+GMR,Gulhifalhu,UtilizationPlant,2025,ICE,Diesel,Diesel,DG3_GF,,0.045662100456621
+GMR,Gulhifalhu,UtilizationPlant,2026,ICE,Diesel,Diesel,DG3_GF,,0.0476528187214611
+GMR,Gulhifalhu,UtilizationPlant,2027,ICE,Diesel,Diesel,DG3_GF,,0.0515927819634703
+GMR,Gulhifalhu,UtilizationPlant,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 1_GF,,0.3004726826484019
+GMR,Gulhifalhu,UtilizationPlant,2030,OffshoreWind,Wind,Offshore Wind,Wind Site 1_GF,,0.1372049958026341
+GMR,Hulhumale,CapacityPlant,2025,ICE,Diesel,Diesel,DGx_gap_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2025,ICE,Diesel,Diesel,HG1_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2025,ICE,Diesel,Diesel,HG2_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2025,ICE,Diesel,Diesel,HG3_Hulhumale Phase I_HM,,1.5
+GMR,Hulhumale,CapacityPlant,2025,ICE,Diesel,Diesel,HG4_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2025,ICE,Diesel,Diesel,HG5_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2025,ICE,Diesel,Diesel,Hulhumale 50 MW Powerhouse_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2025,PV,Solar,PV,Existing Grid Connected Solar_HM,,1.54
+GMR,Hulhumale,CapacityPlant,2025,RPV,Solar,Solar,ASPIRE P2 5MW_HM,,3.0
+GMR,Hulhumale,CapacityPlant,2026,ICE,Diesel,Diesel,DGx_gap_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2026,ICE,Diesel,Diesel,HG1_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2026,ICE,Diesel,Diesel,HG2_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2026,ICE,Diesel,Diesel,HG3_Hulhumale Phase I_HM,,1.5
+GMR,Hulhumale,CapacityPlant,2026,ICE,Diesel,Diesel,HG4_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2026,ICE,Diesel,Diesel,HG5_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2026,ICE,Diesel,Diesel,Hulhumale 50 MW Powerhouse_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2026,PV,Solar,PV,Existing Grid Connected Solar_HM,,1.54
+GMR,Hulhumale,CapacityPlant,2026,RPV,Solar,Solar,ASPIRE P2 5MW_HM,,3.0
+GMR,Hulhumale,CapacityPlant,2027,ICE,Diesel,Diesel,DGx_gap_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2027,ICE,Diesel,Diesel,HG1_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2027,ICE,Diesel,Diesel,HG2_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2027,ICE,Diesel,Diesel,HG3_Hulhumale Phase I_HM,,1.5
+GMR,Hulhumale,CapacityPlant,2027,ICE,Diesel,Diesel,HG4_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2027,ICE,Diesel,Diesel,HG5_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2027,ICE,Diesel,Diesel,Hulhumale 50 MW Powerhouse_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2027,PV,Solar,PV,Existing Grid Connected Solar_HM,,1.54
+GMR,Hulhumale,CapacityPlant,2027,RPV,Solar,Solar,ASPIRE P2 5MW_HM,,3.0
+GMR,Hulhumale,CapacityPlant,2028,ICE,Diesel,Diesel,DGx_gap_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2028,ICE,Diesel,Diesel,HG1_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2028,ICE,Diesel,Diesel,HG2_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2028,ICE,Diesel,Diesel,HG3_Hulhumale Phase I_HM,,1.5
+GMR,Hulhumale,CapacityPlant,2028,ICE,Diesel,Diesel,HG4_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2028,ICE,Diesel,Diesel,HG5_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2028,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,,50.0
+GMR,Hulhumale,CapacityPlant,2028,ICE,Diesel,Diesel,Hulhumale 50 MW Powerhouse_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2028,PV,Solar,PV,Existing Grid Connected Solar_HM,,1.54
+GMR,Hulhumale,CapacityPlant,2028,RPV,Solar,Solar,ASPIRE P2 5MW_HM,,3.0
+GMR,Hulhumale,CapacityPlant,2029,ICE,Diesel,Diesel,DGx_gap_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2029,ICE,Diesel,Diesel,HG1_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2029,ICE,Diesel,Diesel,HG2_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2029,ICE,Diesel,Diesel,HG3_Hulhumale Phase I_HM,,1.5
+GMR,Hulhumale,CapacityPlant,2029,ICE,Diesel,Diesel,HG4_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2029,ICE,Diesel,Diesel,HG5_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2029,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,,50.0
+GMR,Hulhumale,CapacityPlant,2029,ICE,Diesel,Diesel,Hulhumale 50 MW Powerhouse_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 2_HM,,8.0
+GMR,Hulhumale,CapacityPlant,2029,PV,Solar,PV,Existing Grid Connected Solar_HM,,1.54
+GMR,Hulhumale,CapacityPlant,2029,RPV,Solar,Solar,ASPIRE P2 5MW_HM,,3.0
+GMR,Hulhumale,CapacityPlant,2030,ICE,Diesel,Diesel,DGx_gap_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2030,ICE,Diesel,Diesel,HG1_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2030,ICE,Diesel,Diesel,HG2_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2030,ICE,Diesel,Diesel,HG3_Hulhumale Phase I_HM,,1.5
+GMR,Hulhumale,CapacityPlant,2030,ICE,Diesel,Diesel,HG4_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2030,ICE,Diesel,Diesel,HG5_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2030,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,,50.0
+GMR,Hulhumale,CapacityPlant,2030,ICE,Diesel,Diesel,Hulhumale 50 MW Powerhouse_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2030,OffshoreWind,Wind,Offshore Wind,Wind Site 2_HM,,8.0
+GMR,Hulhumale,CapacityPlant,2030,PV,Solar,PV,Existing Grid Connected Solar_HM,,1.54
+GMR,Hulhumale,CapacityPlant,2030,RPV,Solar,Solar,ASPIRE P2 5MW_HM,,3.0
+GMR,Hulhumale,CapacityPlant,2035,ICE,Diesel,Diesel,DGx_gap_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2035,ICE,Diesel,Diesel,HG1_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2035,ICE,Diesel,Diesel,HG2_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2035,ICE,Diesel,Diesel,HG3_Hulhumale Phase I_HM,,1.5
+GMR,Hulhumale,CapacityPlant,2035,ICE,Diesel,Diesel,HG4_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2035,ICE,Diesel,Diesel,HG5_Hulhumale Phase I_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2035,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,,50.0
+GMR,Hulhumale,CapacityPlant,2035,ICE,Diesel,Diesel,Hulhumale 50 MW Powerhouse_HM,,8.92
+GMR,Hulhumale,CapacityPlant,2035,OffshoreWind,Wind,Offshore Wind,Wind Site 2_HM,,8.0
+GMR,Hulhumale,CapacityPlant,2035,PV,Solar,PV,Existing Grid Connected Solar_HM,,1.54
+GMR,Hulhumale,CapacityPlant,2035,RPV,Solar,Solar,ASPIRE P2 5MW_HM,,3.0
+GMR,Hulhumale,CapacityPlant,2040,ICE,Diesel,Diesel,HG3_Hulhumale Phase I_HM,,1.5
+GMR,Hulhumale,CapacityPlant,2040,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,,50.0
+GMR,Hulhumale,CapacityPlant,2040,OffshoreWind,Wind,Offshore Wind,Wind Site 2_HM,,8.0
+GMR,Hulhumale,CapacityPlant,2040,PV,Solar,PV,Existing Grid Connected Solar_HM,,1.54
+GMR,Hulhumale,CapacityPlant,2045,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,,50.0
+GMR,Hulhumale,CapacityPlant,2045,OffshoreWind,Wind,Offshore Wind,Wind Site 2_HM,,8.0
+GMR,Hulhumale,CapacityPlant,2045,PV,Solar,PV,Existing Grid Connected Solar_HM,,1.54
+GMR,Hulhumale,CapacityPlant,2050,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,,50.0
+GMR,Hulhumale,CapacityPlant,2050,OffshoreWind,Wind,Offshore Wind,Wind Site 2_HM,,8.0
+GMR,Hulhumale,CapacityPlant,2050,PV,Solar,PV,Existing Grid Connected Solar_HM,,1.54
+GMR,Hulhumale,CostsPlant,2025,ICE,Diesel,Diesel,DGx_gap_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2025,ICE,Diesel,Diesel,DGx_gap_HM,Variable Cost: $m,0.1673315097907466
+GMR,Hulhumale,CostsPlant,2025,ICE,Diesel,Diesel,HG1_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2025,ICE,Diesel,Diesel,HG1_Hulhumale Phase I_HM,Variable Cost: $m,3.259222303693289
+GMR,Hulhumale,CostsPlant,2025,ICE,Diesel,Diesel,HG2_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2025,ICE,Diesel,Diesel,HG2_Hulhumale Phase I_HM,Variable Cost: $m,1.7955753973234163
+GMR,Hulhumale,CostsPlant,2025,ICE,Diesel,Diesel,HG3_Hulhumale Phase I_HM,Fixed O&M: $m,0.060719562
+GMR,Hulhumale,CostsPlant,2025,ICE,Diesel,Diesel,HG4_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2025,ICE,Diesel,Diesel,HG4_Hulhumale Phase I_HM,Variable Cost: $m,2.053411510781117
+GMR,Hulhumale,CostsPlant,2025,ICE,Diesel,Diesel,HG5_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2025,ICE,Diesel,Diesel,HG5_Hulhumale Phase I_HM,Variable Cost: $m,2.526353978058131
+GMR,Hulhumale,CostsPlant,2025,ICE,Diesel,Diesel,Hulhumale 50 MW Powerhouse_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2025,ICE,Diesel,Diesel,Hulhumale 50 MW Powerhouse_HM,Variable Cost: $m,2.1766248534596744
+GMR,Hulhumale,CostsPlant,2025,PV,Solar,PV,Existing Grid Connected Solar_HM,Fixed O&M: $m,0.0178078035058
+GMR,Hulhumale,CostsPlant,2025,RPV,Solar,Solar,ASPIRE P2 5MW_HM,Fixed O&M: $m,0.054
+GMR,Hulhumale,CostsPlant,2026,ICE,Diesel,Diesel,DGx_gap_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2026,ICE,Diesel,Diesel,DGx_gap_HM,Variable Cost: $m,0.1907418613221374
+GMR,Hulhumale,CostsPlant,2026,ICE,Diesel,Diesel,HG1_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2026,ICE,Diesel,Diesel,HG1_Hulhumale Phase I_HM,Variable Cost: $m,2.3829798990139284
+GMR,Hulhumale,CostsPlant,2026,ICE,Diesel,Diesel,HG2_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2026,ICE,Diesel,Diesel,HG2_Hulhumale Phase I_HM,Variable Cost: $m,2.0454077214180013
+GMR,Hulhumale,CostsPlant,2026,ICE,Diesel,Diesel,HG3_Hulhumale Phase I_HM,Fixed O&M: $m,0.060719562
+GMR,Hulhumale,CostsPlant,2026,ICE,Diesel,Diesel,HG3_Hulhumale Phase I_HM,Variable Cost: $m,0.0491679495917525
+GMR,Hulhumale,CostsPlant,2026,ICE,Diesel,Diesel,HG4_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2026,ICE,Diesel,Diesel,HG4_Hulhumale Phase I_HM,Variable Cost: $m,3.6039969972261736
+GMR,Hulhumale,CostsPlant,2026,ICE,Diesel,Diesel,HG5_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2026,ICE,Diesel,Diesel,HG5_Hulhumale Phase I_HM,Variable Cost: $m,2.1009672153004075
+GMR,Hulhumale,CostsPlant,2026,ICE,Diesel,Diesel,Hulhumale 50 MW Powerhouse_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2026,ICE,Diesel,Diesel,Hulhumale 50 MW Powerhouse_HM,Variable Cost: $m,2.2627512340968203
+GMR,Hulhumale,CostsPlant,2026,PV,Solar,PV,Existing Grid Connected Solar_HM,Fixed O&M: $m,0.0178078035058
+GMR,Hulhumale,CostsPlant,2026,RPV,Solar,Solar,ASPIRE P2 5MW_HM,Fixed O&M: $m,0.054
+GMR,Hulhumale,CostsPlant,2027,ICE,Diesel,Diesel,DGx_gap_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2027,ICE,Diesel,Diesel,DGx_gap_HM,Variable Cost: $m,0.2375228651777657
+GMR,Hulhumale,CostsPlant,2027,ICE,Diesel,Diesel,HG1_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2027,ICE,Diesel,Diesel,HG1_Hulhumale Phase I_HM,Variable Cost: $m,2.642731261557945
+GMR,Hulhumale,CostsPlant,2027,ICE,Diesel,Diesel,HG2_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2027,ICE,Diesel,Diesel,HG2_Hulhumale Phase I_HM,Variable Cost: $m,2.724726359416706
+GMR,Hulhumale,CostsPlant,2027,ICE,Diesel,Diesel,HG3_Hulhumale Phase I_HM,Fixed O&M: $m,0.060719562
+GMR,Hulhumale,CostsPlant,2027,ICE,Diesel,Diesel,HG3_Hulhumale Phase I_HM,Variable Cost: $m,0.0971041509845202
+GMR,Hulhumale,CostsPlant,2027,ICE,Diesel,Diesel,HG4_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2027,ICE,Diesel,Diesel,HG4_Hulhumale Phase I_HM,Variable Cost: $m,2.815768421728224
+GMR,Hulhumale,CostsPlant,2027,ICE,Diesel,Diesel,HG5_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2027,ICE,Diesel,Diesel,HG5_Hulhumale Phase I_HM,Variable Cost: $m,2.6458697904610533
+GMR,Hulhumale,CostsPlant,2027,ICE,Diesel,Diesel,Hulhumale 50 MW Powerhouse_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2027,ICE,Diesel,Diesel,Hulhumale 50 MW Powerhouse_HM,Variable Cost: $m,2.7118228193682348
+GMR,Hulhumale,CostsPlant,2027,PV,Solar,PV,Existing Grid Connected Solar_HM,Fixed O&M: $m,0.0178078035058
+GMR,Hulhumale,CostsPlant,2027,RPV,Solar,Solar,ASPIRE P2 5MW_HM,Fixed O&M: $m,0.054
+GMR,Hulhumale,CostsPlant,2028,ICE,Diesel,Diesel,DGx_gap_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2028,ICE,Diesel,Diesel,HG1_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2028,ICE,Diesel,Diesel,HG2_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2028,ICE,Diesel,Diesel,HG3_Hulhumale Phase I_HM,Fixed O&M: $m,0.060719562
+GMR,Hulhumale,CostsPlant,2028,ICE,Diesel,Diesel,HG4_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2028,ICE,Diesel,Diesel,HG5_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2028,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,Investment costs: $m,3.572860145557529
+GMR,Hulhumale,CostsPlant,2028,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,Fixed O&M: $m,2.0239854
+GMR,Hulhumale,CostsPlant,2028,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,Variable Cost: $m,14.544787443475125
+GMR,Hulhumale,CostsPlant,2028,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,Spinning Reserve Cost: $m,0.01490379276375
+GMR,Hulhumale,CostsPlant,2028,ICE,Diesel,Diesel,Hulhumale 50 MW Powerhouse_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2028,PV,Solar,PV,Existing Grid Connected Solar_HM,Fixed O&M: $m,0.0178078035058
+GMR,Hulhumale,CostsPlant,2028,RPV,Solar,Solar,ASPIRE P2 5MW_HM,Fixed O&M: $m,0.054
+GMR,Hulhumale,CostsPlant,2029,ICE,Diesel,Diesel,DGx_gap_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2029,ICE,Diesel,Diesel,HG1_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2029,ICE,Diesel,Diesel,HG2_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2029,ICE,Diesel,Diesel,HG3_Hulhumale Phase I_HM,Fixed O&M: $m,0.060719562
+GMR,Hulhumale,CostsPlant,2029,ICE,Diesel,Diesel,HG4_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2029,ICE,Diesel,Diesel,HG5_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2029,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,Investment costs: $m,3.572860145557529
+GMR,Hulhumale,CostsPlant,2029,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,Fixed O&M: $m,2.0239854
+GMR,Hulhumale,CostsPlant,2029,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,Variable Cost: $m,11.07464614543234
+GMR,Hulhumale,CostsPlant,2029,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,Spinning Reserve Cost: $m,0.0590846838187499
+GMR,Hulhumale,CostsPlant,2029,ICE,Diesel,Diesel,Hulhumale 50 MW Powerhouse_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 2_HM,Investment costs: $m,1.2754461588091044
+GMR,Hulhumale,CostsPlant,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 2_HM,Fixed O&M: $m,0.3945454545599999
+GMR,Hulhumale,CostsPlant,2029,PV,Solar,PV,Existing Grid Connected Solar_HM,Fixed O&M: $m,0.0178078035058
+GMR,Hulhumale,CostsPlant,2029,RPV,Solar,Solar,ASPIRE P2 5MW_HM,Fixed O&M: $m,0.054
+GMR,Hulhumale,CostsPlant,2030,ICE,Diesel,Diesel,DGx_gap_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2030,ICE,Diesel,Diesel,DGx_gap_HM,Spinning Reserve Cost: $m,0.0003478799999999
+GMR,Hulhumale,CostsPlant,2030,ICE,Diesel,Diesel,HG1_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2030,ICE,Diesel,Diesel,HG1_Hulhumale Phase I_HM,Spinning Reserve Cost: $m,0.000705945738
+GMR,Hulhumale,CostsPlant,2030,ICE,Diesel,Diesel,HG2_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2030,ICE,Diesel,Diesel,HG2_Hulhumale Phase I_HM,Spinning Reserve Cost: $m,0.0009258959999999
+GMR,Hulhumale,CostsPlant,2030,ICE,Diesel,Diesel,HG3_Hulhumale Phase I_HM,Fixed O&M: $m,0.060719562
+GMR,Hulhumale,CostsPlant,2030,ICE,Diesel,Diesel,HG3_Hulhumale Phase I_HM,Spinning Reserve Cost: $m,7.560000000000001e-05
+GMR,Hulhumale,CostsPlant,2030,ICE,Diesel,Diesel,HG4_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2030,ICE,Diesel,Diesel,HG4_Hulhumale Phase I_HM,Spinning Reserve Cost: $m,0.000449568
+GMR,Hulhumale,CostsPlant,2030,ICE,Diesel,Diesel,HG5_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2030,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,Investment costs: $m,3.572860145557529
+GMR,Hulhumale,CostsPlant,2030,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,Fixed O&M: $m,2.0239854
+GMR,Hulhumale,CostsPlant,2030,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,Variable Cost: $m,5.117369943811879
+GMR,Hulhumale,CostsPlant,2030,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,Spinning Reserve Cost: $m,0.109238300336167
+GMR,Hulhumale,CostsPlant,2030,ICE,Diesel,Diesel,Hulhumale 50 MW Powerhouse_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2030,OffshoreWind,Wind,Offshore Wind,Wind Site 2_HM,Investment costs: $m,1.2754461588091044
+GMR,Hulhumale,CostsPlant,2030,OffshoreWind,Wind,Offshore Wind,Wind Site 2_HM,Fixed O&M: $m,0.3945454545599999
+GMR,Hulhumale,CostsPlant,2030,PV,Solar,PV,Existing Grid Connected Solar_HM,Fixed O&M: $m,0.0178078035058
+GMR,Hulhumale,CostsPlant,2030,RPV,Solar,Solar,ASPIRE P2 5MW_HM,Fixed O&M: $m,0.054
+GMR,Hulhumale,CostsPlant,2035,ICE,Diesel,Diesel,DGx_gap_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2035,ICE,Diesel,Diesel,HG1_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2035,ICE,Diesel,Diesel,HG2_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2035,ICE,Diesel,Diesel,HG3_Hulhumale Phase I_HM,Fixed O&M: $m,0.060719562
+GMR,Hulhumale,CostsPlant,2035,ICE,Diesel,Diesel,HG4_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2035,ICE,Diesel,Diesel,HG5_Hulhumale Phase I_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2035,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,Investment costs: $m,3.572860145557529
+GMR,Hulhumale,CostsPlant,2035,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,Fixed O&M: $m,2.0239854
+GMR,Hulhumale,CostsPlant,2035,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,Spinning Reserve Cost: $m,0.0026279999999999
+GMR,Hulhumale,CostsPlant,2035,ICE,Diesel,Diesel,Hulhumale 50 MW Powerhouse_HM,Fixed O&M: $m,0.36107899536
+GMR,Hulhumale,CostsPlant,2035,OffshoreWind,Wind,Offshore Wind,Wind Site 2_HM,Investment costs: $m,1.2754461588091044
+GMR,Hulhumale,CostsPlant,2035,OffshoreWind,Wind,Offshore Wind,Wind Site 2_HM,Fixed O&M: $m,0.3945454545599999
+GMR,Hulhumale,CostsPlant,2035,PV,Solar,PV,Existing Grid Connected Solar_HM,Fixed O&M: $m,0.0178078035058
+GMR,Hulhumale,CostsPlant,2035,RPV,Solar,Solar,ASPIRE P2 5MW_HM,Fixed O&M: $m,0.054
+GMR,Hulhumale,CostsPlant,2040,ICE,Diesel,Diesel,HG3_Hulhumale Phase I_HM,Fixed O&M: $m,0.060719562
+GMR,Hulhumale,CostsPlant,2040,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,Investment costs: $m,3.572860145557529
+GMR,Hulhumale,CostsPlant,2040,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,Fixed O&M: $m,2.0239854
+GMR,Hulhumale,CostsPlant,2040,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,Spinning Reserve Cost: $m,0.0026279999999999
+GMR,Hulhumale,CostsPlant,2040,OffshoreWind,Wind,Offshore Wind,Wind Site 2_HM,Investment costs: $m,1.2754461588091044
+GMR,Hulhumale,CostsPlant,2040,OffshoreWind,Wind,Offshore Wind,Wind Site 2_HM,Fixed O&M: $m,0.3945454545599999
+GMR,Hulhumale,CostsPlant,2040,PV,Solar,PV,Existing Grid Connected Solar_HM,Fixed O&M: $m,0.0178078035058
+GMR,Hulhumale,CostsPlant,2045,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,Investment costs: $m,3.572860145557529
+GMR,Hulhumale,CostsPlant,2045,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,Fixed O&M: $m,2.0239854
+GMR,Hulhumale,CostsPlant,2045,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,Spinning Reserve Cost: $m,0.0026279999999999
+GMR,Hulhumale,CostsPlant,2045,OffshoreWind,Wind,Offshore Wind,Wind Site 2_HM,Investment costs: $m,1.2754461588091044
+GMR,Hulhumale,CostsPlant,2045,OffshoreWind,Wind,Offshore Wind,Wind Site 2_HM,Fixed O&M: $m,0.3945454545599999
+GMR,Hulhumale,CostsPlant,2045,PV,Solar,PV,Existing Grid Connected Solar_HM,Fixed O&M: $m,0.0178078035058
+GMR,Hulhumale,CostsPlant,2050,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,Investment costs: $m,3.572860145557529
+GMR,Hulhumale,CostsPlant,2050,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,Fixed O&M: $m,2.0239854
+GMR,Hulhumale,CostsPlant,2050,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,Spinning Reserve Cost: $m,0.0026362171736368
+GMR,Hulhumale,CostsPlant,2050,OffshoreWind,Wind,Offshore Wind,Wind Site 2_HM,Investment costs: $m,1.2754461588091044
+GMR,Hulhumale,CostsPlant,2050,OffshoreWind,Wind,Offshore Wind,Wind Site 2_HM,Fixed O&M: $m,0.3945454545599999
+GMR,Hulhumale,CostsPlant,2050,PV,Solar,PV,Existing Grid Connected Solar_HM,Fixed O&M: $m,0.0178078035058
+GMR,Hulhumale,EnergyPlant,2025,ICE,Diesel,Diesel,DGx_gap_HM,,0.8640860153164187
+GMR,Hulhumale,EnergyPlant,2025,ICE,Diesel,Diesel,HG1_Hulhumale Phase I_HM,,16.830353212915735
+GMR,Hulhumale,EnergyPlant,2025,ICE,Diesel,Diesel,HG2_Hulhumale Phase I_HM,,9.27220218244385
+GMR,Hulhumale,EnergyPlant,2025,ICE,Diesel,Diesel,HG4_Hulhumale Phase I_HM,,10.6036464523303
+GMR,Hulhumale,EnergyPlant,2025,ICE,Diesel,Diesel,HG5_Hulhumale Phase I_HM,,13.04588206315074
+GMR,Hulhumale,EnergyPlant,2025,ICE,Diesel,Diesel,Hulhumale 50 MW Powerhouse_HM,,11.239909917842985
+GMR,Hulhumale,EnergyPlant,2025,PV,Solar,PV,Existing Grid Connected Solar_HM,,2.321505955999999
+GMR,Hulhumale,EnergyPlant,2025,RPV,Solar,Solar,ASPIRE P2 5MW_HM,,4.522414199999999
+GMR,Hulhumale,EnergyPlant,2026,ICE,Diesel,Diesel,DGx_gap_HM,,0.9789382586787924
+GMR,Hulhumale,EnergyPlant,2026,ICE,Diesel,Diesel,HG1_Hulhumale Phase I_HM,,12.230090325413626
+GMR,Hulhumale,EnergyPlant,2026,ICE,Diesel,Diesel,HG2_Hulhumale Phase I_HM,,10.497579604255993
+GMR,Hulhumale,EnergyPlant,2026,ICE,Diesel,Diesel,HG3_Hulhumale Phase I_HM,,0.2523430704855488
+GMR,Hulhumale,EnergyPlant,2026,ICE,Diesel,Diesel,HG4_Hulhumale Phase I_HM,,18.49667671424112
+GMR,Hulhumale,EnergyPlant,2026,ICE,Diesel,Diesel,HG5_Hulhumale Phase I_HM,,10.782725789877306
+GMR,Hulhumale,EnergyPlant,2026,ICE,Diesel,Diesel,Hulhumale 50 MW Powerhouse_HM,,11.613044654047032
+GMR,Hulhumale,EnergyPlant,2026,PV,Solar,PV,Existing Grid Connected Solar_HM,,2.321505955999999
+GMR,Hulhumale,EnergyPlant,2026,RPV,Solar,Solar,ASPIRE P2 5MW_HM,,4.522414199999999
+GMR,Hulhumale,EnergyPlant,2027,ICE,Diesel,Diesel,DGx_gap_HM,,1.211605013867159
+GMR,Hulhumale,EnergyPlant,2027,ICE,Diesel,Diesel,HG1_Hulhumale Phase I_HM,,13.480581940651074
+GMR,Hulhumale,EnergyPlant,2027,ICE,Diesel,Diesel,HG2_Hulhumale Phase I_HM,,13.898839238127891
+GMR,Hulhumale,EnergyPlant,2027,ICE,Diesel,Diesel,HG3_Hulhumale Phase I_HM,,0.4953286333595961
+GMR,Hulhumale,EnergyPlant,2027,ICE,Diesel,Diesel,HG4_Hulhumale Phase I_HM,,14.36324513474288
+GMR,Hulhumale,EnergyPlant,2027,ICE,Diesel,Diesel,HG5_Hulhumale Phase I_HM,,13.496591588195225
+GMR,Hulhumale,EnergyPlant,2027,ICE,Diesel,Diesel,Hulhumale 50 MW Powerhouse_HM,,13.833018232610538
+GMR,Hulhumale,EnergyPlant,2027,PV,Solar,PV,Existing Grid Connected Solar_HM,,2.321505955999999
+GMR,Hulhumale,EnergyPlant,2027,RPV,Solar,Solar,ASPIRE P2 5MW_HM,,4.522414199999999
+GMR,Hulhumale,EnergyPlant,2028,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,,73.71191646169075
+GMR,Hulhumale,EnergyPlant,2028,PV,Solar,PV,Existing Grid Connected Solar_HM,,2.321505955999999
+GMR,Hulhumale,EnergyPlant,2028,RPV,Solar,Solar,ASPIRE P2 5MW_HM,,4.522414199999999
+GMR,Hulhumale,EnergyPlant,2029,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,,55.78786005001848
+GMR,Hulhumale,EnergyPlant,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 2_HM,,21.37553600000001
+GMR,Hulhumale,EnergyPlant,2029,PV,Solar,PV,Existing Grid Connected Solar_HM,,2.321505955999999
+GMR,Hulhumale,EnergyPlant,2029,RPV,Solar,Solar,ASPIRE P2 5MW_HM,,4.522414199999999
+GMR,Hulhumale,EnergyPlant,2030,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,,25.61335313621709
+GMR,Hulhumale,EnergyPlant,2030,OffshoreWind,Wind,Offshore Wind,Wind Site 2_HM,,21.307194033096906
+GMR,Hulhumale,EnergyPlant,2030,PV,Solar,PV,Existing Grid Connected Solar_HM,,2.321505955999999
+GMR,Hulhumale,EnergyPlant,2030,RPV,Solar,Solar,ASPIRE P2 5MW_HM,,4.522414199999999
+GMR,Hulhumale,EnergyPlant,2050,OffshoreWind,Wind,Offshore Wind,Wind Site 2_HM,,0.0140762289514733
+GMR,Hulhumale,EnergyPlant,2050,PV,Solar,PV,Existing Grid Connected Solar_HM,,0.00132748
+GMR,Hulhumale,NewCapacityPlant,2028,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,,50.0
+GMR,Hulhumale,NewCapacityPlant,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 2_HM,,8.0
+GMR,Hulhumale,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,HG1_Hulhumale Phase I_HM,,215.10548550312325
+GMR,Hulhumale,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,HG2_Hulhumale Phase I_HM,,232.5935468455232
+GMR,Hulhumale,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,HG4_Hulhumale Phase I_HM,,227.703791992282
+GMR,Hulhumale,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,HG5_Hulhumale Phase I_HM,,221.3290722268557
+GMR,Hulhumale,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,Hulhumale 50 MW Powerhouse_HM,,225.7761732406017
+GMR,Hulhumale,PlantAnnualLCOE,2025,PV,Solar,PV,Existing Grid Connected Solar_HM,,7.670798112654082
+GMR,Hulhumale,PlantAnnualLCOE,2025,RPV,Solar,Solar,ASPIRE P2 5MW_HM,,11.940525040806746
+GMR,Hulhumale,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,HG1_Hulhumale Phase I_HM,,224.3694708183706
+GMR,Hulhumale,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,HG2_Hulhumale Phase I_HM,,229.2420545972664
+GMR,Hulhumale,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,HG4_Hulhumale Phase I_HM,,214.3669402803233
+GMR,Hulhumale,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,HG5_Hulhumale Phase I_HM,,228.33245124083064
+GMR,Hulhumale,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,Hulhumale 50 MW Powerhouse_HM,,225.938184827563
+GMR,Hulhumale,PlantAnnualLCOE,2026,PV,Solar,PV,Existing Grid Connected Solar_HM,,7.670798112654082
+GMR,Hulhumale,PlantAnnualLCOE,2026,RPV,Solar,Solar,ASPIRE P2 5MW_HM,,11.940525040806746
+GMR,Hulhumale,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,DGx_gap_HM,,494.0569357889738
+GMR,Hulhumale,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,HG1_Hulhumale Phase I_HM,,222.8249692885936
+GMR,Hulhumale,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,HG2_Hulhumale Phase I_HM,,222.01892560290884
+GMR,Hulhumale,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,HG4_Hulhumale Phase I_HM,,221.1789457943477
+GMR,Hulhumale,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,HG5_Hulhumale Phase I_HM,,222.79319679874413
+GMR,Hulhumale,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,Hulhumale 50 MW Powerhouse_HM,,222.14254062674817
+GMR,Hulhumale,PlantAnnualLCOE,2027,PV,Solar,PV,Existing Grid Connected Solar_HM,,7.670798112654082
+GMR,Hulhumale,PlantAnnualLCOE,2027,RPV,Solar,Solar,ASPIRE P2 5MW_HM,,11.940525040806746
+GMR,Hulhumale,PlantAnnualLCOE,2028,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,,273.2479896856376
+GMR,Hulhumale,PlantAnnualLCOE,2028,PV,Solar,PV,Existing Grid Connected Solar_HM,,7.670798112654082
+GMR,Hulhumale,PlantAnnualLCOE,2028,RPV,Solar,Solar,ASPIRE P2 5MW_HM,,11.940525040806746
+GMR,Hulhumale,PlantAnnualLCOE,2029,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,,298.83726810891267
+GMR,Hulhumale,PlantAnnualLCOE,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 2_HM,,78.1263035167447
+GMR,Hulhumale,PlantAnnualLCOE,2029,PV,Solar,PV,Existing Grid Connected Solar_HM,,7.670798112654082
+GMR,Hulhumale,PlantAnnualLCOE,2029,RPV,Solar,Solar,ASPIRE P2 5MW_HM,,11.940525040806746
+GMR,Hulhumale,PlantAnnualLCOE,2030,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,,418.30585134203255
+GMR,Hulhumale,PlantAnnualLCOE,2030,OffshoreWind,Wind,Offshore Wind,Wind Site 2_HM,,78.3768904894315
+GMR,Hulhumale,PlantAnnualLCOE,2030,PV,Solar,PV,Existing Grid Connected Solar_HM,,7.670798112654082
+GMR,Hulhumale,PlantAnnualLCOE,2030,RPV,Solar,Solar,ASPIRE P2 5MW_HM,,11.940525040806746
+GMR,Hulhumale,UtilizationPlant,2025,ICE,Diesel,Diesel,DGx_gap_HM,,0.0110582910410705
+GMR,Hulhumale,UtilizationPlant,2025,ICE,Diesel,Diesel,HG1_Hulhumale Phase I_HM,,0.2153893719530752
+GMR,Hulhumale,UtilizationPlant,2025,ICE,Diesel,Diesel,HG2_Hulhumale Phase I_HM,,0.1186626198175032
+GMR,Hulhumale,UtilizationPlant,2025,ICE,Diesel,Diesel,HG4_Hulhumale Phase I_HM,,0.1357020093926006
+GMR,Hulhumale,UtilizationPlant,2025,ICE,Diesel,Diesel,HG5_Hulhumale Phase I_HM,,0.1669569443141309
+GMR,Hulhumale,UtilizationPlant,2025,ICE,Diesel,Diesel,Hulhumale 50 MW Powerhouse_HM,,0.1438447017354027
+GMR,Hulhumale,UtilizationPlant,2025,PV,Solar,PV,Existing Grid Connected Solar_HM,,0.1720857762557076
+GMR,Hulhumale,UtilizationPlant,2025,RPV,Solar,Solar,ASPIRE P2 5MW_HM,,0.1720857762557077
+GMR,Hulhumale,UtilizationPlant,2026,ICE,Diesel,Diesel,DGx_gap_HM,,0.0125281325977075
+GMR,Hulhumale,UtilizationPlant,2026,ICE,Diesel,Diesel,HG1_Hulhumale Phase I_HM,,0.1565167076885049
+GMR,Hulhumale,UtilizationPlant,2026,ICE,Diesel,Diesel,HG2_Hulhumale Phase I_HM,,0.1343446004598971
+GMR,Hulhumale,UtilizationPlant,2026,ICE,Diesel,Diesel,HG3_Hulhumale Phase I_HM,,0.0192041910567388
+GMR,Hulhumale,UtilizationPlant,2026,ICE,Diesel,Diesel,HG4_Hulhumale Phase I_HM,,0.236714436726267
+GMR,Hulhumale,UtilizationPlant,2026,ICE,Diesel,Diesel,HG5_Hulhumale Phase I_HM,,0.1379938083558227
+GMR,Hulhumale,UtilizationPlant,2026,ICE,Diesel,Diesel,Hulhumale 50 MW Powerhouse_HM,,0.1486199584081617
+GMR,Hulhumale,UtilizationPlant,2026,PV,Solar,PV,Existing Grid Connected Solar_HM,,0.1720857762557076
+GMR,Hulhumale,UtilizationPlant,2026,RPV,Solar,Solar,ASPIRE P2 5MW_HM,,0.1720857762557077
+GMR,Hulhumale,UtilizationPlant,2027,ICE,Diesel,Diesel,DGx_gap_HM,,0.0155057258567679
+GMR,Hulhumale,UtilizationPlant,2027,ICE,Diesel,Diesel,HG1_Hulhumale Phase I_HM,,0.1725200915884866
+GMR,Hulhumale,UtilizationPlant,2027,ICE,Diesel,Diesel,HG2_Hulhumale Phase I_HM,,0.1778728120857123
+GMR,Hulhumale,UtilizationPlant,2027,ICE,Diesel,Diesel,HG3_Hulhumale Phase I_HM,,0.0376962430258444
+GMR,Hulhumale,UtilizationPlant,2027,ICE,Diesel,Diesel,HG4_Hulhumale Phase I_HM,,0.1838161273054098
+GMR,Hulhumale,UtilizationPlant,2027,ICE,Diesel,Diesel,HG5_Hulhumale Phase I_HM,,0.1727249778369272
+GMR,Hulhumale,UtilizationPlant,2027,ICE,Diesel,Diesel,Hulhumale 50 MW Powerhouse_HM,,0.1770304563216738
+GMR,Hulhumale,UtilizationPlant,2027,PV,Solar,PV,Existing Grid Connected Solar_HM,,0.1720857762557076
+GMR,Hulhumale,UtilizationPlant,2027,RPV,Solar,Solar,ASPIRE P2 5MW_HM,,0.1720857762557077
+GMR,Hulhumale,UtilizationPlant,2028,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,,0.1682920467161889
+GMR,Hulhumale,UtilizationPlant,2028,PV,Solar,PV,Existing Grid Connected Solar_HM,,0.1720857762557076
+GMR,Hulhumale,UtilizationPlant,2028,RPV,Solar,Solar,ASPIRE P2 5MW_HM,,0.1720857762557077
+GMR,Hulhumale,UtilizationPlant,2029,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,,0.1273695434931928
+GMR,Hulhumale,UtilizationPlant,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 2_HM,,0.3050162100456624
+GMR,Hulhumale,UtilizationPlant,2029,PV,Solar,PV,Existing Grid Connected Solar_HM,,0.1720857762557076
+GMR,Hulhumale,UtilizationPlant,2029,RPV,Solar,Solar,ASPIRE P2 5MW_HM,,0.1720857762557077
+GMR,Hulhumale,UtilizationPlant,2030,ICE,Diesel,Diesel,HG6_Hulhumale Phase I_HM,,0.0584779751968426
+GMR,Hulhumale,UtilizationPlant,2030,OffshoreWind,Wind,Offshore Wind,Wind Site 2_HM,,0.3040410107462458
+GMR,Hulhumale,UtilizationPlant,2030,PV,Solar,PV,Existing Grid Connected Solar_HM,,0.1720857762557076
+GMR,Hulhumale,UtilizationPlant,2030,RPV,Solar,Solar,ASPIRE P2 5MW_HM,,0.1720857762557077
+GMR,Hulhumale,UtilizationPlant,2050,OffshoreWind,Wind,Offshore Wind,Wind Site 2_HM,,0.0002008594313851
+GMR,Hulhumale,UtilizationPlant,2050,PV,Solar,PV,Existing Grid Connected Solar_HM,,9.840182648401826e-05
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,CG1_ML,,1.0
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,CG2_ML,,2.16
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,CG3_ML,,1.6
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,CG4_ML,,1.6
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,CG5_ML,,8.73
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,DG1_ML,,6.51
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,DG10_ML,,8.73
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,DG2_ML,,5.79
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,DG3_ML,,5.3
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,DG4_ML,,1.6
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,DG5_ML,,1.6
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,DG6_ML,,2.0
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,DG7_ML,,1.0
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,DG8_ML,,1.6
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,DG9_ML,,1.0
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,DGx_gap_ML,,1.6
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,G4_ML,,6.51
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,G7_ML,,1.6
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,GE10_ML,,1.6
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,GE11_ML,,1.6
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,GE12_ML,,1.6
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,GE13_ML,,1.6
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,GE14_ML,,2.0
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,GE15_ML,,1.0
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,GE16_ML,,1.0
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,GE18_ML,,8.97
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,GE19_ML,,2.16
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,GE20_ML,,2.16
+GMR,Male,CapacityPlant,2025,ICE,Diesel,Diesel,GE21_ML,,4.34
+GMR,Male,CapacityPlant,2025,RPV,Solar,Solar,ASPIRE P2 5MW_ML,,2.6
+GMR,Male,CapacityPlant,2025,RPV,Solar,Solar,Modelled grid-connected rooftop PV_ML,,0.02
+GMR,Male,CapacityPlant,2025,RPV,Solar,Solar,President's Office rooftop PV_ML,,0.1
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,CG1_ML,,1.0
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,CG2_ML,,2.16
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,CG3_ML,,1.6
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,CG4_ML,,1.6
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,CG5_ML,,8.73
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,DG1_ML,,6.51
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,DG10_ML,,8.73
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,DG2_ML,,5.79
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,DG3_ML,,5.3
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,DG4_ML,,1.6
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,DG5_ML,,1.6
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,DG6_ML,,2.0
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,DG7_ML,,1.0
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,DG8_ML,,1.6
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,DG9_ML,,1.0
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,DGx_gap_ML,,1.6
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,G4_ML,,6.51
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,G7_ML,,1.6
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,GE10_ML,,1.6
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,GE11_ML,,1.6
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,GE12_ML,,1.6
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,GE13_ML,,1.6
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,GE14_ML,,2.0
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,GE15_ML,,1.0
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,GE16_ML,,1.0
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,GE18_ML,,8.97
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,GE19_ML,,2.16
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,GE20_ML,,2.16
+GMR,Male,CapacityPlant,2026,ICE,Diesel,Diesel,GE21_ML,,4.34
+GMR,Male,CapacityPlant,2026,RPV,Solar,Solar,ASPIRE P2 5MW_ML,,2.6
+GMR,Male,CapacityPlant,2026,RPV,Solar,Solar,Modelled grid-connected rooftop PV_ML,,0.02
+GMR,Male,CapacityPlant,2026,RPV,Solar,Solar,President's Office rooftop PV_ML,,0.1
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,CG1_ML,,1.0
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,CG2_ML,,2.16
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,CG3_ML,,1.6
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,CG4_ML,,1.6
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,CG5_ML,,8.73
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,DG1_ML,,6.51
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,DG10_ML,,8.73
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,DG2_ML,,5.79
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,DG3_ML,,5.3
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,DG4_ML,,1.6
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,DG5_ML,,1.6
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,DG6_ML,,2.0
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,DG7_ML,,1.0
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,DG8_ML,,1.6
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,DG9_ML,,1.0
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,DGx_gap_ML,,1.6
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,G4_ML,,6.51
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,G7_ML,,1.6
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,GE10_ML,,1.6
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,GE11_ML,,1.6
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,GE12_ML,,1.6
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,GE13_ML,,1.6
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,GE14_ML,,2.0
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,GE15_ML,,1.0
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,GE16_ML,,1.0
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,GE18_ML,,8.97
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,GE19_ML,,2.16
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,GE20_ML,,2.16
+GMR,Male,CapacityPlant,2027,ICE,Diesel,Diesel,GE21_ML,,4.34
+GMR,Male,CapacityPlant,2027,RPV,Solar,Solar,ASPIRE P2 5MW_ML,,2.6
+GMR,Male,CapacityPlant,2027,RPV,Solar,Solar,Modelled grid-connected rooftop PV_ML,,0.02
+GMR,Male,CapacityPlant,2027,RPV,Solar,Solar,President's Office rooftop PV_ML,,0.1
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,CG1_ML,,1.0
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,CG2_ML,,2.16
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,CG3_ML,,1.6
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,CG4_ML,,1.6
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,CG5_ML,,8.73
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,DG1_ML,,6.51
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,DG10_ML,,8.73
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,DG2_ML,,5.79
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,DG3_ML,,5.3
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,DG4_ML,,1.6
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,DG5_ML,,1.6
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,DG6_ML,,2.0
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,DG7_ML,,1.0
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,DG8_ML,,1.6
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,DG9_ML,,1.0
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,DGx_gap_ML,,1.6
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,G4_ML,,6.51
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,G7_ML,,1.6
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,GE10_ML,,1.6
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,GE11_ML,,1.6
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,GE12_ML,,1.6
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,GE13_ML,,1.6
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,GE14_ML,,2.0
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,GE15_ML,,1.0
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,GE16_ML,,1.0
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,GE18_ML,,8.97
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,GE19_ML,,2.16
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,GE20_ML,,2.16
+GMR,Male,CapacityPlant,2028,ICE,Diesel,Diesel,GE21_ML,,4.34
+GMR,Male,CapacityPlant,2028,PV,Solar,PV,Grid Connected Solar_ML,,0.9
+GMR,Male,CapacityPlant,2028,RPV,Solar,Solar,ASPIRE P2 5MW_ML,,2.6
+GMR,Male,CapacityPlant,2028,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,,5.6
+GMR,Male,CapacityPlant,2028,RPV,Solar,Solar,Modelled grid-connected rooftop PV_ML,,0.02
+GMR,Male,CapacityPlant,2028,RPV,Solar,Solar,President's Office rooftop PV_ML,,0.1
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,CG1_ML,,1.0
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,CG2_ML,,2.16
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,CG3_ML,,1.6
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,CG4_ML,,1.6
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,CG5_ML,,8.73
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,DG1_ML,,6.51
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,DG10_ML,,8.73
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,DG2_ML,,5.79
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,DG3_ML,,5.3
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,DG4_ML,,1.6
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,DG5_ML,,1.6
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,DG6_ML,,2.0
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,DG7_ML,,1.0
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,DG8_ML,,1.6
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,DG9_ML,,1.0
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,DGx_gap_ML,,1.6
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,G4_ML,,6.51
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,G7_ML,,1.6
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,GE10_ML,,1.6
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,GE11_ML,,1.6
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,GE12_ML,,1.6
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,GE13_ML,,1.6
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,GE14_ML,,2.0
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,GE15_ML,,1.0
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,GE16_ML,,1.0
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,GE18_ML,,8.97
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,GE19_ML,,2.16
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,GE20_ML,,2.16
+GMR,Male,CapacityPlant,2029,ICE,Diesel,Diesel,GE21_ML,,4.34
+GMR,Male,CapacityPlant,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 3_ML,,8.0
+GMR,Male,CapacityPlant,2029,PV,Solar,PV,Grid Connected Solar_ML,,0.9
+GMR,Male,CapacityPlant,2029,RPV,Solar,Solar,ASPIRE P2 5MW_ML,,2.6
+GMR,Male,CapacityPlant,2029,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,,5.6
+GMR,Male,CapacityPlant,2029,RPV,Solar,Solar,Modelled grid-connected rooftop PV_ML,,0.02
+GMR,Male,CapacityPlant,2029,RPV,Solar,Solar,President's Office rooftop PV_ML,,0.1
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,CG1_ML,,1.0
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,CG2_ML,,2.16
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,CG3_ML,,1.6
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,CG4_ML,,1.6
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,CG5_ML,,8.73
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,DG1_ML,,6.51
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,DG10_ML,,8.73
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,DG2_ML,,5.79
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,DG3_ML,,5.3
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,DG4_ML,,1.6
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,DG5_ML,,1.6
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,DG6_ML,,2.0
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,DG7_ML,,1.0
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,DG8_ML,,1.6
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,DG9_ML,,1.0
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,DGx_gap_ML,,1.6
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,G4_ML,,6.51
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,G7_ML,,1.6
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,GE10_ML,,1.6
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,GE11_ML,,1.6
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,GE12_ML,,1.6
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,GE13_ML,,1.6
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,GE14_ML,,2.0
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,GE15_ML,,1.0
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,GE16_ML,,1.0
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,GE18_ML,,8.97
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,GE19_ML,,2.16
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,GE20_ML,,2.16
+GMR,Male,CapacityPlant,2030,ICE,Diesel,Diesel,GE21_ML,,4.34
+GMR,Male,CapacityPlant,2030,OffshoreWind,Wind,Offshore Wind,Wind Site 3_ML,,8.0
+GMR,Male,CapacityPlant,2030,PV,Solar,PV,Grid Connected Solar_ML,,0.9
+GMR,Male,CapacityPlant,2030,RPV,Solar,Solar,ASPIRE P2 5MW_ML,,2.6
+GMR,Male,CapacityPlant,2030,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,,5.6
+GMR,Male,CapacityPlant,2030,RPV,Solar,Solar,Modelled grid-connected rooftop PV_ML,,0.02
+GMR,Male,CapacityPlant,2030,RPV,Solar,Solar,President's Office rooftop PV_ML,,0.1
+GMR,Male,CapacityPlant,2030,RPV,Solar,Solar,RPV_generic_ML,,200.0
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,CG1_ML,,1.0
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,CG2_ML,,2.16
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,CG3_ML,,1.6
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,CG4_ML,,1.6
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,CG5_ML,,8.73
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,DG1_ML,,6.51
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,DG10_ML,,8.73
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,DG2_ML,,5.79
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,DG3_ML,,5.3
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,DG4_ML,,1.6
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,DG5_ML,,1.6
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,DG6_ML,,2.0
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,DG7_ML,,1.0
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,DG8_ML,,1.6
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,DG9_ML,,1.0
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,DGx_gap_ML,,1.6
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,G4_ML,,6.51
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,G7_ML,,1.6
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,GE10_ML,,1.6
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,GE11_ML,,1.6
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,GE12_ML,,1.6
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,GE13_ML,,1.6
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,GE14_ML,,2.0
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,GE15_ML,,1.0
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,GE16_ML,,1.0
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,GE18_ML,,8.97
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,GE19_ML,,2.16
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,GE20_ML,,2.16
+GMR,Male,CapacityPlant,2035,ICE,Diesel,Diesel,GE21_ML,,4.34
+GMR,Male,CapacityPlant,2035,OffshoreWind,Wind,Offshore Wind,Wind Site 3_ML,,8.0
+GMR,Male,CapacityPlant,2035,PV,Solar,PV,Grid Connected Solar_ML,,0.9
+GMR,Male,CapacityPlant,2035,RPV,Solar,Solar,ASPIRE P2 5MW_ML,,2.6
+GMR,Male,CapacityPlant,2035,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,,5.6
+GMR,Male,CapacityPlant,2035,RPV,Solar,Solar,Modelled grid-connected rooftop PV_ML,,0.02
+GMR,Male,CapacityPlant,2035,RPV,Solar,Solar,President's Office rooftop PV_ML,,0.1
+GMR,Male,CapacityPlant,2035,RPV,Solar,Solar,RPV_generic_ML,,200.0
+GMR,Male,CapacityPlant,2040,ICE,Diesel,Diesel,CG2_ML,,2.16
+GMR,Male,CapacityPlant,2040,ICE,Diesel,Diesel,CG5_ML,,8.73
+GMR,Male,CapacityPlant,2040,ICE,Diesel,Diesel,DG1_ML,,6.51
+GMR,Male,CapacityPlant,2040,ICE,Diesel,Diesel,DG2_ML,,5.79
+GMR,Male,CapacityPlant,2040,ICE,Diesel,Diesel,DG3_ML,,5.3
+GMR,Male,CapacityPlant,2040,ICE,Diesel,Diesel,G4_ML,,6.51
+GMR,Male,CapacityPlant,2040,ICE,Diesel,Diesel,GE18_ML,,8.97
+GMR,Male,CapacityPlant,2040,ICE,Diesel,Diesel,GE19_ML,,2.16
+GMR,Male,CapacityPlant,2040,ICE,Diesel,Diesel,GE20_ML,,2.16
+GMR,Male,CapacityPlant,2040,ICE,Diesel,Diesel,GE21_ML,,4.34
+GMR,Male,CapacityPlant,2040,OffshoreWind,Wind,Offshore Wind,Wind Site 3_ML,,8.0
+GMR,Male,CapacityPlant,2040,PV,Solar,PV,Grid Connected Solar_ML,,0.9
+GMR,Male,CapacityPlant,2040,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,,5.6
+GMR,Male,CapacityPlant,2040,RPV,Solar,Solar,RPV_generic_ML,,200.0
+GMR,Male,CapacityPlant,2045,OffshoreWind,Wind,Offshore Wind,Wind Site 3_ML,,8.0
+GMR,Male,CapacityPlant,2045,PV,Solar,PV,Grid Connected Solar_ML,,0.9
+GMR,Male,CapacityPlant,2045,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,,5.6
+GMR,Male,CapacityPlant,2045,RPV,Solar,Solar,RPV_generic_ML,,200.0
+GMR,Male,CapacityPlant,2050,OffshoreWind,Wind,Offshore Wind,Wind Site 3_ML,,8.0
+GMR,Male,CapacityPlant,2050,PV,Solar,PV,Grid Connected Solar_ML,,0.9
+GMR,Male,CapacityPlant,2050,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,,5.6
+GMR,Male,CapacityPlant,2050,RPV,Solar,Solar,RPV_generic_ML,,200.0
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,CG1_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,CG1_ML,Variable Cost: $m,0.0463893926770034
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,CG2_ML,Fixed O&M: $m,0.08743616928
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,CG2_ML,Variable Cost: $m,0.3416341693078984
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,CG3_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,CG3_ML,Variable Cost: $m,0.1737375834939414
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,CG4_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,CG4_ML,Variable Cost: $m,0.2689431337599999
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,CG5_ML,Fixed O&M: $m,0.35338785084
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,CG5_ML,Variable Cost: $m,7.36241250712422
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,DG1_ML,Fixed O&M: $m,0.26352289908
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,DG1_ML,Variable Cost: $m,7.704655446851888
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,DG10_ML,Fixed O&M: $m,0.35338785084
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,DG10_ML,Variable Cost: $m,11.847564726767995
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,DG2_ML,Fixed O&M: $m,0.2343775093199999
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,DG2_ML,Variable Cost: $m,3.4836985693185047
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,DG3_ML,Fixed O&M: $m,0.2145424523999999
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,DG3_ML,Variable Cost: $m,7.192679616479993
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,DG4_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,DG4_ML,Variable Cost: $m,1.2657058772000027
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,DG5_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,DG5_ML,Variable Cost: $m,0.7814223310400004
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,DG6_ML,Fixed O&M: $m,0.0809594159999999
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,DG6_ML,Variable Cost: $m,1.7568059543999994
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,DG7_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,DG7_ML,Variable Cost: $m,0.4442364263000002
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,DG8_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,DG8_ML,Variable Cost: $m,0.56577207632
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,DG9_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,DG9_ML,Variable Cost: $m,0.2128229435499999
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,DGx_gap_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,DGx_gap_ML,Variable Cost: $m,0.48738196936
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,G4_ML,Fixed O&M: $m,0.26352289908
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,G4_ML,Variable Cost: $m,8.834781944016012
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,G7_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,G7_ML,Variable Cost: $m,1.2976196361600012
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,GE10_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,GE10_ML,Variable Cost: $m,1.4413864726400003
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,GE11_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,GE11_ML,Variable Cost: $m,1.3205479678400016
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,GE12_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,GE12_ML,Variable Cost: $m,0.6407539177600002
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,GE13_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,GE13_ML,Variable Cost: $m,0.2735907685599998
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,GE14_ML,Fixed O&M: $m,0.0809594159999999
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,GE14_ML,Variable Cost: $m,0.4922619858999998
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,GE15_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,GE15_ML,Variable Cost: $m,0.1132860982499999
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,GE16_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,GE16_ML,Variable Cost: $m,0.0906288785999999
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,GE18_ML,Fixed O&M: $m,0.3631029807599999
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,GE18_ML,Variable Cost: $m,12.173270973551988
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,GE18_ML,Spinning Reserve Cost: $m,0.00774749883375
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,GE19_ML,Fixed O&M: $m,0.08743616928
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,GE19_ML,Variable Cost: $m,1.656835329851999
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,GE20_ML,Fixed O&M: $m,0.08743616928
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,GE20_ML,Variable Cost: $m,1.2172155541199987
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,GE21_ML,Fixed O&M: $m,0.1756819327199999
+GMR,Male,CostsPlant,2025,ICE,Diesel,Diesel,GE21_ML,Variable Cost: $m,0.2756667121039999
+GMR,Male,CostsPlant,2025,RPV,Solar,Solar,ASPIRE P2 5MW_ML,Fixed O&M: $m,0.0468
+GMR,Male,CostsPlant,2025,RPV,Solar,Solar,Modelled grid-connected rooftop PV_ML,Fixed O&M: $m,0.0003599999999999
+GMR,Male,CostsPlant,2025,RPV,Solar,Solar,President's Office rooftop PV_ML,Fixed O&M: $m,0.0018
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,CG1_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,CG1_ML,Variable Cost: $m,0.0323928675842556
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,CG2_ML,Fixed O&M: $m,0.08743616928
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,CG2_ML,Variable Cost: $m,0.4625957510869329
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,CG3_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,CG3_ML,Variable Cost: $m,0.156420713151297
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,CG4_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,CG4_ML,Variable Cost: $m,0.3220408903200001
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,CG5_ML,Fixed O&M: $m,0.35338785084
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,CG5_ML,Variable Cost: $m,7.404363614941525
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,DG1_ML,Fixed O&M: $m,0.26352289908
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,DG1_ML,Variable Cost: $m,7.982577333915509
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,DG10_ML,Fixed O&M: $m,0.35338785084
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,DG10_ML,Variable Cost: $m,11.920625691696015
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,DG2_ML,Fixed O&M: $m,0.2343775093199999
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,DG2_ML,Variable Cost: $m,4.342273650661498
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,DG3_ML,Fixed O&M: $m,0.2145424523999999
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,DG3_ML,Variable Cost: $m,7.237035070559997
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,DG4_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,DG4_ML,Variable Cost: $m,1.5793409006400008
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,DG5_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,DG5_ML,Variable Cost: $m,0.8903666822399987
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,DG6_ML,Fixed O&M: $m,0.0809594159999999
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,DG6_ML,Variable Cost: $m,1.942221439199997
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,DG7_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,DG7_ML,Variable Cost: $m,0.4723058556000002
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,DG8_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,DG8_ML,Variable Cost: $m,0.6418995093599991
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,DG9_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,DG9_ML,Variable Cost: $m,0.3012313749
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,DGx_gap_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,DGx_gap_ML,Variable Cost: $m,0.31674108864
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,G4_ML,Fixed O&M: $m,0.26352289908
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,G4_ML,Variable Cost: $m,8.889263831952038
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,G7_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,G7_ML,Variable Cost: $m,1.5740410989600009
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,GE10_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,GE10_ML,Variable Cost: $m,1.3392910598400007
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,GE11_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,GE11_ML,Variable Cost: $m,1.5597004591200008
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,GE12_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,GE12_ML,Variable Cost: $m,0.7662889723199986
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,GE13_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,GE13_ML,Variable Cost: $m,0.3472928865600001
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,GE14_ML,Fixed O&M: $m,0.0809594159999999
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,GE14_ML,Variable Cost: $m,0.6125947236000003
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,GE15_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,GE15_ML,Variable Cost: $m,0.2268003366
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,GE16_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,GE16_ML,Variable Cost: $m,0.0756001122
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,GE18_ML,Fixed O&M: $m,0.3631029807599999
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,GE18_ML,Variable Cost: $m,12.248340487343986
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,GE18_ML,Spinning Reserve Cost: $m,0.00774749883375
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,GE19_ML,Fixed O&M: $m,0.08743616928
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,GE19_ML,Variable Cost: $m,1.7263948096080006
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,GE20_ML,Fixed O&M: $m,0.08743616928
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,GE20_ML,Variable Cost: $m,1.3232046029760014
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,GE21_ML,Fixed O&M: $m,0.1756819327199999
+GMR,Male,CostsPlant,2026,ICE,Diesel,Diesel,GE21_ML,Variable Cost: $m,0.7957379438609999
+GMR,Male,CostsPlant,2026,RPV,Solar,Solar,ASPIRE P2 5MW_ML,Fixed O&M: $m,0.0468
+GMR,Male,CostsPlant,2026,RPV,Solar,Solar,Modelled grid-connected rooftop PV_ML,Fixed O&M: $m,0.0003599999999999
+GMR,Male,CostsPlant,2026,RPV,Solar,Solar,President's Office rooftop PV_ML,Fixed O&M: $m,0.0018
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,CG1_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,CG1_ML,Variable Cost: $m,0.0578422561726445
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,CG2_ML,Fixed O&M: $m,0.08743616928
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,CG2_ML,Variable Cost: $m,0.4796333010229244
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,CG3_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,CG3_ML,Variable Cost: $m,0.3656072186839212
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,CG4_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,CG4_ML,Variable Cost: $m,0.1916485573599999
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,CG5_ML,Fixed O&M: $m,0.35338785084
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,CG5_ML,Variable Cost: $m,8.982889964556975
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,DG1_ML,Fixed O&M: $m,0.26352289908
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,DG1_ML,Variable Cost: $m,8.039171448613375
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,DG10_ML,Fixed O&M: $m,0.35338785084
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,DG10_ML,Variable Cost: $m,11.993686656624
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,DG2_ML,Fixed O&M: $m,0.2343775093199999
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,DG2_ML,Variable Cost: $m,5.195218738075498
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,DG3_ML,Fixed O&M: $m,0.2145424523999999
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,DG3_ML,Variable Cost: $m,7.28139052464001
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,DG4_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,DG4_ML,Variable Cost: $m,1.7336196015199985
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,DG5_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,DG5_ML,Variable Cost: $m,1.0429320020000008
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,DG6_ML,Fixed O&M: $m,0.0809594159999999
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,DG6_ML,Variable Cost: $m,2.108604626599996
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,DG7_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,DG7_ML,Variable Cost: $m,0.7035870216499996
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,DG8_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,DG8_ML,Variable Cost: $m,1.1376584575200008
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,DG9_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,DG9_ML,Variable Cost: $m,0.3162122780500002
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,DGx_gap_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,DGx_gap_ML,Variable Cost: $m,0.44257956536
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,G4_ML,Fixed O&M: $m,0.26352289908
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,G4_ML,Variable Cost: $m,8.943745719888003
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,G7_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,G7_ML,Variable Cost: $m,1.5849429792799985
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,GE10_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,GE10_ML,Variable Cost: $m,1.6404614647999989
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,GE11_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,GE11_ML,Variable Cost: $m,1.504017729199999
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,GE12_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,GE12_ML,Variable Cost: $m,1.326170377279999
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,GE13_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,GE13_ML,Variable Cost: $m,0.4962160683200006
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,GE14_ML,Fixed O&M: $m,0.0809594159999999
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,GE14_ML,Variable Cost: $m,0.7116246555000003
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,GE15_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,GE15_ML,Variable Cost: $m,0.2113309583
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,GE16_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,GE16_ML,Variable Cost: $m,0.1980002484999999
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,GE18_ML,Fixed O&M: $m,0.3631029807599999
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,GE18_ML,Variable Cost: $m,12.323410001135995
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,GE18_ML,Spinning Reserve Cost: $m,0.00774749883375
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,GE19_ML,Fixed O&M: $m,0.08743616928
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,GE19_ML,Variable Cost: $m,1.5642098047440018
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,GE20_ML,Fixed O&M: $m,0.08743616928
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,GE20_ML,Variable Cost: $m,1.7949879161640026
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,GE21_ML,Fixed O&M: $m,0.1756819327199999
+GMR,Male,CostsPlant,2027,ICE,Diesel,Diesel,GE21_ML,Variable Cost: $m,2.104911235825995
+GMR,Male,CostsPlant,2027,RPV,Solar,Solar,ASPIRE P2 5MW_ML,Fixed O&M: $m,0.0468
+GMR,Male,CostsPlant,2027,RPV,Solar,Solar,Modelled grid-connected rooftop PV_ML,Fixed O&M: $m,0.0003599999999999
+GMR,Male,CostsPlant,2027,RPV,Solar,Solar,President's Office rooftop PV_ML,Fixed O&M: $m,0.0018
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,CG1_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,CG1_ML,Variable Cost: $m,0.0695986857360565
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,CG2_ML,Fixed O&M: $m,0.08743616928
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,CG2_ML,Variable Cost: $m,0.463300570211464
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,CG3_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,CG3_ML,Variable Cost: $m,0.1916224887782401
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,CG4_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,CG4_ML,Variable Cost: $m,0.1970036390399999
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,CG5_ML,Fixed O&M: $m,0.35338785084
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,CG5_ML,Variable Cost: $m,8.225949203530194
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,DG1_ML,Fixed O&M: $m,0.26352289908
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,DG1_ML,Variable Cost: $m,7.7394371343321
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,DG10_ML,Fixed O&M: $m,0.35338785084
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,DG10_ML,Variable Cost: $m,12.071966261903984
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,DG2_ML,Fixed O&M: $m,0.2343775093199999
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,DG2_ML,Variable Cost: $m,4.833828803431511
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,DG3_ML,Fixed O&M: $m,0.2145424523999999
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,DG3_ML,Variable Cost: $m,7.328914225440028
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,DG4_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,DG4_ML,Variable Cost: $m,1.5144654751200033
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,DG5_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,DG5_ML,Variable Cost: $m,1.0285863076799997
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,DG6_ML,Fixed O&M: $m,0.0809594159999999
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,DG6_ML,Variable Cost: $m,1.9945039898000008
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,DG7_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,DG7_ML,Variable Cost: $m,0.39720385155
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,DG8_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,DG8_ML,Variable Cost: $m,0.7918030876799999
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,DG9_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,DG9_ML,Variable Cost: $m,0.3028852022499999
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,DGx_gap_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,DGx_gap_ML,Variable Cost: $m,0.40947711512
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,G4_ML,Fixed O&M: $m,0.26352289908
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,G4_ML,Variable Cost: $m,9.002119171248031
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,G7_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,G7_ML,Variable Cost: $m,1.5968660356800022
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,GE10_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,GE10_ML,Variable Cost: $m,1.600970278160001
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,GE11_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,GE11_ML,Variable Cost: $m,1.2798922318400003
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,GE12_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,GE12_ML,Variable Cost: $m,0.9045119004000012
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,GE13_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,GE13_ML,Variable Cost: $m,0.31192242848
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,GE14_ML,Fixed O&M: $m,0.0809594159999999
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,GE14_ML,Variable Cost: $m,0.6906177249999998
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,GE15_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,GE15_ML,Variable Cost: $m,0.2127102592999999
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,GE16_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,GE16_ML,Variable Cost: $m,0.2123156205999999
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,GE18_ML,Fixed O&M: $m,0.3631029807599999
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,GE18_ML,Variable Cost: $m,12.403841623055964
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,GE19_ML,Fixed O&M: $m,0.08743616928
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,GE19_ML,Variable Cost: $m,1.5381911537640007
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,GE20_ML,Fixed O&M: $m,0.08743616928
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,GE20_ML,Variable Cost: $m,1.162700323488001
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,GE21_ML,Fixed O&M: $m,0.1756819327199999
+GMR,Male,CostsPlant,2028,ICE,Diesel,Diesel,GE21_ML,Variable Cost: $m,1.7281465456220004
+GMR,Male,CostsPlant,2028,PV,Solar,PV,Grid Connected Solar_ML,Investment costs: $m,0.0344561512655985
+GMR,Male,CostsPlant,2028,PV,Solar,PV,Grid Connected Solar_ML,Fixed O&M: $m,0.010407157893
+GMR,Male,CostsPlant,2028,RPV,Solar,Solar,ASPIRE P2 5MW_ML,Fixed O&M: $m,0.0468
+GMR,Male,CostsPlant,2028,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,Investment costs: $m,0.4569509201835502
+GMR,Male,CostsPlant,2028,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,Fixed O&M: $m,0.1008
+GMR,Male,CostsPlant,2028,RPV,Solar,Solar,Modelled grid-connected rooftop PV_ML,Fixed O&M: $m,0.0003599999999999
+GMR,Male,CostsPlant,2028,RPV,Solar,Solar,President's Office rooftop PV_ML,Fixed O&M: $m,0.0018
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,CG1_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,CG1_ML,Variable Cost: $m,0.0302510642805144
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,CG2_ML,Fixed O&M: $m,0.08743616928
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,CG2_ML,Variable Cost: $m,0.1764009858170417
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,CG3_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,CG3_ML,Variable Cost: $m,0.0606138925050488
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,CG4_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,CG4_ML,Variable Cost: $m,0.1001011656543222
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,CG5_ML,Fixed O&M: $m,0.35338785084
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,CG5_ML,Variable Cost: $m,1.5654305862477784
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,DG1_ML,Fixed O&M: $m,0.26352289908
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,DG1_ML,Variable Cost: $m,3.2602297878452404
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,DG10_ML,Fixed O&M: $m,0.35338785084
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,DG10_ML,Variable Cost: $m,3.6540290455271927
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,DG2_ML,Fixed O&M: $m,0.2343775093199999
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,DG2_ML,Variable Cost: $m,3.4023551777775665
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,DG3_ML,Fixed O&M: $m,0.2145424523999999
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,DG3_ML,Variable Cost: $m,4.4802332228298845
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,DG4_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,DG4_ML,Variable Cost: $m,0.3338203856800001
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,DG5_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,DG5_ML,Variable Cost: $m,0.3465252528800001
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,DG6_ML,Fixed O&M: $m,0.0809594159999999
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,DG6_ML,Variable Cost: $m,0.7785701430999997
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,DG7_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,DG7_ML,Variable Cost: $m,0.2632289673
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,DG8_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,DG8_ML,Variable Cost: $m,0.2388515033599999
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,DG9_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,DG9_ML,Variable Cost: $m,0.2828818087499999
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,DGx_gap_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,DGx_gap_ML,Variable Cost: $m,0.23218144808
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,G4_ML,Fixed O&M: $m,0.26352289908
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,G4_ML,Variable Cost: $m,6.3569378724495085
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,G7_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,G7_ML,Variable Cost: $m,0.3776521775199999
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,GE10_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,GE10_ML,Variable Cost: $m,0.3319146556000001
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,GE11_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,GE11_ML,Variable Cost: $m,0.33636135912
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,GE12_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,GE12_ML,Variable Cost: $m,0.38495747616
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,GE13_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,GE13_ML,Variable Cost: $m,0.27696610496
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,GE14_ML,Fixed O&M: $m,0.0809594159999999
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,GE14_ML,Variable Cost: $m,1.1617012945999994
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,GE15_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,GE15_ML,Variable Cost: $m,0.3078945160499999
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,GE16_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,GE16_ML,Variable Cost: $m,0.3072989754
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,GE18_ML,Fixed O&M: $m,0.3631029807599999
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,GE18_ML,Variable Cost: $m,6.412180223143495
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,GE19_ML,Fixed O&M: $m,0.08743616928
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,GE19_ML,Variable Cost: $m,0.9060317232840004
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,GE20_ML,Fixed O&M: $m,0.08743616928
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,GE20_ML,Variable Cost: $m,0.7383751194960003
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,GE21_ML,Fixed O&M: $m,0.1756819327199999
+GMR,Male,CostsPlant,2029,ICE,Diesel,Diesel,GE21_ML,Variable Cost: $m,3.815799666202995
+GMR,Male,CostsPlant,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 3_ML,Investment costs: $m,1.3701126070407132
+GMR,Male,CostsPlant,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 3_ML,Fixed O&M: $m,0.3945454545599999
+GMR,Male,CostsPlant,2029,PV,Solar,PV,Grid Connected Solar_ML,Investment costs: $m,0.0344561512655985
+GMR,Male,CostsPlant,2029,PV,Solar,PV,Grid Connected Solar_ML,Fixed O&M: $m,0.010407157893
+GMR,Male,CostsPlant,2029,RPV,Solar,Solar,ASPIRE P2 5MW_ML,Fixed O&M: $m,0.0468
+GMR,Male,CostsPlant,2029,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,Investment costs: $m,0.4569509201835502
+GMR,Male,CostsPlant,2029,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,Fixed O&M: $m,0.1008
+GMR,Male,CostsPlant,2029,RPV,Solar,Solar,Modelled grid-connected rooftop PV_ML,Fixed O&M: $m,0.0003599999999999
+GMR,Male,CostsPlant,2029,RPV,Solar,Solar,President's Office rooftop PV_ML,Fixed O&M: $m,0.0018
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,CG1_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,CG1_ML,Variable Cost: $m,0.0013755832103102
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,CG2_ML,Fixed O&M: $m,0.08743616928
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,CG2_ML,Variable Cost: $m,0.0104676244608539
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,CG3_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,CG3_ML,Variable Cost: $m,0.000361843448485
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,CG4_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,CG4_ML,Variable Cost: $m,0.0002746540098485
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,CG5_ML,Fixed O&M: $m,0.35338785084
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,CG5_ML,Variable Cost: $m,0.1199528967921695
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,DG1_ML,Fixed O&M: $m,0.26352289908
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,DG1_ML,Variable Cost: $m,0.0923486137107467
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,DG10_ML,Fixed O&M: $m,0.35338785084
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,DG10_ML,Variable Cost: $m,0.0998420171777162
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,DG2_ML,Fixed O&M: $m,0.2343775093199999
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,DG2_ML,Variable Cost: $m,0.2711699647307524
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,DG3_ML,Fixed O&M: $m,0.2145424523999999
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,DG3_ML,Variable Cost: $m,0.6378246833546468
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,DG4_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,DG5_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,DG5_ML,Variable Cost: $m,0.0895072864
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,DG6_ML,Fixed O&M: $m,0.0809594159999999
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,DG6_ML,Variable Cost: $m,0.0311677157999999
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,DG7_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,DG7_ML,Variable Cost: $m,0.0475507458999999
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,DG8_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,DG9_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,DGx_gap_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,G4_ML,Fixed O&M: $m,0.26352289908
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,G4_ML,Variable Cost: $m,0.2835423006989999
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,G7_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,G7_ML,Variable Cost: $m,0.0134260929599999
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,GE10_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,GE10_ML,Variable Cost: $m,0.00031966888
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,GE11_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,GE11_ML,Variable Cost: $m,0.02749152368
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,GE12_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,GE12_ML,Variable Cost: $m,0.0268521859199999
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,GE13_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,GE14_ML,Fixed O&M: $m,0.0809594159999999
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,GE15_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,GE16_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,GE18_ML,Fixed O&M: $m,0.3631029807599999
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,GE18_ML,Variable Cost: $m,2.6407076771594005
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,GE19_ML,Fixed O&M: $m,0.08743616928
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,GE20_ML,Fixed O&M: $m,0.08743616928
+GMR,Male,CostsPlant,2030,ICE,Diesel,Diesel,GE21_ML,Fixed O&M: $m,0.1756819327199999
+GMR,Male,CostsPlant,2030,OffshoreWind,Wind,Offshore Wind,Wind Site 3_ML,Investment costs: $m,1.3701126070407132
+GMR,Male,CostsPlant,2030,OffshoreWind,Wind,Offshore Wind,Wind Site 3_ML,Fixed O&M: $m,0.3945454545599999
+GMR,Male,CostsPlant,2030,PV,Solar,PV,Grid Connected Solar_ML,Investment costs: $m,0.0344561512655985
+GMR,Male,CostsPlant,2030,PV,Solar,PV,Grid Connected Solar_ML,Fixed O&M: $m,0.010407157893
+GMR,Male,CostsPlant,2030,RPV,Solar,Solar,ASPIRE P2 5MW_ML,Fixed O&M: $m,0.0468
+GMR,Male,CostsPlant,2030,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,Investment costs: $m,0.4569509201835502
+GMR,Male,CostsPlant,2030,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,Fixed O&M: $m,0.1008
+GMR,Male,CostsPlant,2030,RPV,Solar,Solar,Modelled grid-connected rooftop PV_ML,Fixed O&M: $m,0.0003599999999999
+GMR,Male,CostsPlant,2030,RPV,Solar,Solar,President's Office rooftop PV_ML,Fixed O&M: $m,0.0018
+GMR,Male,CostsPlant,2030,RPV,Solar,Solar,RPV_generic_ML,Investment costs: $m,13.471091007360108
+GMR,Male,CostsPlant,2030,RPV,Solar,Solar,RPV_generic_ML,Fixed O&M: $m,3.6
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,CG1_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,CG2_ML,Fixed O&M: $m,0.08743616928
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,CG3_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,CG4_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,CG5_ML,Fixed O&M: $m,0.35338785084
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,DG1_ML,Fixed O&M: $m,0.26352289908
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,DG10_ML,Fixed O&M: $m,0.35338785084
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,DG2_ML,Fixed O&M: $m,0.2343775093199999
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,DG3_ML,Fixed O&M: $m,0.2145424523999999
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,DG4_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,DG5_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,DG6_ML,Fixed O&M: $m,0.0809594159999999
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,DG7_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,DG8_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,DG9_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,DGx_gap_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,G4_ML,Fixed O&M: $m,0.26352289908
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,G7_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,GE10_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,GE11_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,GE12_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,GE13_ML,Fixed O&M: $m,0.0647675328
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,GE14_ML,Fixed O&M: $m,0.0809594159999999
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,GE15_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,GE16_ML,Fixed O&M: $m,0.0404797079999999
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,GE18_ML,Fixed O&M: $m,0.3631029807599999
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,GE19_ML,Fixed O&M: $m,0.08743616928
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,GE20_ML,Fixed O&M: $m,0.08743616928
+GMR,Male,CostsPlant,2035,ICE,Diesel,Diesel,GE21_ML,Fixed O&M: $m,0.1756819327199999
+GMR,Male,CostsPlant,2035,OffshoreWind,Wind,Offshore Wind,Wind Site 3_ML,Investment costs: $m,1.3701126070407132
+GMR,Male,CostsPlant,2035,OffshoreWind,Wind,Offshore Wind,Wind Site 3_ML,Fixed O&M: $m,0.3945454545599999
+GMR,Male,CostsPlant,2035,PV,Solar,PV,Grid Connected Solar_ML,Investment costs: $m,0.0344561512655985
+GMR,Male,CostsPlant,2035,PV,Solar,PV,Grid Connected Solar_ML,Fixed O&M: $m,0.010407157893
+GMR,Male,CostsPlant,2035,RPV,Solar,Solar,ASPIRE P2 5MW_ML,Fixed O&M: $m,0.0468
+GMR,Male,CostsPlant,2035,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,Investment costs: $m,0.4569509201835502
+GMR,Male,CostsPlant,2035,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,Fixed O&M: $m,0.1008
+GMR,Male,CostsPlant,2035,RPV,Solar,Solar,Modelled grid-connected rooftop PV_ML,Fixed O&M: $m,0.0003599999999999
+GMR,Male,CostsPlant,2035,RPV,Solar,Solar,President's Office rooftop PV_ML,Fixed O&M: $m,0.0018
+GMR,Male,CostsPlant,2035,RPV,Solar,Solar,RPV_generic_ML,Investment costs: $m,13.471091007360108
+GMR,Male,CostsPlant,2035,RPV,Solar,Solar,RPV_generic_ML,Fixed O&M: $m,3.6
+GMR,Male,CostsPlant,2040,ICE,Diesel,Diesel,CG2_ML,Fixed O&M: $m,0.08743616928
+GMR,Male,CostsPlant,2040,ICE,Diesel,Diesel,CG5_ML,Fixed O&M: $m,0.35338785084
+GMR,Male,CostsPlant,2040,ICE,Diesel,Diesel,DG1_ML,Fixed O&M: $m,0.26352289908
+GMR,Male,CostsPlant,2040,ICE,Diesel,Diesel,DG2_ML,Fixed O&M: $m,0.2343775093199999
+GMR,Male,CostsPlant,2040,ICE,Diesel,Diesel,DG3_ML,Fixed O&M: $m,0.2145424523999999
+GMR,Male,CostsPlant,2040,ICE,Diesel,Diesel,G4_ML,Fixed O&M: $m,0.26352289908
+GMR,Male,CostsPlant,2040,ICE,Diesel,Diesel,GE18_ML,Fixed O&M: $m,0.3631029807599999
+GMR,Male,CostsPlant,2040,ICE,Diesel,Diesel,GE19_ML,Fixed O&M: $m,0.08743616928
+GMR,Male,CostsPlant,2040,ICE,Diesel,Diesel,GE20_ML,Fixed O&M: $m,0.08743616928
+GMR,Male,CostsPlant,2040,ICE,Diesel,Diesel,GE21_ML,Fixed O&M: $m,0.1756819327199999
+GMR,Male,CostsPlant,2040,OffshoreWind,Wind,Offshore Wind,Wind Site 3_ML,Investment costs: $m,1.3701126070407132
+GMR,Male,CostsPlant,2040,OffshoreWind,Wind,Offshore Wind,Wind Site 3_ML,Fixed O&M: $m,0.3945454545599999
+GMR,Male,CostsPlant,2040,PV,Solar,PV,Grid Connected Solar_ML,Investment costs: $m,0.0344561512655985
+GMR,Male,CostsPlant,2040,PV,Solar,PV,Grid Connected Solar_ML,Fixed O&M: $m,0.010407157893
+GMR,Male,CostsPlant,2040,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,Investment costs: $m,0.4569509201835502
+GMR,Male,CostsPlant,2040,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,Fixed O&M: $m,0.1008
+GMR,Male,CostsPlant,2040,RPV,Solar,Solar,RPV_generic_ML,Investment costs: $m,13.471091007360108
+GMR,Male,CostsPlant,2040,RPV,Solar,Solar,RPV_generic_ML,Fixed O&M: $m,3.6
+GMR,Male,CostsPlant,2045,OffshoreWind,Wind,Offshore Wind,Wind Site 3_ML,Investment costs: $m,1.3701126070407132
+GMR,Male,CostsPlant,2045,OffshoreWind,Wind,Offshore Wind,Wind Site 3_ML,Fixed O&M: $m,0.3945454545599999
+GMR,Male,CostsPlant,2045,PV,Solar,PV,Grid Connected Solar_ML,Investment costs: $m,0.0344561512655985
+GMR,Male,CostsPlant,2045,PV,Solar,PV,Grid Connected Solar_ML,Fixed O&M: $m,0.010407157893
+GMR,Male,CostsPlant,2045,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,Investment costs: $m,0.4569509201835502
+GMR,Male,CostsPlant,2045,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,Fixed O&M: $m,0.1008
+GMR,Male,CostsPlant,2045,RPV,Solar,Solar,RPV_generic_ML,Investment costs: $m,13.471091007360108
+GMR,Male,CostsPlant,2045,RPV,Solar,Solar,RPV_generic_ML,Fixed O&M: $m,3.6
+GMR,Male,CostsPlant,2050,OffshoreWind,Wind,Offshore Wind,Wind Site 3_ML,Investment costs: $m,1.3701126070407132
+GMR,Male,CostsPlant,2050,OffshoreWind,Wind,Offshore Wind,Wind Site 3_ML,Fixed O&M: $m,0.3945454545599999
+GMR,Male,CostsPlant,2050,PV,Solar,PV,Grid Connected Solar_ML,Investment costs: $m,0.0344561512655985
+GMR,Male,CostsPlant,2050,PV,Solar,PV,Grid Connected Solar_ML,Fixed O&M: $m,0.010407157893
+GMR,Male,CostsPlant,2050,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,Investment costs: $m,0.4569509201835502
+GMR,Male,CostsPlant,2050,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,Fixed O&M: $m,0.1008
+GMR,Male,CostsPlant,2050,RPV,Solar,Solar,RPV_generic_ML,Investment costs: $m,13.471091007360108
+GMR,Male,CostsPlant,2050,RPV,Solar,Solar,RPV_generic_ML,Fixed O&M: $m,3.6
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,CG1_ML,,0.2395509699359519
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,CG2_ML,,1.7641704686843225
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,CG3_ML,,0.8971664477283361
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,CG4_ML,,1.3888
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,CG5_ML,,38.01888654654648
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,DG1_ML,,39.78620065510419
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,DG10_ML,,61.17984000000013
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,DG2_ML,,17.98953000000004
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,DG3_ML,,37.1424
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,DG4_ML,,6.535999999999997
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,DG5_ML,,4.035199999999997
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,DG6_ML,,9.072
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,DG7_ML,,2.294
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,DG8_ML,,2.921599999999998
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,DG9_ML,,1.099
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,DGx_gap_ML,,2.5167999999999995
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,G4_ML,,45.62207999999994
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,G7_ML,,6.7008
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,GE10_ML,,7.443199999999997
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,GE11_ML,,6.819199999999997
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,GE12_ML,,3.308799999999997
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,GE13_ML,,1.4128000000000005
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,GE14_ML,,2.5420000000000003
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,GE15_ML,,0.585
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,GE16_ML,,0.468
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,GE18_ML,,62.86175999999996
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,GE19_ML,,8.555759999999985
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,GE20_ML,,6.285599999999992
+GMR,Male,EnergyPlant,2025,ICE,Diesel,Diesel,GE21_ML,,1.423519999999999
+GMR,Male,EnergyPlant,2025,RPV,Solar,Solar,ASPIRE P2 5MW_ML,,3.909878959999999
+GMR,Male,EnergyPlant,2025,RPV,Solar,Solar,Modelled grid-connected rooftop PV_ML,,0.0300759919999999
+GMR,Male,EnergyPlant,2025,RPV,Solar,Solar,President's Office rooftop PV_ML,,0.1503799599999999
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,CG1_ML,,0.1662488620313343
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,CG2_ML,,2.3741651460370448
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,CG3_ML,,0.8027929448324712
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,CG4_ML,,1.6527999999999998
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,CG5_ML,,38.00117485271819
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,DG1_ML,,40.96872233953135
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,DG10_ML,,61.17984000000002
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,DG2_ML,,22.285710000000066
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,DG3_ML,,37.1424
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,DG4_ML,,8.105599999999995
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,DG5_ML,,4.569599999999996
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,DG6_ML,,9.968
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,DG7_ML,,2.424
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,DG8_ML,,3.2943999999999978
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,DG9_ML,,1.546
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,DGx_gap_ML,,1.6255999999999995
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,G4_ML,,45.62208000000003
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,G7_ML,,8.078399999999993
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,GE10_ML,,6.873600000000001
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,GE11_ML,,8.004799999999994
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,GE12_ML,,3.9327999999999954
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,GE13_ML,,1.7824000000000002
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,GE14_ML,,3.144
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,GE15_ML,,1.164
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,GE16_ML,,0.388
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,GE18_ML,,62.86175999999995
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,GE19_ML,,8.860319999999986
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,GE20_ML,,6.791039999999987
+GMR,Male,EnergyPlant,2026,ICE,Diesel,Diesel,GE21_ML,,4.0839400000000055
+GMR,Male,EnergyPlant,2026,RPV,Solar,Solar,ASPIRE P2 5MW_ML,,3.909878959999999
+GMR,Male,EnergyPlant,2026,RPV,Solar,Solar,Modelled grid-connected rooftop PV_ML,,0.0300759919999999
+GMR,Male,EnergyPlant,2026,RPV,Solar,Solar,President's Office rooftop PV_ML,,0.1503799599999999
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,CG1_ML,,0.2950535626947509
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,CG2_ML,,2.4466112426780806
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,CG3_ML,,1.8649637748851629
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,CG4_ML,,0.9776000000000002
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,CG5_ML,,45.82175493685073
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,DG1_ML,,41.00784329621437
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,DG10_ML,,61.17984000000003
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,DG2_ML,,26.50083000000009
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,DG3_ML,,37.14239999999994
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,DG4_ML,,8.8432
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,DG5_ML,,5.319999999999999
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,DG6_ML,,10.756
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,DG7_ML,,3.589
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,DG8_ML,,5.803199999999998
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,DG9_ML,,1.613
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,DGx_gap_ML,,2.2576
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,G4_ML,,45.62207999999999
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,G7_ML,,8.084799999999996
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,GE10_ML,,8.367999999999997
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,GE11_ML,,7.6719999999999935
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,GE12_ML,,6.764799999999989
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,GE13_ML,,2.531199999999998
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,GE14_ML,,3.63
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,GE15_ML,,1.078
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,GE16_ML,,1.01
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,GE18_ML,,62.861759999999954
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,GE19_ML,,7.979039999999983
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,GE20_ML,,9.156239999999988
+GMR,Male,EnergyPlant,2027,ICE,Diesel,Diesel,GE21_ML,,10.737160000000005
+GMR,Male,EnergyPlant,2027,RPV,Solar,Solar,ASPIRE P2 5MW_ML,,3.909878959999999
+GMR,Male,EnergyPlant,2027,RPV,Solar,Solar,Modelled grid-connected rooftop PV_ML,,0.0300759919999999
+GMR,Male,EnergyPlant,2027,RPV,Solar,Solar,President's Office rooftop PV_ML,,0.1503799599999999
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,CG1_ML,,0.3527210369183589
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,CG2_ML,,2.3479733245191827
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,CG3_ML,,0.9711287249742117
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,CG4_ML,,0.9984
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,CG5_ML,,41.68850750587914
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,DG1_ML,,39.22290000616805
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,DG10_ML,,61.17984000000011
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,DG2_ML,,24.497490000000063
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,DG3_ML,,37.14239999999997
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,DG4_ML,,7.675199999999996
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,DG5_ML,,5.2128
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,DG6_ML,,10.108
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,DG7_ML,,2.013
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,DG8_ML,,4.012799999999995
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,DG9_ML,,1.535
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,DGx_gap_ML,,2.0752
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,G4_ML,,45.62207999999998
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,G7_ML,,8.092799999999997
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,GE10_ML,,8.113599999999996
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,GE11_ML,,6.486399999999994
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,GE12_ML,,4.583999999999993
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,GE13_ML,,1.5808000000000004
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,GE14_ML,,3.5
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,GE15_ML,,1.078
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,GE16_ML,,1.076
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,GE18_ML,,62.861760000000245
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,GE19_ML,,7.795439999999984
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,GE20_ML,,5.892479999999991
+GMR,Male,EnergyPlant,2028,ICE,Diesel,Diesel,GE21_ML,,8.758120000000007
+GMR,Male,EnergyPlant,2028,PV,Solar,PV,Grid Connected Solar_ML,,1.3534196400000005
+GMR,Male,EnergyPlant,2028,RPV,Solar,Solar,ASPIRE P2 5MW_ML,,3.909878959999999
+GMR,Male,EnergyPlant,2028,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,,8.421277759999999
+GMR,Male,EnergyPlant,2028,RPV,Solar,Solar,Modelled grid-connected rooftop PV_ML,,0.0300759919999999
+GMR,Male,EnergyPlant,2028,RPV,Solar,Solar,President's Office rooftop PV_ML,,0.1503799599999999
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,CG1_ML,,0.1523879064200626
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,CG2_ML,,0.8886092955218511
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,CG3_ML,,0.3053388169475026
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,CG4_ML,,0.5042535668437859
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,CG5_ML,,7.885761885008749
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,DG1_ML,,16.423210344307712
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,DG10_ML,,18.40695028388333
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,DG2_ML,,17.139158398898054
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,DG3_ML,,22.56890384978696
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,DG4_ML,,1.6816
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,DG5_ML,,1.7456
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,DG6_ML,,3.922
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,DG7_ML,,1.326
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,DG8_ML,,1.2032000000000005
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,DG9_ML,,1.425
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,DGx_gap_ML,,1.1696000000000002
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,G4_ML,,32.02268999999997
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,G7_ML,,1.9024
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,GE10_ML,,1.6720000000000006
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,GE11_ML,,1.6944000000000004
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,GE12_ML,,1.9392000000000005
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,GE13_ML,,1.3952
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,GE14_ML,,5.852
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,GE15_ML,,1.551
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,GE16_ML,,1.548
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,GE18_ML,,32.300969999999964
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,GE19_ML,,4.564079999999999
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,GE20_ML,,3.719520000000001
+GMR,Male,EnergyPlant,2029,ICE,Diesel,Diesel,GE21_ML,,19.22186
+GMR,Male,EnergyPlant,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 3_ML,,21.62078719999999
+GMR,Male,EnergyPlant,2029,PV,Solar,PV,Grid Connected Solar_ML,,1.3534196400000005
+GMR,Male,EnergyPlant,2029,RPV,Solar,Solar,ASPIRE P2 5MW_ML,,3.909878959999999
+GMR,Male,EnergyPlant,2029,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,,8.421277759999999
+GMR,Male,EnergyPlant,2029,RPV,Solar,Solar,Modelled grid-connected rooftop PV_ML,,0.0300759919999999
+GMR,Male,EnergyPlant,2029,RPV,Solar,Solar,President's Office rooftop PV_ML,,0.1503799599999999
+GMR,Male,EnergyPlant,2030,ICE,Diesel,Diesel,CG1_ML,,0.0068850403470501
+GMR,Male,EnergyPlant,2030,ICE,Diesel,Diesel,CG2_ML,,0.0523923352731935
+GMR,Male,EnergyPlant,2030,ICE,Diesel,Diesel,CG3_ML,,0.0018110912691158
+GMR,Male,EnergyPlant,2030,ICE,Diesel,Diesel,CG4_ML,,0.00137469251232
+GMR,Male,EnergyPlant,2030,ICE,Diesel,Diesel,CG5_ML,,0.6003857330981713
+GMR,Male,EnergyPlant,2030,ICE,Diesel,Diesel,DG1_ML,,0.4622213520978168
+GMR,Male,EnergyPlant,2030,ICE,Diesel,Diesel,DG10_ML,,0.4997271785866237
+GMR,Male,EnergyPlant,2030,ICE,Diesel,Diesel,DG2_ML,,1.3572542424811695
+GMR,Male,EnergyPlant,2030,ICE,Diesel,Diesel,DG3_ML,,3.192426780384237
+GMR,Male,EnergyPlant,2030,ICE,Diesel,Diesel,DG5_ML,,0.448
+GMR,Male,EnergyPlant,2030,ICE,Diesel,Diesel,DG6_ML,,0.156
+GMR,Male,EnergyPlant,2030,ICE,Diesel,Diesel,DG7_ML,,0.238
+GMR,Male,EnergyPlant,2030,ICE,Diesel,Diesel,G4_ML,,1.41918
+GMR,Male,EnergyPlant,2030,ICE,Diesel,Diesel,G7_ML,,0.0672
+GMR,Male,EnergyPlant,2030,ICE,Diesel,Diesel,GE10_ML,,0.0016
+GMR,Male,EnergyPlant,2030,ICE,Diesel,Diesel,GE11_ML,,0.1376
+GMR,Male,EnergyPlant,2030,ICE,Diesel,Diesel,GE12_ML,,0.1344
+GMR,Male,EnergyPlant,2030,ICE,Diesel,Diesel,GE18_ML,,13.217214898913658
+GMR,Male,EnergyPlant,2030,OffshoreWind,Wind,Offshore Wind,Wind Site 3_ML,,18.180345475688764
+GMR,Male,EnergyPlant,2030,PV,Solar,PV,Grid Connected Solar_ML,,1.1199938400000005
+GMR,Male,EnergyPlant,2030,RPV,Solar,Solar,ASPIRE P2 5MW_ML,,2.6261312999999986
+GMR,Male,EnergyPlant,2030,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,,5.510711359999999
+GMR,Male,EnergyPlant,2030,RPV,Solar,Solar,Modelled grid-connected rooftop PV_ML,,0.020241616
+GMR,Male,EnergyPlant,2030,RPV,Solar,Solar,President's Office rooftop PV_ML,,0.11729161
+GMR,Male,EnergyPlant,2030,RPV,Solar,Solar,RPV_generic_ML,,164.56709129755774
+GMR,Male,EnergyPlant,2050,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,,0.0028566769082129
+GMR,Male,NewCapacityPlant,2028,PV,Solar,PV,Grid Connected Solar_ML,,0.9
+GMR,Male,NewCapacityPlant,2028,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,,5.6
+GMR,Male,NewCapacityPlant,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 3_ML,,8.0
+GMR,Male,NewCapacityPlant,2030,RPV,Solar,Solar,RPV_generic_ML,,200.0
+GMR,Male,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,CG2_ML,,243.21364981689624
+GMR,Male,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,CG4_ML,,240.28705829493083
+GMR,Male,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,CG5_ML,,202.9465105065024
+GMR,Male,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,DG1_ML,,200.27492484155167
+GMR,Male,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,DG10_ML,,199.4276640410954
+GMR,Male,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,DG2_ML,,206.6800010138395
+GMR,Male,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,DG3_ML,,199.4276640410957
+GMR,Male,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,DG4_ML,,203.56080324357453
+GMR,Male,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,DG5_ML,,209.70208758921515
+GMR,Male,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,DG6_ML,,202.5755478835977
+GMR,Male,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,DG7_ML,,211.2973558413253
+GMR,Male,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,DG8_ML,,215.81996478641847
+GMR,Male,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,DG9_ML,,230.4846692902638
+GMR,Male,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,DGx_gap_ML,,219.3855301017165
+GMR,Male,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,G4_ML,,199.4276640410964
+GMR,Male,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,G7_ML,,203.31709183381105
+GMR,Male,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,GE10_ML,,202.3530209372314
+GMR,Male,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,GE11_ML,,203.1492698029097
+GMR,Male,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,GE12_ML,,213.22577688588032
+GMR,Male,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,GE13_ML,,239.4948339184596
+GMR,Male,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,GE14_ML,,225.5001581038551
+GMR,Male,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,GE18_ML,,199.42766404109585
+GMR,Male,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,GE19_ML,,203.87101778591293
+GMR,Male,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,GE20_ML,,207.5620025773197
+GMR,Male,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,GE21_ML,,317.0651939024392
+GMR,Male,PlantAnnualLCOE,2025,RPV,Solar,Solar,ASPIRE P2 5MW_ML,,11.969680002574815
+GMR,Male,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,CG2_ML,,231.6738249169591
+GMR,Male,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,CG4_ML,,234.0322017909004
+GMR,Male,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,CG5_ML,,204.14504277429256
+GMR,Male,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,DG1_ML,,201.2779447856669
+GMR,Male,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,DG10_ML,,200.62186404109613
+GMR,Male,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,DG2_ML,,205.3625915432573
+GMR,Male,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,DG3_ML,,200.62186404109588
+GMR,Male,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,DG4_ML,,202.8361174299252
+GMR,Male,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,DG5_ML,,209.01921722689067
+GMR,Male,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,DG6_ML,,202.9675817817012
+GMR,Male,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,DG7_ML,,211.54519950495057
+GMR,Male,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,DG8_ML,,214.5055373239436
+GMR,Male,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,DG9_ML,,221.0291609961191
+GMR,Male,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,DGx_gap_ML,,234.68788228346463
+GMR,Male,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,G4_ML,,200.6218640410966
+GMR,Male,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,G7_ML,,202.8630213606657
+GMR,Male,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,GE10_ML,,204.2683008379889
+GMR,Male,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,GE11_ML,,202.93673694783155
+GMR,Male,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,GE12_ML,,211.3142049227013
+GMR,Male,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,GE13_ML,,231.18291032315983
+GMR,Male,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,GE14_ML,,220.5961003816795
+GMR,Male,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,GE15_ML,,229.622031443299
+GMR,Male,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,GE18_ML,,200.62186404109585
+GMR,Male,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,GE19_ML,,204.71393571428607
+GMR,Male,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,GE20_ML,,207.7208751908404
+GMR,Male,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,GE21_ML,,237.8634055791708
+GMR,Male,PlantAnnualLCOE,2026,RPV,Solar,Solar,ASPIRE P2 5MW_ML,,11.969680002574815
+GMR,Male,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,CG2_ML,,231.7775134893133
+GMR,Male,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,CG3_ML,,230.76842418047613
+GMR,Male,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,CG5_ML,,203.7520786417668
+GMR,Male,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,DG1_ML,,202.46600845891928
+GMR,Male,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,DG10_ML,,201.8160640410958
+GMR,Male,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,DG2_ML,,204.88400730827976
+GMR,Male,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,DG3_ML,,201.8160640410965
+GMR,Male,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,DG4_ML,,203.36384276280063
+GMR,Male,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,DG5_ML,,208.2141982706769
+GMR,Male,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,DG6_ML,,203.56675740052023
+GMR,Male,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,DG7_ML,,207.3186764140428
+GMR,Male,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,DG8_ML,,207.20050839536827
+GMR,Male,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,DG9_ML,,221.1357632052078
+GMR,Male,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,DGx_gap_ML,,224.72851619418853
+GMR,Male,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,G4_ML,,201.816064041096
+GMR,Male,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,G7_ML,,204.05087473777945
+GMR,Male,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,GE10_ML,,203.77975592734217
+GMR,Male,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,GE11_ML,,204.4819163190824
+GMR,Male,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,GE12_ML,,205.6140477294231
+GMR,Male,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,GE13_ML,,221.62752888748463
+GMR,Male,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,GE14_ML,,218.3427194214877
+GMR,Male,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,GE15_ML,,233.5905995361781
+GMR,Male,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,GE16_ML,,236.11876881188115
+GMR,Male,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,GE18_ML,,201.816064041096
+GMR,Male,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,GE19_ML,,206.9980817271257
+GMR,Male,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,GE20_ML,,205.58920314932823
+GMR,Male,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,GE21_ML,,212.40189850444563
+GMR,Male,PlantAnnualLCOE,2027,RPV,Solar,Solar,ASPIRE P2 5MW_ML,,11.969680002574815
+GMR,Male,PlantAnnualLCOE,2028,ICE,Diesel,Diesel,CG2_ML,,234.55834601708844
+GMR,Male,PlantAnnualLCOE,2028,ICE,Diesel,Diesel,CG5_ML,,205.79621501586
+GMR,Male,PlantAnnualLCOE,2028,ICE,Diesel,Diesel,DG1_ML,,204.0379480393745
+GMR,Male,PlantAnnualLCOE,2028,ICE,Diesel,Diesel,DG10_ML,,203.0955640410953
+GMR,Male,PlantAnnualLCOE,2028,ICE,Diesel,Diesel,DG2_ML,,206.88675912313863
+GMR,Male,PlantAnnualLCOE,2028,ICE,Diesel,Diesel,DG3_ML,,203.0955640410968
+GMR,Male,PlantAnnualLCOE,2028,ICE,Diesel,Diesel,DG4_ML,,205.7578965916203
+GMR,Male,PlantAnnualLCOE,2028,ICE,Diesel,Diesel,DG5_ML,,209.7440608655616
+GMR,Male,PlantAnnualLCOE,2028,ICE,Diesel,Diesel,DG6_ML,,205.3287896517611
+GMR,Male,PlantAnnualLCOE,2028,ICE,Diesel,Diesel,DG7_ML,,217.4284945603577
+GMR,Male,PlantAnnualLCOE,2028,ICE,Diesel,Diesel,DG8_ML,,213.459584449761
+GMR,Male,PlantAnnualLCOE,2028,ICE,Diesel,Diesel,DG9_ML,,223.69049527687287
+GMR,Male,PlantAnnualLCOE,2028,ICE,Diesel,Diesel,DGx_gap_ML,,228.52961060138784
+GMR,Male,PlantAnnualLCOE,2028,ICE,Diesel,Diesel,G4_ML,,203.09556404109665
+GMR,Male,PlantAnnualLCOE,2028,ICE,Diesel,Diesel,G7_ML,,205.32245557532656
+GMR,Male,PlantAnnualLCOE,2028,ICE,Diesel,Diesel,GE10_ML,,205.3019388384936
+GMR,Male,PlantAnnualLCOE,2028,ICE,Diesel,Diesel,GE11_ML,,207.3044777750372
+GMR,Male,PlantAnnualLCOE,2028,ICE,Diesel,Diesel,GE12_ML,,211.4483929319377
+GMR,Male,PlantAnnualLCOE,2028,ICE,Diesel,Diesel,GE13_ML,,238.2907143724696
+GMR,Male,PlantAnnualLCOE,2028,ICE,Diesel,Diesel,GE14_ML,,220.45061171428569
+GMR,Male,PlantAnnualLCOE,2028,ICE,Diesel,Diesel,GE15_ML,,234.87009953617803
+GMR,Male,PlantAnnualLCOE,2028,ICE,Diesel,Diesel,GE16_ML,,234.9398964684014
+GMR,Male,PlantAnnualLCOE,2028,ICE,Diesel,Diesel,GE18_ML,,203.0955640410945
+GMR,Male,PlantAnnualLCOE,2028,ICE,Diesel,Diesel,GE19_ML,,208.5356725270164
+GMR,Male,PlantAnnualLCOE,2028,ICE,Diesel,Diesel,GE20_ML,,212.15795263929667
+GMR,Male,PlantAnnualLCOE,2028,ICE,Diesel,Diesel,GE21_ML,,217.3786701189296
+GMR,Male,PlantAnnualLCOE,2028,PV,Solar,PV,Grid Connected Solar_ML,,33.14811447438321
+GMR,Male,PlantAnnualLCOE,2028,RPV,Solar,Solar,ASPIRE P2 5MW_ML,,11.969680002574815
+GMR,Male,PlantAnnualLCOE,2028,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,,66.2311511482018
+GMR,Male,PlantAnnualLCOE,2029,ICE,Diesel,Diesel,CG5_ML,,243.3269562368544
+GMR,Male,PlantAnnualLCOE,2029,ICE,Diesel,Diesel,DG1_ML,,214.5593104545832
+GMR,Male,PlantAnnualLCOE,2029,ICE,Diesel,Diesel,DG10_ML,,217.71215951378912
+GMR,Male,PlantAnnualLCOE,2029,ICE,Diesel,Diesel,DG2_ML,,212.18852188981384
+GMR,Male,PlantAnnualLCOE,2029,ICE,Diesel,Diesel,DG3_ML,,208.0196586629617
+GMR,Male,PlantAnnualLCOE,2029,ICE,Diesel,Diesel,DG4_ML,,237.02897150333024
+GMR,Male,PlantAnnualLCOE,2029,ICE,Diesel,Diesel,DG5_ML,,235.6168570577452
+GMR,Male,PlantAnnualLCOE,2029,ICE,Diesel,Diesel,DG6_ML,,219.155930418154
+GMR,Male,PlantAnnualLCOE,2029,ICE,Diesel,Diesel,DG7_ML,,229.0412332579185
+GMR,Male,PlantAnnualLCOE,2029,ICE,Diesel,Diesel,DG8_ML,,252.34294893617013
+GMR,Male,PlantAnnualLCOE,2029,ICE,Diesel,Diesel,DG9_ML,,226.9203626315789
+GMR,Male,PlantAnnualLCOE,2029,ICE,Diesel,Diesel,DGx_gap_ML,,253.88934753761967
+GMR,Male,PlantAnnualLCOE,2029,ICE,Diesel,Diesel,G4_ML,,206.74280553974432
+GMR,Male,PlantAnnualLCOE,2029,ICE,Diesel,Diesel,G7_ML,,232.55872073170733
+GMR,Male,PlantAnnualLCOE,2029,ICE,Diesel,Diesel,GE10_ML,,237.25011267942585
+GMR,Male,PlantAnnualLCOE,2029,ICE,Diesel,Diesel,GE11_ML,,236.7380145892351
+GMR,Male,PlantAnnualLCOE,2029,ICE,Diesel,Diesel,GE12_ML,,231.9126490099009
+GMR,Male,PlantAnnualLCOE,2029,ICE,Diesel,Diesel,GE13_ML,,244.93523348623853
+GMR,Male,PlantAnnualLCOE,2029,ICE,Diesel,Diesel,GE14_ML,,212.3480366712234
+GMR,Male,PlantAnnualLCOE,2029,ICE,Diesel,Diesel,GE15_ML,,224.61265251450675
+GMR,Male,PlantAnnualLCOE,2029,ICE,Diesel,Diesel,GE16_ML,,224.66323217054267
+GMR,Male,PlantAnnualLCOE,2029,ICE,Diesel,Diesel,GE18_ML,,209.75479076645385
+GMR,Male,PlantAnnualLCOE,2029,ICE,Diesel,Diesel,GE19_ML,,217.67100764316152
+GMR,Male,PlantAnnualLCOE,2029,ICE,Diesel,Diesel,GE20_ML,,222.0209297909408
+GMR,Male,PlantAnnualLCOE,2029,ICE,Diesel,Diesel,GE21_ML,,207.65324473921856
+GMR,Male,PlantAnnualLCOE,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 3_ML,,81.61858517347204
+GMR,Male,PlantAnnualLCOE,2029,PV,Solar,PV,Grid Connected Solar_ML,,33.14811447438321
+GMR,Male,PlantAnnualLCOE,2029,RPV,Solar,Solar,ASPIRE P2 5MW_ML,,11.969680002574815
+GMR,Male,PlantAnnualLCOE,2029,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,,66.2311511482018
+GMR,Male,PlantAnnualLCOE,2030,ICE,Diesel,Diesel,DG2_ML,,372.4780945437099
+GMR,Male,PlantAnnualLCOE,2030,ICE,Diesel,Diesel,DG3_ML,,266.9966124178599
+GMR,Male,PlantAnnualLCOE,2030,ICE,Diesel,Diesel,G4_ML,,385.479783944954
+GMR,Male,PlantAnnualLCOE,2030,ICE,Diesel,Diesel,GE18_ML,,227.265023750676
+GMR,Male,PlantAnnualLCOE,2030,OffshoreWind,Wind,Offshore Wind,Wind Site 3_ML,,97.06405546365777
+GMR,Male,PlantAnnualLCOE,2030,PV,Solar,PV,Grid Connected Solar_ML,,40.05674634656786
+GMR,Male,PlantAnnualLCOE,2030,RPV,Solar,Solar,ASPIRE P2 5MW_ML,,17.82089113366115
+GMR,Male,PlantAnnualLCOE,2030,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,,101.21214553751376
+GMR,Male,PlantAnnualLCOE,2030,RPV,Solar,Solar,RPV_generic_ML,,103.73332160616155
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,CG1_ML,,0.027346001134241
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,CG2_ML,,0.0932357976431338
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,CG3_ML,,0.0640101632226267
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,CG4_ML,,0.0990867579908675
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,CG5_ML,,0.4971426737506536
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,DG1_ML,,0.6976657031876528
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,DG10_ML,,0.8000000000000017
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,DG2_ML,,0.3546803652968044
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,DG3_ML,,0.7999999999999998
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,DG4_ML,,0.4663242009132417
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,DG5_ML,,0.2878995433789952
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,DG6_ML,,0.5178082191780822
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,DG7_ML,,0.2618721461187214
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,DG8_ML,,0.2084474885844747
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,DG9_ML,,0.1254566210045662
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,DGx_gap_ML,,0.179566210045662
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,G4_ML,,0.7999999999999988
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,G7_ML,,0.4780821917808219
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,GE10_ML,,0.5310502283105021
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,GE11_ML,,0.4865296803652966
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,GE12_ML,,0.2360730593607304
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,GE13_ML,,0.1007990867579908
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,GE14_ML,,0.1450913242009132
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,GE15_ML,,0.0667808219178082
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,GE16_ML,,0.0534246575342465
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,GE18_ML,,0.7999999999999994
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,GE19_ML,,0.4521689497716887
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,GE20_ML,,0.3321917808219173
+GMR,Male,UtilizationPlant,2025,ICE,Diesel,Diesel,GE21_ML,,0.0374429223744292
+GMR,Male,UtilizationPlant,2025,RPV,Solar,Solar,ASPIRE P2 5MW_ML,,0.1716666210045661
+GMR,Male,UtilizationPlant,2025,RPV,Solar,Solar,Modelled grid-connected rooftop PV_ML,,0.1716666210045661
+GMR,Male,UtilizationPlant,2025,RPV,Solar,Solar,President's Office rooftop PV_ML,,0.1716666210045661
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,CG1_ML,,0.0189781805971842
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,CG2_ML,,0.1254738048598979
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,CG3_ML,,0.0572768938950107
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,CG4_ML,,0.1179223744292237
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,CG5_ML,,0.4969110720488079
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,DG1_ML,,0.7184016570841373
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,DG10_ML,,0.8000000000000002
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,DG2_ML,,0.4393835616438368
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,DG3_ML,,0.7999999999999998
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,DG4_ML,,0.5783105022831045
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,DG5_ML,,0.3260273972602736
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,DG6_ML,,0.5689497716894977
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,DG7_ML,,0.2767123287671232
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,DG8_ML,,0.2350456621004564
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,DG9_ML,,0.1764840182648401
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,DGx_gap_ML,,0.1159817351598173
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,G4_ML,,0.8000000000000005
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,G7_ML,,0.5763698630136981
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,GE10_ML,,0.4904109589041096
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,GE11_ML,,0.5711187214611868
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,GE12_ML,,0.2805936073059357
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,GE13_ML,,0.1271689497716895
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,GE14_ML,,0.1794520547945205
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,GE15_ML,,0.1328767123287671
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,GE16_ML,,0.0442922374429223
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,GE18_ML,,0.7999999999999993
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,GE19_ML,,0.4682648401826476
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,GE20_ML,,0.3589041095890404
+GMR,Male,UtilizationPlant,2026,ICE,Diesel,Diesel,GE21_ML,,0.107420091324201
+GMR,Male,UtilizationPlant,2026,RPV,Solar,Solar,ASPIRE P2 5MW_ML,,0.1716666210045661
+GMR,Male,UtilizationPlant,2026,RPV,Solar,Solar,Modelled grid-connected rooftop PV_ML,,0.1716666210045661
+GMR,Male,UtilizationPlant,2026,RPV,Solar,Solar,President's Office rooftop PV_ML,,0.1716666210045661
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,CG1_ML,,0.033681913549629
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,CG2_ML,,0.1293025559507695
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,CG3_ML,,0.1330596300574459
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,CG4_ML,,0.0697488584474886
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,CG5_ML,,0.5991745638674535
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,DG1_ML,,0.7190876574889066
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,DG10_ML,,0.8000000000000003
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,DG2_ML,,0.5224885844748876
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,DG3_ML,,0.7999999999999986
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,DG4_ML,,0.6309360730593606
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,DG5_ML,,0.3795662100456619
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,DG6_ML,,0.6139269406392693
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,DG7_ML,,0.4097031963470319
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,DG8_ML,,0.4140410958904107
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,DG9_ML,,0.1841324200913242
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,DGx_gap_ML,,0.1610730593607305
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,G4_ML,,0.7999999999999998
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,G7_ML,,0.5768264840182645
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,GE10_ML,,0.5970319634703193
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,GE11_ML,,0.5473744292237438
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,GE12_ML,,0.4826484018264831
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,GE13_ML,,0.1805936073059359
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,GE14_ML,,0.2071917808219178
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,GE15_ML,,0.1230593607305936
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,GE16_ML,,0.115296803652968
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,GE18_ML,,0.7999999999999993
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,GE19_ML,,0.421689497716894
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,GE20_ML,,0.4839041095890403
+GMR,Male,UtilizationPlant,2027,ICE,Diesel,Diesel,GE21_ML,,0.282420091324201
+GMR,Male,UtilizationPlant,2027,RPV,Solar,Solar,ASPIRE P2 5MW_ML,,0.1716666210045661
+GMR,Male,UtilizationPlant,2027,RPV,Solar,Solar,Modelled grid-connected rooftop PV_ML,,0.1716666210045661
+GMR,Male,UtilizationPlant,2027,RPV,Solar,Solar,President's Office rooftop PV_ML,,0.1716666210045661
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,CG1_ML,,0.040264958552324
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,CG2_ML,,0.1240895761732191
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,CG3_ML,,0.0692871521813792
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,CG4_ML,,0.0712328767123287
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,CG5_ML,,0.5451273819072312
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,DG1_ML,,0.6877880185413389
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,DG10_ML,,0.8000000000000014
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,DG2_ML,,0.4829908675799099
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,DG3_ML,,0.7999999999999995
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,DG4_ML,,0.5476027397260269
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,DG5_ML,,0.371917808219178
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,DG6_ML,,0.5769406392694064
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,DG7_ML,,0.2297945205479452
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,DG8_ML,,0.2863013698630133
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,DG9_ML,,0.1752283105022831
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,DGx_gap_ML,,0.1480593607305936
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,G4_ML,,0.7999999999999997
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,G7_ML,,0.5773972602739723
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,GE10_ML,,0.5788812785388124
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,GE11_ML,,0.4627853881278534
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,GE12_ML,,0.3270547945205475
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,GE13_ML,,0.1127853881278539
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,GE14_ML,,0.1997716894977169
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,GE15_ML,,0.1230593607305936
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,GE16_ML,,0.1228310502283104
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,GE18_ML,,0.8000000000000029
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,GE19_ML,,0.4119863013698621
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,GE20_ML,,0.3114155251141547
+GMR,Male,UtilizationPlant,2028,ICE,Diesel,Diesel,GE21_ML,,0.2303652968036531
+GMR,Male,UtilizationPlant,2028,PV,Solar,PV,Grid Connected Solar_ML,,0.1716666210045662
+GMR,Male,UtilizationPlant,2028,RPV,Solar,Solar,ASPIRE P2 5MW_ML,,0.1716666210045661
+GMR,Male,UtilizationPlant,2028,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,,0.1716666210045661
+GMR,Male,UtilizationPlant,2028,RPV,Solar,Solar,Modelled grid-connected rooftop PV_ML,,0.1716666210045661
+GMR,Male,UtilizationPlant,2028,RPV,Solar,Solar,President's Office rooftop PV_ML,,0.1716666210045661
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,CG1_ML,,0.0173958797283176
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,CG2_ML,,0.0469626931930624
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,CG3_ML,,0.0217850183324416
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,CG4_ML,,0.0359769953512975
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,CG5_ML,,0.1031158222709801
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,DG1_ML,,0.2879870509070644
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,DG10_ML,,0.2406930163123451
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,DG2_ML,,0.3379144959207351
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,DG3_ML,,0.4861054503701852
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,DG4_ML,,0.1199771689497716
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,DG5_ML,,0.1245433789954337
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,DG6_ML,,0.2238584474885844
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,DG7_ML,,0.1513698630136986
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,DG8_ML,,0.0858447488584474
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,DG9_ML,,0.1626712328767123
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,DGx_gap_ML,,0.0834474885844748
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,G4_ML,,0.5615296803652963
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,G7_ML,,0.1357305936073059
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,GE10_ML,,0.1192922374429224
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,GE11_ML,,0.1208904109589041
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,GE12_ML,,0.1383561643835616
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,GE13_ML,,0.0995433789954337
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,GE14_ML,,0.3340182648401826
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,GE15_ML,,0.1770547945205479
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,GE16_ML,,0.1767123287671232
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,GE18_ML,,0.4110730593607301
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,GE19_ML,,0.2412100456621004
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,GE20_ML,,0.1965753424657534
+GMR,Male,UtilizationPlant,2029,ICE,Diesel,Diesel,GE21_ML,,0.5055936073059359
+GMR,Male,UtilizationPlant,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 3_ML,,0.3085157990867578
+GMR,Male,UtilizationPlant,2029,PV,Solar,PV,Grid Connected Solar_ML,,0.1716666210045662
+GMR,Male,UtilizationPlant,2029,RPV,Solar,Solar,ASPIRE P2 5MW_ML,,0.1716666210045661
+GMR,Male,UtilizationPlant,2029,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,,0.1716666210045661
+GMR,Male,UtilizationPlant,2029,RPV,Solar,Solar,Modelled grid-connected rooftop PV_ML,,0.1716666210045661
+GMR,Male,UtilizationPlant,2029,RPV,Solar,Solar,President's Office rooftop PV_ML,,0.1716666210045661
+GMR,Male,UtilizationPlant,2030,ICE,Diesel,Diesel,CG1_ML,,0.0007859635099372
+GMR,Male,UtilizationPlant,2030,ICE,Diesel,Diesel,CG2_ML,,0.0027689167550943
+GMR,Male,UtilizationPlant,2030,ICE,Diesel,Diesel,CG3_ML,,0.0001292159866663
+GMR,Male,UtilizationPlant,2030,ICE,Diesel,Diesel,CG4_ML,,9.80802306164421e-05
+GMR,Male,UtilizationPlant,2030,ICE,Diesel,Diesel,CG5_ML,,0.0078507656521909
+GMR,Male,UtilizationPlant,2030,ICE,Diesel,Diesel,DG1_ML,,0.0081052218942725
+GMR,Male,UtilizationPlant,2030,ICE,Diesel,Diesel,DG10_ML,,0.0065345339718001
+GMR,Male,UtilizationPlant,2030,ICE,Diesel,Diesel,DG2_ML,,0.0267595334910838
+GMR,Male,UtilizationPlant,2030,ICE,Diesel,Diesel,DG3_ML,,0.0687608077105246
+GMR,Male,UtilizationPlant,2030,ICE,Diesel,Diesel,DG5_ML,,0.0319634703196347
+GMR,Male,UtilizationPlant,2030,ICE,Diesel,Diesel,DG6_ML,,0.008904109589041
+GMR,Male,UtilizationPlant,2030,ICE,Diesel,Diesel,DG7_ML,,0.0271689497716895
+GMR,Male,UtilizationPlant,2030,ICE,Diesel,Diesel,G4_ML,,0.0248858447488584
+GMR,Male,UtilizationPlant,2030,ICE,Diesel,Diesel,G7_ML,,0.0047945205479452
+GMR,Male,UtilizationPlant,2030,ICE,Diesel,Diesel,GE10_ML,,0.0001141552511415
+GMR,Male,UtilizationPlant,2030,ICE,Diesel,Diesel,GE11_ML,,0.0098173515981735
+GMR,Male,UtilizationPlant,2030,ICE,Diesel,Diesel,GE12_ML,,0.0095890410958904
+GMR,Male,UtilizationPlant,2030,ICE,Diesel,Diesel,GE18_ML,,0.168206743163585
+GMR,Male,UtilizationPlant,2030,OffshoreWind,Wind,Offshore Wind,Wind Site 3_ML,,0.2594227379521798
+GMR,Male,UtilizationPlant,2030,PV,Solar,PV,Grid Connected Solar_ML,,0.1420590867579909
+GMR,Male,UtilizationPlant,2030,RPV,Solar,Solar,ASPIRE P2 5MW_ML,,0.1153025684931506
+GMR,Male,UtilizationPlant,2030,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,,0.1123351141552511
+GMR,Male,UtilizationPlant,2030,RPV,Solar,Solar,Modelled grid-connected rooftop PV_ML,,0.1155343378995433
+GMR,Male,UtilizationPlant,2030,RPV,Solar,Solar,President's Office rooftop PV_ML,,0.1338945319634703
+GMR,Male,UtilizationPlant,2030,RPV,Solar,Solar,RPV_generic_ML,,0.0939309881835375
+GMR,Male,UtilizationPlant,2050,RPV,Solar,Solar,Hirayaa School rooftop PV_ML,,5.823297676559363e-05
+GMR,Thilafushi,CapacityPlant,2025,ICE,Diesel,Diesel,DG1_TF,,0.36
+GMR,Thilafushi,CapacityPlant,2025,ICE,Diesel,Diesel,DG2_TF,,0.8
+GMR,Thilafushi,CapacityPlant,2025,ICE,Diesel,Diesel,DG3_TF,,1.0
+GMR,Thilafushi,CapacityPlant,2025,ICE,Diesel,Diesel,DG4_TF,,0.4
+GMR,Thilafushi,CapacityPlant,2025,ICE,Diesel,Diesel,DG5_TF,,0.4
+GMR,Thilafushi,CapacityPlant,2026,ICE,Diesel,Diesel,DG1_TF,,0.36
+GMR,Thilafushi,CapacityPlant,2026,ICE,Diesel,Diesel,DG2_TF,,0.8
+GMR,Thilafushi,CapacityPlant,2026,ICE,Diesel,Diesel,DG3_TF,,1.0
+GMR,Thilafushi,CapacityPlant,2026,ICE,Diesel,Diesel,DG4_TF,,0.4
+GMR,Thilafushi,CapacityPlant,2026,ICE,Diesel,Diesel,DG5_TF,,0.4
+GMR,Thilafushi,CapacityPlant,2027,ICE,Diesel,Diesel,DG1_TF,,0.36
+GMR,Thilafushi,CapacityPlant,2027,ICE,Diesel,Diesel,DG2_TF,,0.8
+GMR,Thilafushi,CapacityPlant,2027,ICE,Diesel,Diesel,DG3_TF,,1.0
+GMR,Thilafushi,CapacityPlant,2027,ICE,Diesel,Diesel,DG4_TF,,0.4
+GMR,Thilafushi,CapacityPlant,2027,ICE,Diesel,Diesel,DG5_TF,,0.4
+GMR,Thilafushi,CapacityPlant,2028,ICE,Diesel,Diesel,DG1_TF,,0.36
+GMR,Thilafushi,CapacityPlant,2028,ICE,Diesel,Diesel,DG2_TF,,0.8
+GMR,Thilafushi,CapacityPlant,2028,ICE,Diesel,Diesel,DG3_TF,,1.0
+GMR,Thilafushi,CapacityPlant,2028,ICE,Diesel,Diesel,DG4_TF,,0.4
+GMR,Thilafushi,CapacityPlant,2028,ICE,Diesel,Diesel,DG5_TF,,0.4
+GMR,Thilafushi,CapacityPlant,2028,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,,4.0
+GMR,Thilafushi,CapacityPlant,2028,WTE,Waste,WTE-Waste,Waste-to-energy gasification (2013 proposal)_TF,,8.0
+GMR,Thilafushi,CapacityPlant,2029,ICE,Diesel,Diesel,DG1_TF,,0.36
+GMR,Thilafushi,CapacityPlant,2029,ICE,Diesel,Diesel,DG2_TF,,0.8
+GMR,Thilafushi,CapacityPlant,2029,ICE,Diesel,Diesel,DG3_TF,,1.0
+GMR,Thilafushi,CapacityPlant,2029,ICE,Diesel,Diesel,DG4_TF,,0.4
+GMR,Thilafushi,CapacityPlant,2029,ICE,Diesel,Diesel,DG5_TF,,0.4
+GMR,Thilafushi,CapacityPlant,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 4_TF,,13.0
+GMR,Thilafushi,CapacityPlant,2029,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,,4.0
+GMR,Thilafushi,CapacityPlant,2029,WTE,Waste,WTE-Waste,Waste to Energy_TF,,13.0
+GMR,Thilafushi,CapacityPlant,2029,WTE,Waste,WTE-Waste,Waste-to-energy gasification (2013 proposal)_TF,,8.0
+GMR,Thilafushi,CapacityPlant,2029,WTE,Waste,WTE-Waste,WTE ## Multi-donor_TF,,4.0
+GMR,Thilafushi,CapacityPlant,2029,WTE,Waste,WTE-Waste,WTE TF_W1_TF,,8.0
+GMR,Thilafushi,CapacityPlant,2030,ICE,Diesel,Diesel,DG1_TF,,0.36
+GMR,Thilafushi,CapacityPlant,2030,ICE,Diesel,Diesel,DG2_TF,,0.8
+GMR,Thilafushi,CapacityPlant,2030,ICE,Diesel,Diesel,DG3_TF,,1.0
+GMR,Thilafushi,CapacityPlant,2030,ICE,Diesel,Diesel,DG4_TF,,0.4
+GMR,Thilafushi,CapacityPlant,2030,ICE,Diesel,Diesel,DG5_TF,,0.4
+GMR,Thilafushi,CapacityPlant,2030,OffshoreWind,Wind,Offshore Wind,Wind Site 4_TF,,13.0
+GMR,Thilafushi,CapacityPlant,2030,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,,4.0
+GMR,Thilafushi,CapacityPlant,2030,WTE,Waste,WTE-Waste,Waste to Energy_TF,,13.0
+GMR,Thilafushi,CapacityPlant,2030,WTE,Waste,WTE-Waste,Waste-to-energy gasification (2013 proposal)_TF,,8.0
+GMR,Thilafushi,CapacityPlant,2030,WTE,Waste,WTE-Waste,WTE ## Multi-donor_TF,,4.0
+GMR,Thilafushi,CapacityPlant,2030,WTE,Waste,WTE-Waste,WTE TF_W1_TF,,8.0
+GMR,Thilafushi,CapacityPlant,2030,WTE,Waste,WTE-Waste,WTE_generic_TF,,20.0
+GMR,Thilafushi,CapacityPlant,2035,ICE,Diesel,Diesel,DG1_TF,,0.36
+GMR,Thilafushi,CapacityPlant,2035,ICE,Diesel,Diesel,DG2_TF,,0.8
+GMR,Thilafushi,CapacityPlant,2035,ICE,Diesel,Diesel,DG3_TF,,1.0
+GMR,Thilafushi,CapacityPlant,2035,ICE,Diesel,Diesel,DG4_TF,,0.4
+GMR,Thilafushi,CapacityPlant,2035,ICE,Diesel,Diesel,DG5_TF,,0.4
+GMR,Thilafushi,CapacityPlant,2035,OffshoreWind,Wind,Offshore Wind,Wind Site 4_TF,,13.0
+GMR,Thilafushi,CapacityPlant,2035,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,,4.0
+GMR,Thilafushi,CapacityPlant,2035,WTE,Waste,WTE-Waste,Waste to Energy_TF,,13.0
+GMR,Thilafushi,CapacityPlant,2035,WTE,Waste,WTE-Waste,Waste-to-energy gasification (2013 proposal)_TF,,8.0
+GMR,Thilafushi,CapacityPlant,2035,WTE,Waste,WTE-Waste,WTE ## Multi-donor_TF,,4.0
+GMR,Thilafushi,CapacityPlant,2035,WTE,Waste,WTE-Waste,WTE TF_W1_TF,,8.0
+GMR,Thilafushi,CapacityPlant,2035,WTE,Waste,WTE-Waste,WTE_generic_TF,,118.09962216404564
+GMR,Thilafushi,CapacityPlant,2040,OffshoreWind,Wind,Offshore Wind,Wind Site 4_TF,,13.0
+GMR,Thilafushi,CapacityPlant,2040,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,,4.0
+GMR,Thilafushi,CapacityPlant,2040,WTE,Waste,WTE-Waste,Waste to Energy_TF,,13.0
+GMR,Thilafushi,CapacityPlant,2040,WTE,Waste,WTE-Waste,Waste-to-energy gasification (2013 proposal)_TF,,8.0
+GMR,Thilafushi,CapacityPlant,2040,WTE,Waste,WTE-Waste,WTE ## Multi-donor_TF,,4.0
+GMR,Thilafushi,CapacityPlant,2040,WTE,Waste,WTE-Waste,WTE TF_W1_TF,,8.0
+GMR,Thilafushi,CapacityPlant,2040,WTE,Waste,WTE-Waste,WTE_generic_TF,,200.0
+GMR,Thilafushi,CapacityPlant,2045,OffshoreWind,Wind,Offshore Wind,Wind Site 4_TF,,13.0
+GMR,Thilafushi,CapacityPlant,2045,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,,4.0
+GMR,Thilafushi,CapacityPlant,2045,WTE,Waste,WTE-Waste,Waste to Energy_TF,,13.0
+GMR,Thilafushi,CapacityPlant,2045,WTE,Waste,WTE-Waste,Waste-to-energy gasification (2013 proposal)_TF,,8.0
+GMR,Thilafushi,CapacityPlant,2045,WTE,Waste,WTE-Waste,WTE ## Multi-donor_TF,,4.0
+GMR,Thilafushi,CapacityPlant,2045,WTE,Waste,WTE-Waste,WTE TF_W1_TF,,8.0
+GMR,Thilafushi,CapacityPlant,2045,WTE,Waste,WTE-Waste,WTE_generic_TF,,200.0
+GMR,Thilafushi,CapacityPlant,2050,OffshoreWind,Wind,Offshore Wind,Wind Site 4_TF,,13.0
+GMR,Thilafushi,CapacityPlant,2050,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,,4.0
+GMR,Thilafushi,CapacityPlant,2050,WTE,Waste,WTE-Waste,Waste to Energy_TF,,13.0
+GMR,Thilafushi,CapacityPlant,2050,WTE,Waste,WTE-Waste,Waste-to-energy gasification (2013 proposal)_TF,,8.0
+GMR,Thilafushi,CapacityPlant,2050,WTE,Waste,WTE-Waste,WTE ## Multi-donor_TF,,4.0
+GMR,Thilafushi,CapacityPlant,2050,WTE,Waste,WTE-Waste,WTE TF_W1_TF,,8.0
+GMR,Thilafushi,CapacityPlant,2050,WTE,Waste,WTE-Waste,WTE_generic_TF,,200.0
+GMR,Thilafushi,CostsPlant,2025,ICE,Diesel,Diesel,DG1_TF,Fixed O&M: $m,0.0145726948799999
+GMR,Thilafushi,CostsPlant,2025,ICE,Diesel,Diesel,DG1_TF,Variable Cost: $m,0.0097501151254854
+GMR,Thilafushi,CostsPlant,2025,ICE,Diesel,Diesel,DG2_TF,Fixed O&M: $m,0.0323837664
+GMR,Thilafushi,CostsPlant,2025,ICE,Diesel,Diesel,DG2_TF,Variable Cost: $m,0.003183834190752
+GMR,Thilafushi,CostsPlant,2025,ICE,Diesel,Diesel,DG3_TF,Fixed O&M: $m,0.0404797079999999
+GMR,Thilafushi,CostsPlant,2025,ICE,Diesel,Diesel,DG3_TF,Variable Cost: $m,1.2845307656837617
+GMR,Thilafushi,CostsPlant,2025,ICE,Diesel,Diesel,DG4_TF,Fixed O&M: $m,0.0161918832
+GMR,Thilafushi,CostsPlant,2025,ICE,Diesel,Diesel,DG5_TF,Fixed O&M: $m,0.0161918832
+GMR,Thilafushi,CostsPlant,2026,ICE,Diesel,Diesel,DG1_TF,Fixed O&M: $m,0.0145726948799999
+GMR,Thilafushi,CostsPlant,2026,ICE,Diesel,Diesel,DG1_TF,Variable Cost: $m,0.0212960652989438
+GMR,Thilafushi,CostsPlant,2026,ICE,Diesel,Diesel,DG2_TF,Fixed O&M: $m,0.0323837664
+GMR,Thilafushi,CostsPlant,2026,ICE,Diesel,Diesel,DG2_TF,Variable Cost: $m,0.0083714791266147
+GMR,Thilafushi,CostsPlant,2026,ICE,Diesel,Diesel,DG3_TF,Fixed O&M: $m,0.0404797079999999
+GMR,Thilafushi,CostsPlant,2026,ICE,Diesel,Diesel,DG3_TF,Variable Cost: $m,1.3327123533687868
+GMR,Thilafushi,CostsPlant,2026,ICE,Diesel,Diesel,DG4_TF,Fixed O&M: $m,0.0161918832
+GMR,Thilafushi,CostsPlant,2026,ICE,Diesel,Diesel,DG5_TF,Fixed O&M: $m,0.0161918832
+GMR,Thilafushi,CostsPlant,2027,ICE,Diesel,Diesel,DG1_TF,Fixed O&M: $m,0.0145726948799999
+GMR,Thilafushi,CostsPlant,2027,ICE,Diesel,Diesel,DG1_TF,Variable Cost: $m,0.0740076234022193
+GMR,Thilafushi,CostsPlant,2027,ICE,Diesel,Diesel,DG2_TF,Fixed O&M: $m,0.0323837664
+GMR,Thilafushi,CostsPlant,2027,ICE,Diesel,Diesel,DG2_TF,Variable Cost: $m,0.0362077252184865
+GMR,Thilafushi,CostsPlant,2027,ICE,Diesel,Diesel,DG3_TF,Fixed O&M: $m,0.0404797079999999
+GMR,Thilafushi,CostsPlant,2027,ICE,Diesel,Diesel,DG3_TF,Variable Cost: $m,1.373847268799998
+GMR,Thilafushi,CostsPlant,2027,ICE,Diesel,Diesel,DG4_TF,Fixed O&M: $m,0.0161918832
+GMR,Thilafushi,CostsPlant,2027,ICE,Diesel,Diesel,DG5_TF,Fixed O&M: $m,0.0161918832
+GMR,Thilafushi,CostsPlant,2028,ICE,Diesel,Diesel,DG1_TF,Fixed O&M: $m,0.0145726948799999
+GMR,Thilafushi,CostsPlant,2028,ICE,Diesel,Diesel,DG2_TF,Fixed O&M: $m,0.0323837664
+GMR,Thilafushi,CostsPlant,2028,ICE,Diesel,Diesel,DG3_TF,Fixed O&M: $m,0.0404797079999999
+GMR,Thilafushi,CostsPlant,2028,ICE,Diesel,Diesel,DG4_TF,Fixed O&M: $m,0.0161918832
+GMR,Thilafushi,CostsPlant,2028,ICE,Diesel,Diesel,DG5_TF,Fixed O&M: $m,0.0161918832
+GMR,Thilafushi,CostsPlant,2028,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,Investment costs: $m,0.4565132714721522
+GMR,Thilafushi,CostsPlant,2028,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,Fixed O&M: $m,0.06
+GMR,Thilafushi,CostsPlant,2028,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,Variable Cost: $m,0.0306408899999999
+GMR,Thilafushi,CostsPlant,2029,ICE,Diesel,Diesel,DG1_TF,Fixed O&M: $m,0.0145726948799999
+GMR,Thilafushi,CostsPlant,2029,ICE,Diesel,Diesel,DG2_TF,Fixed O&M: $m,0.0323837664
+GMR,Thilafushi,CostsPlant,2029,ICE,Diesel,Diesel,DG3_TF,Fixed O&M: $m,0.0404797079999999
+GMR,Thilafushi,CostsPlant,2029,ICE,Diesel,Diesel,DG4_TF,Fixed O&M: $m,0.0161918832
+GMR,Thilafushi,CostsPlant,2029,ICE,Diesel,Diesel,DG5_TF,Fixed O&M: $m,0.0161918832
+GMR,Thilafushi,CostsPlant,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 4_TF,Investment costs: $m,1.8423111182798169
+GMR,Thilafushi,CostsPlant,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 4_TF,Fixed O&M: $m,0.64113636366
+GMR,Thilafushi,CostsPlant,2029,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,Investment costs: $m,0.4565132714721522
+GMR,Thilafushi,CostsPlant,2029,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,Fixed O&M: $m,0.06
+GMR,Thilafushi,CostsPlant,2029,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,Variable Cost: $m,0.0306408899999999
+GMR,Thilafushi,CostsPlant,2030,ICE,Diesel,Diesel,DG1_TF,Fixed O&M: $m,0.0145726948799999
+GMR,Thilafushi,CostsPlant,2030,ICE,Diesel,Diesel,DG2_TF,Fixed O&M: $m,0.0323837664
+GMR,Thilafushi,CostsPlant,2030,ICE,Diesel,Diesel,DG3_TF,Fixed O&M: $m,0.0404797079999999
+GMR,Thilafushi,CostsPlant,2030,ICE,Diesel,Diesel,DG4_TF,Fixed O&M: $m,0.0161918832
+GMR,Thilafushi,CostsPlant,2030,ICE,Diesel,Diesel,DG5_TF,Fixed O&M: $m,0.0161918832
+GMR,Thilafushi,CostsPlant,2030,OffshoreWind,Wind,Offshore Wind,Wind Site 4_TF,Investment costs: $m,1.8423111182798169
+GMR,Thilafushi,CostsPlant,2030,OffshoreWind,Wind,Offshore Wind,Wind Site 4_TF,Fixed O&M: $m,0.64113636366
+GMR,Thilafushi,CostsPlant,2030,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,Investment costs: $m,0.4565132714721522
+GMR,Thilafushi,CostsPlant,2030,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,Fixed O&M: $m,0.06
+GMR,Thilafushi,CostsPlant,2030,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,Variable Cost: $m,0.000390144
+GMR,Thilafushi,CostsPlant,2035,ICE,Diesel,Diesel,DG1_TF,Fixed O&M: $m,0.0145726948799999
+GMR,Thilafushi,CostsPlant,2035,ICE,Diesel,Diesel,DG2_TF,Fixed O&M: $m,0.0323837664
+GMR,Thilafushi,CostsPlant,2035,ICE,Diesel,Diesel,DG3_TF,Fixed O&M: $m,0.0404797079999999
+GMR,Thilafushi,CostsPlant,2035,ICE,Diesel,Diesel,DG4_TF,Fixed O&M: $m,0.0161918832
+GMR,Thilafushi,CostsPlant,2035,ICE,Diesel,Diesel,DG5_TF,Fixed O&M: $m,0.0161918832
+GMR,Thilafushi,CostsPlant,2035,OffshoreWind,Wind,Offshore Wind,Wind Site 4_TF,Investment costs: $m,1.8423111182798169
+GMR,Thilafushi,CostsPlant,2035,OffshoreWind,Wind,Offshore Wind,Wind Site 4_TF,Fixed O&M: $m,0.64113636366
+GMR,Thilafushi,CostsPlant,2035,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,Investment costs: $m,0.4565132714721522
+GMR,Thilafushi,CostsPlant,2035,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,Fixed O&M: $m,0.06
+GMR,Thilafushi,CostsPlant,2040,OffshoreWind,Wind,Offshore Wind,Wind Site 4_TF,Investment costs: $m,1.8423111182798169
+GMR,Thilafushi,CostsPlant,2040,OffshoreWind,Wind,Offshore Wind,Wind Site 4_TF,Fixed O&M: $m,0.64113636366
+GMR,Thilafushi,CostsPlant,2040,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,Investment costs: $m,0.4565132714721522
+GMR,Thilafushi,CostsPlant,2040,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,Fixed O&M: $m,0.06
+GMR,Thilafushi,CostsPlant,2045,OffshoreWind,Wind,Offshore Wind,Wind Site 4_TF,Investment costs: $m,1.8423111182798169
+GMR,Thilafushi,CostsPlant,2045,OffshoreWind,Wind,Offshore Wind,Wind Site 4_TF,Fixed O&M: $m,0.64113636366
+GMR,Thilafushi,CostsPlant,2045,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,Investment costs: $m,0.4565132714721522
+GMR,Thilafushi,CostsPlant,2045,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,Fixed O&M: $m,0.06
+GMR,Thilafushi,CostsPlant,2050,OffshoreWind,Wind,Offshore Wind,Wind Site 4_TF,Investment costs: $m,1.8423111182798169
+GMR,Thilafushi,CostsPlant,2050,OffshoreWind,Wind,Offshore Wind,Wind Site 4_TF,Fixed O&M: $m,0.64113636366
+GMR,Thilafushi,CostsPlant,2050,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,Investment costs: $m,0.4565132714721522
+GMR,Thilafushi,CostsPlant,2050,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,Fixed O&M: $m,0.06
+GMR,Thilafushi,EnergyPlant,2025,ICE,Diesel,Diesel,DG1_TF,,0.0503487845068313
+GMR,Thilafushi,EnergyPlant,2025,ICE,Diesel,Diesel,DG2_TF,,0.0164410552606348
+GMR,Thilafushi,EnergyPlant,2025,ICE,Diesel,Diesel,DG3_TF,,6.633210160232537
+GMR,Thilafushi,EnergyPlant,2026,ICE,Diesel,Diesel,DG1_TF,,0.1092971041382951
+GMR,Thilafushi,EnergyPlant,2026,ICE,Diesel,Diesel,DG2_TF,,0.0429646703768584
+GMR,Thilafushi,EnergyPlant,2026,ICE,Diesel,Diesel,DG3_TF,,6.839836318484847
+GMR,Thilafushi,EnergyPlant,2027,ICE,Diesel,Diesel,DG1_TF,,0.3775131607283893
+GMR,Thilafushi,EnergyPlant,2027,ICE,Diesel,Diesel,DG2_TF,,0.1846957402716158
+GMR,Thilafushi,EnergyPlant,2027,ICE,Diesel,Diesel,DG3_TF,,7.007999999999997
+GMR,Thilafushi,EnergyPlant,2028,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,,6.128178
+GMR,Thilafushi,EnergyPlant,2028,WTE,Waste,WTE-Waste,Waste-to-energy gasification (2013 proposal)_TF,,56.064000000000014
+GMR,Thilafushi,EnergyPlant,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 4_TF,,34.12630910000001
+GMR,Thilafushi,EnergyPlant,2029,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,,6.128178
+GMR,Thilafushi,EnergyPlant,2029,WTE,Waste,WTE-Waste,Waste to Energy_TF,,91.1040000000001
+GMR,Thilafushi,EnergyPlant,2029,WTE,Waste,WTE-Waste,Waste-to-energy gasification (2013 proposal)_TF,,56.06399999999997
+GMR,Thilafushi,EnergyPlant,2029,WTE,Waste,WTE-Waste,WTE ## Multi-donor_TF,,28.032
+GMR,Thilafushi,EnergyPlant,2029,WTE,Waste,WTE-Waste,WTE TF_W1_TF,,56.064
+GMR,Thilafushi,EnergyPlant,2030,OffshoreWind,Wind,Offshore Wind,Wind Site 4_TF,,12.51368809062376
+GMR,Thilafushi,EnergyPlant,2030,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,,0.0780288
+GMR,Thilafushi,EnergyPlant,2030,WTE,Waste,WTE-Waste,Waste to Energy_TF,,91.10400000000006
+GMR,Thilafushi,EnergyPlant,2030,WTE,Waste,WTE-Waste,Waste-to-energy gasification (2013 proposal)_TF,,56.06399999999999
+GMR,Thilafushi,EnergyPlant,2030,WTE,Waste,WTE-Waste,WTE ## Multi-donor_TF,,28.032000000000007
+GMR,Thilafushi,EnergyPlant,2030,WTE,Waste,WTE-Waste,WTE TF_W1_TF,,56.064
+GMR,Thilafushi,EnergyPlant,2030,WTE,Waste,WTE-Waste,WTE_generic_TF,,140.16000000000017
+GMR,Thilafushi,EnergyPlant,2035,WTE,Waste,WTE-Waste,Waste to Energy_TF,,23.01501792755656
+GMR,Thilafushi,EnergyPlant,2035,WTE,Waste,WTE-Waste,Waste-to-energy gasification (2013 proposal)_TF,,56.06400000000001
+GMR,Thilafushi,EnergyPlant,2035,WTE,Waste,WTE-Waste,WTE ## Multi-donor_TF,,5.236
+GMR,Thilafushi,EnergyPlant,2035,WTE,Waste,WTE-Waste,WTE TF_W1_TF,,10.728
+GMR,Thilafushi,EnergyPlant,2035,WTE,Waste,WTE-Waste,WTE_generic_TF,,768.892941474367
+GMR,Thilafushi,EnergyPlant,2040,WTE,Waste,WTE-Waste,Waste-to-energy gasification (2013 proposal)_TF,,56.064000000000014
+GMR,Thilafushi,EnergyPlant,2040,WTE,Waste,WTE-Waste,WTE_generic_TF,,918.4257889385732
+GMR,Thilafushi,EnergyPlant,2045,WTE,Waste,WTE-Waste,Waste-to-energy gasification (2013 proposal)_TF,,56.064000000000014
+GMR,Thilafushi,EnergyPlant,2045,WTE,Waste,WTE-Waste,WTE_generic_TF,,1129.5518301990185
+GMR,Thilafushi,EnergyPlant,2050,WTE,Waste,WTE-Waste,Waste to Energy_TF,,36.37783798592508
+GMR,Thilafushi,EnergyPlant,2050,WTE,Waste,WTE-Waste,Waste-to-energy gasification (2013 proposal)_TF,,56.063999999999936
+GMR,Thilafushi,EnergyPlant,2050,WTE,Waste,WTE-Waste,WTE ## Multi-donor_TF,,11.596800000000004
+GMR,Thilafushi,EnergyPlant,2050,WTE,Waste,WTE-Waste,WTE TF_W1_TF,,2.7840000000000003
+GMR,Thilafushi,EnergyPlant,2050,WTE,Waste,WTE-Waste,WTE_generic_TF,,1335.638059278626
+GMR,Thilafushi,NewCapacityPlant,2028,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,,4.0
+GMR,Thilafushi,NewCapacityPlant,2028,WTE,Waste,WTE-Waste,Waste-to-energy gasification (2013 proposal)_TF,,8.0
+GMR,Thilafushi,NewCapacityPlant,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 4_TF,,13.0
+GMR,Thilafushi,NewCapacityPlant,2029,WTE,Waste,WTE-Waste,Waste to Energy_TF,,13.0
+GMR,Thilafushi,NewCapacityPlant,2029,WTE,Waste,WTE-Waste,WTE ## Multi-donor_TF,,4.0
+GMR,Thilafushi,NewCapacityPlant,2029,WTE,Waste,WTE-Waste,WTE TF_W1_TF,,8.0
+GMR,Thilafushi,NewCapacityPlant,2030,WTE,Waste,WTE-Waste,WTE_generic_TF,,20.0
+GMR,Thilafushi,NewCapacityPlant,2035,WTE,Waste,WTE-Waste,WTE_generic_TF,,98.09962216404564
+GMR,Thilafushi,NewCapacityPlant,2040,WTE,Waste,WTE-Waste,WTE_generic_TF,,81.90037783595437
+GMR,Thilafushi,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,DG3_TF,,199.7540318603913
+GMR,Thilafushi,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,DG3_TF,,200.7638775883711
+GMR,Thilafushi,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,DG3_TF,,201.81606404109567
+GMR,Thilafushi,PlantAnnualLCOE,2028,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,,89.28496552680947
+GMR,Thilafushi,PlantAnnualLCOE,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 4_TF,,72.77222610457503
+GMR,Thilafushi,PlantAnnualLCOE,2029,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,,89.28496552680947
+GMR,Thilafushi,PlantAnnualLCOE,2030,OffshoreWind,Wind,Offshore Wind,Wind Site 4_TF,,198.4584771455676
+GMR,Thilafushi,UtilizationPlant,2025,ICE,Diesel,Diesel,DG1_TF,,0.0159654948334701
+GMR,Thilafushi,UtilizationPlant,2025,ICE,Diesel,Diesel,DG2_TF,,0.0023460409903873
+GMR,Thilafushi,UtilizationPlant,2025,ICE,Diesel,Diesel,DG3_TF,,0.7572157717160429
+GMR,Thilafushi,UtilizationPlant,2026,ICE,Diesel,Diesel,DG1_TF,,0.0346578843665319
+GMR,Thilafushi,UtilizationPlant,2026,ICE,Diesel,Diesel,DG2_TF,,0.0061308034213553
+GMR,Thilafushi,UtilizationPlant,2026,ICE,Diesel,Diesel,DG3_TF,,0.7808032327037497
+GMR,Thilafushi,UtilizationPlant,2027,ICE,Diesel,Diesel,DG1_TF,,0.1197086379783071
+GMR,Thilafushi,UtilizationPlant,2027,ICE,Diesel,Diesel,DG2_TF,,0.0263549857693515
+GMR,Thilafushi,UtilizationPlant,2027,ICE,Diesel,Diesel,DG3_TF,,0.7999999999999997
+GMR,Thilafushi,UtilizationPlant,2028,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,,0.1748909246575342
+GMR,Thilafushi,UtilizationPlant,2028,WTE,Waste,WTE-Waste,Waste-to-energy gasification (2013 proposal)_TF,,0.8000000000000002
+GMR,Thilafushi,UtilizationPlant,2029,OffshoreWind,Wind,Offshore Wind,Wind Site 4_TF,,0.2996690296803653
+GMR,Thilafushi,UtilizationPlant,2029,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,,0.1748909246575342
+GMR,Thilafushi,UtilizationPlant,2029,WTE,Waste,WTE-Waste,Waste to Energy_TF,,0.8000000000000009
+GMR,Thilafushi,UtilizationPlant,2029,WTE,Waste,WTE-Waste,Waste-to-energy gasification (2013 proposal)_TF,,0.7999999999999996
+GMR,Thilafushi,UtilizationPlant,2029,WTE,Waste,WTE-Waste,WTE ## Multi-donor_TF,,0.7999999999999998
+GMR,Thilafushi,UtilizationPlant,2029,WTE,Waste,WTE-Waste,WTE TF_W1_TF,,0.7999999999999999
+GMR,Thilafushi,UtilizationPlant,2030,OffshoreWind,Wind,Offshore Wind,Wind Site 4_TF,,0.1098848620532469
+GMR,Thilafushi,UtilizationPlant,2030,FPV,Solar,FPV-Solar,FPV node TF_F1/TF_F1_NEW/TF_F2_NEW (FPV)_TF,,0.0022268493150684
+GMR,Thilafushi,UtilizationPlant,2030,WTE,Waste,WTE-Waste,Waste to Energy_TF,,0.8000000000000005
+GMR,Thilafushi,UtilizationPlant,2030,WTE,Waste,WTE-Waste,Waste-to-energy gasification (2013 proposal)_TF,,0.7999999999999998
+GMR,Thilafushi,UtilizationPlant,2030,WTE,Waste,WTE-Waste,WTE ## Multi-donor_TF,,0.8000000000000002
+GMR,Thilafushi,UtilizationPlant,2030,WTE,Waste,WTE-Waste,WTE TF_W1_TF,,0.7999999999999999
+GMR,Thilafushi,UtilizationPlant,2030,WTE,Waste,WTE-Waste,WTE_generic_TF,,0.800000000000001
+GMR,Thilafushi,UtilizationPlant,2035,WTE,Waste,WTE-Waste,Waste to Energy_TF,,0.2020988578113501
+GMR,Thilafushi,UtilizationPlant,2035,WTE,Waste,WTE-Waste,Waste-to-energy gasification (2013 proposal)_TF,,0.8
+GMR,Thilafushi,UtilizationPlant,2035,WTE,Waste,WTE-Waste,WTE ## Multi-donor_TF,,0.1494292237442922
+GMR,Thilafushi,UtilizationPlant,2035,WTE,Waste,WTE-Waste,WTE TF_W1_TF,,0.1530821917808219
+GMR,Thilafushi,UtilizationPlant,2035,WTE,Waste,WTE-Waste,WTE_generic_TF,,0.7432129352035739
+GMR,Thilafushi,UtilizationPlant,2040,WTE,Waste,WTE-Waste,Waste-to-energy gasification (2013 proposal)_TF,,0.8000000000000002
+GMR,Thilafushi,UtilizationPlant,2040,WTE,Waste,WTE-Waste,WTE_generic_TF,,0.5242156329558066
+GMR,Thilafushi,UtilizationPlant,2045,WTE,Waste,WTE-Waste,Waste-to-energy gasification (2013 proposal)_TF,,0.8000000000000002
+GMR,Thilafushi,UtilizationPlant,2045,WTE,Waste,WTE-Waste,WTE_generic_TF,,0.6447213642688461
+GMR,Thilafushi,UtilizationPlant,2050,WTE,Waste,WTE-Waste,Waste to Energy_TF,,0.3194400947130759
+GMR,Thilafushi,UtilizationPlant,2050,WTE,Waste,WTE-Waste,Waste-to-energy gasification (2013 proposal)_TF,,0.799999999999999
+GMR,Thilafushi,UtilizationPlant,2050,WTE,Waste,WTE-Waste,WTE ## Multi-donor_TF,,0.3309589041095891
+GMR,Thilafushi,UtilizationPlant,2050,WTE,Waste,WTE-Waste,WTE TF_W1_TF,,0.0397260273972602
+GMR,Thilafushi,UtilizationPlant,2050,WTE,Waste,WTE-Waste,WTE_generic_TF,,0.7623504904558367
+GMR,Villingili,CapacityPlant,2025,ICE,Diesel,Diesel,DG1_VG,,1.25
+GMR,Villingili,CapacityPlant,2025,ICE,Diesel,Diesel,DG2_VG,,1.25
+GMR,Villingili,CapacityPlant,2025,ICE,Diesel,Diesel,DG3_VG,,1.25
+GMR,Villingili,CapacityPlant,2025,ICE,Diesel,Diesel,DG4_VG,,1.25
+GMR,Villingili,CapacityPlant,2025,PV,Solar,PV,Existing Grid Connected Solar_VG,,0.29
+GMR,Villingili,CapacityPlant,2026,ICE,Diesel,Diesel,DG1_VG,,1.25
+GMR,Villingili,CapacityPlant,2026,ICE,Diesel,Diesel,DG2_VG,,1.25
+GMR,Villingili,CapacityPlant,2026,ICE,Diesel,Diesel,DG3_VG,,1.25
+GMR,Villingili,CapacityPlant,2026,ICE,Diesel,Diesel,DG4_VG,,1.25
+GMR,Villingili,CapacityPlant,2026,PV,Solar,PV,Existing Grid Connected Solar_VG,,0.29
+GMR,Villingili,CapacityPlant,2027,ICE,Diesel,Diesel,DG1_VG,,1.25
+GMR,Villingili,CapacityPlant,2027,ICE,Diesel,Diesel,DG2_VG,,1.25
+GMR,Villingili,CapacityPlant,2027,ICE,Diesel,Diesel,DG3_VG,,1.25
+GMR,Villingili,CapacityPlant,2027,ICE,Diesel,Diesel,DG4_VG,,1.25
+GMR,Villingili,CapacityPlant,2027,PV,Solar,PV,Existing Grid Connected Solar_VG,,0.29
+GMR,Villingili,CapacityPlant,2028,ICE,Diesel,Diesel,DG1_VG,,1.25
+GMR,Villingili,CapacityPlant,2028,ICE,Diesel,Diesel,DG2_VG,,1.25
+GMR,Villingili,CapacityPlant,2028,ICE,Diesel,Diesel,DG3_VG,,1.25
+GMR,Villingili,CapacityPlant,2028,ICE,Diesel,Diesel,DG4_VG,,1.25
+GMR,Villingili,CapacityPlant,2028,PV,Solar,PV,Existing Grid Connected Solar_VG,,0.29
+GMR,Villingili,CapacityPlant,2029,ICE,Diesel,Diesel,DG1_VG,,1.25
+GMR,Villingili,CapacityPlant,2029,ICE,Diesel,Diesel,DG2_VG,,1.25
+GMR,Villingili,CapacityPlant,2029,ICE,Diesel,Diesel,DG3_VG,,1.25
+GMR,Villingili,CapacityPlant,2029,ICE,Diesel,Diesel,DG4_VG,,1.25
+GMR,Villingili,CapacityPlant,2029,PV,Solar,PV,Existing Grid Connected Solar_VG,,0.29
+GMR,Villingili,CapacityPlant,2030,ICE,Diesel,Diesel,DG1_VG,,1.25
+GMR,Villingili,CapacityPlant,2030,ICE,Diesel,Diesel,DG2_VG,,1.25
+GMR,Villingili,CapacityPlant,2030,ICE,Diesel,Diesel,DG3_VG,,1.25
+GMR,Villingili,CapacityPlant,2030,ICE,Diesel,Diesel,DG4_VG,,1.25
+GMR,Villingili,CapacityPlant,2030,PV,Solar,PV,Existing Grid Connected Solar_VG,,0.29
+GMR,Villingili,CapacityPlant,2035,ICE,Diesel,Diesel,DG1_VG,,1.25
+GMR,Villingili,CapacityPlant,2035,ICE,Diesel,Diesel,DG2_VG,,1.25
+GMR,Villingili,CapacityPlant,2035,ICE,Diesel,Diesel,DG3_VG,,1.25
+GMR,Villingili,CapacityPlant,2035,ICE,Diesel,Diesel,DG4_VG,,1.25
+GMR,Villingili,CapacityPlant,2035,PV,Solar,PV,Existing Grid Connected Solar_VG,,0.29
+GMR,Villingili,CapacityPlant,2040,PV,Solar,PV,Existing Grid Connected Solar_VG,,0.29
+GMR,Villingili,CapacityPlant,2045,PV,Solar,PV,Existing Grid Connected Solar_VG,,0.29
+GMR,Villingili,CostsPlant,2025,ICE,Diesel,Diesel,DG1_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2025,ICE,Diesel,Diesel,DG1_VG,Variable Cost: $m,0.2093839157696754
+GMR,Villingili,CostsPlant,2025,ICE,Diesel,Diesel,DG2_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2025,ICE,Diesel,Diesel,DG2_VG,Variable Cost: $m,1.6268109921930984
+GMR,Villingili,CostsPlant,2025,ICE,Diesel,Diesel,DG3_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2025,ICE,Diesel,Diesel,DG3_VG,Variable Cost: $m,0.5007518299955747
+GMR,Villingili,CostsPlant,2025,ICE,Diesel,Diesel,DG4_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2025,ICE,Diesel,Diesel,DG4_VG,Variable Cost: $m,0.2691352713430414
+GMR,Villingili,CostsPlant,2025,PV,Solar,PV,Existing Grid Connected Solar_VG,Fixed O&M: $m,0.0033534175433
+GMR,Villingili,CostsPlant,2026,ICE,Diesel,Diesel,DG1_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2026,ICE,Diesel,Diesel,DG1_VG,Variable Cost: $m,0.2685557050062105
+GMR,Villingili,CostsPlant,2026,ICE,Diesel,Diesel,DG2_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2026,ICE,Diesel,Diesel,DG2_VG,Variable Cost: $m,1.5303053643889908
+GMR,Villingili,CostsPlant,2026,ICE,Diesel,Diesel,DG3_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2026,ICE,Diesel,Diesel,DG3_VG,Variable Cost: $m,0.5670231195348899
+GMR,Villingili,CostsPlant,2026,ICE,Diesel,Diesel,DG4_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2026,ICE,Diesel,Diesel,DG4_VG,Variable Cost: $m,0.3743442775263463
+GMR,Villingili,CostsPlant,2026,PV,Solar,PV,Existing Grid Connected Solar_VG,Fixed O&M: $m,0.0033534175433
+GMR,Villingili,CostsPlant,2027,ICE,Diesel,Diesel,DG1_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2027,ICE,Diesel,Diesel,DG1_VG,Variable Cost: $m,0.2273953036575607
+GMR,Villingili,CostsPlant,2027,ICE,Diesel,Diesel,DG2_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2027,ICE,Diesel,Diesel,DG2_VG,Variable Cost: $m,1.517468688606562
+GMR,Villingili,CostsPlant,2027,ICE,Diesel,Diesel,DG3_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2027,ICE,Diesel,Diesel,DG3_VG,Variable Cost: $m,0.7625738587465324
+GMR,Villingili,CostsPlant,2027,ICE,Diesel,Diesel,DG4_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2027,ICE,Diesel,Diesel,DG4_VG,Variable Cost: $m,0.484708529125
+GMR,Villingili,CostsPlant,2027,PV,Solar,PV,Existing Grid Connected Solar_VG,Fixed O&M: $m,0.0033534175433
+GMR,Villingili,CostsPlant,2028,ICE,Diesel,Diesel,DG1_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2028,ICE,Diesel,Diesel,DG2_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2028,ICE,Diesel,Diesel,DG3_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2028,ICE,Diesel,Diesel,DG4_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2028,PV,Solar,PV,Existing Grid Connected Solar_VG,Fixed O&M: $m,0.0033534175433
+GMR,Villingili,CostsPlant,2029,ICE,Diesel,Diesel,DG1_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2029,ICE,Diesel,Diesel,DG2_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2029,ICE,Diesel,Diesel,DG3_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2029,ICE,Diesel,Diesel,DG4_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2029,PV,Solar,PV,Existing Grid Connected Solar_VG,Fixed O&M: $m,0.0033534175433
+GMR,Villingili,CostsPlant,2030,ICE,Diesel,Diesel,DG1_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2030,ICE,Diesel,Diesel,DG2_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2030,ICE,Diesel,Diesel,DG3_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2030,ICE,Diesel,Diesel,DG4_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2030,PV,Solar,PV,Existing Grid Connected Solar_VG,Fixed O&M: $m,0.0033534175433
+GMR,Villingili,CostsPlant,2035,ICE,Diesel,Diesel,DG1_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2035,ICE,Diesel,Diesel,DG2_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2035,ICE,Diesel,Diesel,DG3_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2035,ICE,Diesel,Diesel,DG4_VG,Fixed O&M: $m,0.0505996349999999
+GMR,Villingili,CostsPlant,2035,PV,Solar,PV,Existing Grid Connected Solar_VG,Fixed O&M: $m,0.0033534175433
+GMR,Villingili,CostsPlant,2040,PV,Solar,PV,Existing Grid Connected Solar_VG,Fixed O&M: $m,0.0033534175433
+GMR,Villingili,CostsPlant,2045,PV,Solar,PV,Existing Grid Connected Solar_VG,Fixed O&M: $m,0.0033534175433
+GMR,Villingili,EnergyPlant,2025,ICE,Diesel,Diesel,DG1_VG,,1.0812411462432918
+GMR,Villingili,EnergyPlant,2025,ICE,Diesel,Diesel,DG2_VG,,8.400716814633196
+GMR,Villingili,EnergyPlant,2025,ICE,Diesel,Diesel,DG3_VG,,2.5858408496067264
+GMR,Villingili,EnergyPlant,2025,ICE,Diesel,Diesel,DG4_VG,,1.3897921825167918
+GMR,Villingili,EnergyPlant,2025,PV,Solar,PV,Existing Grid Connected Solar_VG,,0.4424090070000001
+GMR,Villingili,EnergyPlant,2026,ICE,Diesel,Diesel,DG1_VG,,1.378299720862184
+GMR,Villingili,EnergyPlant,2026,ICE,Diesel,Diesel,DG2_VG,,7.853936510201751
+GMR,Villingili,EnergyPlant,2026,ICE,Diesel,Diesel,DG3_VG,,2.9101143368347726
+GMR,Villingili,EnergyPlant,2026,ICE,Diesel,Diesel,DG4_VG,,1.9212349751012985
+GMR,Villingili,EnergyPlant,2026,PV,Solar,PV,Existing Grid Connected Solar_VG,,0.4424090070000001
+GMR,Villingili,EnergyPlant,2027,ICE,Diesel,Diesel,DG1_VG,,1.1599442850908164
+GMR,Villingili,EnergyPlant,2027,ICE,Diesel,Diesel,DG2_VG,,7.74061339368788
+GMR,Villingili,EnergyPlant,2027,ICE,Diesel,Diesel,DG3_VG,,3.8898920742212986
+GMR,Villingili,EnergyPlant,2027,ICE,Diesel,Diesel,DG4_VG,,2.4725
+GMR,Villingili,EnergyPlant,2027,PV,Solar,PV,Existing Grid Connected Solar_VG,,0.4424090070000001
+GMR,Villingili,EnergyPlant,2028,PV,Solar,PV,Existing Grid Connected Solar_VG,,0.4424090070000001
+GMR,Villingili,EnergyPlant,2029,PV,Solar,PV,Existing Grid Connected Solar_VG,,0.4424090070000001
+GMR,Villingili,EnergyPlant,2030,PV,Solar,PV,Existing Grid Connected Solar_VG,,0.0091964799999999
+GMR,Villingili,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,DG1_VG,,240.449183489708
+GMR,Villingili,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,DG2_VG,,199.67470207675845
+GMR,Villingili,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,DG3_VG,,213.2194118131548
+GMR,Villingili,PlantAnnualLCOE,2025,ICE,Diesel,Diesel,DG4_VG,,230.0595084396211
+GMR,Villingili,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,DG1_VG,,231.5572840764748
+GMR,Villingili,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,DG2_VG,,201.288232637926
+GMR,Villingili,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,DG3_VG,,212.23315754894227
+GMR,Villingili,PlantAnnualLCOE,2026,ICE,Diesel,Diesel,DG4_VG,,221.1826861542227
+GMR,Villingili,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,DG1_VG,,239.6623201913491
+GMR,Villingili,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,DG2_VG,,202.57675249422104
+GMR,Villingili,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,DG3_VG,,209.04782915071448
+GMR,Villingili,PlantAnnualLCOE,2027,ICE,Diesel,Diesel,DG4_VG,,216.5048186552073
+GMR,Villingili,UtilizationPlant,2025,ICE,Diesel,Diesel,DG1_VG,,0.0987434836751864
+GMR,Villingili,UtilizationPlant,2025,ICE,Diesel,Diesel,DG2_VG,,0.7671887501948123
+GMR,Villingili,UtilizationPlant,2025,ICE,Diesel,Diesel,DG3_VG,,0.236149849279153
+GMR,Villingili,UtilizationPlant,2025,ICE,Diesel,Diesel,DG4_VG,,0.1269216605038166
+GMR,Villingili,UtilizationPlant,2025,PV,Solar,PV,Existing Grid Connected Solar_VG,,0.1741493493150685
+GMR,Villingili,UtilizationPlant,2026,ICE,Diesel,Diesel,DG1_VG,,0.1258721206266834
+GMR,Villingili,UtilizationPlant,2026,ICE,Diesel,Diesel,DG2_VG,,0.7172544758175114
+GMR,Villingili,UtilizationPlant,2026,ICE,Diesel,Diesel,DG3_VG,,0.2657638663776048
+GMR,Villingili,UtilizationPlant,2026,ICE,Diesel,Diesel,DG4_VG,,0.1754552488676984
+GMR,Villingili,UtilizationPlant,2026,PV,Solar,PV,Existing Grid Connected Solar_VG,,0.1741493493150685
+GMR,Villingili,UtilizationPlant,2027,ICE,Diesel,Diesel,DG1_VG,,0.1059309849398005
+GMR,Villingili,UtilizationPlant,2027,ICE,Diesel,Diesel,DG2_VG,,0.706905332756884
+GMR,Villingili,UtilizationPlant,2027,ICE,Diesel,Diesel,DG3_VG,,0.3552412853170136
+GMR,Villingili,UtilizationPlant,2027,ICE,Diesel,Diesel,DG4_VG,,0.2257990867579908
+GMR,Villingili,UtilizationPlant,2027,PV,Solar,PV,Existing Grid Connected Solar_VG,,0.1741493493150685
+GMR,Villingili,UtilizationPlant,2028,PV,Solar,PV,Existing Grid Connected Solar_VG,,0.1741493493150685
+GMR,Villingili,UtilizationPlant,2029,PV,Solar,PV,Existing Grid Connected Solar_VG,,0.1741493493150685
+GMR,Villingili,UtilizationPlant,2030,PV,Solar,PV,Existing Grid Connected Solar_VG,,0.0036200913242009
