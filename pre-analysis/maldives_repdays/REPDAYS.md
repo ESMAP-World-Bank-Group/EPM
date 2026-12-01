@@ -1,6 +1,6 @@
 # Greater Malé representative days
 
-**Status:** 13 Nov 2026. In `epm/input/data_MDV`: `pHours.csv`, `load/pDemandProfile.csv`, `supply/pVREProfile.csv`. Representative weeks, proposed as an alternative: [REPWEEKS.md](REPWEEKS.md).
+**Status:** 13 Nov 2026. In `epm/input/data_MDV`: `pHours.csv`, `load/pDemandProfile.csv`, `supply/pVREProfile.csv`. Representative weeks, proposed as an alternative: [REPWEEKS.md](REPWEEKS.md). The tool that builds them, with the steps to run it: [tool/README.md](tool/README.md).
 
 ## What they are
 

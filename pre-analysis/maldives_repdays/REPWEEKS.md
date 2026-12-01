@@ -13,7 +13,7 @@ Only these files differ from `data_MDV`:
 | `supply/pVREProfile.csv` | the same zones and techs, on the 2-week hours |
 | `load/pDemandData.csv`, `supply/pVREgenProfile.csv`, `trade/pTradePrice.csv` | header only, relabelled `t001`..`t168` |
 
-Run with `python epm.py --folder_input data_MDV_28days`. Changes made later to `data_MDV` are not copied across automatically.
+Run with `python epm.py --folder_input data_MDV_28days`. Changes made later to `data_MDV` are not copied across automatically. The weeks are built with `tool/make_repweeks.py 2`; see [tool/README.md](tool/README.md).
 
 ## Why weeks
 
