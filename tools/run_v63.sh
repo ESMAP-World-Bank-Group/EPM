@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# v6.3 runs on the five-year grid: 32 central runs in two waves from scenarios_v63.csv (W1, W2), then the 58
-# runs of the sensitivity screen in two waves from scenarios_v63_screen.csv (W3, W4). One wave after the other.
+# v6.3 runs on the five-year grid: 32 central runs in two waves from scenarios_v63.csv (W1, W2), the 58 runs
+# of the sensitivity screen in two waves from scenarios_v63_screen.csv (W3, W4), then the 87 runs of screen 2
+# in four waves from scenarios_v63_screen2.csv (W5 to W8). One wave after the other.
 #
 #     bash tools/run_v63.sh              the central waves, W1 then W2
 #     bash tools/run_v63.sh W3 W4        only the waves named, in the order given
@@ -23,6 +24,13 @@
 #                               W2 holds for the other cases (Onland2R only)
 #   W4  26 runs, prefix v63x5   screen, BSSC and GECO: the 13 sensitivities of every case
 #   The screen inputs are built by tools/build_v63_screen.py (new files only, every v6.2 file unchanged).
+#   W5   4 runs, prefix v63y5   screen 2, centrals: Int and Ext FreeExp (corridor lines as candidates) and
+#                               AllCorridors (every corridor forced)
+#   W6  21 runs, prefix v63y5   screen 2, AllCorridors: the 14 Int sensitivities, then the 7 Ext sensitivities
+#   W7  35 runs, prefix v63y5   screen 2, the 7 new Int sensitivities (TYNDP 2026 LEV and HEV, TYNDP 2024 GA and
+#                               DE, CBAMBan, NoNukeAM, NoNukeEU) on Base BSSC GECO Onland2R AllCorridors
+#   W8  27 runs, prefix v63y5   screen 2, FreeExp: 20 Int sensitivities (all but CBAMBan), then 7 Ext
+#   The screen 2 inputs are built by tools/build_v63_screen2.py (new files only, every earlier file unchanged).
 #
 # RUN_JOBS (default 3) sets the scenarios alive at the same time. RUN_DATE (default 20261202) is the date of
 # the labels: keep the date of the first launch when relaunching, or finished runs start again.
@@ -35,10 +43,14 @@ JOBS=${RUN_JOBS:-3}
 PY=${PYTHON:-python}
 FOLDER=epm/input/data_blacksea
 ORDER="W1 W2"
-KNOWN="W1 W2 W3 W4"
+KNOWN="W1 W2 W3 W4 W5 W6 W7 W8"
 # the screen: sensitivities run on every case, and those W2 runs on Base BSSC GECO only
 SCREEN_INT="CaucasusGasNetback ArmeniaGasV61 EUDataCentres EUNuclearDelay EUREPlan CaucasusRESigned NoCTN RussiaOpen"
 SCREEN_EXT="EU26LEV EU26HEV EU24GA EU24DE EU24NTCBAM"
+# screen 2: every Int and Ext sensitivity so far, and the 7 new Int ones
+ALL_INT="T24 Fixed GeorgiaPolicy WorldGasHigh WorldGasLow EU24NT $SCREEN_INT"
+ALL_EXT="EUCBAM EU24NT $SCREEN_EXT"
+NEW_INT="EU26LEV EU26HEV EU24GA EU24DE CBAMBan NoNukeAM NoNukeEU"
 
 define() {  # sets FILE, PREFIX and COLS for the wave named
     COLS=""
@@ -75,6 +87,28 @@ define() {  # sets FILE, PREFIX and COLS for the wave named
                 for s in WorldGasHigh WorldGasLow EU24NT GeorgiaPolicy; do COLS="$COLS Int_Onland2R_${s}_v63_5y"; done
                 for s in EUCBAM EU24NT; do COLS="$COLS Ext_Onland2R_${s}_v63_5y"; done
             fi
+            ;;
+        W5|W6|W7|W8)
+            PREFIX=v63y5
+            FILE=scenarios_v63_screen2.csv
+            case "$1" in
+                W5) COLS="Int_FreeExp_v63_5y Ext_FreeExp_v63_5y Int_AllCorridors_v63_5y Ext_AllCorridors_v63_5y" ;;
+                W6)
+                    for s in $ALL_INT; do COLS="$COLS Int_AllCorridors_${s}_v63_5y"; done
+                    for s in $ALL_EXT; do COLS="$COLS Ext_AllCorridors_${s}_v63_5y"; done
+                    ;;
+                W7)
+                    for s in $NEW_INT; do
+                        for c in Base BSSC GECO Onland2R AllCorridors; do COLS="$COLS Int_${c}_${s}_v63_5y"; done
+                    done
+                    ;;
+                W8)
+                    for s in $ALL_INT $NEW_INT; do
+                        [ "$s" = CBAMBan ] || COLS="$COLS Int_FreeExp_${s}_v63_5y"
+                    done
+                    for s in $ALL_EXT; do COLS="$COLS Ext_FreeExp_${s}_v63_5y"; done
+                    ;;
+            esac
             ;;
         *) echo "unknown wave: $1 (waves: $KNOWN)"; exit 2 ;;
     esac
