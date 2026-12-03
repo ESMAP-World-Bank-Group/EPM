@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# v6.3 runs on the five-year grid: 32 runs in two waves, one wave after the other, all from scenarios_v63.csv.
+# v6.3 runs on the five-year grid: 32 central runs in two waves from scenarios_v63.csv (W1, W2), then the 58
+# runs of the sensitivity screen in two waves from scenarios_v63_screen.csv (W3, W4). One wave after the other.
 #
-#     bash tools/run_v63.sh              both waves, W1 then W2
-#     bash tools/run_v63.sh W2           only the waves named, in the order given
+#     bash tools/run_v63.sh              the central waves, W1 then W2
+#     bash tools/run_v63.sh W3 W4        only the waves named, in the order given
 #     bash tools/run_v63.sh --list       print the plan and what is already there, run nothing
 #
 # For the server, inside tmux or screen, with the conda environment of the model active. Each wave is one
@@ -18,6 +19,10 @@
 #                               Int Base BSSC GECO with the v6.2 borders (T24) and with the 2025 borders held (Fixed)
 #   W2  18 runs, prefix v63s5   Int Base BSSC GECO: GeorgiaPolicy WorldGasHigh WorldGasLow EU24NT
 #                               Ext Base BSSC GECO: EUCBAM EU24NT
+#   W3  32 runs, prefix v63x5   screen, Base and Onland2R: the 13 sensitivities of every case, then the 6 that
+#                               W2 holds for the other cases (Onland2R only)
+#   W4  26 runs, prefix v63x5   screen, BSSC and GECO: the 13 sensitivities of every case
+#   The screen inputs are built by tools/build_v63_screen.py (new files only, every v6.2 file unchanged).
 #
 # RUN_JOBS (default 3) sets the scenarios alive at the same time. RUN_DATE (default 20261202) is the date of
 # the labels: keep the date of the first launch when relaunching, or finished runs start again.
@@ -28,12 +33,16 @@ cd "$(dirname "$0")/.." || exit 2
 DATE=${RUN_DATE:-20261202}
 JOBS=${RUN_JOBS:-3}
 PY=${PYTHON:-python}
-FILE=scenarios_v63.csv
 FOLDER=epm/input/data_blacksea
 ORDER="W1 W2"
+KNOWN="W1 W2 W3 W4"
+# the screen: sensitivities run on every case, and those W2 runs on Base BSSC GECO only
+SCREEN_INT="CaucasusGasNetback ArmeniaGasV61 EUDataCentres EUNuclearDelay EUREPlan CaucasusRESigned NoCTN RussiaOpen"
+SCREEN_EXT="EU26LEV EU26HEV EU24GA EU24DE EU24NTCBAM"
 
-define() {  # sets PREFIX and COLS for the wave named
+define() {  # sets FILE, PREFIX and COLS for the wave named
     COLS=""
+    FILE=scenarios_v63.csv
     case "$1" in
         W1)
             PREFIX=v63c5
@@ -52,7 +61,22 @@ define() {  # sets PREFIX and COLS for the wave named
                 for c in Base BSSC GECO; do COLS="$COLS Ext_${c}_${s}_v63_5y"; done
             done
             ;;
-        *) echo "unknown wave: $1 (waves: $ORDER)"; exit 2 ;;
+        W3|W4)
+            PREFIX=v63x5
+            FILE=scenarios_v63_screen.csv
+            if [ "$1" = W3 ]; then CASES="Base Onland2R"; else CASES="BSSC GECO"; fi
+            for s in $SCREEN_INT; do
+                for c in $CASES; do COLS="$COLS Int_${c}_${s}_v63_5y"; done
+            done
+            for s in $SCREEN_EXT; do
+                for c in $CASES; do COLS="$COLS Ext_${c}_${s}_v63_5y"; done
+            done
+            if [ "$1" = W3 ]; then
+                for s in WorldGasHigh WorldGasLow EU24NT GeorgiaPolicy; do COLS="$COLS Int_Onland2R_${s}_v63_5y"; done
+                for s in EUCBAM EU24NT; do COLS="$COLS Ext_Onland2R_${s}_v63_5y"; done
+            fi
+            ;;
+        *) echo "unknown wave: $1 (waves: $KNOWN)"; exit 2 ;;
     esac
 }
 
@@ -63,15 +87,16 @@ for arg in "$@"; do
 done
 [ -n "$WAVES" ] || WAVES=$ORDER
 
-# Before anything runs: every wave is known and every column is in the scenario file.
-if [ ! -f "$FOLDER/$FILE" ]; then
-    echo "STOPPED before any run: $FOLDER/$FILE missing (git pull, then dvc pull -r r2)"
-    exit 2
-fi
-header=",$(head -n 1 "$FOLDER/$FILE" | tr -d '\r'),"
+# Before anything runs: every wave is known and every column is in the scenario file of its wave.
 gap=0
 for wave in $WAVES; do
     define "$wave"
+    if [ ! -f "$FOLDER/$FILE" ]; then
+        echo "wave $wave: $FOLDER/$FILE missing (git pull, then dvc pull -r r2)"
+        gap=1
+        continue
+    fi
+    header=",$(head -n 1 "$FOLDER/$FILE" | tr -d '\r'),"
     for col in $COLS; do
         case "$header" in
             *",$col,"*) ;;
