@@ -1,6 +1,6 @@
 outs:
-- md5: 02fa7be4ce91fffd7c1499381a105479.dir
-  size: 158167920
-  nfiles: 611
+- md5: 3cb820bf03a637a1d0ffb70925563d15.dir
+  size: 158508645
+  nfiles: 617
   hash: md5
   path: data_blacksea
