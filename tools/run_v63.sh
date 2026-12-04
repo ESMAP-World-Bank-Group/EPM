@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # v6.3 runs on the five-year grid: 32 central runs in two waves from scenarios_v63.csv (W1, W2), the 58 runs
-# of the sensitivity screen in two waves from scenarios_v63_screen.csv (W3, W4), then the 87 runs of screen 2
-# in four waves from scenarios_v63_screen2.csv (W5 to W8). One wave after the other.
+# of the sensitivity screen in two waves from scenarios_v63_screen.csv (W3, W4), the 87 runs of screen 2
+# in four waves from scenarios_v63_screen2.csv (W5 to W8), then the 32 runs of the Armenia to Türkiye line in two
+# waves from scenarios_v63_artur.csv (W9, W10). One wave after the other.
 #
 #     bash tools/run_v63.sh              the central waves, W1 then W2
 #     bash tools/run_v63.sh W3 W4        only the waves named, in the order given
@@ -31,6 +32,10 @@
 #                               DE, CBAMBan, NoNukeAM, NoNukeEU) on Base BSSC GECO Onland2R AllCorridors
 #   W8  27 runs, prefix v63y5   screen 2, FreeExp: 20 Int sensitivities (all but CBAMBan), then 7 Ext
 #   The screen 2 inputs are built by tools/build_v63_screen2.py (new files only, every earlier file unchanged).
+#   W9  13 runs, prefix v63a5   ArTur (Armenia to EastAna, 500 MW from 2032): Int and Ext centrals, the 9 Int
+#                               sensitivities closest to Armenia, then Int Onland2R and GECO with ArTur added
+#   W10 19 runs, prefix v63a5   ArTur: the 12 other Int sensitivities, then the 7 Ext sensitivities
+#   The ArTur inputs are built by tools/build_v63_artur.py (new files only, every earlier file unchanged).
 #
 # RUN_JOBS (default 3) sets the scenarios alive at the same time. RUN_DATE (default 20261202) is the date of
 # the labels: keep the date of the first launch when relaunching, or finished runs start again.
@@ -43,7 +48,7 @@ JOBS=${RUN_JOBS:-3}
 PY=${PYTHON:-python}
 FOLDER=epm/input/data_blacksea
 ORDER="W1 W2"
-KNOWN="W1 W2 W3 W4 W5 W6 W7 W8"
+KNOWN="W1 W2 W3 W4 W5 W6 W7 W8 W9 W10"
 # the screen: sensitivities run on every case, and those W2 runs on Base BSSC GECO only
 SCREEN_INT="CaucasusGasNetback ArmeniaGasV61 EUDataCentres EUNuclearDelay EUREPlan CaucasusRESigned NoCTN RussiaOpen"
 SCREEN_EXT="EU26LEV EU26HEV EU24GA EU24DE EU24NTCBAM"
@@ -51,6 +56,9 @@ SCREEN_EXT="EU26LEV EU26HEV EU24GA EU24DE EU24NTCBAM"
 ALL_INT="T24 Fixed GeorgiaPolicy WorldGasHigh WorldGasLow EU24NT $SCREEN_INT"
 ALL_EXT="EUCBAM EU24NT $SCREEN_EXT"
 NEW_INT="EU26LEV EU26HEV EU24GA EU24DE CBAMBan NoNukeAM NoNukeEU"
+# ArTur: the Int sensitivities closest to Armenia first, then the others
+ARTUR_AM="NoCTN NoNukeAM ArmeniaGasV61 CaucasusGasNetback CaucasusRESigned GeorgiaPolicy RussiaOpen WorldGasHigh WorldGasLow"
+ARTUR_INT="T24 Fixed EU24NT EU26LEV EU26HEV EU24GA EU24DE CBAMBan NoNukeEU EUDataCentres EUNuclearDelay EUREPlan"
 
 define() {  # sets FILE, PREFIX and COLS for the wave named
     COLS=""
@@ -109,6 +117,18 @@ define() {  # sets FILE, PREFIX and COLS for the wave named
                     for s in $ALL_EXT; do COLS="$COLS Ext_FreeExp_${s}_v63_5y"; done
                     ;;
             esac
+            ;;
+        W9|W10)
+            PREFIX=v63a5
+            FILE=scenarios_v63_artur.csv
+            if [ "$1" = W9 ]; then
+                COLS="Int_ArTur_v63_5y Ext_ArTur_v63_5y"
+                for s in $ARTUR_AM; do COLS="$COLS Int_ArTur_${s}_v63_5y"; done
+                COLS="$COLS Int_Onland2RArTur_v63_5y Int_GECOArTur_v63_5y"
+            else
+                for s in $ARTUR_INT; do COLS="$COLS Int_ArTur_${s}_v63_5y"; done
+                for s in $ALL_EXT; do COLS="$COLS Ext_ArTur_${s}_v63_5y"; done
+            fi
             ;;
         *) echo "unknown wave: $1 (waves: $KNOWN)"; exit 2 ;;
     esac
