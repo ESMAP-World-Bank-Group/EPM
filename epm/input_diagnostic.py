@@ -204,9 +204,17 @@ def _parse_input_readers(
     """
 
     text = gms_path.read_text(encoding="utf-8")
+    model_dir = gms_path.parent
+    input_root = Path(root_input)
+    dataset = Path(folder_input)
+    # Also accept a relative folder that already includes the input root.
+    if not dataset.is_relative_to(input_root):
+        dataset = input_root / dataset
+
     macros: Dict[str, str] = {
-        "ROOT_INPUT": root_input,
-        "FOLDER_INPUT": folder_input,
+        "ROOT_INPUT": str((model_dir / input_root).resolve()),
+        "FOLDER_INPUT": str((model_dir / dataset).resolve()),
+        "modeldir": f"{model_dir.as_posix()}/",
     }
 
     csv_inputs: List[CSVInput] = []
@@ -537,7 +545,7 @@ def run_diagnostics(args: argparse.Namespace) -> int:
     grouped = _collect_messages_by_severity(messages)
     total_errors = len(grouped.get("ERROR", []))
 
-    print(f"Input diagnostics for {macros['ROOT_INPUT']}/{macros['FOLDER_INPUT']}")
+    print(f"Input diagnostics for {macros['FOLDER_INPUT']}")
     for severity in ("ERROR", "WARNING", "INFO"):
         entries = grouped.get(severity, [])
         if not entries:
@@ -569,12 +577,12 @@ def _build_argument_parser() -> argparse.ArgumentParser:
         "--root-input",
         dest="root_input",
         default="input",
-        help="Value to substitute for %%ROOT_INPUT%% (default: %(default)s).",
+        help="Dataset root, relative to input_readers.gms if not absolute (default: %(default)s).",
     )
     parser.add_argument(
         "--folder",
         default="data_test",
-        help="Value to substitute for %%FOLDER_INPUT%% (default: %(default)s).",
+        help="Dataset name under the input root or an absolute dataset path (default: %(default)s).",
     )
     parser.add_argument(
         "--show-loaded",

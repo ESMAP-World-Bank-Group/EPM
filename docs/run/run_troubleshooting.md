@@ -8,6 +8,15 @@ The EPM code performs several automatic checks on input data. If the model fails
 
 ## Debugging Input File Errors
 
+From the repository root, run the offline CSV diagnostics before starting GAMS:
+
+```sh
+python -m epm.input_diagnostic --folder data_test
+```
+
+The command checks the default CSV paths declared by `input_readers.gms` without loading GAMS.
+Use `--folder` to select another dataset or `--root-input` to point to a different dataset root.
+
 `90% of errors` come from incorrectly formatted input files, and GAMS logs are not always helpful for pinpointing the faulty one.
 
 To identify which input is causing the issue, enable trace mode by setting `--TRACE` to 1 in GAMS Studio. Trace mode prints the full log when reading `.csv` files, making it easier to see which file fails.
