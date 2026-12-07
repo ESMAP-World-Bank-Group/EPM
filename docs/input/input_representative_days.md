@@ -59,4 +59,7 @@ The selection process starts from hourly time series for load, solar PV, and win
   - `pDemandProfile.csv`: load profiles,
   - `pVREProfile.csv`: PV and wind profiles.
 
+The time weights in `pHours.csv` must be positive and sum to 8,760 hours. EPM allows an absolute difference
+of `1e-6` hours in the annual total to account for rounding in CSVs with fractional weights.
+
 For additional information and implementation details, refer to the [notebook on representative days](https://esmap-world-bank-group.github.io/EPM/docs/representative_days.html).
