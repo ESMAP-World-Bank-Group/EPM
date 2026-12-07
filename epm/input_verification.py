@@ -38,6 +38,7 @@ Contact:
 **********************************************************************
 """
 
+import math
 import os
 from types import SimpleNamespace
 
@@ -414,7 +415,7 @@ def _check_candidate_build_limits(gams, db):
 
 
 def _check_hours(gams, db):
-    """Validate that pHours values are positive and total 8760 hours."""
+    """Validate positive time weights and a full year within rounding tolerance."""
     try:
         p_hours = db["pHours"]
         records = p_hours.records
@@ -429,10 +430,15 @@ def _check_hours(gams, db):
             gams.printLog("Success: All values pHours positive.")
 
         total_hours = records["value"].sum()
-        if total_hours == 8760:
-            gams.printLog("Success: The sum of pHours is exactly 8760.")
+        # Fractional hours exported to CSV can accumulate small rounding errors.
+        hours_tolerance = 1e-6
+        if math.isclose(total_hours, 8760, rel_tol=0.0, abs_tol=hours_tolerance):
+            gams.printLog("Success: The sum of pHours is 8760 within rounding tolerance.")
         else:
-            msg = f"Error: The sum of pHours is {total_hours}, which is not 8760."
+            msg = (
+                f"Error: The sum of pHours is {total_hours}, outside the "
+                f"{hours_tolerance:g}-hour tolerance around 8760."
+            )
             gams.printLog(msg)
             raise ValueError(msg)
     except ValueError:
