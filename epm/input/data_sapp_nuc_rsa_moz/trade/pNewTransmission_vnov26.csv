@@ -1,5 +1,6 @@
 From,To,EarliestEntry,MaximumNumOfLines,CapacityPerLine,CostPerLine,Life,Status
 Angola_South,Namibia,2029,1,400,80,30,2
+Angola_South,Namibia,2032,1,225,43,30,3
 Botswana,Zimbabwe_West,2030,2,300,305.731,30,3
 DRC,Angola_North,2036,2,500,246.8046,30,3
 Angola_North,Angola_East,2036,2,600,450,30,3
@@ -15,7 +16,7 @@ Namibia,South_Africa,2028,1,925,142.6,30,2
 Namibia,Botswana,2036,2,500,344.52,30,3
 South_Africa,Botswana,2034,2,800,128.515,30,3
 Tanzania,Mozambique_North,2036,2,800,150.02,30,3
-Tanzania,Malawi,2036,1,800,150.02,30,0
+Tanzania,Malawi,2036,1,800,150.02,30,3
 Zambia,Zimbabwe_West,2034,2,300,68.352,30,3
 Zambia,Tanzania,2029,1,800,315,30,2
 Mozambique_Central,Zambia,2034,2,800,230,30,3

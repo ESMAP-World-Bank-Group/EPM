@@ -280,7 +280,7 @@ The parent scenarios must be solved with `solvemode = 1` so that they save `PA_p
 python epm.py --folder_input data_test --scenarios -S baseline HighDemand --montecarlo --montecarlo_samples 30 --uncertainties mc_uncertainties.csv --no_plot_dispatch
 ```
 
-The uncertainties file can be given relative to `folder_input` or to the `epm` folder. Each parent and sample gives a run named `<scenario>_MC001`, `<scenario>_MC002`, ... The modified inputs are written in `montecarlo/` folders next to the original files (ignored by git and overwritten by each run).
+The uncertainties file can be given relative to `folder_input` or to the `epm` folder. Each parent and sample gives a run named `<scenario>_MC001`, `<scenario>_MC002`, ... The modified inputs are written in `montecarlo/` folders next to the original files (ignored by git and overwritten by each run).l
 
 - With `--simple`, the samples are built after the reduction, so parents and samples use the same years.
 - Number of samples: P90/P95 values and exceedance curves need many samples; use 20–30 at least, and at least the number of weather years with `climate_year`. Each sample is one dispatch run per parent scenario; `--parallel` runs them side by side.
