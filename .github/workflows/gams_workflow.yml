@@ -7,7 +7,21 @@ on:
     branches: [main]
 
 jobs:
+  checker:
+    name: Test regression checker
+    runs-on: ubuntu-latest
+    container: gams/gams:53.5.1
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v3
+
+      - name: Test regression checker with GDX fixtures
+        run: /gams/GMSPython/python tools/test_model_regression.py
+
   build:
+    # GitHub withholds the repository license from external pull requests.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     container:
       # Pinned: GAMS 54.x returns gams-transfer records with categorical dtypes,
@@ -23,7 +37,11 @@ jobs:
         env:
           GAMS_LICENSE: ${{ secrets.GAMS_LICENSE }}
         run: |
-          echo "$GAMS_LICENSE" > /gams/gamslice.txt
+          if [ -z "$GAMS_LICENSE" ]; then
+            echo '::error::GAMS_LICENSE is required for the model solves.'
+            exit 1
+          fi
+          printf '%s\n' "$GAMS_LICENSE" > /gams/gamslice.txt
 
       - name: Run GAMS model
         run: |

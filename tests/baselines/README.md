@@ -5,6 +5,10 @@ The GAMS workflow checks the bundled `data_test` case in RMIP mode using GAMS
 for the RMIP. Both solvers are available under a GAMS Personal license. The
 workflow also runs the standard CONOPT and CPLEX case.
 
+On external pull requests, GitHub Actions runs the regression checker's GDX
+fixture tests. The licensed model solves run on pushes to `main` and on pull
+requests from branches in the same repository, which can access `GAMS_LICENSE`.
+
 From the repository root, with `gams` on `PATH` and a Python installation with
 `gams.transfer` (such as GMSPython), run:
 
