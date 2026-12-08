@@ -1,0 +1,21 @@
+{
+  "reference": {
+    "model_commit": "7e5d04c619e2a1d2f234e587fea421b55ecd2b2e",
+    "input_folder": "epm/input/data_test",
+    "model_type": "RMIP",
+    "gams_version": "53.5.1",
+    "demand_solver": "IPOPT 3.14.19",
+    "rmip_solver": "HiGHS 1.12.0 (IPM)",
+    "platform": "macOS arm64"
+  },
+  "relative_tolerance": 0.001,
+  "metrics": {
+    "emissions_mtco2_2025": 5.1150472272771,
+    "emissions_mtco2_2030": 5.349283902591259,
+    "emissions_mtco2_2040": 1.6656680592179418,
+    "generation_gwh_2025": 39000.857572193425,
+    "generation_gwh_2030": 48938.3728919314,
+    "generation_gwh_2040": 75451.8196243374,
+    "system_cost_musd": 23671.365100936175
+  }
+}

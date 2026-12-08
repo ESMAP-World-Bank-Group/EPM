@@ -29,3 +29,9 @@ jobs:
         run: |
           cd epm
           gams main.gms --MODELTYPE RMIP
+
+      - name: Check data_test model outputs
+        run: |
+          /gams/GMSPython/python tools/check_model_regression.py \
+            --solve "$RUNNER_TEMP/epm-model-regression" \
+            --baseline tests/baselines/data_test_rmip.json
