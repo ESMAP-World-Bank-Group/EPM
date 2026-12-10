@@ -11,6 +11,18 @@ import os
 import shutil
 from pathlib import Path
 
+# Parallel execution settings
+CPU_COUNT = os.cpu_count() or 1
+RESERVED_CPUS = 2
+
+PARALLEL_SEASONS = min(4, max(1, CPU_COUNT - RESERVED_CPUS))
+
+MIP_THREADS = max(
+    1,
+    (CPU_COUNT - RESERVED_CPUS) // PARALLEL_SEASONS
+)
+
+
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[2]          # EPM repository root (tool is in pre-analysis/maldives_repdays/tool)
 INPUTS = ROOT / "inputs"
