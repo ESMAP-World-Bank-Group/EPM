@@ -157,9 +157,9 @@ Parameters
 
   pCostsPlant(z, g, *, y)                       'Yearly cost breakdown by plant and year'
   
-  pCapexInvestmentPlant(z, g, *, y) 'CAPEX investment [USD] by plant and component'
-  pCapexInvestmentTransmission(z, z2, y) 'Transmission CAPEX [USD] by line and year'
-  pCapexInvestmentComponent(z, *, y) 'Annual CAPEX investment [USD] by component and zone'                                          
+  pCapexInvestmentPlant(z, g, *, y)             'CAPEX investment [USD] by plant and component'
+  pCapexInvestmentTransmission(z, z2, y)        'Transmission CAPEX [USD] by line and year'
+  pCapexInvestmentComponent(z, *, y)            'Annual CAPEX investment [USD] by component and zone'                                          
   pCapexInvestment(z, y)                        'Annual CAPEX investment in USD by zone and year'
 
   pHourlyPrice(z, q, d, t, y)                   'Marginal cost [USD/MWh] by zone, time, and year'
@@ -175,10 +175,10 @@ Parameters
   pCostsSystem(sumhdr, y)                       'Annual cost summary [million USD] by system and year'
   pNetPresentCostSystem(*)                      'System-level cost summary [million USD], weighted and discounted'
   pNetPresentCostSystemPerMWh(*)                'System-level cost summary [$ / MWh], weighted and discounted'
-  pYearlySystemCostEnergyBasis(y)                'System cost energy denominator [MWh] by year'
-  pDiscountedDemandZoneMWh(z)                    'Discounted electricity demand basis [MWh] by zone'
-  pDiscountedDemandCountryMWh(c)                 'Discounted electricity demand basis [MWh] by country'
-  pDiscountedDemandSystemMWh                     'Discounted electricity demand basis [MWh] for the system'
+  pYearlySystemCostEnergyBasis(y)               'System cost energy denominator [MWh] by year'
+  pDiscountedDemandZoneMWh(z)                   'Discounted electricity demand basis [MWh] by zone'
+  pDiscountedDemandCountryMWh(c)                'Discounted electricity demand basis [MWh] by country'
+  pDiscountedDemandSystemMWh                    'Discounted electricity demand basis [MWh] for the system'
 
   pFuelCosts(z, f, y)                           'Annual fuel costs [million USD] by fuel, zone, and year'
   pFuelCostsCountry(c, f, y)                    'Annual fuel costs [million USD] by fuel, country, and year'
@@ -494,46 +494,52 @@ pCostsPlant(z, g, "Spinning Reserve Cost: $m", y)$gzmap(g, z) =
 
 * Generation CAPEX - with capex trajectories (dc)
 pCapexInvestmentPlant(zgmap(z,g), "Generation", y)$((not st(g)) and dc(g)) =
-  1e6 * vBuild.l(g, y) * pGenData(g, "Capex") * pCapexTrajectories(g, y);
+  1e6 * vBuild.l(g, y) * pGenData(g, "Capex") * pCapexTrajectories(g, y)  ;
 
 * Generation CAPEX - without capex trajectories (ndc) - use trajectory = 1
-pCapexInvestmentPlant(zgmap(z,g), "Generation", y)$((not st(g)) and ndc(g)) =
-  1e6 * vBuild.l(g, y) * pGenData(g, "Capex");
+pCapexInvestmentPlant(zgmap(z,g), "Generation", y)$((not st(g)) and ndc(g))
+  =
+  1e6 * vBuild.l(g, y) * pGenData(g, "Capex") ;
 
 * Storage CAPEX - with capex trajectories (dc)
-pCapexInvestmentPlant(zgmap(z,g), "StorageEnergy", y)$((st(g)) and (not cs(g)) and dc(g)) =
-  1e3 * vBuildStor.l(g, y) * pStorageData(g, "CapexMWh") * pCapexTrajectories(g, y) +
-  1e6 * vBuild.l(g, y) * pGenData(g, "Capex") * pCapexTrajectories(g, y);
+pCapexInvestmentPlant(zgmap(z,g), "StorageEnergy", y)$((st(g)) and (not cs(g)) and dc(g))
+  =
+  (1e3 * vBuildStor.l(g, y) * pStorageData(g, "CapexMWh") * pCapexTrajectories(g, y) +
+  1e6 * vBuild.l(g, y) * pGenData(g, "Capex") * pCapexTrajectories(g, y));
 
 * Storage CAPEX - without capex trajectories (ndc) - use trajectory = 1
-pCapexInvestmentPlant(zgmap(z,g), "StorageEnergy", y)$((st(g)) and (not cs(g)) and ndc(g)) =
-  1e3 * vBuildStor.l(g, y) * pStorageData(g, "CapexMWh") +
-  1e6 * vBuild.l(g, y) * pGenData(g, "Capex");
+pCapexInvestmentPlant(zgmap(z,g), "StorageEnergy", y)$((st(g)) and (not cs(g)) and ndc(g))
+  =
+  (1e3 * vBuildStor.l(g, y) * pStorageData(g, "CapexMWh") +
+  1e6 * vBuild.l(g, y) * pGenData(g, "Capex")) ;
 
 * CSP Thermal Field CAPEX - with capex trajectories (dc)
-pCapexInvestmentPlant(zgmap(z,g), "CSPThermalField", y)$(cs(g) and dc(g)) =
-  1e3 * vBuildTherm.l(g, y) * pCSPData(g, "Thermal Field", "CapexMWh") * 1e3 * pCapexTrajectories(g, y);
+pCapexInvestmentPlant(zgmap(z,g), "CSPThermalField", y)$(cs(g) and dc(g))
+  =
+  (1e3 * vBuildTherm.l(g, y) * pCSPData(g, "Thermal Field", "CapexMWh") * 1e3 * pCapexTrajectories(g, y)) ;
 
 * CSP Thermal Field CAPEX - without capex trajectories (ndc) - use trajectory = 1
 pCapexInvestmentPlant(zgmap(z,g), "CSPThermalField", y)$(cs(g) and ndc(g)) =
-  1e3 * vBuildTherm.l(g, y) * pCSPData(g, "Thermal Field", "CapexMWh") * 1e3;
+  1e3 * vBuildTherm.l(g, y) * pCSPData(g, "Thermal Field", "CapexMWh") * 1e3 ;
 
 * CSP Storage CAPEX - with capex trajectories (dc)
 pCapexInvestmentPlant(zgmap(z,g), "CSPStorage", y)$(cs(g) and dc(g)) =
-  1e3 * vBuildStor.l(g, y) * pCSPData(g, "Storage", "CapexMWh") * pCapexTrajectories(g, y);
+  1e3 * vBuildStor.l(g, y) * pCSPData(g, "Storage", "CapexMWh") * pCapexTrajectories(g, y) ;
 
 * CSP Storage CAPEX - without capex trajectories (ndc) - use trajectory = 1
-pCapexInvestmentPlant(zgmap(z,g), "CSPStorage", y)$(cs(g) and ndc(g)) =
-  1e3 * vBuildStor.l(g, y) * pCSPData(g, "Storage", "CapexMWh");
+pCapexInvestmentPlant(zgmap(z,g), "CSPStorage", y)$(cs(g) and ndc(g))
+  =
+  (1e3 * vBuildStor.l(g, y) * pCSPData(g, "Storage", "CapexMWh"));
 
 * Derive zonal totals per component (generation-related ones come from plants)
 pCapexInvestmentComponent(z, capexComponentPlant, y) =
-  sum(zgmap(z, g), pCapexInvestmentPlant(z, g, capexComponentPlant, y));
+  sum(zgmap(z, g), pCapexInvestmentPlant(z, g, capexComponentPlant, y)) *  1e-6;
 
 * Hydrogen CAPEX is tracked separately
 pCapexInvestmentComponent(z, "Hydrogen", y)$fEnableH2Production =
-  1e6 * sum(zH2map(z, hh),
+  sum(zH2map(z, hh),
     vBuildH2.l(hh, y) * pH2Data(hh, "Capex") * pCapexTrajectoriesH2(hh, y)
+    * 1e6 
   );
 
 * Transmission CAPEX additions
@@ -541,13 +547,14 @@ pCapexInvestmentComponent(z, "Transmission", y)$(fAllowTransferExpansion and sum
   0.5 * sum(sTopology(z, z2),
     vBuildTransmissionLine.l(z, z2, y)
     * symmax(pNewTransmission, z, z2, "CostPerLine")
-    * 1e6
+    * 1e6 * 1e-6
   );
 
 pCapexInvestmentTransmission(sTopology(z, z2), y)$fAllowTransferExpansion =
   0.5 * vBuildTransmissionLine.l(z, z2, y)
   * symmax(pNewTransmission, z, z2, "CostPerLine")
-  * 1e6;
+  * 1e6 * 1e-6
+;
 
 * ---------------------------------------------------------
 * Zone-level CAPEX investment flows [$]
@@ -565,7 +572,8 @@ pCapexInvestmentTransmission(sTopology(z, z2), y)$fAllowTransferExpansion =
 
 pCapexInvestment(z, y) =
   sum(capexComponent, pCapexInvestmentComponent(z, capexComponent, y))
-  + 1e-6;
+*+ 1e-6
+;
 
 
 * ---------------------------------------------------------
