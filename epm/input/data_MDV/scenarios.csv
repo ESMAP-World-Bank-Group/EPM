@@ -44,7 +44,7 @@ pLossFactorInternal,,,,,
 pMaxPriceImportShare,,,,,
 pMaxAnnualExternalTradeShare,,,,,
 pMinImport,,,,,
-pNewTransmission,,,trade/pNewTransmission_Base.csv,trade/pNewTransmission_Base.csv,trade/pNewTransmission_Base.csv
+pNewTransmission,,,trade/pNewTransmission_Comm.csv,trade/pNewTransmission_Comm.csv,trade/pNewTransmission_Comm.csv
 pTradePrice,,,,,
 pTransferLimit,,,,,
 H2,,,,,

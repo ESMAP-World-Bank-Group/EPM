@@ -443,68 +443,68 @@ $include %DEMAND_FILE%
 
 * Read main parameters from pSettings
 
-fEnableStorage                     = pSettings("fEnableStorage");
-fDispatchMode                      = pSettings("fDispatchMode");
+fEnableStorage                      = pSettings("fEnableStorage");
+fDispatchMode                       = pSettings("fDispatchMode");
 
 * --- Settings: Dispatch constraint switches
-fApplyMinGenCommitment      = pSettings("fApplyMinGenCommitment");
-fApplyStartupCost                  = pSettings("fApplyStartupCost");
-fApplyRampConstraint               = pSettings("fApplyRampConstraint");
-fApplyMUDT                       = pSettings("fApplyMUDT");
+fApplyMinGenCommitment              = pSettings("fApplyMinGenCommitment");
+fApplyStartupCost                   = pSettings("fApplyStartupCost");
+fApplyRampConstraint                = pSettings("fApplyRampConstraint");
+fApplyMUDT                          = pSettings("fApplyMUDT");
 
 * --- Settings: Economic parameters and penalties
-pDR                          = pSettings("DR");
-pWACC                        = pSettings("WACC");
-pVoLL                        = pSettings("VoLL");
-pPlanningReserveVoLL         = pSettings("ReserveVoLL");
-pSpinningReserveVoLL         = pSettings("SpinReserveVoLL");
-pSurplusPenalty              = pSettings("CostSurplus");
-pCostOfCurtailment           = pSettings("CostCurtail");
-pCostOfCO2backstop           = pSettings("CO2backstop");
-pH2UnservedCost              = pSettings("H2UnservedCost");
-ssMaxCapitalInvestmentInvestment = pSettings("sMaxCapitalInvestment") * 1e6;
+pDR                                 = pSettings("DR");
+pWACC                               = pSettings("WACC");
+pVoLL                               = pSettings("VoLL");
+pPlanningReserveVoLL                = pSettings("ReserveVoLL");
+pSpinningReserveVoLL                = pSettings("SpinReserveVoLL");
+pSurplusPenalty                     = pSettings("CostSurplus");
+pCostOfCurtailment                  = pSettings("CostCurtail");
+pCostOfCO2backstop                  = pSettings("CO2backstop");
+pH2UnservedCost                     = pSettings("H2UnservedCost");
+ssMaxCapitalInvestmentInvestment    = pSettings("sMaxCapitalInvestment") * 1e6;
 
 * --- Settings: Reserve requirements
-fApplyPlanningReserveConstraint    = pSettings("fApplyPlanningReserveConstraint");
-sReserveMarginPct                  = pSettings("sReserveMarginPct");
-fApplyCountrySpinReserveConstraint = pSettings("fApplyCountrySpinReserveConstraint");
-fApplySystemSpinReserveConstraint = pSettings("fApplySystemSpinReserveConstraint");
-psVREForecastErrorPct              = pSettings("sVREForecastErrorPct");
-sIntercoReserveContributionPct     = pSettings("sIntercoReserveContributionPct");
-fCountIntercoForReserves           = pSettings("fCountIntercoForReserves");
+fApplyPlanningReserveConstraint     = pSettings("fApplyPlanningReserveConstraint");
+sReserveMarginPct                   = pSettings("sReserveMarginPct");
+fApplyCountrySpinReserveConstraint  = pSettings("fApplyCountrySpinReserveConstraint");
+fApplySystemSpinReserveConstraint   = pSettings("fApplySystemSpinReserveConstraint");
+psVREForecastErrorPct               = pSettings("sVREForecastErrorPct");
+sIntercoReserveContributionPct      = pSettings("sIntercoReserveContributionPct");
+fCountIntercoForReserves            = pSettings("fCountIntercoForReserves");
 
 * --- Settings: Policy and operational switches
-fApplyMinGenShareAllHours      = pSettings("fApplyMinGenShareAllHours");
-fApplyFuelConstraint               = pSettings("fApplyFuelConstraint");
-fApplyGenerationPhaseout           = pSettings("fApplyGenerationPhaseout");
-fApplyCapitalConstraint            = pSettings("fApplyCapitalConstraint");
+fApplyMinGenShareAllHours           = pSettings("fApplyMinGenShareAllHours");
+fApplyFuelConstraint                = pSettings("fApplyFuelConstraint");
+fApplyGenerationPhaseout            = pSettings("fApplyGenerationPhaseout");
+fApplyCapitalConstraint             = pSettings("fApplyCapitalConstraint");
 * Optional contracted transfer volumes. Absent from pSettings.csv means 0, so
 * this stays off unless a study asks for it.
-fApplyContractedTrade              = pSettings("fApplyContractedTrade");
-sContractedTradeFirstYear          = pSettings("sContractedTradeFirstYear");
-fEnableCSP                         = pSettings("fEnableCSP");
-fEnableCapacityExpansion           = pSettings("fEnableCapacityExpansion");
-pMinRE                             = pSettings("sMinRenewableSharePct");
-pMinsRenewableTargetYear           = pSettings("sRenewableTargetYear");
-fApplyCountryCo2Constraint         = pSettings("fApplyCountryCo2Constraint");
-fApplySystemCo2Constraint         = pSettings("fApplySystemCo2Constraint");
-fEnableCarbonPrice                     = pSettings("fEnableCarbonPrice");
-fEnableEnergyEfficiency           = pSettings("fEnableEnergyEfficiency");
+fApplyContractedTrade               = pSettings("fApplyContractedTrade");
+sContractedTradeFirstYear           = pSettings("sContractedTradeFirstYear");
+fEnableCSP                          = pSettings("fEnableCSP");
+fEnableCapacityExpansion            = pSettings("fEnableCapacityExpansion");
+pMinRE                              = pSettings("sMinRenewableSharePct");
+pMinsRenewableTargetYear            = pSettings("sRenewableTargetYear");
+fApplyCountryCo2Constraint          = pSettings("fApplyCountryCo2Constraint");
+fApplySystemCo2Constraint           = pSettings("fApplySystemCo2Constraint");
+fEnableCarbonPrice                  = pSettings("fEnableCarbonPrice");
+fEnableEnergyEfficiency             = pSettings("fEnableEnergyEfficiency");
 
 
 * --- Settings: Transmission and trade
-fEnableInternalExchange            = pSettings("fEnableInternalExchange");
-fRemoveInternalTransferLimit       = pSettings("fRemoveInternalTransferLimit");
-fAllowTransferExpansion            = pSettings("fAllowTransferExpansion");
-fAllowTransferExpansion            = fAllowTransferExpansion * fEnableCapacityExpansion;
+fEnableInternalExchange             = pSettings("fEnableInternalExchange");
+fRemoveInternalTransferLimit        = pSettings("fRemoveInternalTransferLimit");
+fAllowTransferExpansion             = pSettings("fAllowTransferExpansion");
+fAllowTransferExpansion             = fAllowTransferExpansion * fEnableCapacityExpansion;
 
-fEnableExternalExchange            = pSettings("fEnableExternalExchange");
-sMaxHourlyImportExternalShare                 = pSettings("sMaxHourlyImportExternalShare");
-sMaxHourlyExportExternalShare                 = pSettings("sMaxHourlyExportExternalShare");
+fEnableExternalExchange             = pSettings("fEnableExternalExchange");
+sMaxHourlyImportExternalShare       = pSettings("sMaxHourlyImportExternalShare");
+sMaxHourlyExportExternalShare       = pSettings("sMaxHourlyExportExternalShare");
 
 * --- Settings: Hydrogen options
-fEnableCapexTrajectoryH2           = pSettings("fEnableCapexTrajectoryH2");
-fEnableH2Production               = pSettings("fEnableH2Production");
+fEnableCapexTrajectoryH2            = pSettings("fEnableCapexTrajectoryH2");
+fEnableH2Production                 = pSettings("fEnableH2Production");
 
 * ----------------------------
 singleton set sFinalYear(y);

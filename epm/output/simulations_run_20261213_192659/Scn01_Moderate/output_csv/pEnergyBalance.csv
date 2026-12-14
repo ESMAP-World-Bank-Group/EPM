@@ -1,0 +1,229 @@
+c,z,y,uni,value
+GMR,Gulhifalhu,2025,Demand: GWh,0.4000000000000001
+GMR,Gulhifalhu,2025,Total Demand: GWh,0.4000000000000001
+GMR,Gulhifalhu,2025,Total production: GWh,0.4000000000000001
+GMR,Gulhifalhu,2026,Demand: GWh,0.4256198349999998
+GMR,Gulhifalhu,2026,Total Demand: GWh,0.4256198349999998
+GMR,Gulhifalhu,2026,Total production: GWh,0.4256198349999998
+GMR,Gulhifalhu,2027,Demand: GWh,0.4553719010000002
+GMR,Gulhifalhu,2027,Total Demand: GWh,0.4553719010000002
+GMR,Gulhifalhu,2027,Total production: GWh,0.4553719010000002
+GMR,Gulhifalhu,2028,Demand: GWh,0.4719008259999996
+GMR,Gulhifalhu,2028,Total Demand: GWh,0.4719008259999996
+GMR,Gulhifalhu,2028,Total production: GWh,0.4719008259999996
+GMR,Gulhifalhu,2029,Demand: GWh,0.4909090909999997
+GMR,Gulhifalhu,2029,Surplus generation: GWh,21.42947085032833
+GMR,Gulhifalhu,2029,Total Demand: GWh,0.4909090909999997
+GMR,Gulhifalhu,2029,Total production: GWh,21.92037994132829
+GMR,Gulhifalhu,2030,Demand: GWh,0.512396694
+GMR,Gulhifalhu,2030,Surplus generation: GWh,21.408759077763392
+GMR,Gulhifalhu,2030,Total Demand: GWh,0.512396694
+GMR,Gulhifalhu,2030,Total production: GWh,21.92115577176336
+GMR,Gulhifalhu,2035,Demand: GWh,0.6082644630000004
+GMR,Gulhifalhu,2035,Surplus generation: GWh,21.31674193059156
+GMR,Gulhifalhu,2035,Total Demand: GWh,0.6082644630000004
+GMR,Gulhifalhu,2035,Total production: GWh,21.92500639359153
+GMR,Gulhifalhu,2040,Demand: GWh,0.7049586780000009
+GMR,Gulhifalhu,2040,Surplus generation: GWh,21.203468714831622
+GMR,Gulhifalhu,2040,Total Demand: GWh,0.7049586780000009
+GMR,Gulhifalhu,2040,Total production: GWh,21.929007231928267
+GMR,Gulhifalhu,2045,Demand: GWh,0.8172403180000011
+GMR,Gulhifalhu,2045,Surplus generation: GWh,21.094008367705225
+GMR,Gulhifalhu,2045,Total Demand: GWh,0.8172403180000011
+GMR,Gulhifalhu,2045,Total production: GWh,21.93405310154599
+GMR,Gulhifalhu,2050,Demand: GWh,0.947405514
+GMR,Gulhifalhu,2050,Surplus generation: GWh,20.88472078901929
+GMR,Gulhifalhu,2050,Total Demand: GWh,0.947405514
+GMR,Gulhifalhu,2050,Total production: GWh,21.974103322043675
+GMR,Gulhifalhu,2050,Unmet demand: GWh,0.0049853873867953
+GMR,Hulhumale,2025,Demand: GWh,68.69999999999999
+GMR,Hulhumale,2025,Total Demand: GWh,68.69999999999999
+GMR,Hulhumale,2025,Total production: GWh,68.69999999999996
+GMR,Hulhumale,2026,Demand: GWh,73.10020661000009
+GMR,Hulhumale,2026,Total Demand: GWh,73.10020661000009
+GMR,Hulhumale,2026,Total production: GWh,73.1002066100001
+GMR,Hulhumale,2027,Demand: GWh,78.21012396999998
+GMR,Hulhumale,2027,Total Demand: GWh,78.21012396999998
+GMR,Hulhumale,2027,Total production: GWh,78.21012396999998
+GMR,Hulhumale,2028,Demand: GWh,81.04896693999997
+GMR,Hulhumale,2028,Total Demand: GWh,81.04896693999997
+GMR,Hulhumale,2028,Total production: GWh,81.04896693999999
+GMR,Hulhumale,2029,Demand: GWh,84.3136363599999
+GMR,Hulhumale,2029,Exports exchange: GWh,1.6611471746678697
+GMR,Hulhumale,2029,Net interchange Ratio: GWh,-0.0197019989456409
+GMR,Hulhumale,2029,Net interchange: GWh,-1.6611471746678697
+GMR,Hulhumale,2029,Total Demand: GWh,84.3136363599999
+GMR,Hulhumale,2029,Total production: GWh,85.97478353466781
+GMR,Hulhumale,2030,Demand: GWh,88.00413222999984
+GMR,Hulhumale,2030,Exports exchange: GWh,11.415733811323513
+GMR,Hulhumale,2030,Imports exchange: GWh,132.4334982542295
+GMR,Hulhumale,2030,Net interchange Ratio: GWh,1.3751372961286026
+GMR,Hulhumale,2030,Net interchange: GWh,121.017764442906
+GMR,Hulhumale,2030,Surplus generation: GWh,62.83117949277627
+GMR,Hulhumale,2030,Total Demand: GWh,88.00413222999984
+GMR,Hulhumale,2030,Total production: GWh,76.22796978157976
+GMR,Hulhumale,2035,Demand: GWh,104.4694215
+GMR,Hulhumale,2035,Exports exchange: GWh,133.39696226341505
+GMR,Hulhumale,2035,Imports exchange: GWh,256.1801967509846
+GMR,Hulhumale,2035,Net interchange Ratio: GWh,1.1753030956294663
+GMR,Hulhumale,2035,Net interchange: GWh,122.78323448756952
+GMR,Hulhumale,2035,Surplus generation: GWh,69.94462970069993
+GMR,Hulhumale,2035,Total Demand: GWh,104.4694215
+GMR,Hulhumale,2035,Total production: GWh,202.88871409272852
+GMR,Hulhumale,2040,Demand: GWh,121.07665289999984
+GMR,Hulhumale,2040,Exports exchange: GWh,162.4657038804648
+GMR,Hulhumale,2040,Imports exchange: GWh,334.9302458382038
+GMR,Hulhumale,2040,Net interchange Ratio: GWh,1.4244244272277802
+GMR,Hulhumale,2040,Net interchange: GWh,172.46454195773902
+GMR,Hulhumale,2040,Surplus generation: GWh,89.79408074517687
+GMR,Hulhumale,2040,Total Demand: GWh,121.07665289999984
+GMR,Hulhumale,2040,Total production: GWh,235.1725650324261
+GMR,Hulhumale,2045,Demand: GWh,140.3610246999999
+GMR,Hulhumale,2045,Exports exchange: GWh,141.54926697864093
+GMR,Hulhumale,2045,Imports exchange: GWh,294.7597743897932
+GMR,Hulhumale,2045,Net interchange Ratio: GWh,1.091545945454703
+GMR,Hulhumale,2045,Net interchange: GWh,153.2105074111523
+GMR,Hulhumale,2045,Surplus generation: GWh,53.80583314873783
+GMR,Hulhumale,2045,Total Demand: GWh,140.3610246999999
+GMR,Hulhumale,2045,Total production: GWh,219.82566239962256
+GMR,Hulhumale,2050,Demand: GWh,162.7168969999998
+GMR,Hulhumale,2050,Exports exchange: GWh,98.9946564382506
+GMR,Hulhumale,2050,Imports exchange: GWh,250.3977192797859
+GMR,Hulhumale,2050,Net interchange Ratio: GWh,0.9304692114521794
+GMR,Hulhumale,2050,Net interchange: GWh,151.4030628415353
+GMR,Hulhumale,2050,Surplus generation: GWh,34.782741461198704
+GMR,Hulhumale,2050,Total Demand: GWh,162.7168969999998
+GMR,Hulhumale,2050,Total production: GWh,208.59290179597195
+GMR,Male,2025,Demand: GWh,384.9999999999998
+GMR,Male,2025,Total Demand: GWh,384.9999999999998
+GMR,Male,2025,Total production: GWh,384.9999999999994
+GMR,Male,2026,Demand: GWh,409.6590908999998
+GMR,Male,2026,Total Demand: GWh,409.6590908999998
+GMR,Male,2026,Total production: GWh,409.6590908999996
+GMR,Male,2027,Demand: GWh,438.2954544999999
+GMR,Male,2027,Total Demand: GWh,438.2954544999999
+GMR,Male,2027,Total production: GWh,438.2954544999995
+GMR,Male,2028,Demand: GWh,454.2045454999994
+GMR,Male,2028,Total Demand: GWh,454.2045454999994
+GMR,Male,2028,Total production: GWh,454.20454549999937
+GMR,Male,2029,Demand: GWh,472.4999999999998
+GMR,Male,2029,Imports exchange: GWh,1.6611471746678697
+GMR,Male,2029,Net interchange Ratio: GWh,0.0035156553961224
+GMR,Male,2029,Net interchange: GWh,1.6611471746678697
+GMR,Male,2029,Total Demand: GWh,472.4999999999998
+GMR,Male,2029,Total production: GWh,470.921910184065
+GMR,Male,2030,Demand: GWh,493.18181819999984
+GMR,Male,2030,Exports exchange: GWh,132.4334982542295
+GMR,Male,2030,Imports exchange: GWh,11.415733811323513
+GMR,Male,2030,Net interchange Ratio: GWh,-0.2453816421793345
+GMR,Male,2030,Net interchange: GWh,-121.017764442906
+GMR,Male,2030,Surplus generation: GWh,0.0653256416032446
+GMR,Male,2030,Total Demand: GWh,493.18181819999984
+GMR,Male,2030,Total production: GWh,630.1632962006125
+GMR,Male,2035,Demand: GWh,585.4545455000001
+GMR,Male,2035,Exports exchange: GWh,256.1801967509846
+GMR,Male,2035,Imports exchange: GWh,133.39696226341505
+GMR,Male,2035,Net interchange Ratio: GWh,-0.2097229160339135
+GMR,Male,2035,Net interchange: GWh,-122.78323448756952
+GMR,Male,2035,Surplus generation: GWh,3.4047524191158827
+GMR,Male,2035,Total Demand: GWh,585.4545455000001
+GMR,Male,2035,Total production: GWh,760.1267276731705
+GMR,Male,2040,Demand: GWh,678.5227273000005
+GMR,Male,2040,Exports exchange: GWh,334.9302458382038
+GMR,Male,2040,Imports exchange: GWh,162.4657038804648
+GMR,Male,2040,Net interchange Ratio: GWh,-0.254176514682147
+GMR,Male,2040,Net interchange: GWh,-172.46454195773902
+GMR,Male,2040,Surplus generation: GWh,5.767640499993052
+GMR,Male,2040,Total Demand: GWh,678.5227273000005
+GMR,Male,2040,Total production: GWh,906.6925421050698
+GMR,Male,2045,Demand: GWh,786.5938065999997
+GMR,Male,2045,Exports exchange: GWh,294.7597743897932
+GMR,Male,2045,Imports exchange: GWh,141.54926697864093
+GMR,Male,2045,Net interchange Ratio: GWh,-0.1947771596033723
+GMR,Male,2045,Net interchange: GWh,-153.2105074111523
+GMR,Male,2045,Surplus generation: GWh,10.03926653925448
+GMR,Male,2045,Total Demand: GWh,786.5938065999997
+GMR,Male,2045,Total production: GWh,998.7353910526532
+GMR,Male,2050,Demand: GWh,911.8778069000005
+GMR,Male,2050,Exports exchange: GWh,250.3977192797859
+GMR,Male,2050,Imports exchange: GWh,98.9946564382506
+GMR,Male,2050,Net interchange Ratio: GWh,-0.166034376202489
+GMR,Male,2050,Net interchange: GWh,-151.4030628415353
+GMR,Male,2050,Surplus generation: GWh,2.5985430622370003
+GMR,Male,2050,Total Demand: GWh,911.8778069000005
+GMR,Male,2050,Total production: GWh,1102.6125042948204
+GMR,Thilafushi,2025,Demand: GWh,6.700000000000002
+GMR,Thilafushi,2025,Total Demand: GWh,6.700000000000002
+GMR,Thilafushi,2025,Total production: GWh,6.700000000000002
+GMR,Thilafushi,2026,Demand: GWh,7.129132231000001
+GMR,Thilafushi,2026,Total Demand: GWh,7.129132231000001
+GMR,Thilafushi,2026,Total production: GWh,7.129132230999998
+GMR,Thilafushi,2027,Demand: GWh,7.627479338999997
+GMR,Thilafushi,2027,Total Demand: GWh,7.627479338999997
+GMR,Thilafushi,2027,Total production: GWh,7.627479338999998
+GMR,Thilafushi,2028,Demand: GWh,7.904338842999995
+GMR,Thilafushi,2028,Surplus generation: GWh,44.063837157000016
+GMR,Thilafushi,2028,Total Demand: GWh,7.904338842999995
+GMR,Thilafushi,2028,Total production: GWh,51.968176
+GMR,Thilafushi,2029,Demand: GWh,8.222727272999993
+GMR,Thilafushi,2029,Surplus generation: GWh,89.72210344413992
+GMR,Thilafushi,2029,Total Demand: GWh,8.222727272999993
+GMR,Thilafushi,2029,Total production: GWh,97.94483071713992
+GMR,Thilafushi,2030,Demand: GWh,8.582644628
+GMR,Thilafushi,2030,Surplus generation: GWh,89.36562545218864
+GMR,Thilafushi,2030,Total Demand: GWh,8.582644628
+GMR,Thilafushi,2030,Total production: GWh,97.94827008018862
+GMR,Thilafushi,2035,Demand: GWh,10.18842975
+GMR,Thilafushi,2035,Surplus generation: GWh,88.26209991799219
+GMR,Thilafushi,2035,Total Demand: GWh,10.18842975
+GMR,Thilafushi,2035,Total production: GWh,98.45052966799224
+GMR,Thilafushi,2040,Demand: GWh,11.808057850000012
+GMR,Thilafushi,2040,Surplus generation: GWh,86.63878556770787
+GMR,Thilafushi,2040,Total Demand: GWh,11.808057850000012
+GMR,Thilafushi,2040,Total production: GWh,98.44684341770784
+GMR,Thilafushi,2045,Demand: GWh,13.688775330000007
+GMR,Thilafushi,2045,Surplus generation: GWh,113.28937425850675
+GMR,Thilafushi,2045,Total Demand: GWh,13.688775330000007
+GMR,Thilafushi,2045,Total production: GWh,126.9781495885068
+GMR,Thilafushi,2050,Demand: GWh,15.869042349999994
+GMR,Thilafushi,2050,Surplus generation: GWh,111.13186115766604
+GMR,Thilafushi,2050,Total Demand: GWh,15.869042349999994
+GMR,Thilafushi,2050,Total production: GWh,127.00090350766604
+GMR,Villingili,2025,Demand: GWh,13.899999999999991
+GMR,Villingili,2025,Total Demand: GWh,13.899999999999991
+GMR,Villingili,2025,Total production: GWh,13.9
+GMR,Villingili,2026,Demand: GWh,14.790289259999982
+GMR,Villingili,2026,Total Demand: GWh,14.790289259999982
+GMR,Villingili,2026,Total production: GWh,14.790289259999998
+GMR,Villingili,2027,Demand: GWh,15.824173549999996
+GMR,Villingili,2027,Total Demand: GWh,15.824173549999996
+GMR,Villingili,2027,Total production: GWh,15.824173549999989
+GMR,Villingili,2028,Demand: GWh,16.39855372000001
+GMR,Villingili,2028,Total Demand: GWh,16.39855372000001
+GMR,Villingili,2028,Total production: GWh,16.39855372000001
+GMR,Villingili,2029,Demand: GWh,17.059090910000013
+GMR,Villingili,2029,Total Demand: GWh,17.059090910000013
+GMR,Villingili,2029,Total production: GWh,17.059090910000013
+GMR,Villingili,2030,Demand: GWh,17.805785120000003
+GMR,Villingili,2030,Surplus generation: GWh,1.4314201382722374
+GMR,Villingili,2030,Total Demand: GWh,17.805785120000003
+GMR,Villingili,2030,Total production: GWh,19.23720525827224
+GMR,Villingili,2035,Demand: GWh,21.137190080000018
+GMR,Villingili,2035,Surplus generation: GWh,6.052640329361517
+GMR,Villingili,2035,Total Demand: GWh,21.137190080000018
+GMR,Villingili,2035,Total production: GWh,39.45954389610672
+GMR,Villingili,2040,Demand: GWh,24.497314049999964
+GMR,Villingili,2040,Surplus generation: GWh,7.40621589818843
+GMR,Villingili,2040,Total Demand: GWh,24.497314049999964
+GMR,Villingili,2040,Total production: GWh,46.373132244209856
+GMR,Villingili,2040,Unmet demand: GWh,0.0034903180909251
+GMR,Villingili,2045,Demand: GWh,28.39910107
+GMR,Villingili,2045,Surplus generation: GWh,9.68996783125321
+GMR,Villingili,2045,Total Demand: GWh,28.39910107
+GMR,Villingili,2045,Total production: GWh,54.783074764973286
+GMR,Villingili,2045,Unmet demand: GWh,0.0042107154928809
+GMR,Villingili,2050,Demand: GWh,32.92234160000002
+GMR,Villingili,2050,Surplus generation: GWh,13.612976272918658
+GMR,Villingili,2050,Total Demand: GWh,32.92234160000002
+GMR,Villingili,2050,Total production: GWh,65.97212087178907
+GMR,Villingili,2050,Unmet demand: GWh,0.0053507449249757

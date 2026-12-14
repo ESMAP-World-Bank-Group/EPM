@@ -64,3 +64,6 @@ PV,PV,PV,orange
 Wind,Wind,Onshore Wind,darkturquoise
 STO HY,Water,Reservoir,darkblue
 Biogas,Biogas,Biomass,green
+Wave,Water,Wave,blue
+FPV,Solar,Floating Solar,goldenrod
+WTE,Waste,W2E,black
