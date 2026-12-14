@@ -1,8 +1,0 @@
-{
-"type": "FeatureCollection",
-"name": "linestring_countries",
-"crs": {"type": "name", "properties": {"name": "urn:ogc:def:crs:OGC:1.3:CRS84"}},
-"epm_source": {"generator": "epm/geodata/zone_layers.py", "generated_at": "2026-12-13T21:00:06+00:00", "zones": [], "inputs": {"zcmap": {"path": "epm/input/data_MDV/zcmap.csv", "sha256": "c61c7b5edaf9e5eb585d1e6342d7925a8029caa8d33dd86c6251c7b1faddca0b"}, "geojson_to_epm": {"path": "epm/input/data_MDV/geojson_to_epm.csv", "sha256": "58db0ea18c4e2b50b9144b156e9bac9e408edc882682f673dd722e307c2ef92e"}, "zone_map": {"path": "epm/resources/postprocess/zones.geojson", "sha256": "73bc09138ba12d6790152df6bd504c9b7e0e10328aeea045138f762089f07b6b"}, "zones_custom": {"path": "epm/resources/postprocess/zones_custom.geojson", "sha256": "4b32981b59468307ac61c36968a5a31d41a9624d953e770f51544f8b3ffd3ddf"}}},
-"features": [
-]
-}

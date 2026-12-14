@@ -1,7 +1,0 @@
-scenario,Objective (Billion USD),Time,Peak Memory (Mb)
-baseline,,2.92 min,387.0
-Scn01_Moderate,,2.94 min,387.0
-Scn02_MDPhigh,,2.94 min,387.0
-Scn03_LowDem_NewTran,1.68,2.80 min,390.0
-Scn04_MDPhigh_NewTran,1.69,2.81 min,390.0
-Scn05_Moderate_NewTran,1.69,2.84 min,390.0
