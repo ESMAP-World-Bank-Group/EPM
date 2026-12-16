@@ -40,6 +40,7 @@ Contact:
 import importlib
 import logging
 import math
+import re
 import subprocess
 import sys
 import numpy as np
@@ -1730,3 +1731,174 @@ def perform_interco_assessment(interco_assessment, s, delay=5):
     s.update(new_s)
 
     return s
+
+
+# ---------------------------------------------------------------------------
+# Generator outage assessment
+# ---------------------------------------------------------------------------
+# --outage_assessment "Kapichira_HY_MWI:2027-2035,2040,2050;OtherPlant:2030"
+# Stage 1: the reference scenarios are solved as usual and save their investment plan (PA_p.gdx).
+# Stage 2: one scenario per (reference, generator, year) where the generator is on outage for the
+# whole year (pGenOutage = 1), with the investment plan of the reference (LOADSOLPATH) and the
+# cross-border imports of its country capped (pMaxAnnualImportCountry), computed from the reference.
+
+def _outage_label(name):
+    """File- and shell-safe version of a generator name, used in scenario and file names."""
+    return re.sub(r'[^A-Za-z0-9_.-]', '_', str(name))
+
+
+def parse_outage_spec(spec):
+    """Parse an outage specification into a list of (generator, [year tokens]).
+
+    Format: ``"Gen1:2027-2030,2040;Gen2:2035"``. Plants are separated by ';', years by ','.
+    A range ``a-b`` covers the model years from a to b.
+    """
+    plants = []
+    for part in [p.strip() for p in str(spec).split(';') if p.strip()]:
+        if ':' not in part:
+            raise ValueError(f"Outage specification '{part}': expected 'Generator:years', e.g. 'Kapichira_HY_MWI:2027,2030'.")
+        generator, years = part.rsplit(':', 1)
+        tokens = [t.strip() for t in years.split(',') if t.strip()]
+        if not generator.strip() or not tokens:
+            raise ValueError(f"Outage specification '{part}': generator or years missing.")
+        plants.append((generator.strip(), tokens))
+    if not plants:
+        raise ValueError("Empty outage specification.")
+    return plants
+
+
+def _expand_outage_years(tokens, model_years, generator):
+    """Model years selected by the year tokens of a plant (single years or ranges a-b)."""
+    years = []
+    for token in tokens:
+        match = re.fullmatch(r'(\d{4})\s*-\s*(\d{4})', token)
+        if match:
+            start, end = int(match.group(1)), int(match.group(2))
+            selected = [y for y in model_years if start <= y <= end]
+            if not selected:
+                logging.warning("Outage %s: no model year in %s, ignored.", generator, token)
+            years.extend(selected)
+        elif re.fullmatch(r'\d{4}', token):
+            year = int(token)
+            if year in model_years:
+                years.append(year)
+            else:
+                logging.warning("Outage %s: %d is not a model year, ignored.", generator, year)
+        else:
+            raise ValueError(f"Outage {generator}: year '{token}' is not a year or a range like 2027-2035.")
+    return sorted(set(years))
+
+
+def prepare_outage_assessment(outage_assessment, s):
+    """Plan of the outage scenarios: one row per (reference scenario, generator, outage year).
+
+    Checks that each generator exists in the reference pGenDataInput and finds its country
+    through zcmap. Returns a DataFrame with columns scenario, reference, generator, country, year.
+    """
+    plants = parse_outage_spec(outage_assessment)
+    rows = []
+    for reference, scenario in s.items():
+        model_years = sorted(pd.read_csv(scenario['y'], encoding='utf-8-sig').iloc[:, 0].astype(int))
+        gen = pd.read_csv(scenario['pGenDataInput'], encoding='utf-8-sig')
+        g_col = 'g' if 'g' in gen.columns else 'gen'
+        zcmap = pd.read_csv(scenario['zcmap'], encoding='utf-8-sig')
+        zcmap.columns = [c.lower() for c in zcmap.columns]
+        zone_to_country = dict(zip(zcmap['z'].astype(str), zcmap['c'].astype(str)))
+        for generator, tokens in plants:
+            match = gen.loc[gen[g_col].astype(str) == generator]
+            if match.empty:
+                raise ValueError(f"Outage assessment: generator '{generator}' not found in {scenario['pGenDataInput']} "
+                                 f"(scenario '{reference}').")
+            zone = str(match['z'].iloc[0])
+            if zone not in zone_to_country:
+                raise ValueError(f"Outage assessment: zone '{zone}' of '{generator}' is not in zcmap (scenario '{reference}').")
+            years = _expand_outage_years(tokens, model_years, generator)
+            if not years:
+                raise ValueError(f"Outage assessment: no model year selected for '{generator}' (model years {model_years}).")
+            first_year = pd.to_numeric(match['StYr'], errors='coerce').iloc[0] if 'StYr' in match else None
+            retirement = pd.to_numeric(match['RetrYr'], errors='coerce').iloc[0] if 'RetrYr' in match else None
+            for year in years:
+                if (pd.notna(first_year) and year < first_year) or (pd.notna(retirement) and year > retirement):
+                    logging.warning("Outage %s in %d: the plant is not in operation that year (StYr %s, RetrYr %s).",
+                                    generator, year, first_year, retirement)
+                rows.append({'scenario': f'{reference}@{_outage_label(generator)}_out{year}',
+                             'reference': reference, 'generator': generator,
+                             'country': zone_to_country[zone], 'year': year})
+    plan = pd.DataFrame(rows)
+    duplicated = plan['scenario'][plan['scenario'].duplicated()].unique()
+    if len(duplicated):
+        raise ValueError(f"Outage assessment: duplicated scenario names {list(duplicated)}.")
+    return plan
+
+
+def compute_outage_import_caps(plan, results_folder, margin=0.10, floor_share=0.20):
+    """Import caps (GWh) of the outage scenarios, from the solved reference scenarios.
+
+    For each reference and each country with an outaged plant, in every model year:
+    cap = max((1 + margin) x reference cross-border imports, floor_share x demand).
+    """
+    from postprocessing.outage import read_outage_results, country_gross_imports, country_demand
+
+    rows = []
+    for reference, group in plan.groupby('reference', sort=False):
+        gdx = os.path.join(results_folder, reference, 'epmresults.gdx')
+        if not os.path.exists(gdx):
+            raise RuntimeError(f"Outage assessment: {gdx} not found, the reference scenario '{reference}' did not solve.")
+        results = read_outage_results(gdx)
+        for country in group['country'].unique():
+            imports = country_gross_imports(results, country)
+            demand = country_demand(results, country)
+            for year, dem in demand.items():
+                ref_imports = float(imports.get(year, 0.0))
+                cap = max((1 + margin) * ref_imports, floor_share * float(dem))
+                rows.append({'reference': reference, 'country': country, 'year': int(year),
+                             'reference_imports_gwh': ref_imports, 'demand_gwh': float(dem),
+                             'cap_gwh': cap,
+                             'cap_rule': 'reference +{:.0%}'.format(margin) if cap > floor_share * float(dem)
+                             else '{:.0%} of demand'.format(floor_share)})
+    return pd.DataFrame(rows)
+
+
+def create_outage_scenarios(plan, s, caps, folder):
+    """Scenario inputs of the outage runs, written in ``folder`` (the run folder).
+
+    Each outage scenario is its reference with pGenOutage (generator, year) = 1, the import
+    cap file of its reference and solvemode 2. When the reference caps the volumes traded on
+    each border (pExtTradeEnergy, from --focus_country), the outage scenarios keep the export
+    caps but drop the import caps: imports are then limited by the country cap only, which
+    already allows the margin over the reference. Returns {scenario name: pd.Series}.
+    """
+    folder = os.path.abspath(folder)
+    os.makedirs(folder, exist_ok=True)
+
+    cap_files = {}
+    for reference, group in caps.groupby('reference', sort=False):
+        table = group.pivot(index='country', columns='year', values='cap_gwh')
+        table.index.name = 'c'
+        path = os.path.join(folder, f'pMaxAnnualImportCountry_{_outage_label(reference)}.csv')
+        table.to_csv(path)
+        cap_files[reference] = path
+
+    trade_files = {}
+    for reference in caps['reference'].unique():
+        source = s[reference].get('pExtTradeEnergy') if 'pExtTradeEnergy' in s[reference] else None
+        if not isinstance(source, str) or not os.path.isfile(source):
+            continue
+        volumes = pd.read_csv(source)
+        volumes = volumes[volumes['type'].astype(str).str.lower() != 'import']
+        path = os.path.join(folder, f'pExtTradeEnergy_{_outage_label(reference)}_exports.csv')
+        volumes.to_csv(path, index=False)
+        trade_files[reference] = path
+
+    scenarios = {}
+    for row in plan.itertuples(index=False):
+        path = os.path.join(folder, f'pGenOutage_{_outage_label(row.scenario)}.csv')
+        pd.DataFrame({'g': [row.generator], str(row.year): [1]}).to_csv(path, index=False)
+        scenario = s[row.reference].copy()
+        scenario['pGenOutage'] = path
+        scenario['pMaxAnnualImportCountry'] = cap_files[row.reference]
+        if row.reference in trade_files:
+            scenario['pExtTradeEnergy'] = trade_files[row.reference]
+        scenario['solvemode'] = 2
+        scenarios[row.scenario] = scenario
+    return scenarios

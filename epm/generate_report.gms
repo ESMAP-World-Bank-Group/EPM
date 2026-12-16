@@ -164,6 +164,7 @@ Parameters
   pCapexInvestment(z, y)                        'Annual CAPEX investment in USD by zone and year'
 
   pHourlyPrice(z, q, d, t, y)                   'Marginal cost [USD/MWh] by zone, time, and year'
+  pZoneMaxVarCost(z, y)                         'Highest short-run cost [USD/MWh] among generators with capacity in a zone (fuel + VOM + carbon)'
   pImportCostsInternal(z, y)                    'Import costs with internal zones [USD] by zone and year'
   pExportRevenuesInternal(z, y)                 'Export revenues with internal zones [USD] by zone and year'
   pCongestionRevenues(z, z2, y)                 'Congestion rents [USD] from saturated lines z→z2 by year'
@@ -253,6 +254,8 @@ Parameters
 
   pInterchangeExternalExports(z, zext, y)                 'Annual exports [GWh] from zone z to external zone zext'
   pInterchangeExternalImports(zext, z, y)                 'Annual imports [GWh] from external zone zext to zone z'
+  pInterchangeSeason(z, z2, q, y)                         'Seasonal energy [GWh] sent from zone z to zone z2'
+  pInterchangeExternalSeason(z, zext, q, *, y)            'Seasonal trade [GWh] of zone z with external zone zext (Import/Export)'
   pInterconUtilizationExternalExports(z, zext, y)         'External export line utilization [%] zone z to zext'
   pInterconUtilizationExternalImports(zext, z, y)         'External import line utilization [%] zext to zone z'
   pNetImport(z, *, y, isExternal)                    'Net import [GWh] from zAll to z by year (positive = import, negative = export)'
@@ -337,6 +340,12 @@ pZoneCountry(z, c)$pZoneCountry(z, c) = 1;
 * ---------------------------------------------------------
 
 pCapacityPlant(zgmap(z,g),y)                 = vCap.l(g,y);
+
+* Highest short-run cost among the generators with capacity in a zone (fuel + VOM + carbon).
+* Used by the single-country input generation (--focus_country) to cap border prices.
+pZoneMaxVarCost(z,y)$sum(zgmap(z,g)$(pCapacityPlant(z,g,y) > 1e-3), 1) =
+  smax((zgmap(z,g),gfmap(g,f))$(pCapacityPlant(z,g,y) > 1e-3),
+       pVarCost(g,f,y) + fEnableCarbonPrice*pCarbonPrice(y)*pHeatRate(g,f)*pFuelCarbonContent(f));
 
 pNewCapacityPlant(zgmap(z,g),y)              = vBuild.l(g,y);
 
@@ -1077,6 +1086,10 @@ pReserveMarginCountry(c,"ReserveMargin",y)$(pReserveMarginCountry(c,"TotalFirmCa
 pInterchange(sTopology(z, z2), y) =
   sum((q, d, t), vFlow.l(z, z2, q, d, t, y) * pHours(q, d, t)) / 1e3;
 
+* Seasonal interchange between internal zones [GWh] (used by --focus_country)
+pInterchangeSeason(sTopology(z, z2), q, y) =
+  sum((d, t), vFlow.l(z, z2, q, d, t, y) * pHours(q, d, t)) / 1e3;
+
 
 * Utilization of interconnection throughout modeling horizon [%]
 pInterconUtilization(sTopology(z, z2), y)$pInterchange(z, z2, y) =
@@ -1153,6 +1166,12 @@ pInterchangeExternalExports(z, zext, y) =
 
 pInterchangeExternalImports(zext, z, y) =
   sum((q, d, t), vYearlyImportExternal.l(z, zext, q, d, t, y) * pHours(q, d, t)) / 1e3;
+
+* Seasonal trade with external zones [GWh] (used by --focus_country)
+pInterchangeExternalSeason(z, zext, q, "Import", y) =
+  sum((d, t), vYearlyImportExternal.l(z, zext, q, d, t, y) * pHours(q, d, t)) / 1e3;
+pInterchangeExternalSeason(z, zext, q, "Export", y) =
+  sum((d, t), vYearlyExportExternal.l(z, zext, q, d, t, y) * pHours(q, d, t)) / 1e3;
 
 * Utilization of external interconnections [%]
 pInterconUtilizationExternalExports(z, zext, y)$pInterchangeExternalExports(z, zext, y) =
@@ -1487,7 +1506,7 @@ $ifThenI.reportshort %REPORTSHORT% == 0
       pStorageComponents,
 * 2. COSTS
       pCostsPlant, pCapexInvestmentComponent, pCapexInvestmentPlant,
-      pHourlyPrice, pPrice,
+      pHourlyPrice, pPrice, pZoneMaxVarCost,
       pCosts, pCostsSystem,
       pNetPresentCost, pNetPresentCostSystem, pNetPresentCostSystemPerMWh, pNetPresentCostPerMWh,
       pFuelCosts, pFuelConsumption,
@@ -1504,6 +1523,7 @@ $ifThenI.reportshort %REPORTSHORT% == 0
 * 6. INTERCONNECTIONS
       pInterchange, pInterconUtilization, pCongestionShare,
       pInterchangeExternalExports, pInterchangeExternalImports, pNetImport,
+      pInterchangeSeason, pInterchangeExternalSeason,
       pExtTransferLimit, pTradePrice,
 * 7. EMISSIONS
       pEmissionsZone, pEmissionsIntensityZone,
@@ -1576,6 +1596,7 @@ $elseIfI.reportshort %REPORTSHORT% == 2
       pHourlyInterchangeExternal, pYearlyInterchangeExternal, pYearlyInterchangeExternalCountry, pHourlyInterchangeExternalCountry,
       pInterchangeExternalExports, pInterchangeExternalImports, pInterconUtilizationExternalExports, pInterconUtilizationExternalImports,
       pNetImport,
+      pInterchangeSeason, pInterchangeExternalSeason, pZoneMaxVarCost,
       pExtTransferLimit, pTradePrice,
 * 7. EMISSIONS
       pEmissionsZone, pEmissionsIntensityZone, pEmissionsCountrySummary, pEmissionsIntensityCountry,

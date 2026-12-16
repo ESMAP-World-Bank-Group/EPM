@@ -117,8 +117,8 @@ python epm.py --input_folder input/your_data_folder --sensitivity
 
 For detailed country-level analysis, you can run a two-step workflow:
 
-1. **Regional run** with `--focus_country` to extract border prices
-2. **Single-country run** using those prices as fixed external inputs
+1. **Regional run** with `--focus_country` to extract border prices and traded volumes
+2. **Single-country run** using those prices as fixed external inputs, with the volumes traded on each border capped at the regional ones
 
 ### Step 1: Run Regional Model with Focus Country
 
@@ -134,9 +134,12 @@ input/data_test/
 └── single_country_drc/
     ├── zcmap_drc.csv                 # Only DRC zones
     ├── zext_drc.csv                  # Neighbors as external zones
-    ├── pTradePrice_drc.csv           # Border prices from pHourlyPrice
+    ├── pTradePrice_drc.csv           # Border prices from pHourlyPrice, capped (see below)
+    ├── border_price_cap_drc.csv      # Cap applied per neighbour and year, and how often it binds
     ├── pExtTransferLimit_drc.csv     # Cross-border capacities
-    └── pTransferLimit_drc.csv        # Internal transmission only
+    ├── pExtTradeEnergy_drc.csv       # Seasonal volumes traded per border and direction (GWh)
+    ├── pTransferLimit_drc.csv        # Internal transmission only
+    └── pSettings_drc.csv             # Regional settings, external exchange on
 ```
 
 ### Step 2: Run Single-Country Model
@@ -151,14 +154,19 @@ The single-country model treats neighboring countries as external zones with fix
 
 - **Neighbors identified** from both `pTransferLimit.csv` (existing) and `pNewTransmission.csv` (candidate lines)
 - **Border prices** extracted from `pHourlyPrice` output, pivoted to `pTradePrice` format
+- **Price cap**: each neighbour's price is capped at its most expensive generator with capacity in that year (fuel + VOM + carbon, reported as `pZoneMaxVarCost`). Above that level the regional price comes from unserved energy (VoLL) or a reserve penalty; uncapped, the single-country model would read it as an export market worth VoLL and export as much as the lines allow. `--no_border_price_cap` keeps the regional prices unchanged. A neighbour whose regional price is set by its own imports from a more expensive zone is also capped at its own generators, so check `border_price_cap_<country>.csv` for borders where the cap binds often.
+- **Traded volumes**: `pExtTradeEnergy_<country>.csv` holds the energy traded in the regional run on each border, season and direction (from `pInterchangeSeason` and `pInterchangeExternalSeason`). The single-country model cannot trade more than that (`eExtTradeEnergyImport` / `eExtTradeEnergyExport`); hourly dispatch within the season stays free. A 0 means no trade on that border, season and direction. `sExtTradeEnergyMargin` in `pSettings` relaxes the caps (0.1 = +10%, default 0); a missing row or blank cell means no cap. In an outage assessment (section E), the outage scenarios keep the export caps of their reference but not its import caps, which the country import cap replaces.
+- **Settings**: `pSettings_<country>.csv` is the regional settings file with external exchange on, hourly external trade shares at 1 and internal exchange on only for a country with several zones. An existing file is kept, so changes made by hand are not overwritten.
 - **Multi-zone countries** supported (e.g., DRC includes both `DRC` and `DRC_South` zones)
 - **Price interpolation** handled automatically by input treatment for missing years
+- **Older regional runs**: the volumes and the cost ceiling are reported from this version on. With results from an older run, prices are not capped and no volume file is written (a warning is logged); rerun the regional model to get them.
 
 ### CLI Reference
 
 | Argument          | Description                                                      |
 |-------------------|------------------------------------------------------------------|
 | `--focus_country` | Country code to generate single-country inputs for (e.g., `DRC`) |
+| `--no_border_price_cap` | Keep the regional border prices as they are (no cap at the neighbour's most expensive generator) |
 
 ---
 
@@ -324,3 +332,58 @@ DRC_South,DRC,Q1,0.9,0.9,0.9
 ```
 
 Add it to `config.csv` (or to a scenario in `scenarios.csv`) as `pTransferOutage,trade/pTransferOutage.csv`. Give both directions and every model year (values are not interpolated). Without the file, EPM reads an empty template (`resources/optional_empty/pTransferOutage.csv`) and nothing changes. The constraint is `vFlow ≤ (pTransferLimit + new lines × CapacityPerLine) × (1 − pTransferOutage)` in `eTransferCapacityLimit` (`base.gms`).
+
+---
+
+## E. Generator outage assessment
+
+`--outage_assessment` measures the cost of losing a power plant for a whole year, with the investment plan fixed. Each scenario of the run is the **reference**; for each plant and outage year, EPM adds an outage scenario `<reference>@<plant>_out<year>`.
+
+```sh
+python epm.py --folder_input data_sapp_nuc_rsa_moz --config config_malawi.csv \
+  --outage_assessment "Kapichira_HY_MWI:2027-2035,2040,2050" --parallel 6
+```
+
+Plants are separated by `;` (`"PlantA:2030;PlantB:2030,2035"`); years are single model years or ranges `a-b` (model years in the range). Each outage scenario stops one plant in one year.
+
+### How it works
+
+1. **Reference runs.** The scenarios are solved as usual, with `solvemode 1` so they save their investment plan (`PA_p.gdx`).
+2. **Outage runs.** Each outage scenario is its reference with:
+   - **`pGenOutage` = 1 for the plant and year.** The plant produces 0 GWh that year, gives no spinning reserve and no planning-reserve capacity credit. Its minimum generation (`MinGenShareAllHours`) is lifted.
+   - **The investment plan fixed to the reference** (`--LOADSOLPATH`). This covers builds and retirements of generation, storage and transmission. Dispatch, imports, exports and unserved energy are free.
+   - **A cap on the country's cross-border imports** (`pMaxAnnualImportCountry`, in GWh, every model year). The cap is `max((1 + margin) × reference imports, floor × demand)`. Imports are those from external zones plus flows from zones of other countries. The defaults are `--outage_import_margin 0.10` and `--outage_import_floor 0.20`. The floor keeps imports possible when the reference imports little or nothing. The hourly limits (`pExtTransferLimit`, `pTransferLimit`) still apply.
+
+### Inputs usable in any run
+
+Both inputs are optional and empty by default (`resources/optional_empty/`):
+
+| Input | Default file | Format | Effect |
+|---|---|---|---|
+| `pGenOutage` | `supply/pGenOutage.csv` | `g,2027,2030` then one row per plant, share unavailable (0–1) | Availability × (1 − share). The same factor applies to spinning reserve (`eSpinningReserveLim`, `eSpinningReserveLimVRE`), minimum generation (`eMinGen`) and capacity credit. |
+| `pMaxAnnualImportCountry` | `trade/pMaxAnnualImportCountry.csv` | `c,2027,2030` then one row per country, GWh | `eMaxAnnualImportCountry`. A blank cell means no cap; 0 means no imports. |
+
+### Outputs
+
+In the run folder:
+
+| File | Content |
+|---|---|
+| `outage_scenarios.csv` | Outage scenario, reference, plant, country, year |
+| `outage_import_caps.csv` | Reference imports, demand, cap and the rule that set it, by reference, country and year |
+| `outage_inputs/` | The generated `pGenOutage` and `pMaxAnnualImportCountry` files |
+| `outage_assessment/OutageSummary_<reference>.csv` | Summary table, one column per outage (below) |
+| `outage_assessment/OutageSummary_long.csv` | The same rows for all references, in long format |
+| `outage_assessment/Outage*_<reference>_<plant>.pdf/.png` | Charts: how the lost energy is replaced, incremental cost by component, imports vs the cap, planning reserve shortfall and CO2 |
+
+The summary gives the differences (outage − reference) for the plant's country in the outage year. Costs are undiscounted, in $m for that year:
+
+- **Energy (GWh):** lost plant generation, then the change in each source that replaced it: net imports, diesel and HFO, other domestic hydro, other generation and unserved energy. A residual row covers surplus generation and storage losses, so the column balances.
+- **Costs ($m):** domestic generation costs (fuel, O&M, startup, spinning reserve, carbon), net import cost, unserved energy cost and other penalties (spinning reserve shortfall, curtailment, surplus). Their sum is the **incremental total system cost, excluding the planning reserve shortfall**.
+- **Planning reserve:** reported separately, as the reserve shortfall in MW and its penalty in $m (`ReserveVoLL`). The MW row is the larger of the country and system shortfalls. The penalty is what the model charges, which counts both constraints: in a single-country run they cover the same capacity, so the penalty is twice the MW shortfall × `ReserveVoLL`.
+- **Emissions:** incremental CO2 emissions, in tCO2.
+- **Memo rows:** gross imports in the outage case, the import cap (equal values mean the cap binds), and the number of years the model year represents (`pWeightYear`).
+
+> **Representative years:** when model years are spaced (e.g. 2035, 2040, 2050), an outage "in 2040" is modelled in the 2040 model year only. The table reports that one year. In the NPV, the same difference counts for every year the model year represents (memo row), so do not read the NPV change of such scenarios as the cost of a single-year outage.
+
+The standard assessment charts (`7_comparison`, pairs `<reference>` / `<reference>@...`) are also produced.

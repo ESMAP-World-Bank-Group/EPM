@@ -176,6 +176,7 @@ Parameters
    pTradePrice(zext,q,d,y,t)      'Border price for external trades'
    sMaxHourlyImportExternalShare  'Hourly import cap (share of demand)'
    sMaxHourlyExportExternalShare  'Hourly export cap (share of demand)'
+   sExtTradeEnergyMargin          'Allowed margin over pExtTradeEnergy (share, 0 = exact cap)'
    pExtTransferLimit(z,zext,q,*,y) 'Full external transfer limit tensor'
    pExtTransferLimitIn(z,zext,q,y) 'Import limit (duplicate of earlier parameter)'
    pExtTransferLimitOut(z,zext,q,y)'Export limit (duplicate of earlier parameter)'
@@ -466,6 +467,9 @@ Equations
    eMaxAnnualInternalShareEnergy(c,y) 'Maximum import flow per country'
    eMaxAnnualImportShareEnergy(c,y) 'Annual import share cap'
    eMaxAnnualExportShareEnergy(c,y) 'Annual export share cap'
+   eMaxAnnualImportCountry(c,y)    'Annual cross-border import cap by country (GWh)'
+   eExtTradeEnergyImport(z,zext,q,y) 'Seasonal import cap by border (GWh)'
+   eExtTradeEnergyExport(z,zext,q,y) 'Seasonal export cap by border (GWh)'
    eYearlySurplusCost(z,y)         'Penalty on surplus energy'
    eCumulativeTransferExpansion(z,z2,ts,y) 'Cumulative new transfer capacity by stage'
    eSymmetricTransferBuild(z,z2,ts,y) 'Symmetric new build requirement by stage'
@@ -819,9 +823,10 @@ eMaxShareGenTech(z,tech,y)$(pMaxShareGenerationByTech(z,tech,y))..
 eMinGenerationByFuel(c,tech,f,y)$(pMinGenByFuel(c,tech,f,y))..
     sum((zcmap(z,c),gtechmap(g,tech),gzmap(g,z),gfmap(g,f),q,d,t), vPwrOut(g,f,q,d,t,y)*pHours(q,d,t)) =g= pMinGenByFuel(c,tech,f,y);
 
-* Applies the minimum output requirement per capacity share.
+* Applies the minimum output requirement per capacity share (on the share of the plant
+* not on outage, pGenOutage, 0 by default).
 eMinGen(g,q,d,t,y)$((fApplyMinGenShareAllHours and pGenData(g,"MinGenShareAllHours") > 0) and FD(q,d,t))..
-    sum(gfmap(g,f), vPwrOut(g,f,q,d,t,y)) =g= vCap(g,y)*pGenData(g,"MinGenShareAllHours");
+    sum(gfmap(g,f), vPwrOut(g,f,q,d,t,y)) =g= vCap(g,y)*pGenData(g,"MinGenShareAllHours")*(1 - pGenOutage(g,y));
 
 * ------------------------------
 * Unit-commitment transition equations
@@ -926,13 +931,14 @@ eDispatchRampDownLimit(g,AT,y)$((not sFirstHourAT(AT) and Ramprate(g) and fApply
 * Reserve equations
 * Enforces spinning and planning reserve requirements.
 * ------------------------------
-* Spinning reserve limit as a share of capacity
+* Spinning reserve limit as a share of capacity, reduced by the share of the plant
+* on outage (pGenOutage, 0 by default)
 eSpinningReserveLim(g,q,d,t,y)$((fApplyCountrySpinReserveConstraint or fApplySystemSpinReserveConstraint) and FD(q,d,t))..
-   vSpinningReserve(g,q,d,t,y) =l= vCap(g,y)*pGenData(g,"ResLimShare");
-   
+   vSpinningReserve(g,q,d,t,y) =l= vCap(g,y)*pGenData(g,"ResLimShare")*(1 - pGenOutage(g,y));
+
 * Spinning reserve limit for VRE as a share of capacity adjusted for production profile
 eSpinningReserveLimVRE(gfmap(VRE,f),q,d,t,y)$((fApplyCountrySpinReserveConstraint or fApplySystemSpinReserveConstraint) and FD(q,d,t))..
-    vSpinningReserve(VRE,q,d,t,y) =l= vCap(VRE,y)*pGenData(VRE,"ResLimShare")* pVREgenProfile(VRE,q,d,t);
+    vSpinningReserve(VRE,q,d,t,y) =l= vCap(VRE,y)*pGenData(VRE,"ResLimShare")* pVREgenProfile(VRE,q,d,t)*(1 - pGenOutage(VRE,y));
 
 * This constraint increases solving time x3
 * Reserve constraints include interconnections as reserves too
@@ -1029,6 +1035,28 @@ eMaxAnnualImportShareEnergy(c,y)$fEnableExternalExchange..
 eMaxAnnualExportShareEnergy(c,y)$fEnableExternalExchange..
    sum((zcmap(z,c),zext,q,d,t), vYearlyExportExternal(z,zext,q,d,t,y)*pHours(q,d,t)) =l=
    sum((zcmap(z,c),q,d,t), pDemandData(z,q,d,y,t)*pHours(q,d,t)*pEnergyEfficiencyFactor(z,y))*pMaxAnnualExternalTradeShare(y,c);
+
+* Caps annual cross-border imports of a country (GWh) when pMaxAnnualImportCountry is given:
+* imports from external zones plus flows from zones of other countries.
+* Optional, used by the outage assessment; EPS (0 in the input) means no imports.
+eMaxAnnualImportCountry(c,y)$pMaxAnnualImportCountry(c,y)..
+   ( sum((zcmap(z,c),zext,q,d,t), vYearlyImportExternal(z,zext,q,d,t,y)*pHours(q,d,t))$fEnableExternalExchange
+   + sum((zcmap(z,c),sTopology(z2,z),q,d,t)$(not zcmap(z2,c)), vFlow(z2,z,q,d,t,y)*pHours(q,d,t))$fEnableInternalExchange
+   ) / 1e3
+   =l= pMaxAnnualImportCountry(c,y);
+
+* Caps the seasonal energy traded on each external border and direction (GWh) when
+* pExtTradeEnergy is given, typically the volumes of a regional run written by
+* --focus_country, so a single-country model cannot trade more than the region did.
+* sExtTradeEnergyMargin relaxes the cap (0.1 = +10%). EPS (0 in the input) = no trade;
+* a missing row = no cap.
+eExtTradeEnergyImport(z,zext,q,y)$(fEnableExternalExchange and pExtTradeEnergy(z,zext,q,"Import",y))..
+   sum((d,t), vYearlyImportExternal(z,zext,q,d,t,y)*pHours(q,d,t)) / 1e3
+   =l= pExtTradeEnergy(z,zext,q,"Import",y)*(1 + sExtTradeEnergyMargin);
+
+eExtTradeEnergyExport(z,zext,q,y)$(fEnableExternalExchange and pExtTradeEnergy(z,zext,q,"Export",y))..
+   sum((d,t), vYearlyExportExternal(z,zext,q,d,t,y)*pHours(q,d,t)) / 1e3
+   =l= pExtTradeEnergy(z,zext,q,"Export",y)*(1 + sExtTradeEnergyMargin);
 
 * Limits hourly import energy as a share of hourly demand
 eMaxHourlyImportShareEnergy(c,q,d,t,y)$((sMaxHourlyImportExternalShare<1 and fEnableExternalExchange) and FD(q,d,t))..
@@ -1319,7 +1347,10 @@ Model PA /
    eSymmetricTransferBuild
    eMaxAnnualInternalShareEnergy
    eMaxAnnualImportShareEnergy
-   eMaxAnnualExportShareEnergy  
+   eMaxAnnualExportShareEnergy
+   eMaxAnnualImportCountry
+   eExtTradeEnergyImport
+   eExtTradeEnergyExport
    eMaxHourlyImportShareEnergy
    eMaxHourlyExportShareEnergy
    eYearlyExternalTradeCost

@@ -11,9 +11,16 @@ Usage:
     - single_country_<country>/: Folder with modified trade files
         - zcmap_<country>.csv: Only zones belonging to focus country
         - zext_<country>.csv: Neighbors as external zones
-        - pTradePrice_<country>.csv: Border prices from pHourlyPrice
+        - pTradePrice_<country>.csv: Border prices from pHourlyPrice, capped by default at
+          the neighbour's most expensive generator (pZoneMaxVarCost) so hours with unserved
+          energy in the regional run do not price the border at VoLL
+        - border_price_cap_<country>.csv: The cap applied and how often it binds
         - pExtTransferLimit_<country>.csv: Border capacities
+        - pExtTradeEnergy_<country>.csv: Seasonal traded volumes per border and direction
+          (GWh), used as caps by the single-country model (eExtTradeEnergyImport/Export)
         - pTransferLimit_<country>.csv: Internal transmission only
+        - pSettings_<country>.csv: Regional settings with internal exchange off and external
+          exchange on (kept if it already exists)
 """
 
 import logging
@@ -107,7 +114,11 @@ def generate_single_country_inputs(
     ext_transfer_limit_df: pd.DataFrame = None,
     trade_price_df: pd.DataFrame = None,
     zone_country_df: pd.DataFrame = None,
-    scenario_reference: str = 'baseline'
+    scenario_reference: str = 'baseline',
+    interchange_season_df: pd.DataFrame = None,
+    interchange_external_season_df: pd.DataFrame = None,
+    zone_max_cost_df: pd.DataFrame = None,
+    cap_border_prices: bool = True
 ) -> None:
     """
     Generate single-country input files from regional run results.
@@ -122,6 +133,10 @@ def generate_single_country_inputs(
         trade_price_df: DataFrame with pTradePrice from GDX (for existing external zones)
         zone_country_df: DataFrame with pZoneCountry from GDX (zone to country mapping)
         scenario_reference: Reference scenario to use for prices (default: 'baseline')
+        interchange_season_df: pInterchangeSeason from GDX (seasonal flows between zones, GWh)
+        interchange_external_season_df: pInterchangeExternalSeason from GDX (GWh)
+        zone_max_cost_df: pZoneMaxVarCost from GDX (highest generator cost by zone, USD/MWh)
+        cap_border_prices: Cap neighbour prices at their most expensive generator cost
     """
     country_lower = country.lower()
     single_country_dir = folder_input / f"single_country_{country_lower}"
@@ -172,12 +187,16 @@ def generate_single_country_inputs(
     )
 
     # 3. Generate pTransferLimit_<country>.csv - internal transmission only
+    seasons = None
+    if hourly_price_df is not None and 'season' in hourly_price_df.columns:
+        seasons = sorted(hourly_price_df['season'].astype(str).unique().tolist())
     _generate_internal_transfer_limit(
-        transmission_capacity_df, country_zones, single_country_dir, country_lower, scenario_reference
+        transmission_capacity_df, country_zones, single_country_dir, country_lower, scenario_reference,
+        seasons=seasons
     )
 
     # 4. Generate pExtTransferLimit_<country>.csv - border capacities
-    _generate_ext_transfer_limit_from_gdx(
+    border_grid = _generate_ext_transfer_limit_from_gdx(
         transmission_capacity_df,
         ext_transfer_limit_df,
         hourly_price_df,
@@ -190,13 +209,30 @@ def generate_single_country_inputs(
     # 5. Generate pTradePrice_<country>.csv
     # - Use pHourlyPrice for neighbors (zones that were internal in regional model)
     # - Use pTradePrice for existing external zones (like SAPP)
+    price_cap_df = None
+    if cap_border_prices:
+        price_cap_df = _zone_price_cap(zone_max_cost_df, scenario_reference)
+        if price_cap_df is None:
+            logger.warning("pZoneMaxVarCost not in the results (regional run made before it was "
+                           "reported): border prices are NOT capped.")
     _generate_trade_price(
         folder_output, neighbors, existing_zext, single_country_dir, country_lower,
-        hourly_price_df, trade_price_df, scenario_reference
+        hourly_price_df, trade_price_df, scenario_reference, price_cap_df
     )
 
-    # 6. Generate config_<country>.csv
-    _generate_config(folder_input, single_country_dir, country_lower)
+    # 6. Generate pExtTradeEnergy_<country>.csv - seasonal volumes traded in the regional run
+    has_volumes = _generate_ext_trade_energy(
+        border_grid, interchange_season_df, interchange_external_season_df,
+        country_zones, single_country_dir, country_lower, scenario_reference
+    )
+
+    # 7. Generate pSettings_<country>.csv - internal exchange off, external exchange on
+    has_settings = _generate_country_settings(folder_input, single_country_dir, country_lower,
+                                              n_zones=len(country_zones))
+
+    # 8. Generate config_<country>.csv
+    _generate_config(folder_input, single_country_dir, country_lower,
+                     has_volumes=has_volumes, has_settings=has_settings)
 
     logger.info(f"Single-country inputs generated in: {single_country_dir}")
     logger.info(f"Config file: {folder_input / f'config_{country_lower}.csv'}")
@@ -207,7 +243,8 @@ def _generate_internal_transfer_limit(
     country_zones: list,
     output_dir: Path,
     country_lower: str,
-    scenario_reference: str = 'baseline'
+    scenario_reference: str = 'baseline',
+    seasons: list = None
 ) -> None:
     """Generate pTransferLimit for internal transmission only (within country zones)."""
     if transmission_capacity_df is None or transmission_capacity_df.empty:
@@ -241,8 +278,11 @@ def _generate_internal_transfer_limit(
         observed=True
     ).reset_index()
 
-    # Add season column - use 'q1' as placeholder (capacity is constant across seasons)
-    pivoted['q'] = 'q1'
+    # pTransmissionCapacity is yearly: the same capacity in every season (the model
+    # requires each corridor to have all seasons)
+    pivoted = pd.concat(
+        [pivoted.assign(q=season) for season in (seasons or ['Q1'])], ignore_index=True
+    )
 
     # Rename to output format (short names for GAMS input)
     pivoted = pivoted.rename(columns={'zone': 'z'})
@@ -376,11 +416,12 @@ def _generate_ext_transfer_limit_from_gdx(
     # Write output
     if not ext_transfer_rows:
         logger.warning("No cross-border transmission found for pExtTransferLimit.")
-        pd.DataFrame(columns=['z', 'zext', 'q', 'type']).to_csv(
+        empty = pd.DataFrame(columns=['z', 'zext', 'q', 'type'])
+        empty.to_csv(
             output_dir / f"pExtTransferLimit_{country_lower}.csv",
             index=False
         )
-        return
+        return empty
 
     ext_transfer_df = pd.DataFrame(ext_transfer_rows)
     ext_transfer_df.to_csv(
@@ -388,6 +429,7 @@ def _generate_ext_transfer_limit_from_gdx(
         index=False
     )
     logger.info(f"Generated pExtTransferLimit with {len(ext_transfer_df)} rows")
+    return ext_transfer_df
 
 
 def _generate_trade_price(
@@ -398,7 +440,8 @@ def _generate_trade_price(
     country_lower: str,
     hourly_price_df: pd.DataFrame = None,
     trade_price_df: pd.DataFrame = None,
-    scenario_reference: str = 'baseline'
+    scenario_reference: str = 'baseline',
+    price_cap_df: pd.DataFrame = None
 ) -> None:
     """
     Generate pTradePrice for the single-country model.
@@ -416,13 +459,16 @@ def _generate_trade_price(
         hourly_price_df: DataFrame with pHourlyPrice from GDX (for neighbor zones)
         trade_price_df: DataFrame with pTradePrice from GDX (for existing external zones)
         scenario_reference: Reference scenario to use for prices (default: 'baseline')
+        price_cap_df: Cap on neighbour prices (zone, year, price_cap), None for no cap
     """
     result_dfs = []
 
     # 1. Process neighbors from pHourlyPrice
     if neighbors and hourly_price_df is not None and not hourly_price_df.empty:
         neighbor_df = _process_hourly_price_for_neighbors(
-            hourly_price_df, neighbors, scenario_reference
+            hourly_price_df, neighbors, scenario_reference,
+            price_cap_df=price_cap_df,
+            cap_report_path=output_dir / f"border_price_cap_{country_lower}.csv"
         )
         if neighbor_df is not None:
             result_dfs.append(neighbor_df)
@@ -455,9 +501,16 @@ def _generate_trade_price(
 def _process_hourly_price_for_neighbors(
     hourly_price_df: pd.DataFrame,
     neighbors: list,
-    scenario_reference: str
+    scenario_reference: str,
+    price_cap_df: pd.DataFrame = None,
+    cap_report_path: Path = None
 ) -> pd.DataFrame:
-    """Convert pHourlyPrice to pTradePrice format for neighbor zones."""
+    """Convert pHourlyPrice to pTradePrice format for neighbor zones.
+
+    With price_cap_df (zone, year, price_cap), each neighbour's price is capped at its most
+    expensive generator: above it the regional price is set by unserved energy (VoLL) or a
+    reserve penalty, which the single-country model would read as a real export market.
+    """
     df = _filter_to_scenario(hourly_price_df, scenario_reference)
 
     # Filter to neighbor zones
@@ -466,6 +519,9 @@ def _process_hourly_price_for_neighbors(
     if neighbor_prices.empty:
         logger.warning(f"No hourly prices found for neighbors {neighbors}")
         return None
+
+    if price_cap_df is not None and not price_cap_df.empty:
+        neighbor_prices = _apply_price_cap(neighbor_prices, price_cap_df, cap_report_path)
 
     try:
         # Pivot to wide format
@@ -552,10 +608,174 @@ def _process_trade_price_for_existing_zext(
         return None
 
 
+def _positional(df: pd.DataFrame, names: list) -> pd.DataFrame:
+    """Name the index columns of a GDX table by position (scenario and value kept)."""
+    index_cols = [c for c in df.columns if c not in ('scenario', 'value')]
+    if len(index_cols) != len(names):
+        raise ValueError(f"Expected {len(names)} index columns, got {index_cols}")
+    out = df.rename(columns=dict(zip(index_cols, names))).copy()
+    for col in names:
+        out[col] = out[col].astype(str)
+    out['year'] = pd.to_numeric(out['year'].astype(str)).astype(int)
+    return out
+
+
+def _zone_price_cap(zone_max_cost_df: pd.DataFrame, scenario_reference: str) -> pd.DataFrame:
+    """pZoneMaxVarCost as (zone, year, price_cap), or None when not available."""
+    if zone_max_cost_df is None or zone_max_cost_df.empty:
+        return None
+    df = _positional(_filter_to_scenario(zone_max_cost_df, scenario_reference), ['zone', 'year'])
+    return df.rename(columns={'value': 'price_cap'})[['zone', 'year', 'price_cap']]
+
+
+def _apply_price_cap(prices: pd.DataFrame, price_cap_df: pd.DataFrame,
+                     cap_report_path: Path = None) -> pd.DataFrame:
+    """Clip neighbour hourly prices at their zone cap and write a summary of the clipping."""
+    prices = prices.copy()
+    key_zone = prices['zone'].astype(str)
+    key_year = pd.to_numeric(prices['year'].astype(str)).astype(int)
+    caps = price_cap_df.set_index(['zone', 'year'])['price_cap']
+    cap = pd.Series(
+        caps.reindex(pd.MultiIndex.from_arrays([key_zone, key_year])).to_numpy(),
+        index=prices.index
+    )
+    capped = cap.notna() & (prices['value'] > cap)
+
+    report = pd.DataFrame({
+        'zext': key_zone, 'year': key_year, 'price_cap': cap,
+        'regional_price': prices['value'], 'capped': capped
+    }).groupby(['zext', 'year'], observed=True).agg(
+        price_cap=('price_cap', 'first'),
+        max_regional_price=('regional_price', 'max'),
+        hours_capped=('capped', 'sum'),
+        hours=('capped', 'size'),
+    ).reset_index()
+    report['share_hours_capped'] = report['hours_capped'] / report['hours']
+    if cap_report_path is not None:
+        report.to_csv(cap_report_path, index=False)
+
+    missing = sorted(set(key_zone[cap.isna()]))
+    if missing:
+        logger.warning(f"No price cap for {missing} (no generator with capacity): prices kept as is")
+    logger.info(f"Border prices capped at the neighbour's most expensive generator in "
+                f"{int(capped.sum())} of {len(prices)} hourly values")
+    prices.loc[capped, 'value'] = cap[capped]
+    return prices
+
+
+def _generate_ext_trade_energy(
+    border_grid: pd.DataFrame,
+    interchange_season_df: pd.DataFrame,
+    interchange_external_season_df: pd.DataFrame,
+    country_zones: list,
+    output_dir: Path,
+    country_lower: str,
+    scenario_reference: str = 'baseline'
+) -> bool:
+    """
+    Write pExtTradeEnergy_<country>.csv: the seasonal energy (GWh) traded in the regional run
+    on every border of the single-country model, by direction, as z, zext, q, type + years.
+
+    Every border, season and direction of pExtTransferLimit gets a value: 0 where the regional
+    run did not trade (the single-country model then cannot trade there either; the margin
+    sExtTradeEnergyMargin in pSettings scales the caps but not a 0). Returns False, writing
+    nothing, when the regional results do not report seasonal flows.
+    """
+    volumes = []
+    if interchange_season_df is not None and not interchange_season_df.empty:
+        df = _positional(_filter_to_scenario(interchange_season_df, scenario_reference),
+                         ['zone', 'z2', 'q', 'year'])
+        export = df[df['zone'].isin(country_zones) & ~df['z2'].isin(country_zones)]
+        volumes.append(pd.DataFrame({'z': export['zone'], 'zext': export['z2'], 'q': export['q'],
+                                     'type': 'Export', 'year': export['year'],
+                                     'value': export['value']}))
+        imports = df[~df['zone'].isin(country_zones) & df['z2'].isin(country_zones)]
+        volumes.append(pd.DataFrame({'z': imports['z2'], 'zext': imports['zone'], 'q': imports['q'],
+                                     'type': 'Import', 'year': imports['year'],
+                                     'value': imports['value']}))
+    if interchange_external_season_df is not None and not interchange_external_season_df.empty:
+        df = _positional(_filter_to_scenario(interchange_external_season_df, scenario_reference),
+                         ['z', 'zext', 'q', 'type', 'year'])
+        volumes.append(df[df['z'].isin(country_zones)][['z', 'zext', 'q', 'type', 'year', 'value']])
+
+    if not volumes:
+        logger.warning("pInterchangeSeason / pInterchangeExternalSeason not in the results "
+                       "(regional run made before they were reported): pExtTradeEnergy not written, "
+                       "border volumes are NOT capped.")
+        return False
+
+    volumes = pd.concat(volumes, ignore_index=True)
+    volumes = volumes.groupby(['z', 'zext', 'q', 'type', 'year'], as_index=False)['value'].sum()
+
+    keys = ['z', 'zext', 'q', 'type']
+    if border_grid is not None and not border_grid.empty:
+        year_cols = [c for c in border_grid.columns if c not in keys]
+        grid = border_grid.melt(id_vars=keys, value_vars=year_cols, var_name='year')[keys + ['year']]
+        grid['year'] = pd.to_numeric(grid['year'].astype(str)).astype(int)
+        grid[keys] = grid[keys].astype(str)
+        grid = grid.drop_duplicates()
+        volumes = grid.merge(volumes, on=keys + ['year'], how='outer')
+    volumes['value'] = volumes['value'].fillna(0).round(4)
+
+    table = volumes.pivot_table(index=keys, columns='year', values='value',
+                                aggfunc='sum', fill_value=0).reset_index()
+    table.columns.name = None
+    table.to_csv(output_dir / f"pExtTradeEnergy_{country_lower}.csv", index=False)
+    logger.info(f"Generated pExtTradeEnergy with {len(table)} rows")
+    return True
+
+
+def _generate_country_settings(
+    folder_input: Path,
+    single_country_dir: Path,
+    country_lower: str,
+    n_zones: int = 1
+) -> bool:
+    """
+    Write pSettings_<country>.csv: the regional settings with external exchange on, the
+    borders of the country being external zones, and internal exchange off for a country of
+    a single zone (on otherwise, between its own zones). An existing file is kept, as it may
+    hold changes made by hand. Returns False when no settings file is found.
+    """
+    target = single_country_dir / f"pSettings_{country_lower}.csv"
+    if target.exists():
+        logger.info(f"Keeping existing {target}")
+        return True
+
+    config_df = pd.read_csv(folder_input / "config.csv")
+    row = config_df[config_df['paramNames'] == 'pSettings']
+    if row.empty or pd.isna(row['file'].iloc[0]):
+        logger.warning("No pSettings in config.csv: pSettings_<country>.csv not written")
+        return False
+    settings = pd.read_csv(folder_input / row['file'].iloc[0], encoding='utf-8-sig', dtype=str)
+    key_col = next((c for c in settings.columns
+                    if settings[c].astype(str).eq('fEnableInternalExchange').any()), None)
+    if key_col is None:
+        logger.warning("pSettings has no fEnableInternalExchange row: pSettings_<country>.csv not written")
+        return False
+    value_col = settings.columns[list(settings.columns).index(key_col) + 1]
+
+    # The regional run had no hourly share limit on the flows that now cross external borders
+    overrides = {'fEnableInternalExchange': '1' if n_zones > 1 else '0', 'fEnableExternalExchange': '1',
+                 'sMaxHourlyImportExternalShare': '1', 'sMaxHourlyExportExternalShare': '1'}
+    for key, value in overrides.items():
+        mask = settings[key_col] == key
+        if mask.any():
+            settings.loc[mask, value_col] = value
+        else:
+            new_row = {c: '' for c in settings.columns}
+            new_row[key_col], new_row[value_col] = key, value
+            settings = pd.concat([settings, pd.DataFrame([new_row])], ignore_index=True)
+    settings.to_csv(target, index=False)
+    return True
+
+
 def _generate_config(
     folder_input: Path,
     single_country_dir: Path,
-    country_lower: str
+    country_lower: str,
+    has_volumes: bool = False,
+    has_settings: bool = False
 ) -> None:
     """Generate modified config file pointing to single-country files."""
     config_path = folder_input / "config.csv"
@@ -572,11 +792,32 @@ def _generate_config(
         'pExtTransferLimit': f'{rel_path}/pExtTransferLimit_{country_lower}.csv',
         'pTradePrice': f'{rel_path}/pTradePrice_{country_lower}.csv',
     }
+    if has_settings:
+        path_updates['pSettings'] = f'{rel_path}/pSettings_{country_lower}.csv'
+    added = {}
+    if has_volumes:
+        added['pExtTradeEnergy'] = (
+            'Seasonal trade cap per external border and direction from the regional run (Unit: GWh)',
+            f'{rel_path}/pExtTradeEnergy_{country_lower}.csv')
 
     for param, new_path in path_updates.items():
         mask = config_df['paramNames'] == param
         if mask.any():
             config_df.loc[mask, 'file'] = new_path
+
+    for param, (description, new_path) in added.items():
+        mask = config_df['paramNames'] == param
+        if mask.any():
+            config_df.loc[mask, 'file'] = new_path
+        else:
+            # Placed right after pExtTransferLimit, or at the end
+            row = pd.DataFrame([{c: '' for c in config_df.columns}])
+            row[config_df.columns[0]] = description
+            row['paramNames'], row['file'] = param, new_path
+            anchor = config_df.index[config_df['paramNames'] == 'pExtTransferLimit']
+            pos = (anchor[0] + 1) if len(anchor) else len(config_df)
+            config_df = pd.concat([config_df.iloc[:pos], row, config_df.iloc[pos:]],
+                                  ignore_index=True)
 
     config_df.to_csv(
         folder_input / f"config_{country_lower}.csv",

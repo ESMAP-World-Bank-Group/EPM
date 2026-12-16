@@ -646,7 +646,8 @@ def _get_scenario_plot_params(num_scenarios, default_rotation=45, default_fontti
 def postprocess_output(FOLDER, reduced_output=False, selected_scenario='all',
                        plot_dispatch=True, scenario_reference='baseline', graphs_folder='img',
                        montecarlo=False, reduce_definition_csv=False, logger=None,
-                       focus_country=None, folder_input=None, generate_figures=True):
+                       focus_country=None, folder_input=None, generate_figures=True,
+                       cap_border_prices=True):
     
     active_logger = logger or logging.getLogger("epm.postprocess")
     previous_logger = get_default_logger()
@@ -736,7 +737,8 @@ def postprocess_output(FOLDER, reduced_output=False, selected_scenario='all',
     keys_results = KEYS_RESULTS
     if focus_country and folder_input:
         # Only the single-country input generation reads the external border data
-        keys_results = KEYS_RESULTS | {'pExtTransferLimit', 'pTradePrice'}
+        keys_results = KEYS_RESULTS | {'pExtTransferLimit', 'pTradePrice', 'pInterchangeSeason',
+                                       'pInterchangeExternalSeason', 'pZoneMaxVarCost'}
     if montecarlo:
         # Standard keys for the parent scenarios' charts + the adequacy tables used by the
         # Monte Carlo charts (the Monte Carlo runs only hold the short report).
@@ -764,7 +766,11 @@ def postprocess_output(FOLDER, reduced_output=False, selected_scenario='all',
             ext_transfer_limit_df=ext_transfer_limit_df,
             trade_price_df=trade_price_df,
             zone_country_df=zone_country_df,
-            scenario_reference=scenario_reference
+            scenario_reference=scenario_reference,
+            interchange_season_df=epm_results.get('pInterchangeSeason'),
+            interchange_external_season_df=epm_results.get('pInterchangeExternalSeason'),
+            zone_max_cost_df=epm_results.get('pZoneMaxVarCost'),
+            cap_border_prices=cap_border_prices
         )
         log_info(f"Single-country inputs generated for: {focus_country}", logger=active_logger)
 
@@ -803,6 +809,15 @@ def postprocess_output(FOLDER, reduced_output=False, selected_scenario='all',
     if not os.path.exists(GRAPHS_FOLDER):
         os.makedirs(GRAPHS_FOLDER)
         log_info(f'Created folder {GRAPHS_FOLDER}', logger=active_logger)
+
+    # Outage assessment table (only for runs made with --outage_assessment)
+    if os.path.exists(os.path.join(RESULTS_FOLDER, 'outage_scenarios.csv')):
+        from .outage import make_outage_summary
+        _log_section('outage assessment', logger=active_logger)
+        try:
+            make_outage_summary(RESULTS_FOLDER, log_func=lambda msg: log_info(msg, logger=active_logger))
+        except Exception as err:
+            log_warning(f'Outage assessment summary failed: {err}\n{traceback.format_exc()}')
 
     # Specific postprocessing for Monte Carlo simulations: decision metrics across samples,
     # then the standard charts restricted to the parent (deterministic) scenarios.

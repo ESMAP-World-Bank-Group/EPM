@@ -357,7 +357,8 @@ def launch_epm(scenario,
                prefix='',  # 'simulation_'
                debug=False,
                trace=False,
-               gams_options=None
+               gams_options=None,
+               loadsol_from=None
                ):
     """
     Launch the EPM model with the given scenario
@@ -380,6 +381,9 @@ def launch_epm(scenario,
     gams_options: list of str, optional, default None
         Extra GAMS command-line options, e.g. ``["action=c"]`` to only compile
         (reads, verifies and treats inputs, writes input_treated.gdx, no solve).
+    loadsol_from: str, optional, default None
+        Name of a solved scenario of the same run folder whose investment plan (PA_p.gdx)
+        is loaded and fixed (``--LOADSOLPATH``), e.g. the reference of an outage scenario.
 
     Returns
     -------
@@ -415,7 +419,9 @@ def launch_epm(scenario,
         ]
 
     if dict_montecarlo is not None:
-        loadsolpath = os.path.join(os.path.abspath(os.path.join(cwd, os.pardir)), dict_montecarlo[scenario_name])
+        loadsol_from = dict_montecarlo[scenario_name]
+    if loadsol_from is not None:
+        loadsolpath = os.path.join(os.path.abspath(os.path.join(cwd, os.pardir)), loadsol_from)
         options.extend(["--LOADSOLPATH {}".format(loadsolpath)])
 
     if gams_options:
@@ -479,10 +485,11 @@ def launch_epm(scenario,
 
 
 def launch_epm_multiprocess(df, scenario_name, path_gams, folder_input=None,
-                            modeltype='MIP', dict_montecarlo=None, debug=False, trace=False, gams_options=None):
+                            modeltype='MIP', dict_montecarlo=None, debug=False, trace=False, gams_options=None,
+                            loadsol_from=None):
     return launch_epm(df, scenario_name=scenario_name, folder_input=folder_input,
                       dict_montecarlo=dict_montecarlo, debug=debug, trace=trace, **path_gams, modeltype=modeltype,
-                      gams_options=gams_options)
+                      gams_options=gams_options, loadsol_from=loadsol_from)
 
 
 def launch_epm_multi_scenarios(config='config.csv',
@@ -497,6 +504,9 @@ def launch_epm_multi_scenarios(config='config.csv',
                                project_assessment=None,
                                generator_assessment=None,
                                interco_assessment=None,
+                               outage_assessment=None,
+                               outage_import_margin=0.10,
+                               outage_import_floor=0.20,
                                simple=None,
                                simulation_label=None,
                                modeltype='MIP',
@@ -527,6 +537,15 @@ def launch_epm_multi_scenarios(config='config.csv',
         Custom name for the simulation output folder that overrides the timestamp-based name.
     gams_options: list of str, optional, default None
         Extra GAMS command-line options passed to every scenario (see ``launch_epm``).
+    outage_assessment: str, optional, default None
+        Generator outages to assess, e.g. ``"Kapichira_HY_MWI:2027-2035,2040"``. The scenarios
+        are solved first (references); then, for each generator and year, a scenario with the
+        generator unavailable that year, the reference investment plan and capped imports.
+    outage_import_margin: float, optional, default 0.10
+        Outage runs: cross-border imports of the plant's country may exceed the reference
+        imports by this share.
+    outage_import_floor: float, optional, default 0.20
+        Outage runs: the import cap is at least this share of the country's demand.
 
     Returns
     -------
@@ -727,6 +746,18 @@ def launch_epm_multi_scenarios(config='config.csv',
         mc_names = list(scenarios_montecarlo.keys())
         logger.info("Prepared %d Monte Carlo scenario(s): %s", len(mc_names), ", ".join(mc_names))
 
+    # Outage assessment: the scenarios above are the references; they save their investment
+    # plan (solvemode 1) for the outage runs, which are created once they are solved.
+    outage_plan = None
+    if outage_assessment is not None:
+        if montecarlo:
+            raise ValueError("--outage_assessment cannot be combined with --montecarlo.")
+        outage_plan = prepare_outage_assessment(outage_assessment, s)
+        for k in s.keys():
+            s[k]['solvemode'] = 1
+        logger.info("Outage assessment: %d outage scenario(s) planned: %s", len(outage_plan),
+                    ", ".join(outage_plan['scenario']))
+
     scenario_names = list(s.keys())
     logger.info("Prepared %d scenario(s): %s", len(scenario_names), ", ".join(scenario_names))
 
@@ -741,6 +772,8 @@ def launch_epm_multi_scenarios(config='config.csv',
         pre = 'project_assessment_run'
     if generator_assessment is not None:
         pre = 'generator_assessment_run'
+    if outage_assessment is not None:
+        pre = 'outage_assessment_run'
     if simulation_label:
         folder_name = simulation_label
     else:
@@ -782,6 +815,10 @@ def launch_epm_multi_scenarios(config='config.csv',
                     [(s[k], k, path_gams, folder_input, modeltype, None, debug, trace, gams_options) for k in s.keys()],
                 )
             )
+        if outage_plan is not None:
+            metrics_results.extend(_run_outage_scenarios(
+                outage_plan, s, path_gams, folder_input, modeltype, debug, trace, gams_options, cpu,
+                outage_import_margin, outage_import_floor, extract_path))
     else:
         # First, run initial scenarios
         # Ensure config file has extended setting to save output
@@ -813,6 +850,36 @@ def launch_epm_multi_scenarios(config='config.csv',
     _write_solver_metrics_table(folder, metrics_results)
 
     return folder, metrics_results
+
+
+def _run_outage_scenarios(outage_plan, s, path_gams, folder_input, modeltype, debug, trace, gams_options, cpu,
+                          import_margin, import_floor, extract_path):
+    """Stage 2 of the outage assessment, run from the run folder once the references are solved.
+
+    Computes the import caps from the reference results, writes the outage inputs in
+    ``outage_inputs/`` and solves the outage scenarios with the reference investment plan.
+    """
+    run_folder = os.getcwd()
+    missing_plan = sorted({r for r in outage_plan['reference'] if not os.path.exists(os.path.join(r, 'PA_p.gdx'))})
+    if missing_plan:
+        raise RuntimeError(f"PA_p.gdx not found for reference scenario(s) {missing_plan}; outage runs skipped.")
+
+    caps = compute_outage_import_caps(outage_plan, run_folder, margin=import_margin, floor_share=import_floor)
+    scenarios_outage = create_outage_scenarios(outage_plan, s, caps, os.path.join(run_folder, 'outage_inputs'))
+
+    outage_plan.to_csv('outage_scenarios.csv', index=False)
+    caps.to_csv('outage_import_caps.csv', index=False)
+    pd.DataFrame(scenarios_outage).astype(str).map(extract_path).to_csv('input_scenarios_outage.csv')
+    logger.info("Outage assessment: import caps written to %s", os.path.join(run_folder, 'outage_import_caps.csv'))
+
+    references = outage_plan.set_index('scenario')['reference'].to_dict()
+    with Pool(cpu) as pool:
+        return pool.starmap(
+            launch_epm_multiprocess,
+            [(scenarios_outage[k], k, path_gams, folder_input, modeltype, None, debug, trace, gams_options,
+              references[k])
+             for k in scenarios_outage.keys()],
+        )
 
 
 def find_run_folder_input(results_folder):
@@ -989,6 +1056,30 @@ def main(test_args=None):
     )
     
     parser.add_argument(
+        "--outage_assessment",
+        type=str,
+        default=None,
+        help="Generator outages to assess, as 'Generator:years' separated by ';' (years: single years "
+             "or ranges a-b). Each scenario is solved first as the reference; then one scenario per "
+             "generator and year with the generator unavailable all year, the reference investment "
+             "plan and capped imports. Example: --outage_assessment 'Kapichira_HY_MWI:2027-2035,2040,2050'"
+    )
+    parser.add_argument(
+        "--outage_import_margin",
+        type=float,
+        default=0.10,
+        help="Outage assessment: maximum increase of the country's cross-border imports over the "
+             "reference, as a share (default: 0.10)"
+    )
+    parser.add_argument(
+        "--outage_import_floor",
+        type=float,
+        default=0.20,
+        help="Outage assessment: the import cap is at least this share of the country's demand "
+             "(default: 0.20)"
+    )
+
+    parser.add_argument(
         "--interco_assessment",
         nargs="+",  # Accepts one or more values
         type=str,
@@ -1078,7 +1169,16 @@ def main(test_args=None):
         default=None,
         help="Generate single-country inputs for this country after regional run. "
              "Creates config_<country>.csv and single_country_<country>/ folder "
-             "with border prices from pHourlyPrice."
+             "with border prices from pHourlyPrice (capped at each neighbour's most "
+             "expensive generator) and the seasonal volumes traded on each border."
+    )
+
+    parser.add_argument(
+        "--no_border_price_cap",
+        action="store_true",
+        default=False,
+        help="With --focus_country, keep the regional border prices as they are instead of "
+             "capping them at each neighbour's most expensive generator cost."
     )
 
     parser.add_argument(
@@ -1166,6 +1266,9 @@ def main(test_args=None):
                                                         project_assessment=args.project_assessment,
                                                         generator_assessment=args.generator_assessment,
                                                         interco_assessment=args.interco_assessment,
+                                                        outage_assessment=args.outage_assessment,
+                                                        outage_import_margin=args.outage_import_margin,
+                                                        outage_import_floor=args.outage_import_floor,
                                                         simple=args.simple,
                                                         simulation_label=args.simulation_label,
                                                         modeltype=args.modeltype,
@@ -1203,7 +1306,8 @@ def main(test_args=None):
                            graphs_folder=args.graphs_folder, montecarlo=args.montecarlo,
                            reduce_definition_csv=args.reduce_definition_csv, logger=logger,
                            focus_country=args.focus_country, folder_input=folder_input,
-                           generate_figures=args.generate_figures)
+                           generate_figures=args.generate_figures,
+                           cap_border_prices=not args.no_border_price_cap)
         logger.info("Postprocessing completed for folder: %s", folder)
 
         # Zip the folder if it exists

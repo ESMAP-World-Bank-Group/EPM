@@ -142,7 +142,8 @@ The tables below list every argument you can pass to `python epm.py`. Arguments 
 | Argument | Default | Description |
 |---|---|---|
 | `--country` | `None` | Filter zones to include only those belonging to this country |
-| `--focus_country` | `None` | After a regional run, generate single-country inputs for this country |
+| `--focus_country` | `None` | After a regional run, generate single-country inputs for this country (border prices, capacities and traded volumes) |
+| `--no_border_price_cap` | `False` | With `--focus_country`, do not cap border prices at each neighbour's most expensive generator |
 
 ### Postprocessing & output
 

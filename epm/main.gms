@@ -227,6 +227,11 @@ Parameter
    pTransferLimit(z,z2,q,y)                              'Inter-zonal transfer limits'
 * Optional, used by the Monte Carlo interconnection outages. Empty file = no outage.
    pTransferOutage(z,z2,q,y)                             'Share of transfer capacity unavailable (0-1)'
+* Optional, used by the outage assessment. Empty files = no cap / no outage.
+   pMaxAnnualImportCountry(c,y)                          'Max annual cross-border imports by country (GWh)'
+   pGenOutage(g,y)                                       'Share of generator unavailable in a year (0-1)'
+* Optional, written by --focus_country. Empty file = no cap.
+   pExtTradeEnergy(z,zext,q,*,y)                         'Seasonal external trade cap by border and direction (GWh)'
    pMinImport(z2,z,y)                                    'Minimum import requirements'
 * Optional contracted transfer volumes, only used when fApplyContractedTrade is
 * switched on in pSettings (see base.gms). Empty files are the normal case.
@@ -302,6 +307,7 @@ $load zext, pTransmissionHeader
 * pNewTransmissionStage keeps every row of pNewTransmission.csv as its own stage
 $load pExtTransferLimit, pNewTransmission=pNewTransmissionStage, pMinImport
 $load pContractedTradeFlag, pContractedTradeEnergy, pTransferOutage
+$load pMaxAnnualImportCountry, pGenOutage, pExtTradeEnergy
 $load pTradePrice, pMaxAnnualExternalTradeShare, pMaxAnnualInternalTradeShare
 
 * Load Hydrogen model-related symbols
@@ -526,6 +532,7 @@ fAllowTransferExpansion            = fAllowTransferExpansion * fEnableCapacityEx
 fEnableExternalExchange            = pSettings("fEnableExternalExchange");
 sMaxHourlyImportExternalShare                 = pSettings("sMaxHourlyImportExternalShare");
 sMaxHourlyExportExternalShare                 = pSettings("sMaxHourlyExportExternalShare");
+sExtTradeEnergyMargin                         = pSettings("sExtTradeEnergyMargin");
 
 * --- Settings: Hydrogen options
 fEnableCapexTrajectoryH2           = pSettings("fEnableCapexTrajectoryH2");
@@ -678,6 +685,14 @@ tstatusmap(sTransStage(z,z2,ts),tstatus) = (pNewTransmission(z,z2,ts,'status')=t
 commtransmission(sTransStage(z,z2,ts))  = tstatusmap(z,z2,ts,'committed');
 
 *-------------------------------------------------------------------
+* GENERATOR OUTAGES (optional pGenOutage, empty by default)
+*-------------------------------------------------------------------
+* Share (0-1) of a generator unavailable in a year. Its availability is reduced here
+* (energy: eMaxCF, eVREProfile), its capacity credit below, and its spinning reserve
+* and minimum generation in base.gms (eSpinningReserveLim, eSpinningReserveLimVRE, eMinGen).
+pAvailability(g,y,q)$pGenOutage(g,y) = pAvailability(g,y,q)*(1 - pGenOutage(g,y));
+
+*-------------------------------------------------------------------
 * CAPACITY CREDIT
 *-------------------------------------------------------------------
 
@@ -698,6 +713,10 @@ pCapacityCredit(VRE,y) =  Sum((z,q,d,t)$gzmap(VRE,z),Sum(f$gfmap(VRE,f),pVREgenP
 
 * Compute capacity credit for run-of-river hydro as an availability-weighted average
 pCapacityCredit(ROR,y) =  sum(q,pAvailability(ROR,y,q)*sum((d,t),pHours(q,d,t)))/sum((q,d,t),pHours(q,d,t));
+
+* Generator outages: no capacity credit for the unavailable share (ROR credit already
+* follows the reduced availability above)
+pCapacityCredit(g,y)$(pGenOutage(g,y) and not ror(g)) = pCapacityCredit(g,y)*(1 - pGenOutage(g,y));
 
 * Compute CSP and PV with storage generation profiles
 pCSPProfile(cs,q,d,t)    = sum((z,tech)$(gtechmap(cs,tech) and gzmap(cs,z)), pVREProfile(z,tech,q,d,t));
@@ -820,7 +839,11 @@ if (fEnableCapacityExpansion = 0,
 * Load a previously saved solution from the specified path (if LOADSOLPATH is defined)
 * This solution contains the .l (level) values of capacity-related variables from a previous run
 $ifthen set LOADSOLPATH
-  execute_loadpoint "%LOADSOLPATH%%system.dirsep%PA_p.gdx", vBuild.l, vRetire.l, vBuildStor.l, vRetireStor.l, vNewTransmissionLine.l
+* Load the whole savepoint: a decision variable with no free record (e.g. vNewTransmissionLine
+* in a single-zone run) is not written to PA_p.gdx and naming it would abort the load.
+* $onImplicitAssign: the compiler cannot see that the levels used below are loaded here.
+$onImplicitAssign
+  execute_loadpoint "%LOADSOLPATH%%system.dirsep%PA_p.gdx"
 ;
 
 * --- Fix the investment plan to the decisions of the previous solution ---
@@ -847,6 +870,7 @@ $ifthen set LOADSOLPATH
   vNewTransmissionLine.fx(sTransStage(z,z2,ts),y)$(vNewTransmissionLine.lo(z,z2,ts,y) < vNewTransmissionLine.up(z,z2,ts,y))
      = round(vNewTransmissionLine.l(z,z2,ts,y),6);
 
+$offImplicitAssign
 $endIf
 
 ********************* Equations for generation capacity**********************************************************

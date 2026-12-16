@@ -380,6 +380,7 @@ YEAR_COVERAGE_EFFECTS = {
 # Derived or sparse by design, plus the parameters input_treatment.py already extends to all
 # model years (YEARLY_OUTPUT there): a gap left in those is a deliberate zero, not missing data.
 YEAR_COVERAGE_SKIP = {"pAvailability", "pDemandData", "pEvolutionAvailability", "pTransferOutage",
+                      "pGenOutage", "pMaxAnnualImportCountry", "pExtTradeEnergy",
                       "pCapexTrajectoriesDefault", "pCapexTrajectoriesGeneric",
                       "pTradePrice", "pDemandForecast", "pCapexTrajectories", "pExtTransferLimit",
                       "pTransferLimit", "pFuelPrice", "pMaxGenerationByFuel"}

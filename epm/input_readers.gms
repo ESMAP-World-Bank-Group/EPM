@@ -101,6 +101,9 @@ $if not set pNewTransmission $set pNewTransmission %FOLDER_INPUT%/trade/pNewTran
 $if not set pTradePrice $set pTradePrice %FOLDER_INPUT%/trade/pTradePrice.csv
 $if not set pTransferLimit $set pTransferLimit %FOLDER_INPUT%/trade/pTransferLimit.csv
 $if not set pTransferOutage $set pTransferOutage %FOLDER_INPUT%/trade/pTransferOutage.csv
+$if not set pMaxAnnualImportCountry $set pMaxAnnualImportCountry %FOLDER_INPUT%/trade/pMaxAnnualImportCountry.csv
+$if not set pGenOutage $set pGenOutage %FOLDER_INPUT%/supply/pGenOutage.csv
+$if not set pExtTradeEnergy $set pExtTradeEnergy %FOLDER_INPUT%/trade/pExtTradeEnergy.csv
 
 * CONSTRAINT
 $if not set pCarbonPrice $set pCarbonPrice %FOLDER_INPUT%/constraint/pCarbonPrice.csv
@@ -140,6 +143,18 @@ $endIf
 $ifThen not exist "%pTransferOutage%"
 $log pTransferOutage not found (%pTransferOutage%): no transfer capacity outage
 $set pTransferOutage %FOLDER_RESOURCES%/optional_empty/pTransferOutage.csv
+$endIf
+$ifThen not exist "%pMaxAnnualImportCountry%"
+$log pMaxAnnualImportCountry not found (%pMaxAnnualImportCountry%): constraint inactive
+$set pMaxAnnualImportCountry %FOLDER_RESOURCES%/optional_empty/pMaxAnnualImportCountry.csv
+$endIf
+$ifThen not exist "%pGenOutage%"
+$log pGenOutage not found (%pGenOutage%): no generator outage
+$set pGenOutage %FOLDER_RESOURCES%/optional_empty/pGenOutage.csv
+$endIf
+$ifThen not exist "%pExtTradeEnergy%"
+$log pExtTradeEnergy not found (%pExtTradeEnergy%): no border volume cap
+$set pExtTradeEnergy %FOLDER_RESOURCES%/optional_empty/pExtTradeEnergy.csv
 $endIf
 
 * H2 RELATED
@@ -639,6 +654,44 @@ $onEmbeddedCode Connect:
     indexSubstitutions: {.nan: ""}
     valueSubstitutions: {0: .nan}
     indexColumns: [1, 2, 3]
+    header: [1]
+    type: par
+
+# Maximum annual cross-border imports by country and year (GWh): imports from external
+# zones plus flows from zones of other countries. Optional, used by the outage assessment.
+# A blank cell means no cap; 0 means no imports allowed (kept as EPS).
+- CSVReader:
+    trace: %TRACE%
+    file: %pMaxAnnualImportCountry%
+    name: pMaxAnnualImportCountry
+    indexSubstitutions: {.nan: ""}
+    valueSubstitutions: {0: EPS}
+    indexColumns: [1]
+    header: [1]
+    type: par
+
+# Share of a generator unavailable (0-1) by year: 1 = no output, no spinning reserve and
+# no capacity credit in that year. Optional, used by the outage assessment; missing = no outage.
+- CSVReader:
+    trace: %TRACE%
+    file: %pGenOutage%
+    name: pGenOutage
+    indexSubstitutions: {.nan: ""}
+    valueSubstitutions: {0: .nan}
+    indexColumns: [1]
+    header: [1]
+    type: par
+
+# Seasonal trade volume cap per external border and direction (GWh): z, zext, q, type
+# (Import/Export), one column per year. Optional, written by --focus_country from the
+# regional run. A blank cell means no cap; 0 means no trade (kept as EPS).
+- CSVReader:
+    trace: %TRACE%
+    file: %pExtTradeEnergy%
+    name: pExtTradeEnergy
+    indexSubstitutions: {.nan: ""}
+    valueSubstitutions: {0: EPS}
+    indexColumns: [1,2,3,4]
     header: [1]
     type: par
 
