@@ -1,15 +1,17 @@
 ﻿z,tech,fuel,HeatRate,RampUpRate,RampDnRate,OverLoadFactor,ResLimShare,FOMperMW,VOM,ReserveCost,Capex,Life
-South_Africa,ST ,Coal,9.5,0.33,0.33,0,0.05,45000,3,10,2,30
-Botswana,ST ,Coal,9.5,0.33,0.33,0,0.05,47250,3,10,2.1,30
-Zimbabwe_East,ST ,Coal,9.5,0.33,0.33,0,0.05,49500,3,10,2.36,30
-Zimbabwe_West,ST ,Coal,9.5,0.33,0.33,0,0.05,49500,3,10,2.36,30
-Zimbabwe_East,ST ,Coal_Hwan,9.5,0.33,0.33,0,0.05,49500,3,10,2.36,30
-Zimbabwe_West,ST ,Coal_Hwan,9.5,0.33,0.33,0,0.05,49500,3,10,2.36,30
-Zimbabwe_East,ST ,Coal_Zhon,9.5,0.33,0.33,0,0.05,49500,3,10,2.36,30
-Zimbabwe_West,ST ,Coal_Zhon,9.5,0.33,0.33,0,0.05,49500,3,10,2.36,30
-Zimbabwe_East,ST ,Coal_Munya,9.5,0.33,0.33,0,0.05,49500,3,10,2.36,30
-Zimbabwe_West,ST ,Coal_Munya,9.5,0.33,0.33,0,0.05,49500,3,10,2.36,30
-Eswatini,ST ,Coal,9.5,0.33,0.33,0,0.05,49500,3,10,2.2,30
+South_Africa,ST,Coal,9.5,0.33,0.33,0,0.05,45000,3,10,2,30
+Botswana,ST,Coal,9.5,0.33,0.33,0,0.05,47250,3,10,2.1,30
+Zimbabwe_East,ST,Coal,9.5,0.33,0.33,0,0.05,49500,3,10,2.36,30
+Zimbabwe_West,ST,Coal,9.5,0.33,0.33,0,0.05,49500,3,10,2.36,30
+Zimbabwe_East,ST,Coal_Hwan,9.5,0.33,0.33,0,0.05,49500,3,10,2.36,30
+Zimbabwe_West,ST,Coal_Hwan,9.5,0.33,0.33,0,0.05,49500,3,10,2.36,30
+Zimbabwe_East,ST,Coal_Zhon,9.5,0.33,0.33,0,0.05,49500,3,10,2.36,30
+Zimbabwe_West,ST,Coal_Zhon,9.5,0.33,0.33,0,0.05,49500,3,10,2.36,30
+Zimbabwe_East,ST,Coal_Munya,9.5,0.33,0.33,0,0.05,49500,3,10,2.36,30
+Zimbabwe_West,ST,Coal_Munya,9.5,0.33,0.33,0,0.05,49500,3,10,2.36,30
+Eswatini,ST,Coal,9.5,0.33,0.33,0,0.05,49500,3,10,2.2,30
+Namibia,ST,Coal,9.5,0.33,0.33,0,0.05,49500,3,10,2.2,30
+Zambia,ST,Coal,9.5,0.33,0.33,0,0.05,49500,3,10,2.23,30
 South_Africa,ICE,Diesel,10.5,0.15,0.15,0,0.15,46550,5.58,10,0.8,30
 Angola_Central,ICE,Diesel,10.5,0.15,0.15,0,0.15,53532,5.58,10,0.98,30
 Angola_East,ICE,Diesel,10.5,0.15,0.15,0,0.15,53532,5.58,10,0.98,30
@@ -59,6 +61,8 @@ DRC_South,ICE,HFO,10.5,0.16,0.16,0,0.15,10000,6.4,10,1.08,30
 Eswatini,ICE,HFO,10.5,0.16,0.16,0,0.15,8400,6.4,10,0.88,30
 Lesotho,ICE,HFO,10.5,0.16,0.16,0,0.15,8960,6.4,10,0.94,30
 Malawi,ICE,HFO,10.5,0.16,0.16,0,0.15,9200,6.4,10,0.96,30
+Tanzania,ICE,Gas,10,0.16,0.16,0,0.15,8800,6.4,10,0.9,30
+Mozambique_South,ICE,Gas,10,0.16,0.16,0,0.15,8800,6.4,10,0.9,30
 Malawi,ST,HFO,10.5,0.16,0.16,0,0.15,9200,6.4,10,0.96,30
 Mozambique_South,ICE,HFO,10.5,0.16,0.16,0,0.15,8960,6.4,10,0.92,30
 Mozambique_Central,ICE,HFO,10.5,0.16,0.16,0,0.15,8960,6.4,10,0.92,30
@@ -88,6 +92,25 @@ Tanzania,CCGT,Gas,6.4,0.1,0.1,0,0.1,33000,2,10,1.01,30
 Zambia,CCGT,Gas,6.4,0.1,0.1,0,0.1,33000,2,10,1.04,30
 Zimbabwe_East,CCGT,Gas,6.4,0.1,0.1,0,0.1,33000,2,10,1.06,30
 Zimbabwe_West,CCGT,Gas,6.4,0.1,0.1,0,0.1,33000,2,10,1.06,30
+South_Africa,OCGT,Diesel,12.5,1,1,0,0.15,20000,4.4,10,0.8,30
+Angola_East,OCGT,Diesel,12.5,1,1,0,0.15,23000,4.4,10,0.98,30
+Angola_North,OCGT,Diesel,12.5,1,1,0,0.15,23000,4.4,10,0.98,30
+Angola_South,OCGT,Diesel,12.5,1,1,0,0.15,23000,4.4,10,0.98,30
+Angola_Central,OCGT,Diesel,12.5,1,1,0,0.15,23000,4.4,10,0.98,30
+Botswana,OCGT,Diesel,12.5,1,1,0,0.15,21000,4.4,10,0.84,30
+DRC,OCGT,Diesel,12.5,1,1,0,0.15,25000,4.4,10,1.08,30
+DRC_South,OCGT,Diesel,12.5,1,1,0,0.15,25000,4.4,10,1.08,30
+Eswatini,OCGT,Diesel,12.5,1,1,0,0.15,21000,4.4,10,0.88,30
+Lesotho,OCGT,Diesel,12.5,1,1,0,0.15,20000,4.4,10,0.94,30
+Malawi,OCGT,Diesel,12.5,1,1,0,0.15,23000,4.4,10,0.96,30
+Mozambique_Central,OCGT,Diesel,12.5,1,1,0,0.15,22400,4.4,10,0.92,30
+Mozambique_North,OCGT,Diesel,12.5,1,1,0,0.15,22400,4.4,10,0.92,30
+Mozambique_South,OCGT,Diesel,12.5,1,1,0,0.15,22400,4.4,10,0.92,30
+Namibia,OCGT,Diesel,12.5,1,1,0,0.15,21000,4.4,10,0.86,30
+Tanzania,OCGT,Diesel,12.5,1,1,0,0.15,22000,4.4,10,0.9,30
+Zambia,OCGT,Diesel,12.5,1,1,0,0.15,22000,4.4,10,0.92,30
+Zimbabwe_East,OCGT,Diesel,12.5,1,1,0,0.15,22000,4.4,10,0.94,30
+Zimbabwe_West,OCGT,Diesel,12.5,1,1,0,0.15,22000,4.4,10,0.94,30
 South_Africa,OCGT,Gas,9,0.3,0.3,0,0.15,20000,4,10,0.8,30
 Angola_East,OCGT,Gas,9,0.3,0.3,0,0.15,23000,4,10,0.98,30
 Angola_North,OCGT,Gas,9,0.3,0.3,0,0.15,23000,4,10,0.98,30
@@ -126,6 +149,7 @@ Eswatini,ROR,Water,0,1,1,0,0.25,48825,0.55,10,2.9,30
 Lesotho,ROR,Water,0,1,1,0,0.25,52080,0.55,10,2.5,30
 Malawi,ROR,Water,0,1,1,0,0.25,53475,0.55,10,2.65,30
 Mozambique_Central,ROR,Water,0,1,1,0,0.25,52080,0.55,10,3,30
+Mozambique_South,ROR,Water,0,1,1,0,0.25,52080,0.55,10,3,30
 Namibia,ROR,Water,0,1,1,0,0.25,48825,0.55,10,2.3,30
 Tanzania,ROR,Water,0,1,1,0,0.25,51150,0.55,10,2.3,50
 Zambia,ROR,Water,0,1,1,0,0.25,51150,0.55,10,2.1,30
@@ -133,12 +157,15 @@ Zimbabwe_East,ROR,Water,0,1,1,0,0.25,51150,0.55,10,1.7,30
 Zimbabwe_West,ROR,Water,0,1,1,0,0.25,51150,0.55,10,1.7,30
 South_Africa,ReservoirHydro,Water,0,1,1,0,0.35,40000,0.55,10,4.5,30
 Angola_North,ReservoirHydro,Water,0,1,1,0,0.35,46000,0.55,10,4.5,30
+Angola_Central,ReservoirHydro,Water,0,1,1,0,0.35,46000,0.55,10,4.5,30
 DRC,ReservoirHydro,Water,0,1,1,0,0.35,50000,0.55,10,4.5,30
 DRC_South,ReservoirHydro,Water,0,1,1,0,0.35,50000,0.55,10,4.5,30
 Eswatini,ReservoirHydro,Water,0,1,1,0,0.35,42000,0.55,10,4.5,30
 Lesotho,ReservoirHydro,Water,0,1,1,0,0.35,44800,0.55,10,4.5,30
 Malawi,ReservoirHydro,Water,0,1,1,0,0.35,46000,0.55,10,4.5,30
 Mozambique_Central,ReservoirHydro,Water,0,1,1,0,0.35,44800,0.55,10,4.5,30
+Mozambique_North,ReservoirHydro,Water,0,1,1,0,0.35,44800,0.55,10,4.5,30
+Mozambique_South,ReservoirHydro,Water,0,1,1,0,0.35,44800,0.55,10,4.5,30
 Namibia,ReservoirHydro,Water,0,1,1,0,0.35,42000,0.55,10,4.5,30
 Tanzania,ReservoirHydro,Water,0,1,1,0,0.35,44000,0.55,10,4.5,30
 Zambia,ReservoirHydro,Water,0,1,1,0,0.35,44000,0.55,10,4.5,30
