@@ -786,7 +786,7 @@ def postprocess_output(FOLDER, reduced_output=False, selected_scenario='all',
 
     # Process results
     RESULTS_FOLDER, dict_specs, epm_results = process_simulation_results(
-        FOLDER, keys_results=keys_results)
+        FOLDER, keys_results=keys_results, folder_input=folder_input)
 
     # Generate single-country inputs if focus_country is specified
     if focus_country and folder_input:

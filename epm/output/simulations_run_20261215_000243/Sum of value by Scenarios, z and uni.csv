@@ -1,0 +1,1801 @@
+﻿Scenarios,z,y,uni,Sum of value
+baseline,Gulhifalhu,2025,Fixed O&M: $m,0.087436169
+baseline,Gulhifalhu,2025,Fuel costs: $m,0.07584876
+baseline,Gulhifalhu,2025,Spinning reserve costs: $m,0
+baseline,Gulhifalhu,2025,Transmission costs: $m,0
+baseline,Gulhifalhu,2025,Unmet demand costs: $m,0
+baseline,Gulhifalhu,2025,Variable O&M: $m,0.00161182
+baseline,Gulhifalhu,2026,Fixed O&M: $m,0.087436169
+baseline,Gulhifalhu,2026,Fuel costs: $m,0.079569445
+baseline,Gulhifalhu,2026,Spinning reserve costs: $m,0
+baseline,Gulhifalhu,2026,Transmission costs: $m,0
+baseline,Gulhifalhu,2026,Unmet demand costs: $m,0
+baseline,Gulhifalhu,2026,Variable O&M: $m,0.001680304
+baseline,Gulhifalhu,2027,Fixed O&M: $m,0.087436169
+baseline,Gulhifalhu,2027,Fuel costs: $m,0.084263094
+baseline,Gulhifalhu,2027,Spinning reserve costs: $m,0
+baseline,Gulhifalhu,2027,Transmission costs: $m,0
+baseline,Gulhifalhu,2027,Unmet demand costs: $m,0
+baseline,Gulhifalhu,2027,Variable O&M: $m,0.001768355
+baseline,Gulhifalhu,2028,Fixed O&M: $m,0.087436169
+baseline,Gulhifalhu,2028,Fuel costs: $m,0.088109645
+baseline,Gulhifalhu,2028,Spinning reserve costs: $m,0.0000281
+baseline,Gulhifalhu,2028,Transmission costs: $m,0
+baseline,Gulhifalhu,2028,Unmet demand costs: $m,0
+baseline,Gulhifalhu,2028,Variable O&M: $m,0.001836839
+baseline,Gulhifalhu,2029,Fixed O&M: $m,0.541676351
+baseline,Gulhifalhu,2029,Fuel costs: $m,0.002125057
+baseline,Gulhifalhu,2029,Spinning reserve costs: $m,0.0000704
+baseline,Gulhifalhu,2029,Transmission costs: $m,0
+baseline,Gulhifalhu,2029,Unmet demand costs: $m,0
+baseline,Gulhifalhu,2029,Variable O&M: $m,0.000044
+baseline,Gulhifalhu,2030,Fixed O&M: $m,0.541676351
+baseline,Gulhifalhu,2030,Fuel costs: $m,0.002259036
+baseline,Gulhifalhu,2030,Spinning reserve costs: $m,0.000132948
+baseline,Gulhifalhu,2030,Transmission costs: $m,0
+baseline,Gulhifalhu,2030,Unmet demand costs: $m,0
+baseline,Gulhifalhu,2030,Variable O&M: $m,0.0000465
+baseline,Gulhifalhu,2035,Fixed O&M: $m,0.541676351
+baseline,Gulhifalhu,2035,Fuel costs: $m,0.00312116
+baseline,Gulhifalhu,2035,Spinning reserve costs: $m,0.0000189
+baseline,Gulhifalhu,2035,Transmission costs: $m,0
+baseline,Gulhifalhu,2035,Unmet demand costs: $m,0
+baseline,Gulhifalhu,2035,Variable O&M: $m,0.0000623
+baseline,Gulhifalhu,2040,Fixed O&M: $m,0.541676351
+baseline,Gulhifalhu,2040,Fuel costs: $m,0.003675697
+baseline,Gulhifalhu,2040,Spinning reserve costs: $m,0.000112777
+baseline,Gulhifalhu,2040,Transmission costs: $m,0
+baseline,Gulhifalhu,2040,Unmet demand costs: $m,0
+baseline,Gulhifalhu,2040,Variable O&M: $m,0.0000643
+baseline,Gulhifalhu,2045,Fixed O&M: $m,0.519817309
+baseline,Gulhifalhu,2045,Fuel costs: $m,0.004079932
+baseline,Gulhifalhu,2045,Spinning reserve costs: $m,0.002126916
+baseline,Gulhifalhu,2045,Transmission costs: $m,0
+baseline,Gulhifalhu,2045,Unmet demand costs: $m,0
+baseline,Gulhifalhu,2045,Variable O&M: $m,0.0000714
+baseline,Gulhifalhu,2050,Fixed O&M: $m,0.454881182
+baseline,Gulhifalhu,2050,Fuel costs: $m,0
+baseline,Gulhifalhu,2050,Spinning reserve costs: $m,0
+baseline,Gulhifalhu,2050,Transmission costs: $m,0
+baseline,Gulhifalhu,2050,Unmet demand costs: $m,0.004083437
+baseline,Gulhifalhu,2050,Variable O&M: $m,3.5e-8
+baseline,Hulhumale,2025,Fixed O&M: $m,2.299001338
+baseline,Hulhumale,2025,Fuel costs: $m,11.68674104
+baseline,Hulhumale,2025,Spinning reserve costs: $m,0
+baseline,Hulhumale,2025,Transmission costs: $m,0
+baseline,Hulhumale,2025,Unmet demand costs: $m,0
+baseline,Hulhumale,2025,Variable O&M: $m,0.248348463
+baseline,Hulhumale,2026,Fixed O&M: $m,2.299001338
+baseline,Hulhumale,2026,Fuel costs: $m,12.31732786
+baseline,Hulhumale,2026,Spinning reserve costs: $m,0
+baseline,Hulhumale,2026,Transmission costs: $m,0
+baseline,Hulhumale,2026,Unmet demand costs: $m,0
+baseline,Hulhumale,2026,Variable O&M: $m,0.260110591
+baseline,Hulhumale,2027,Fixed O&M: $m,2.299001338
+baseline,Hulhumale,2027,Fuel costs: $m,13.11502119
+baseline,Hulhumale,2027,Spinning reserve costs: $m,0
+baseline,Hulhumale,2027,Transmission costs: $m,0
+baseline,Hulhumale,2027,Unmet demand costs: $m,0
+baseline,Hulhumale,2027,Variable O&M: $m,0.275233327
+baseline,Hulhumale,2028,Fixed O&M: $m,4.322986738
+baseline,Hulhumale,2028,Fuel costs: $m,13.76662259
+baseline,Hulhumale,2028,Spinning reserve costs: $m,0.002714148
+baseline,Hulhumale,2028,Transmission costs: $m,0
+baseline,Hulhumale,2028,Unmet demand costs: $m,0
+baseline,Hulhumale,2028,Variable O&M: $m,0.286995455
+baseline,Hulhumale,2029,Fixed O&M: $m,5.692532192
+baseline,Hulhumale,2029,Fuel costs: $m,5.252764225
+baseline,Hulhumale,2029,Spinning reserve costs: $m,0.122790883
+baseline,Hulhumale,2029,Transmission costs: $m,0
+baseline,Hulhumale,2029,Unmet demand costs: $m,0
+baseline,Hulhumale,2029,Variable O&M: $m,0.614815712
+baseline,Hulhumale,2030,Fixed O&M: $m,5.751765336
+baseline,Hulhumale,2030,Fuel costs: $m,5.402202076
+baseline,Hulhumale,2030,Spinning reserve costs: $m,0.136310016
+baseline,Hulhumale,2030,Transmission costs: $m,0
+baseline,Hulhumale,2030,Unmet demand costs: $m,0
+baseline,Hulhumale,2030,Variable O&M: $m,0.616368047
+baseline,Hulhumale,2035,Fixed O&M: $m,6.021212309
+baseline,Hulhumale,2035,Fuel costs: $m,1.274211186
+baseline,Hulhumale,2035,Spinning reserve costs: $m,0.183162773
+baseline,Hulhumale,2035,Transmission costs: $m,0
+baseline,Hulhumale,2035,Unmet demand costs: $m,0
+baseline,Hulhumale,2035,Variable O&M: $m,0.531096859
+baseline,Hulhumale,2040,Fixed O&M: $m,6.236769887
+baseline,Hulhumale,2040,Fuel costs: $m,0.135463411
+baseline,Hulhumale,2040,Spinning reserve costs: $m,0.191558654
+baseline,Hulhumale,2040,Transmission costs: $m,0
+baseline,Hulhumale,2040,Unmet demand costs: $m,0
+baseline,Hulhumale,2040,Variable O&M: $m,0.508537006
+baseline,Hulhumale,2045,Fixed O&M: $m,4.016295915
+baseline,Hulhumale,2045,Fuel costs: $m,0
+baseline,Hulhumale,2045,Spinning reserve costs: $m,0.144757392
+baseline,Hulhumale,2045,Transmission costs: $m,0
+baseline,Hulhumale,2045,Unmet demand costs: $m,0
+baseline,Hulhumale,2045,Variable O&M: $m,0.506089284
+baseline,Hulhumale,2050,Fixed O&M: $m,3.93776855
+baseline,Hulhumale,2050,Fuel costs: $m,0
+baseline,Hulhumale,2050,Spinning reserve costs: $m,0.15430162
+baseline,Hulhumale,2050,Transmission costs: $m,0
+baseline,Hulhumale,2050,Unmet demand costs: $m,0
+baseline,Hulhumale,2050,Variable O&M: $m,0.506061572
+baseline,Male,2025,Fixed O&M: $m,3.609555116
+baseline,Male,2025,Fuel costs: $m,72.20356023
+baseline,Male,2025,Spinning reserve costs: $m,0.00791539
+baseline,Male,2025,Transmission costs: $m,0
+baseline,Male,2025,Unmet demand costs: $m,0
+baseline,Male,2025,Variable O&M: $m,1.534357878
+baseline,Male,2026,Fixed O&M: $m,3.609555116
+baseline,Male,2026,Fuel costs: $m,75.77967587
+baseline,Male,2026,Spinning reserve costs: $m,0.00791539
+baseline,Male,2026,Transmission costs: $m,0
+baseline,Male,2026,Unmet demand costs: $m,0
+baseline,Male,2026,Variable O&M: $m,1.600273734
+baseline,Male,2027,Fixed O&M: $m,3.609555116
+baseline,Male,2027,Fuel costs: $m,80.29226899
+baseline,Male,2027,Spinning reserve costs: $m,0.00791539
+baseline,Male,2027,Transmission costs: $m,0
+baseline,Male,2027,Unmet demand costs: $m,0
+baseline,Male,2027,Variable O&M: $m,1.685022691
+baseline,Male,2028,Fixed O&M: $m,3.720762274
+baseline,Male,2028,Fuel costs: $m,82.03830366
+baseline,Male,2028,Spinning reserve costs: $m,0.007140658
+baseline,Male,2028,Transmission costs: $m,0
+baseline,Male,2028,Unmet demand costs: $m,0
+baseline,Male,2028,Variable O&M: $m,1.710268449
+baseline,Male,2029,Fixed O&M: $m,4.565566303
+baseline,Male,2029,Fuel costs: $m,61.25799349
+baseline,Male,2029,Spinning reserve costs: $m,0.000995148
+baseline,Male,2029,Transmission costs: $m,0
+baseline,Male,2029,Unmet demand costs: $m,0
+baseline,Male,2029,Variable O&M: $m,1.404210582
+baseline,Male,2030,Fixed O&M: $m,4.972406813
+baseline,Male,2030,Fuel costs: $m,58.91900938
+baseline,Male,2030,Spinning reserve costs: $m,0.003285936
+baseline,Male,2030,Transmission costs: $m,0
+baseline,Male,2030,Unmet demand costs: $m,0
+baseline,Male,2030,Variable O&M: $m,1.332016265
+baseline,Male,2035,Fixed O&M: $m,7.349294812
+baseline,Male,2035,Fuel costs: $m,41.19054272
+baseline,Male,2035,Spinning reserve costs: $m,0.065163978
+baseline,Male,2035,Transmission costs: $m,0
+baseline,Male,2035,Unmet demand costs: $m,0
+baseline,Male,2035,Variable O&M: $m,2.02569972
+baseline,Male,2040,Fixed O&M: $m,16.68711299
+baseline,Male,2040,Fuel costs: $m,14.5826168
+baseline,Male,2040,Spinning reserve costs: $m,0.06998532
+baseline,Male,2040,Transmission costs: $m,0
+baseline,Male,2040,Unmet demand costs: $m,0
+baseline,Male,2040,Variable O&M: $m,3.960200279
+baseline,Male,2045,Fixed O&M: $m,22.42486354
+baseline,Male,2045,Fuel costs: $m,0
+baseline,Male,2045,Spinning reserve costs: $m,0.104425849
+baseline,Male,2045,Transmission costs: $m,0
+baseline,Male,2045,Unmet demand costs: $m,0
+baseline,Male,2045,Variable O&M: $m,5.547412527
+baseline,Male,2050,Fixed O&M: $m,23.75842581
+baseline,Male,2050,Fuel costs: $m,0
+baseline,Male,2050,Spinning reserve costs: $m,0.121515165
+baseline,Male,2050,Transmission costs: $m,0
+baseline,Male,2050,Unmet demand costs: $m,0
+baseline,Male,2050,Variable O&M: $m,6.545783003
+baseline,Thilafushi,2025,Fixed O&M: $m,0.119819936
+baseline,Thilafushi,2025,Fuel costs: $m,1.27046673
+baseline,Thilafushi,2025,Spinning reserve costs: $m,0
+baseline,Thilafushi,2025,Transmission costs: $m,0
+baseline,Thilafushi,2025,Unmet demand costs: $m,0
+baseline,Thilafushi,2025,Variable O&M: $m,0.026997985
+baseline,Thilafushi,2026,Fixed O&M: $m,0.119819936
+baseline,Thilafushi,2026,Fuel costs: $m,1.332788204
+baseline,Thilafushi,2026,Spinning reserve costs: $m,0
+baseline,Thilafushi,2026,Transmission costs: $m,0
+baseline,Thilafushi,2026,Unmet demand costs: $m,0
+baseline,Thilafushi,2026,Variable O&M: $m,0.028145092
+baseline,Thilafushi,2027,Fixed O&M: $m,0.119819936
+baseline,Thilafushi,2027,Fuel costs: $m,1.41140682
+baseline,Thilafushi,2027,Spinning reserve costs: $m,0
+baseline,Thilafushi,2027,Transmission costs: $m,0
+baseline,Thilafushi,2027,Unmet demand costs: $m,0
+baseline,Thilafushi,2027,Variable O&M: $m,0.029619944
+baseline,Thilafushi,2028,Fixed O&M: $m,0.179819936
+baseline,Thilafushi,2028,Fuel costs: $m,0.800329178
+baseline,Thilafushi,2028,Spinning reserve costs: $m,0.005429185
+baseline,Thilafushi,2028,Transmission costs: $m,0
+baseline,Thilafushi,2028,Unmet demand costs: $m,0
+baseline,Thilafushi,2028,Variable O&M: $m,0.048405498
+baseline,Thilafushi,2029,Fixed O&M: $m,0.820956299
+baseline,Thilafushi,2029,Fuel costs: $m,0.114544207
+baseline,Thilafushi,2029,Spinning reserve costs: $m,0
+baseline,Thilafushi,2029,Transmission costs: $m,0
+baseline,Thilafushi,2029,Unmet demand costs: $m,0
+baseline,Thilafushi,2029,Variable O&M: $m,0.034094492
+baseline,Thilafushi,2030,Fixed O&M: $m,0.820956299
+baseline,Thilafushi,2030,Fuel costs: $m,0.124436816
+baseline,Thilafushi,2030,Spinning reserve costs: $m,0
+baseline,Thilafushi,2030,Transmission costs: $m,0
+baseline,Thilafushi,2030,Unmet demand costs: $m,0
+baseline,Thilafushi,2030,Variable O&M: $m,0.034282626
+baseline,Thilafushi,2035,Fixed O&M: $m,0.820956299
+baseline,Thilafushi,2035,Fuel costs: $m,0.009165584
+baseline,Thilafushi,2035,Spinning reserve costs: $m,0.000451536
+baseline,Thilafushi,2035,Transmission costs: $m,0
+baseline,Thilafushi,2035,Unmet demand costs: $m,0
+baseline,Thilafushi,2035,Variable O&M: $m,0.031906176
+baseline,Thilafushi,2040,Fixed O&M: $m,1.060956299
+baseline,Thilafushi,2040,Fuel costs: $m,0.007038335
+baseline,Thilafushi,2040,Spinning reserve costs: $m,0.000485616
+baseline,Thilafushi,2040,Transmission costs: $m,0
+baseline,Thilafushi,2040,Unmet demand costs: $m,0
+baseline,Thilafushi,2040,Variable O&M: $m,0.031847119
+baseline,Thilafushi,2045,Fixed O&M: $m,0.952791005
+baseline,Thilafushi,2045,Fuel costs: $m,0
+baseline,Thilafushi,2045,Spinning reserve costs: $m,0.029956904
+baseline,Thilafushi,2045,Transmission costs: $m,0
+baseline,Thilafushi,2045,Unmet demand costs: $m,0.032799685
+baseline,Thilafushi,2045,Variable O&M: $m,0.033194918
+baseline,Thilafushi,2050,Fixed O&M: $m,0.972443372
+baseline,Thilafushi,2050,Fuel costs: $m,0
+baseline,Thilafushi,2050,Spinning reserve costs: $m,0.058048223
+baseline,Thilafushi,2050,Transmission costs: $m,0
+baseline,Thilafushi,2050,Unmet demand costs: $m,0.032235384
+baseline,Thilafushi,2050,Variable O&M: $m,0.036420243
+baseline,Villingili,2025,Fixed O&M: $m,0.205751958
+baseline,Villingili,2025,Fuel costs: $m,2.548888047
+baseline,Villingili,2025,Spinning reserve costs: $m,0
+baseline,Villingili,2025,Transmission costs: $m,0
+baseline,Villingili,2025,Unmet demand costs: $m,0
+baseline,Villingili,2025,Variable O&M: $m,0.054165009
+baseline,Villingili,2026,Fixed O&M: $m,0.205751958
+baseline,Villingili,2026,Fuel costs: $m,2.677634849
+baseline,Villingili,2026,Spinning reserve costs: $m,0
+baseline,Villingili,2026,Transmission costs: $m,0
+baseline,Villingili,2026,Unmet demand costs: $m,0
+baseline,Villingili,2026,Variable O&M: $m,0.056544828
+baseline,Villingili,2027,Fixed O&M: $m,0.205751958
+baseline,Villingili,2027,Fuel costs: $m,2.840192137
+baseline,Villingili,2027,Spinning reserve costs: $m,0
+baseline,Villingili,2027,Transmission costs: $m,0
+baseline,Villingili,2027,Unmet demand costs: $m,0
+baseline,Villingili,2027,Variable O&M: $m,0.059604595
+baseline,Villingili,2028,Fixed O&M: $m,0.205751958
+baseline,Villingili,2028,Fuel costs: $m,2.97327371
+baseline,Villingili,2028,Spinning reserve costs: $m,0
+baseline,Villingili,2028,Transmission costs: $m,0
+baseline,Villingili,2028,Unmet demand costs: $m,0
+baseline,Villingili,2028,Variable O&M: $m,0.061984414
+baseline,Villingili,2029,Fixed O&M: $m,0.205751958
+baseline,Villingili,2029,Fuel costs: $m,3.139321438
+baseline,Villingili,2029,Spinning reserve costs: $m,0
+baseline,Villingili,2029,Transmission costs: $m,0
+baseline,Villingili,2029,Unmet demand costs: $m,0
+baseline,Villingili,2029,Variable O&M: $m,0.065044182
+baseline,Villingili,2030,Fixed O&M: $m,0.352299014
+baseline,Villingili,2030,Fuel costs: $m,1.20213749
+baseline,Villingili,2030,Spinning reserve costs: $m,0
+baseline,Villingili,2030,Transmission costs: $m,0
+baseline,Villingili,2030,Unmet demand costs: $m,0
+baseline,Villingili,2030,Variable O&M: $m,0.022833992
+baseline,Villingili,2035,Fixed O&M: $m,0.379531075
+baseline,Villingili,2035,Fuel costs: $m,1.510954013
+baseline,Villingili,2035,Spinning reserve costs: $m,0.00258675
+baseline,Villingili,2035,Transmission costs: $m,0
+baseline,Villingili,2035,Unmet demand costs: $m,0
+baseline,Villingili,2035,Variable O&M: $m,0.028231382
+baseline,Villingili,2040,Fixed O&M: $m,0.39533148
+baseline,Villingili,2040,Fuel costs: $m,1.994852066
+baseline,Villingili,2040,Spinning reserve costs: $m,0.003081
+baseline,Villingili,2040,Transmission costs: $m,0
+baseline,Villingili,2040,Unmet demand costs: $m,0
+baseline,Villingili,2040,Variable O&M: $m,0.035542753
+baseline,Villingili,2045,Fixed O&M: $m,0.203352298
+baseline,Villingili,2045,Fuel costs: $m,2.52119226
+baseline,Villingili,2045,Spinning reserve costs: $m,0
+baseline,Villingili,2045,Transmission costs: $m,0
+baseline,Villingili,2045,Unmet demand costs: $m,0.000622051
+baseline,Villingili,2045,Variable O&M: $m,0.043219739
+baseline,Villingili,2050,Fixed O&M: $m,0.208795748
+baseline,Villingili,2050,Fuel costs: $m,3.106075191
+baseline,Villingili,2050,Spinning reserve costs: $m,0
+baseline,Villingili,2050,Transmission costs: $m,0
+baseline,Villingili,2050,Unmet demand costs: $m,0.0007053
+baseline,Villingili,2050,Variable O&M: $m,0.051274062
+Scn01_Moderate,Gulhifalhu,2025,Fixed O&M: $m,0.087436169
+Scn01_Moderate,Gulhifalhu,2025,Fuel costs: $m,0.07584876
+Scn01_Moderate,Gulhifalhu,2025,Spinning reserve costs: $m,0
+Scn01_Moderate,Gulhifalhu,2025,Transmission costs: $m,0
+Scn01_Moderate,Gulhifalhu,2025,Unmet demand costs: $m,0
+Scn01_Moderate,Gulhifalhu,2025,Variable O&M: $m,0.00161182
+Scn01_Moderate,Gulhifalhu,2026,Fixed O&M: $m,0.087436169
+Scn01_Moderate,Gulhifalhu,2026,Fuel costs: $m,0.081215117
+Scn01_Moderate,Gulhifalhu,2026,Spinning reserve costs: $m,0
+Scn01_Moderate,Gulhifalhu,2026,Transmission costs: $m,0
+Scn01_Moderate,Gulhifalhu,2026,Unmet demand costs: $m,0
+Scn01_Moderate,Gulhifalhu,2026,Variable O&M: $m,0.001715056
+Scn01_Moderate,Gulhifalhu,2027,Fixed O&M: $m,0.087436169
+Scn01_Moderate,Gulhifalhu,2027,Fuel costs: $m,0.087436095
+Scn01_Moderate,Gulhifalhu,2027,Spinning reserve costs: $m,0
+Scn01_Moderate,Gulhifalhu,2027,Transmission costs: $m,0
+Scn01_Moderate,Gulhifalhu,2027,Unmet demand costs: $m,0
+Scn01_Moderate,Gulhifalhu,2027,Variable O&M: $m,0.001834944
+Scn01_Moderate,Gulhifalhu,2028,Fixed O&M: $m,0.087436169
+Scn01_Moderate,Gulhifalhu,2028,Fuel costs: $m,0.091213616
+Scn01_Moderate,Gulhifalhu,2028,Spinning reserve costs: $m,0.0000288
+Scn01_Moderate,Gulhifalhu,2028,Transmission costs: $m,0
+Scn01_Moderate,Gulhifalhu,2028,Unmet demand costs: $m,0
+Scn01_Moderate,Gulhifalhu,2028,Variable O&M: $m,0.001901548
+Scn01_Moderate,Gulhifalhu,2029,Fixed O&M: $m,0.541676351
+Scn01_Moderate,Gulhifalhu,2029,Fuel costs: $m,0.002217729
+Scn01_Moderate,Gulhifalhu,2029,Spinning reserve costs: $m,0.0000131
+Scn01_Moderate,Gulhifalhu,2029,Transmission costs: $m,0
+Scn01_Moderate,Gulhifalhu,2029,Unmet demand costs: $m,0
+Scn01_Moderate,Gulhifalhu,2029,Variable O&M: $m,0.0000459
+Scn01_Moderate,Gulhifalhu,2030,Fixed O&M: $m,0.541676351
+Scn01_Moderate,Gulhifalhu,2030,Fuel costs: $m,0.002384198
+Scn01_Moderate,Gulhifalhu,2030,Spinning reserve costs: $m,0.0000182
+Scn01_Moderate,Gulhifalhu,2030,Transmission costs: $m,0
+Scn01_Moderate,Gulhifalhu,2030,Unmet demand costs: $m,0
+Scn01_Moderate,Gulhifalhu,2030,Variable O&M: $m,0.0000491
+Scn01_Moderate,Gulhifalhu,2035,Fixed O&M: $m,0.541676351
+Scn01_Moderate,Gulhifalhu,2035,Fuel costs: $m,0.003235089
+Scn01_Moderate,Gulhifalhu,2035,Spinning reserve costs: $m,0.000035
+Scn01_Moderate,Gulhifalhu,2035,Transmission costs: $m,0
+Scn01_Moderate,Gulhifalhu,2035,Unmet demand costs: $m,0
+Scn01_Moderate,Gulhifalhu,2035,Variable O&M: $m,0.0000646
+Scn01_Moderate,Gulhifalhu,2040,Fixed O&M: $m,0.541676351
+Scn01_Moderate,Gulhifalhu,2040,Fuel costs: $m,0.003751165
+Scn01_Moderate,Gulhifalhu,2040,Spinning reserve costs: $m,0.000114544
+Scn01_Moderate,Gulhifalhu,2040,Transmission costs: $m,0
+Scn01_Moderate,Gulhifalhu,2040,Unmet demand costs: $m,0
+Scn01_Moderate,Gulhifalhu,2040,Variable O&M: $m,0.0000657
+Scn01_Moderate,Gulhifalhu,2045,Fixed O&M: $m,0.519817309
+Scn01_Moderate,Gulhifalhu,2045,Fuel costs: $m,0.004844263
+Scn01_Moderate,Gulhifalhu,2045,Spinning reserve costs: $m,0.002031103
+Scn01_Moderate,Gulhifalhu,2045,Transmission costs: $m,0
+Scn01_Moderate,Gulhifalhu,2045,Unmet demand costs: $m,0
+Scn01_Moderate,Gulhifalhu,2045,Variable O&M: $m,0.0000848
+Scn01_Moderate,Gulhifalhu,2050,Fixed O&M: $m,0.455211764
+Scn01_Moderate,Gulhifalhu,2050,Fuel costs: $m,0
+Scn01_Moderate,Gulhifalhu,2050,Spinning reserve costs: $m,0
+Scn01_Moderate,Gulhifalhu,2050,Transmission costs: $m,0
+Scn01_Moderate,Gulhifalhu,2050,Unmet demand costs: $m,0.004430386
+Scn01_Moderate,Gulhifalhu,2050,Variable O&M: $m,4.17e-8
+Scn01_Moderate,Hulhumale,2025,Fixed O&M: $m,2.299001338
+Scn01_Moderate,Hulhumale,2025,Fuel costs: $m,11.68674104
+Scn01_Moderate,Hulhumale,2025,Spinning reserve costs: $m,0.00090499
+Scn01_Moderate,Hulhumale,2025,Transmission costs: $m,0
+Scn01_Moderate,Hulhumale,2025,Unmet demand costs: $m,0
+Scn01_Moderate,Hulhumale,2025,Variable O&M: $m,0.248348463
+Scn01_Moderate,Hulhumale,2026,Fixed O&M: $m,2.299001338
+Scn01_Moderate,Hulhumale,2026,Fuel costs: $m,12.59997201
+Scn01_Moderate,Hulhumale,2026,Spinning reserve costs: $m,0.0016914
+Scn01_Moderate,Hulhumale,2026,Transmission costs: $m,0
+Scn01_Moderate,Hulhumale,2026,Unmet demand costs: $m,0
+Scn01_Moderate,Hulhumale,2026,Variable O&M: $m,0.266079315
+Scn01_Moderate,Hulhumale,2027,Fixed O&M: $m,2.299001338
+Scn01_Moderate,Hulhumale,2027,Fuel costs: $m,13.65998421
+Scn01_Moderate,Hulhumale,2027,Spinning reserve costs: $m,0.002745176
+Scn01_Moderate,Hulhumale,2027,Transmission costs: $m,0
+Scn01_Moderate,Hulhumale,2027,Unmet demand costs: $m,0
+Scn01_Moderate,Hulhumale,2027,Variable O&M: $m,0.286669983
+Scn01_Moderate,Hulhumale,2028,Fixed O&M: $m,4.322986738
+Scn01_Moderate,Hulhumale,2028,Fuel costs: $m,14.2997297
+Scn01_Moderate,Hulhumale,2028,Spinning reserve costs: $m,0.002760048
+Scn01_Moderate,Hulhumale,2028,Transmission costs: $m,0
+Scn01_Moderate,Hulhumale,2028,Unmet demand costs: $m,0
+Scn01_Moderate,Hulhumale,2028,Variable O&M: $m,0.298109242
+Scn01_Moderate,Hulhumale,2029,Fixed O&M: $m,5.692532192
+Scn01_Moderate,Hulhumale,2029,Fuel costs: $m,5.458882458
+Scn01_Moderate,Hulhumale,2029,Spinning reserve costs: $m,0.124355931
+Scn01_Moderate,Hulhumale,2029,Transmission costs: $m,0
+Scn01_Moderate,Hulhumale,2029,Unmet demand costs: $m,0
+Scn01_Moderate,Hulhumale,2029,Variable O&M: $m,0.619086314
+Scn01_Moderate,Hulhumale,2030,Fixed O&M: $m,5.789690272
+Scn01_Moderate,Hulhumale,2030,Fuel costs: $m,6.749718669
+Scn01_Moderate,Hulhumale,2030,Spinning reserve costs: $m,0.13827451
+Scn01_Moderate,Hulhumale,2030,Transmission costs: $m,0
+Scn01_Moderate,Hulhumale,2030,Unmet demand costs: $m,0
+Scn01_Moderate,Hulhumale,2030,Variable O&M: $m,0.638327724
+Scn01_Moderate,Hulhumale,2035,Fixed O&M: $m,6.059137244
+Scn01_Moderate,Hulhumale,2035,Fuel costs: $m,2.93662763
+Scn01_Moderate,Hulhumale,2035,Spinning reserve costs: $m,0.191223922
+Scn01_Moderate,Hulhumale,2035,Transmission costs: $m,0
+Scn01_Moderate,Hulhumale,2035,Unmet demand costs: $m,0
+Scn01_Moderate,Hulhumale,2035,Variable O&M: $m,0.560862915
+Scn01_Moderate,Hulhumale,2040,Fixed O&M: $m,6.274694823
+Scn01_Moderate,Hulhumale,2040,Fuel costs: $m,1.057502763
+Scn01_Moderate,Hulhumale,2040,Spinning reserve costs: $m,0.203175286
+Scn01_Moderate,Hulhumale,2040,Transmission costs: $m,0
+Scn01_Moderate,Hulhumale,2040,Unmet demand costs: $m,0
+Scn01_Moderate,Hulhumale,2040,Variable O&M: $m,0.524967554
+Scn01_Moderate,Hulhumale,2045,Fixed O&M: $m,4.054220851
+Scn01_Moderate,Hulhumale,2045,Fuel costs: $m,1.152751973
+Scn01_Moderate,Hulhumale,2045,Spinning reserve costs: $m,0.158246972
+Scn01_Moderate,Hulhumale,2045,Transmission costs: $m,0
+Scn01_Moderate,Hulhumale,2045,Unmet demand costs: $m,0
+Scn01_Moderate,Hulhumale,2045,Variable O&M: $m,0.525832029
+Scn01_Moderate,Hulhumale,2050,Fixed O&M: $m,3.975693485
+Scn01_Moderate,Hulhumale,2050,Fuel costs: $m,1.386955169
+Scn01_Moderate,Hulhumale,2050,Spinning reserve costs: $m,0.208261445
+Scn01_Moderate,Hulhumale,2050,Transmission costs: $m,0
+Scn01_Moderate,Hulhumale,2050,Unmet demand costs: $m,0
+Scn01_Moderate,Hulhumale,2050,Variable O&M: $m,0.52892492
+Scn01_Moderate,Male,2025,Fixed O&M: $m,3.609555116
+Scn01_Moderate,Male,2025,Fuel costs: $m,72.20356023
+Scn01_Moderate,Male,2025,Spinning reserve costs: $m,0.006604253
+Scn01_Moderate,Male,2025,Transmission costs: $m,0
+Scn01_Moderate,Male,2025,Unmet demand costs: $m,0
+Scn01_Moderate,Male,2025,Variable O&M: $m,1.534357878
+Scn01_Moderate,Male,2026,Fixed O&M: $m,3.609555116
+Scn01_Moderate,Male,2026,Fuel costs: $m,77.36363507
+Scn01_Moderate,Male,2026,Spinning reserve costs: $m,0.00601471
+Scn01_Moderate,Male,2026,Transmission costs: $m,0
+Scn01_Moderate,Male,2026,Unmet demand costs: $m,0
+Scn01_Moderate,Male,2026,Variable O&M: $m,1.633722918
+Scn01_Moderate,Male,2027,Fixed O&M: $m,3.609555116
+Scn01_Moderate,Male,2027,Fuel costs: $m,83.34628299
+Scn01_Moderate,Male,2027,Spinning reserve costs: $m,0.004893446
+Scn01_Moderate,Male,2027,Transmission costs: $m,0
+Scn01_Moderate,Male,2027,Unmet demand costs: $m,0
+Scn01_Moderate,Male,2027,Variable O&M: $m,1.749114577
+Scn01_Moderate,Male,2028,Fixed O&M: $m,3.720762274
+Scn01_Moderate,Male,2028,Fuel costs: $m,85.02587631
+Scn01_Moderate,Male,2028,Spinning reserve costs: $m,0.007094079
+Scn01_Moderate,Male,2028,Transmission costs: $m,0
+Scn01_Moderate,Male,2028,Unmet demand costs: $m,0
+Scn01_Moderate,Male,2028,Variable O&M: $m,1.772550956
+Scn01_Moderate,Male,2029,Fixed O&M: $m,4.615264766
+Scn01_Moderate,Male,2029,Fuel costs: $m,62.9794254
+Scn01_Moderate,Male,2029,Spinning reserve costs: $m,0.001457104
+Scn01_Moderate,Male,2029,Transmission costs: $m,0
+Scn01_Moderate,Male,2029,Unmet demand costs: $m,0
+Scn01_Moderate,Male,2029,Variable O&M: $m,1.465600568
+Scn01_Moderate,Male,2030,Fixed O&M: $m,5.022105277
+Scn01_Moderate,Male,2030,Fuel costs: $m,60.04364258
+Scn01_Moderate,Male,2030,Spinning reserve costs: $m,0.003925092
+Scn01_Moderate,Male,2030,Transmission costs: $m,0
+Scn01_Moderate,Male,2030,Unmet demand costs: $m,0
+Scn01_Moderate,Male,2030,Variable O&M: $m,1.380888771
+Scn01_Moderate,Male,2035,Fixed O&M: $m,7.372899723
+Scn01_Moderate,Male,2035,Fuel costs: $m,41.85034748
+Scn01_Moderate,Male,2035,Spinning reserve costs: $m,0.056811132
+Scn01_Moderate,Male,2035,Transmission costs: $m,0
+Scn01_Moderate,Male,2035,Unmet demand costs: $m,0
+Scn01_Moderate,Male,2035,Variable O&M: $m,2.036367162
+Scn01_Moderate,Male,2040,Fixed O&M: $m,16.7107179
+Scn01_Moderate,Male,2040,Fuel costs: $m,16.50328772
+Scn01_Moderate,Male,2040,Spinning reserve costs: $m,0.058402344
+Scn01_Moderate,Male,2040,Transmission costs: $m,0
+Scn01_Moderate,Male,2040,Unmet demand costs: $m,0
+Scn01_Moderate,Male,2040,Variable O&M: $m,3.994441197
+Scn01_Moderate,Male,2045,Fixed O&M: $m,24.28056982
+Scn01_Moderate,Male,2045,Fuel costs: $m,0.661822394
+Scn01_Moderate,Male,2045,Spinning reserve costs: $m,0.092006047
+Scn01_Moderate,Male,2045,Transmission costs: $m,0
+Scn01_Moderate,Male,2045,Unmet demand costs: $m,0
+Scn01_Moderate,Male,2045,Variable O&M: $m,6.12183387
+Scn01_Moderate,Male,2050,Fixed O&M: $m,28.15012279
+Scn01_Moderate,Male,2050,Fuel costs: $m,1.656965152
+Scn01_Moderate,Male,2050,Spinning reserve costs: $m,0.067518883
+Scn01_Moderate,Male,2050,Transmission costs: $m,0
+Scn01_Moderate,Male,2050,Unmet demand costs: $m,0
+Scn01_Moderate,Male,2050,Variable O&M: $m,7.744684955
+Scn01_Moderate,Thilafushi,2025,Fixed O&M: $m,0.119819936
+Scn01_Moderate,Thilafushi,2025,Fuel costs: $m,1.27046673
+Scn01_Moderate,Thilafushi,2025,Spinning reserve costs: $m,0.0002208
+Scn01_Moderate,Thilafushi,2025,Transmission costs: $m,0
+Scn01_Moderate,Thilafushi,2025,Unmet demand costs: $m,0
+Scn01_Moderate,Thilafushi,2025,Variable O&M: $m,0.026997985
+Scn01_Moderate,Thilafushi,2026,Fixed O&M: $m,0.119819936
+Scn01_Moderate,Thilafushi,2026,Fuel costs: $m,1.360353209
+Scn01_Moderate,Thilafushi,2026,Spinning reserve costs: $m,0.00020928
+Scn01_Moderate,Thilafushi,2026,Transmission costs: $m,0
+Scn01_Moderate,Thilafushi,2026,Unmet demand costs: $m,0
+Scn01_Moderate,Thilafushi,2026,Variable O&M: $m,0.028727195
+Scn01_Moderate,Thilafushi,2027,Fixed O&M: $m,0.119819936
+Scn01_Moderate,Thilafushi,2027,Fuel costs: $m,1.464554596
+Scn01_Moderate,Thilafushi,2027,Spinning reserve costs: $m,0.000276768
+Scn01_Moderate,Thilafushi,2027,Transmission costs: $m,0
+Scn01_Moderate,Thilafushi,2027,Unmet demand costs: $m,0
+Scn01_Moderate,Thilafushi,2027,Variable O&M: $m,0.030735309
+Scn01_Moderate,Thilafushi,2028,Fixed O&M: $m,0.179819936
+Scn01_Moderate,Thilafushi,2028,Fuel costs: $m,0.831489785
+Scn01_Moderate,Thilafushi,2028,Spinning reserve costs: $m,0.005429185
+Scn01_Moderate,Thilafushi,2028,Transmission costs: $m,0
+Scn01_Moderate,Thilafushi,2028,Unmet demand costs: $m,0
+Scn01_Moderate,Thilafushi,2028,Variable O&M: $m,0.049055109
+Scn01_Moderate,Thilafushi,2029,Fixed O&M: $m,0.820956299
+Scn01_Moderate,Thilafushi,2029,Fuel costs: $m,0.117656424
+Scn01_Moderate,Thilafushi,2029,Spinning reserve costs: $m,0.0000403
+Scn01_Moderate,Thilafushi,2029,Transmission costs: $m,0
+Scn01_Moderate,Thilafushi,2029,Unmet demand costs: $m,0
+Scn01_Moderate,Thilafushi,2029,Variable O&M: $m,0.034159031
+Scn01_Moderate,Thilafushi,2030,Fixed O&M: $m,0.820956299
+Scn01_Moderate,Thilafushi,2030,Fuel costs: $m,0.129986316
+Scn01_Moderate,Thilafushi,2030,Spinning reserve costs: $m,0
+Scn01_Moderate,Thilafushi,2030,Transmission costs: $m,0
+Scn01_Moderate,Thilafushi,2030,Unmet demand costs: $m,0
+Scn01_Moderate,Thilafushi,2030,Variable O&M: $m,0.034396917
+Scn01_Moderate,Thilafushi,2035,Fixed O&M: $m,0.820956299
+Scn01_Moderate,Thilafushi,2035,Fuel costs: $m,0.009376472
+Scn01_Moderate,Thilafushi,2035,Spinning reserve costs: $m,0.000982848
+Scn01_Moderate,Thilafushi,2035,Transmission costs: $m,0
+Scn01_Moderate,Thilafushi,2035,Unmet demand costs: $m,0
+Scn01_Moderate,Thilafushi,2035,Variable O&M: $m,0.03191049
+Scn01_Moderate,Thilafushi,2040,Fixed O&M: $m,1.060956299
+Scn01_Moderate,Thilafushi,2040,Fuel costs: $m,0.011397629
+Scn01_Moderate,Thilafushi,2040,Spinning reserve costs: $m,0.001230192
+Scn01_Moderate,Thilafushi,2040,Transmission costs: $m,0
+Scn01_Moderate,Thilafushi,2040,Unmet demand costs: $m,0
+Scn01_Moderate,Thilafushi,2040,Variable O&M: $m,0.0319235
+Scn01_Moderate,Thilafushi,2045,Fixed O&M: $m,0.971919885
+Scn01_Moderate,Thilafushi,2045,Fuel costs: $m,0
+Scn01_Moderate,Thilafushi,2045,Spinning reserve costs: $m,0.02881133
+Scn01_Moderate,Thilafushi,2045,Transmission costs: $m,0
+Scn01_Moderate,Thilafushi,2045,Unmet demand costs: $m,0.030786853
+Scn01_Moderate,Thilafushi,2045,Variable O&M: $m,0.036299498
+Scn01_Moderate,Thilafushi,2050,Fixed O&M: $m,1.005331347
+Scn01_Moderate,Thilafushi,2050,Fuel costs: $m,0
+Scn01_Moderate,Thilafushi,2050,Spinning reserve costs: $m,0.057913312
+Scn01_Moderate,Thilafushi,2050,Transmission costs: $m,0
+Scn01_Moderate,Thilafushi,2050,Unmet demand costs: $m,0.028972853
+Scn01_Moderate,Thilafushi,2050,Variable O&M: $m,0.042462514
+Scn01_Moderate,Villingili,2025,Fixed O&M: $m,0.205751958
+Scn01_Moderate,Villingili,2025,Fuel costs: $m,2.548888047
+Scn01_Moderate,Villingili,2025,Spinning reserve costs: $m,0.000185347
+Scn01_Moderate,Villingili,2025,Transmission costs: $m,0
+Scn01_Moderate,Villingili,2025,Unmet demand costs: $m,0
+Scn01_Moderate,Villingili,2025,Variable O&M: $m,0.054165009
+Scn01_Moderate,Villingili,2026,Fixed O&M: $m,0.205751958
+Scn01_Moderate,Villingili,2026,Fuel costs: $m,2.734821948
+Scn01_Moderate,Villingili,2026,Spinning reserve costs: $m,0
+Scn01_Moderate,Villingili,2026,Transmission costs: $m,0
+Scn01_Moderate,Villingili,2026,Unmet demand costs: $m,0
+Scn01_Moderate,Villingili,2026,Variable O&M: $m,0.057752474
+Scn01_Moderate,Villingili,2027,Fixed O&M: $m,0.205751958
+Scn01_Moderate,Villingili,2027,Fuel costs: $m,2.95045394
+Scn01_Moderate,Villingili,2027,Spinning reserve costs: $m,0
+Scn01_Moderate,Villingili,2027,Transmission costs: $m,0
+Scn01_Moderate,Villingili,2027,Unmet demand costs: $m,0
+Scn01_Moderate,Villingili,2027,Variable O&M: $m,0.061918562
+Scn01_Moderate,Villingili,2028,Fixed O&M: $m,0.205751958
+Scn01_Moderate,Villingili,2028,Fuel costs: $m,3.081136723
+Scn01_Moderate,Villingili,2028,Spinning reserve costs: $m,1.88e-8
+Scn01_Moderate,Villingili,2028,Transmission costs: $m,0
+Scn01_Moderate,Villingili,2028,Unmet demand costs: $m,0
+Scn01_Moderate,Villingili,2028,Variable O&M: $m,0.064233056
+Scn01_Moderate,Villingili,2029,Fixed O&M: $m,0.205751958
+Scn01_Moderate,Villingili,2029,Fuel costs: $m,3.228636787
+Scn01_Moderate,Villingili,2029,Spinning reserve costs: $m,0.000305072
+Scn01_Moderate,Villingili,2029,Transmission costs: $m,0
+Scn01_Moderate,Villingili,2029,Unmet demand costs: $m,0
+Scn01_Moderate,Villingili,2029,Variable O&M: $m,0.066894723
+Scn01_Moderate,Villingili,2030,Fixed O&M: $m,0.357598153
+Scn01_Moderate,Villingili,2030,Fuel costs: $m,1.246220618
+Scn01_Moderate,Villingili,2030,Spinning reserve costs: $m,0
+Scn01_Moderate,Villingili,2030,Transmission costs: $m,0
+Scn01_Moderate,Villingili,2030,Unmet demand costs: $m,0
+Scn01_Moderate,Villingili,2030,Variable O&M: $m,0.023671071
+Scn01_Moderate,Villingili,2035,Fixed O&M: $m,0.38030973
+Scn01_Moderate,Villingili,2035,Fuel costs: $m,1.579587758
+Scn01_Moderate,Villingili,2035,Spinning reserve costs: $m,0.002331
+Scn01_Moderate,Villingili,2035,Transmission costs: $m,0
+Scn01_Moderate,Villingili,2035,Unmet demand costs: $m,0
+Scn01_Moderate,Villingili,2035,Variable O&M: $m,0.029508851
+Scn01_Moderate,Villingili,2040,Fixed O&M: $m,0.396221782
+Scn01_Moderate,Villingili,2040,Fuel costs: $m,2.077514541
+Scn01_Moderate,Villingili,2040,Spinning reserve costs: $m,0.002301
+Scn01_Moderate,Villingili,2040,Transmission costs: $m,0
+Scn01_Moderate,Villingili,2040,Unmet demand costs: $m,0
+Scn01_Moderate,Villingili,2040,Variable O&M: $m,0.037015915
+Scn01_Moderate,Villingili,2045,Fixed O&M: $m,0.207195585
+Scn01_Moderate,Villingili,2045,Fuel costs: $m,2.851304924
+Scn01_Moderate,Villingili,2045,Spinning reserve costs: $m,0.000171608
+Scn01_Moderate,Villingili,2045,Transmission costs: $m,0
+Scn01_Moderate,Villingili,2045,Unmet demand costs: $m,0.000680828
+Scn01_Moderate,Villingili,2045,Variable O&M: $m,0.048878722
+Scn01_Moderate,Villingili,2050,Fixed O&M: $m,0.216137792
+Scn01_Moderate,Villingili,2050,Fuel costs: $m,3.787857608
+Scn01_Moderate,Villingili,2050,Spinning reserve costs: $m,0.000444519
+Scn01_Moderate,Villingili,2050,Transmission costs: $m,0
+Scn01_Moderate,Villingili,2050,Unmet demand costs: $m,0.000817585
+Scn01_Moderate,Villingili,2050,Variable O&M: $m,0.062528701
+Scn02_MDPhigh,Gulhifalhu,2025,Fixed O&M: $m,0.087436169
+Scn02_MDPhigh,Gulhifalhu,2025,Fuel costs: $m,0.07584876
+Scn02_MDPhigh,Gulhifalhu,2025,Spinning reserve costs: $m,0
+Scn02_MDPhigh,Gulhifalhu,2025,Transmission costs: $m,0
+Scn02_MDPhigh,Gulhifalhu,2025,Unmet demand costs: $m,0
+Scn02_MDPhigh,Gulhifalhu,2025,Variable O&M: $m,0.00161182
+Scn02_MDPhigh,Gulhifalhu,2026,Fixed O&M: $m,0.087436169
+Scn02_MDPhigh,Gulhifalhu,2026,Fuel costs: $m,0.079654023
+Scn02_MDPhigh,Gulhifalhu,2026,Spinning reserve costs: $m,0
+Scn02_MDPhigh,Gulhifalhu,2026,Transmission costs: $m,0
+Scn02_MDPhigh,Gulhifalhu,2026,Unmet demand costs: $m,0
+Scn02_MDPhigh,Gulhifalhu,2026,Variable O&M: $m,0.00168209
+Scn02_MDPhigh,Gulhifalhu,2027,Fixed O&M: $m,0.087436169
+Scn02_MDPhigh,Gulhifalhu,2027,Fuel costs: $m,0.086779587
+Scn02_MDPhigh,Gulhifalhu,2027,Spinning reserve costs: $m,0
+Scn02_MDPhigh,Gulhifalhu,2027,Transmission costs: $m,0
+Scn02_MDPhigh,Gulhifalhu,2027,Unmet demand costs: $m,0
+Scn02_MDPhigh,Gulhifalhu,2027,Variable O&M: $m,0.001821166
+Scn02_MDPhigh,Gulhifalhu,2028,Fixed O&M: $m,0.087436169
+Scn02_MDPhigh,Gulhifalhu,2028,Fuel costs: $m,0.090658358
+Scn02_MDPhigh,Gulhifalhu,2028,Spinning reserve costs: $m,0.0000281
+Scn02_MDPhigh,Gulhifalhu,2028,Transmission costs: $m,0
+Scn02_MDPhigh,Gulhifalhu,2028,Unmet demand costs: $m,0
+Scn02_MDPhigh,Gulhifalhu,2028,Variable O&M: $m,0.001889972
+Scn02_MDPhigh,Gulhifalhu,2029,Fixed O&M: $m,0.541676351
+Scn02_MDPhigh,Gulhifalhu,2029,Fuel costs: $m,0.002201842
+Scn02_MDPhigh,Gulhifalhu,2029,Spinning reserve costs: $m,6.61e-7
+Scn02_MDPhigh,Gulhifalhu,2029,Transmission costs: $m,0
+Scn02_MDPhigh,Gulhifalhu,2029,Unmet demand costs: $m,0
+Scn02_MDPhigh,Gulhifalhu,2029,Variable O&M: $m,0.0000456
+Scn02_MDPhigh,Gulhifalhu,2030,Fixed O&M: $m,0.541676351
+Scn02_MDPhigh,Gulhifalhu,2030,Fuel costs: $m,0.002372971
+Scn02_MDPhigh,Gulhifalhu,2030,Spinning reserve costs: $m,0.0000561
+Scn02_MDPhigh,Gulhifalhu,2030,Transmission costs: $m,0
+Scn02_MDPhigh,Gulhifalhu,2030,Unmet demand costs: $m,0
+Scn02_MDPhigh,Gulhifalhu,2030,Variable O&M: $m,0.0000488
+Scn02_MDPhigh,Gulhifalhu,2035,Fixed O&M: $m,0.541676351
+Scn02_MDPhigh,Gulhifalhu,2035,Fuel costs: $m,0.003204858
+Scn02_MDPhigh,Gulhifalhu,2035,Spinning reserve costs: $m,0.0000189
+Scn02_MDPhigh,Gulhifalhu,2035,Transmission costs: $m,0
+Scn02_MDPhigh,Gulhifalhu,2035,Unmet demand costs: $m,0
+Scn02_MDPhigh,Gulhifalhu,2035,Variable O&M: $m,0.000064
+Scn02_MDPhigh,Gulhifalhu,2040,Fixed O&M: $m,0.541676351
+Scn02_MDPhigh,Gulhifalhu,2040,Fuel costs: $m,0.003732686
+Scn02_MDPhigh,Gulhifalhu,2040,Spinning reserve costs: $m,0.000156297
+Scn02_MDPhigh,Gulhifalhu,2040,Transmission costs: $m,0
+Scn02_MDPhigh,Gulhifalhu,2040,Unmet demand costs: $m,0
+Scn02_MDPhigh,Gulhifalhu,2040,Variable O&M: $m,0.0000653
+Scn02_MDPhigh,Gulhifalhu,2045,Fixed O&M: $m,0.519817309
+Scn02_MDPhigh,Gulhifalhu,2045,Fuel costs: $m,0.00524786
+Scn02_MDPhigh,Gulhifalhu,2045,Spinning reserve costs: $m,0.002126916
+Scn02_MDPhigh,Gulhifalhu,2045,Transmission costs: $m,0
+Scn02_MDPhigh,Gulhifalhu,2045,Unmet demand costs: $m,0
+Scn02_MDPhigh,Gulhifalhu,2045,Variable O&M: $m,0.0000919
+Scn02_MDPhigh,Gulhifalhu,2050,Fixed O&M: $m,0.455557053
+Scn02_MDPhigh,Gulhifalhu,2050,Fuel costs: $m,0
+Scn02_MDPhigh,Gulhifalhu,2050,Spinning reserve costs: $m,0
+Scn02_MDPhigh,Gulhifalhu,2050,Transmission costs: $m,0
+Scn02_MDPhigh,Gulhifalhu,2050,Unmet demand costs: $m,0.004670977
+Scn02_MDPhigh,Gulhifalhu,2050,Variable O&M: $m,4.72e-8
+Scn02_MDPhigh,Hulhumale,2025,Fixed O&M: $m,2.299001338
+Scn02_MDPhigh,Hulhumale,2025,Fuel costs: $m,11.68674104
+Scn02_MDPhigh,Hulhumale,2025,Spinning reserve costs: $m,0
+Scn02_MDPhigh,Hulhumale,2025,Transmission costs: $m,0
+Scn02_MDPhigh,Hulhumale,2025,Unmet demand costs: $m,0
+Scn02_MDPhigh,Hulhumale,2025,Variable O&M: $m,0.248348463
+Scn02_MDPhigh,Hulhumale,2026,Fixed O&M: $m,2.299001338
+Scn02_MDPhigh,Hulhumale,2026,Fuel costs: $m,12.33185416
+Scn02_MDPhigh,Hulhumale,2026,Spinning reserve costs: $m,0
+Scn02_MDPhigh,Hulhumale,2026,Transmission costs: $m,0
+Scn02_MDPhigh,Hulhumale,2026,Unmet demand costs: $m,0
+Scn02_MDPhigh,Hulhumale,2026,Variable O&M: $m,0.260417349
+Scn02_MDPhigh,Hulhumale,2027,Fixed O&M: $m,2.299001338
+Scn02_MDPhigh,Hulhumale,2027,Fuel costs: $m,13.54722891
+Scn02_MDPhigh,Hulhumale,2027,Spinning reserve costs: $m,0
+Scn02_MDPhigh,Hulhumale,2027,Transmission costs: $m,0
+Scn02_MDPhigh,Hulhumale,2027,Unmet demand costs: $m,0
+Scn02_MDPhigh,Hulhumale,2027,Variable O&M: $m,0.284303687
+Scn02_MDPhigh,Hulhumale,2028,Fixed O&M: $m,4.322986738
+Scn02_MDPhigh,Hulhumale,2028,Fuel costs: $m,14.20436417
+Scn02_MDPhigh,Hulhumale,2028,Spinning reserve costs: $m,0.002714148
+Scn02_MDPhigh,Hulhumale,2028,Transmission costs: $m,0
+Scn02_MDPhigh,Hulhumale,2028,Unmet demand costs: $m,0
+Scn02_MDPhigh,Hulhumale,2028,Variable O&M: $m,0.296121139
+Scn02_MDPhigh,Hulhumale,2029,Fixed O&M: $m,5.692532192
+Scn02_MDPhigh,Hulhumale,2029,Fuel costs: $m,5.423299605
+Scn02_MDPhigh,Hulhumale,2029,Spinning reserve costs: $m,0.124746645
+Scn02_MDPhigh,Hulhumale,2029,Transmission costs: $m,0
+Scn02_MDPhigh,Hulhumale,2029,Unmet demand costs: $m,0
+Scn02_MDPhigh,Hulhumale,2029,Variable O&M: $m,0.618349066
+Scn02_MDPhigh,Hulhumale,2030,Fixed O&M: $m,5.798198892
+Scn02_MDPhigh,Hulhumale,2030,Fuel costs: $m,7.014088799
+Scn02_MDPhigh,Hulhumale,2030,Spinning reserve costs: $m,0.138251387
+Scn02_MDPhigh,Hulhumale,2030,Transmission costs: $m,0
+Scn02_MDPhigh,Hulhumale,2030,Unmet demand costs: $m,0
+Scn02_MDPhigh,Hulhumale,2030,Variable O&M: $m,0.64247332
+Scn02_MDPhigh,Hulhumale,2035,Fixed O&M: $m,6.067645865
+Scn02_MDPhigh,Hulhumale,2035,Fuel costs: $m,3.354498367
+Scn02_MDPhigh,Hulhumale,2035,Spinning reserve costs: $m,0.183127685
+Scn02_MDPhigh,Hulhumale,2035,Transmission costs: $m,0
+Scn02_MDPhigh,Hulhumale,2035,Unmet demand costs: $m,0
+Scn02_MDPhigh,Hulhumale,2035,Variable O&M: $m,0.568439347
+Scn02_MDPhigh,Hulhumale,2040,Fixed O&M: $m,6.283203444
+Scn02_MDPhigh,Hulhumale,2040,Fuel costs: $m,1.172054515
+Scn02_MDPhigh,Hulhumale,2040,Spinning reserve costs: $m,0.192649631
+Scn02_MDPhigh,Hulhumale,2040,Transmission costs: $m,0
+Scn02_MDPhigh,Hulhumale,2040,Unmet demand costs: $m,0
+Scn02_MDPhigh,Hulhumale,2040,Variable O&M: $m,0.527007364
+Scn02_MDPhigh,Hulhumale,2045,Fixed O&M: $m,4.062729471
+Scn02_MDPhigh,Hulhumale,2045,Fuel costs: $m,1.948172061
+Scn02_MDPhigh,Hulhumale,2045,Spinning reserve costs: $m,0.14518154
+Scn02_MDPhigh,Hulhumale,2045,Transmission costs: $m,0
+Scn02_MDPhigh,Hulhumale,2045,Unmet demand costs: $m,0
+Scn02_MDPhigh,Hulhumale,2045,Variable O&M: $m,0.53945247
+Scn02_MDPhigh,Hulhumale,2050,Fixed O&M: $m,3.984202106
+Scn02_MDPhigh,Hulhumale,2050,Fuel costs: $m,2.683322472
+Scn02_MDPhigh,Hulhumale,2050,Spinning reserve costs: $m,0.154335073
+Scn02_MDPhigh,Hulhumale,2050,Transmission costs: $m,0
+Scn02_MDPhigh,Hulhumale,2050,Unmet demand costs: $m,0
+Scn02_MDPhigh,Hulhumale,2050,Variable O&M: $m,0.550301181
+Scn02_MDPhigh,Male,2025,Fixed O&M: $m,3.609555116
+Scn02_MDPhigh,Male,2025,Fuel costs: $m,72.20356023
+Scn02_MDPhigh,Male,2025,Spinning reserve costs: $m,0.00791539
+Scn02_MDPhigh,Male,2025,Transmission costs: $m,0
+Scn02_MDPhigh,Male,2025,Unmet demand costs: $m,0
+Scn02_MDPhigh,Male,2025,Variable O&M: $m,1.534357878
+Scn02_MDPhigh,Male,2026,Fixed O&M: $m,3.609555116
+Scn02_MDPhigh,Male,2026,Fuel costs: $m,75.86108235
+Scn02_MDPhigh,Male,2026,Spinning reserve costs: $m,0.00791539
+Scn02_MDPhigh,Male,2026,Transmission costs: $m,0
+Scn02_MDPhigh,Male,2026,Unmet demand costs: $m,0
+Scn02_MDPhigh,Male,2026,Variable O&M: $m,1.601992832
+Scn02_MDPhigh,Male,2027,Fixed O&M: $m,3.609555116
+Scn02_MDPhigh,Male,2027,Fuel costs: $m,82.71439376
+Scn02_MDPhigh,Male,2027,Spinning reserve costs: $m,0.00791539
+Scn02_MDPhigh,Male,2027,Transmission costs: $m,0
+Scn02_MDPhigh,Male,2027,Unmet demand costs: $m,0
+Scn02_MDPhigh,Male,2027,Variable O&M: $m,1.735853678
+Scn02_MDPhigh,Male,2028,Fixed O&M: $m,3.720762274
+Scn02_MDPhigh,Male,2028,Fuel costs: $m,84.49144062
+Scn02_MDPhigh,Male,2028,Spinning reserve costs: $m,0.007140658
+Scn02_MDPhigh,Male,2028,Transmission costs: $m,0
+Scn02_MDPhigh,Male,2028,Unmet demand costs: $m,0
+Scn02_MDPhigh,Male,2028,Variable O&M: $m,1.761409472
+Scn02_MDPhigh,Male,2029,Fixed O&M: $m,4.606756793
+Scn02_MDPhigh,Male,2029,Fuel costs: $m,62.68501248
+Scn02_MDPhigh,Male,2029,Spinning reserve costs: $m,0.001027932
+Scn02_MDPhigh,Male,2029,Transmission costs: $m,0
+Scn02_MDPhigh,Male,2029,Unmet demand costs: $m,0
+Scn02_MDPhigh,Male,2029,Variable O&M: $m,1.455096949
+Scn02_MDPhigh,Male,2030,Fixed O&M: $m,5.013597304
+Scn02_MDPhigh,Male,2030,Fuel costs: $m,59.49390588
+Scn02_MDPhigh,Male,2030,Spinning reserve costs: $m,0.00350319
+Scn02_MDPhigh,Male,2030,Transmission costs: $m,0
+Scn02_MDPhigh,Male,2030,Unmet demand costs: $m,0
+Scn02_MDPhigh,Male,2030,Variable O&M: $m,1.365169497
+Scn02_MDPhigh,Male,2035,Fixed O&M: $m,7.367426152
+Scn02_MDPhigh,Male,2035,Fuel costs: $m,40.63699086
+Scn02_MDPhigh,Male,2035,Spinning reserve costs: $m,0.0651261
+Scn02_MDPhigh,Male,2035,Transmission costs: $m,0
+Scn02_MDPhigh,Male,2035,Unmet demand costs: $m,0
+Scn02_MDPhigh,Male,2035,Variable O&M: $m,2.012740263
+Scn02_MDPhigh,Male,2040,Fixed O&M: $m,16.70524433
+Scn02_MDPhigh,Male,2040,Fuel costs: $m,15.67064895
+Scn02_MDPhigh,Male,2040,Spinning reserve costs: $m,0.068893614
+Scn02_MDPhigh,Male,2040,Transmission costs: $m,0
+Scn02_MDPhigh,Male,2040,Unmet demand costs: $m,0
+Scn02_MDPhigh,Male,2040,Variable O&M: $m,3.979597893
+Scn02_MDPhigh,Male,2045,Fixed O&M: $m,24.27509625
+Scn02_MDPhigh,Male,2045,Fuel costs: $m,6.962466402
+Scn02_MDPhigh,Male,2045,Spinning reserve costs: $m,0.103851935
+Scn02_MDPhigh,Male,2045,Transmission costs: $m,0
+Scn02_MDPhigh,Male,2045,Unmet demand costs: $m,0
+Scn02_MDPhigh,Male,2045,Variable O&M: $m,6.229840702
+Scn02_MDPhigh,Male,2050,Fixed O&M: $m,28.14464922
+Scn02_MDPhigh,Male,2050,Fuel costs: $m,19.40152041
+Scn02_MDPhigh,Male,2050,Spinning reserve costs: $m,0.122132225
+Scn02_MDPhigh,Male,2050,Transmission costs: $m,0
+Scn02_MDPhigh,Male,2050,Unmet demand costs: $m,0
+Scn02_MDPhigh,Male,2050,Variable O&M: $m,8.03760662
+Scn02_MDPhigh,Thilafushi,2025,Fixed O&M: $m,0.119819936
+Scn02_MDPhigh,Thilafushi,2025,Fuel costs: $m,1.27046673
+Scn02_MDPhigh,Thilafushi,2025,Spinning reserve costs: $m,0
+Scn02_MDPhigh,Thilafushi,2025,Transmission costs: $m,0
+Scn02_MDPhigh,Thilafushi,2025,Unmet demand costs: $m,0
+Scn02_MDPhigh,Thilafushi,2025,Variable O&M: $m,0.026997985
+Scn02_MDPhigh,Thilafushi,2026,Fixed O&M: $m,0.119819936
+Scn02_MDPhigh,Thilafushi,2026,Fuel costs: $m,1.334204889
+Scn02_MDPhigh,Thilafushi,2026,Spinning reserve costs: $m,0
+Scn02_MDPhigh,Thilafushi,2026,Transmission costs: $m,0
+Scn02_MDPhigh,Thilafushi,2026,Unmet demand costs: $m,0
+Scn02_MDPhigh,Thilafushi,2026,Variable O&M: $m,0.028175009
+Scn02_MDPhigh,Thilafushi,2027,Fixed O&M: $m,0.119819936
+Scn02_MDPhigh,Thilafushi,2027,Fuel costs: $m,1.453558082
+Scn02_MDPhigh,Thilafushi,2027,Spinning reserve costs: $m,0
+Scn02_MDPhigh,Thilafushi,2027,Transmission costs: $m,0
+Scn02_MDPhigh,Thilafushi,2027,Unmet demand costs: $m,0
+Scn02_MDPhigh,Thilafushi,2027,Variable O&M: $m,0.030504535
+Scn02_MDPhigh,Thilafushi,2028,Fixed O&M: $m,0.179819936
+Scn02_MDPhigh,Thilafushi,2028,Fuel costs: $m,0.825915581
+Scn02_MDPhigh,Thilafushi,2028,Spinning reserve costs: $m,0.005429185
+Scn02_MDPhigh,Thilafushi,2028,Transmission costs: $m,0
+Scn02_MDPhigh,Thilafushi,2028,Unmet demand costs: $m,0
+Scn02_MDPhigh,Thilafushi,2028,Variable O&M: $m,0.048938903
+Scn02_MDPhigh,Thilafushi,2029,Fixed O&M: $m,0.820956299
+Scn02_MDPhigh,Thilafushi,2029,Fuel costs: $m,0.116982872
+Scn02_MDPhigh,Thilafushi,2029,Spinning reserve costs: $m,0
+Scn02_MDPhigh,Thilafushi,2029,Transmission costs: $m,0
+Scn02_MDPhigh,Thilafushi,2029,Unmet demand costs: $m,0
+Scn02_MDPhigh,Thilafushi,2029,Variable O&M: $m,0.034145067
+Scn02_MDPhigh,Thilafushi,2030,Fixed O&M: $m,0.820956299
+Scn02_MDPhigh,Thilafushi,2030,Fuel costs: $m,0.12967038
+Scn02_MDPhigh,Thilafushi,2030,Spinning reserve costs: $m,0
+Scn02_MDPhigh,Thilafushi,2030,Transmission costs: $m,0
+Scn02_MDPhigh,Thilafushi,2030,Unmet demand costs: $m,0
+Scn02_MDPhigh,Thilafushi,2030,Variable O&M: $m,0.034390406
+Scn02_MDPhigh,Thilafushi,2035,Fixed O&M: $m,0.820956299
+Scn02_MDPhigh,Thilafushi,2035,Fuel costs: $m,0.009319847
+Scn02_MDPhigh,Thilafushi,2035,Spinning reserve costs: $m,0.000412752
+Scn02_MDPhigh,Thilafushi,2035,Transmission costs: $m,0
+Scn02_MDPhigh,Thilafushi,2035,Unmet demand costs: $m,0
+Scn02_MDPhigh,Thilafushi,2035,Variable O&M: $m,0.031909332
+Scn02_MDPhigh,Thilafushi,2040,Fixed O&M: $m,1.060956299
+Scn02_MDPhigh,Thilafushi,2040,Fuel costs: $m,0.012308194
+Scn02_MDPhigh,Thilafushi,2040,Spinning reserve costs: $m,0.000439824
+Scn02_MDPhigh,Thilafushi,2040,Transmission costs: $m,0
+Scn02_MDPhigh,Thilafushi,2040,Unmet demand costs: $m,0
+Scn02_MDPhigh,Thilafushi,2040,Variable O&M: $m,0.031939399
+Scn02_MDPhigh,Thilafushi,2045,Fixed O&M: $m,0.98316773
+Scn02_MDPhigh,Thilafushi,2045,Fuel costs: $m,0
+Scn02_MDPhigh,Thilafushi,2045,Spinning reserve costs: $m,0.030130439
+Scn02_MDPhigh,Thilafushi,2045,Transmission costs: $m,0
+Scn02_MDPhigh,Thilafushi,2045,Unmet demand costs: $m,0.029785727
+Scn02_MDPhigh,Thilafushi,2045,Variable O&M: $m,0.038243378
+Scn02_MDPhigh,Thilafushi,2050,Fixed O&M: $m,1.031567981
+Scn02_MDPhigh,Thilafushi,2050,Fuel costs: $m,0
+Scn02_MDPhigh,Thilafushi,2050,Spinning reserve costs: $m,0.058018501
+Scn02_MDPhigh,Thilafushi,2050,Transmission costs: $m,0
+Scn02_MDPhigh,Thilafushi,2050,Unmet demand costs: $m,0.02653347
+Scn02_MDPhigh,Thilafushi,2050,Variable O&M: $m,0.047427969
+Scn02_MDPhigh,Villingili,2025,Fixed O&M: $m,0.205751958
+Scn02_MDPhigh,Villingili,2025,Fuel costs: $m,2.548888047
+Scn02_MDPhigh,Villingili,2025,Spinning reserve costs: $m,0
+Scn02_MDPhigh,Villingili,2025,Transmission costs: $m,0
+Scn02_MDPhigh,Villingili,2025,Unmet demand costs: $m,0
+Scn02_MDPhigh,Villingili,2025,Variable O&M: $m,0.054165009
+Scn02_MDPhigh,Villingili,2026,Fixed O&M: $m,0.205751958
+Scn02_MDPhigh,Villingili,2026,Fuel costs: $m,2.68057394
+Scn02_MDPhigh,Villingili,2026,Spinning reserve costs: $m,0
+Scn02_MDPhigh,Villingili,2026,Transmission costs: $m,0
+Scn02_MDPhigh,Villingili,2026,Unmet demand costs: $m,0
+Scn02_MDPhigh,Villingili,2026,Variable O&M: $m,0.056606894
+Scn02_MDPhigh,Villingili,2027,Fixed O&M: $m,0.205751958
+Scn02_MDPhigh,Villingili,2027,Fuel costs: $m,2.927640277
+Scn02_MDPhigh,Villingili,2027,Spinning reserve costs: $m,0
+Scn02_MDPhigh,Villingili,2027,Transmission costs: $m,0
+Scn02_MDPhigh,Villingili,2027,Unmet demand costs: $m,0
+Scn02_MDPhigh,Villingili,2027,Variable O&M: $m,0.061439792
+Scn02_MDPhigh,Villingili,2028,Fixed O&M: $m,0.205751958
+Scn02_MDPhigh,Villingili,2028,Fuel costs: $m,3.061841513
+Scn02_MDPhigh,Villingili,2028,Spinning reserve costs: $m,0
+Scn02_MDPhigh,Villingili,2028,Transmission costs: $m,0
+Scn02_MDPhigh,Villingili,2028,Unmet demand costs: $m,0
+Scn02_MDPhigh,Villingili,2028,Variable O&M: $m,0.063830805
+Scn02_MDPhigh,Villingili,2029,Fixed O&M: $m,0.205751958
+Scn02_MDPhigh,Villingili,2029,Fuel costs: $m,3.213346725
+Scn02_MDPhigh,Villingili,2029,Spinning reserve costs: $m,0
+Scn02_MDPhigh,Villingili,2029,Transmission costs: $m,0
+Scn02_MDPhigh,Villingili,2029,Unmet demand costs: $m,0
+Scn02_MDPhigh,Villingili,2029,Variable O&M: $m,0.066577926
+Scn02_MDPhigh,Villingili,2030,Fixed O&M: $m,0.357244342
+Scn02_MDPhigh,Villingili,2030,Fuel costs: $m,1.241309127
+Scn02_MDPhigh,Villingili,2030,Spinning reserve costs: $m,0
+Scn02_MDPhigh,Villingili,2030,Transmission costs: $m,0
+Scn02_MDPhigh,Villingili,2030,Unmet demand costs: $m,0
+Scn02_MDPhigh,Villingili,2030,Variable O&M: $m,0.023578037
+Scn02_MDPhigh,Villingili,2035,Fixed O&M: $m,0.38010311
+Scn02_MDPhigh,Villingili,2035,Fuel costs: $m,1.561122025
+Scn02_MDPhigh,Villingili,2035,Spinning reserve costs: $m,0.0026985
+Scn02_MDPhigh,Villingili,2035,Transmission costs: $m,0
+Scn02_MDPhigh,Villingili,2035,Unmet demand costs: $m,0
+Scn02_MDPhigh,Villingili,2035,Variable O&M: $m,0.029165161
+Scn02_MDPhigh,Villingili,2040,Fixed O&M: $m,0.395970436
+Scn02_MDPhigh,Villingili,2040,Fuel costs: $m,2.057351873
+Scn02_MDPhigh,Villingili,2040,Spinning reserve costs: $m,0.003084
+Scn02_MDPhigh,Villingili,2040,Transmission costs: $m,0
+Scn02_MDPhigh,Villingili,2040,Unmet demand costs: $m,0
+Scn02_MDPhigh,Villingili,2040,Variable O&M: $m,0.036656395
+Scn02_MDPhigh,Villingili,2045,Fixed O&M: $m,0.209658666
+Scn02_MDPhigh,Villingili,2045,Fuel costs: $m,3.067391004
+Scn02_MDPhigh,Villingili,2045,Spinning reserve costs: $m,0
+Scn02_MDPhigh,Villingili,2045,Transmission costs: $m,0
+Scn02_MDPhigh,Villingili,2045,Unmet demand costs: $m,0.000718497
+Scn02_MDPhigh,Villingili,2045,Variable O&M: $m,0.052582995
+Scn02_MDPhigh,Villingili,2050,Fixed O&M: $m,0.222355955
+Scn02_MDPhigh,Villingili,2050,Fuel costs: $m,4.375449584
+Scn02_MDPhigh,Villingili,2050,Spinning reserve costs: $m,0
+Scn02_MDPhigh,Villingili,2050,Transmission costs: $m,0
+Scn02_MDPhigh,Villingili,2050,Unmet demand costs: $m,0.00095948
+Scn02_MDPhigh,Villingili,2050,Variable O&M: $m,0.072228475
+Scn03_LowDem_NewTran,Gulhifalhu,2025,Fixed O&M: $m,0.087436169
+Scn03_LowDem_NewTran,Gulhifalhu,2025,Fuel costs: $m,0.07584876
+Scn03_LowDem_NewTran,Gulhifalhu,2025,Spinning reserve costs: $m,0
+Scn03_LowDem_NewTran,Gulhifalhu,2025,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Gulhifalhu,2025,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Gulhifalhu,2025,Variable O&M: $m,0.00161182
+Scn03_LowDem_NewTran,Gulhifalhu,2026,Fixed O&M: $m,0.087436169
+Scn03_LowDem_NewTran,Gulhifalhu,2026,Fuel costs: $m,0.079569445
+Scn03_LowDem_NewTran,Gulhifalhu,2026,Spinning reserve costs: $m,0
+Scn03_LowDem_NewTran,Gulhifalhu,2026,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Gulhifalhu,2026,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Gulhifalhu,2026,Variable O&M: $m,0.001680304
+Scn03_LowDem_NewTran,Gulhifalhu,2027,Fixed O&M: $m,0.087436169
+Scn03_LowDem_NewTran,Gulhifalhu,2027,Fuel costs: $m,0.084263094
+Scn03_LowDem_NewTran,Gulhifalhu,2027,Spinning reserve costs: $m,0
+Scn03_LowDem_NewTran,Gulhifalhu,2027,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Gulhifalhu,2027,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Gulhifalhu,2027,Variable O&M: $m,0.001768355
+Scn03_LowDem_NewTran,Gulhifalhu,2028,Fixed O&M: $m,0.087436169
+Scn03_LowDem_NewTran,Gulhifalhu,2028,Fuel costs: $m,0.088109645
+Scn03_LowDem_NewTran,Gulhifalhu,2028,Spinning reserve costs: $m,0.0000281
+Scn03_LowDem_NewTran,Gulhifalhu,2028,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Gulhifalhu,2028,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Gulhifalhu,2028,Variable O&M: $m,0.001836839
+Scn03_LowDem_NewTran,Gulhifalhu,2029,Fixed O&M: $m,0.541676351
+Scn03_LowDem_NewTran,Gulhifalhu,2029,Fuel costs: $m,0.002125057
+Scn03_LowDem_NewTran,Gulhifalhu,2029,Spinning reserve costs: $m,0.0000273
+Scn03_LowDem_NewTran,Gulhifalhu,2029,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Gulhifalhu,2029,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Gulhifalhu,2029,Variable O&M: $m,0.000044
+Scn03_LowDem_NewTran,Gulhifalhu,2030,Fixed O&M: $m,0.657198498
+Scn03_LowDem_NewTran,Gulhifalhu,2030,Fuel costs: $m,0.000221141
+Scn03_LowDem_NewTran,Gulhifalhu,2030,Spinning reserve costs: $m,0.0000259
+Scn03_LowDem_NewTran,Gulhifalhu,2030,Transmission costs: $m,42.12715827
+Scn03_LowDem_NewTran,Gulhifalhu,2030,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Gulhifalhu,2030,Variable O&M: $m,0.00000455
+Scn03_LowDem_NewTran,Gulhifalhu,2035,Fixed O&M: $m,0.834809235
+Scn03_LowDem_NewTran,Gulhifalhu,2035,Fuel costs: $m,0.000273901
+Scn03_LowDem_NewTran,Gulhifalhu,2035,Spinning reserve costs: $m,0.000191671
+Scn03_LowDem_NewTran,Gulhifalhu,2035,Transmission costs: $m,42.12715827
+Scn03_LowDem_NewTran,Gulhifalhu,2035,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Gulhifalhu,2035,Variable O&M: $m,0.00000547
+Scn03_LowDem_NewTran,Gulhifalhu,2040,Fixed O&M: $m,0.976897825
+Scn03_LowDem_NewTran,Gulhifalhu,2040,Fuel costs: $m,0
+Scn03_LowDem_NewTran,Gulhifalhu,2040,Spinning reserve costs: $m,0.000338604
+Scn03_LowDem_NewTran,Gulhifalhu,2040,Transmission costs: $m,42.12715827
+Scn03_LowDem_NewTran,Gulhifalhu,2040,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Gulhifalhu,2040,Variable O&M: $m,0
+Scn03_LowDem_NewTran,Gulhifalhu,2045,Fixed O&M: $m,0.955038782
+Scn03_LowDem_NewTran,Gulhifalhu,2045,Fuel costs: $m,0
+Scn03_LowDem_NewTran,Gulhifalhu,2045,Spinning reserve costs: $m,0.002514745
+Scn03_LowDem_NewTran,Gulhifalhu,2045,Transmission costs: $m,42.12715827
+Scn03_LowDem_NewTran,Gulhifalhu,2045,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Gulhifalhu,2045,Variable O&M: $m,0
+Scn03_LowDem_NewTran,Gulhifalhu,2050,Fixed O&M: $m,0.889461656
+Scn03_LowDem_NewTran,Gulhifalhu,2050,Fuel costs: $m,0
+Scn03_LowDem_NewTran,Gulhifalhu,2050,Spinning reserve costs: $m,0
+Scn03_LowDem_NewTran,Gulhifalhu,2050,Transmission costs: $m,42.12715827
+Scn03_LowDem_NewTran,Gulhifalhu,2050,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Gulhifalhu,2050,Variable O&M: $m,0
+Scn03_LowDem_NewTran,Hulhumale,2025,Fixed O&M: $m,2.299001338
+Scn03_LowDem_NewTran,Hulhumale,2025,Fuel costs: $m,11.68674104
+Scn03_LowDem_NewTran,Hulhumale,2025,Spinning reserve costs: $m,0
+Scn03_LowDem_NewTran,Hulhumale,2025,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Hulhumale,2025,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Hulhumale,2025,Variable O&M: $m,0.248348463
+Scn03_LowDem_NewTran,Hulhumale,2026,Fixed O&M: $m,2.299001338
+Scn03_LowDem_NewTran,Hulhumale,2026,Fuel costs: $m,12.31732786
+Scn03_LowDem_NewTran,Hulhumale,2026,Spinning reserve costs: $m,0.0000042
+Scn03_LowDem_NewTran,Hulhumale,2026,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Hulhumale,2026,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Hulhumale,2026,Variable O&M: $m,0.260110591
+Scn03_LowDem_NewTran,Hulhumale,2027,Fixed O&M: $m,2.299001338
+Scn03_LowDem_NewTran,Hulhumale,2027,Fuel costs: $m,13.11502119
+Scn03_LowDem_NewTran,Hulhumale,2027,Spinning reserve costs: $m,0
+Scn03_LowDem_NewTran,Hulhumale,2027,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Hulhumale,2027,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Hulhumale,2027,Variable O&M: $m,0.275233327
+Scn03_LowDem_NewTran,Hulhumale,2028,Fixed O&M: $m,4.322986738
+Scn03_LowDem_NewTran,Hulhumale,2028,Fuel costs: $m,13.76662259
+Scn03_LowDem_NewTran,Hulhumale,2028,Spinning reserve costs: $m,0.002714148
+Scn03_LowDem_NewTran,Hulhumale,2028,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Hulhumale,2028,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Hulhumale,2028,Variable O&M: $m,0.286995455
+Scn03_LowDem_NewTran,Hulhumale,2029,Fixed O&M: $m,5.692532192
+Scn03_LowDem_NewTran,Hulhumale,2029,Fuel costs: $m,5.222645479
+Scn03_LowDem_NewTran,Hulhumale,2029,Spinning reserve costs: $m,0.117364375
+Scn03_LowDem_NewTran,Hulhumale,2029,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Hulhumale,2029,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Hulhumale,2029,Variable O&M: $m,0.614192197
+Scn03_LowDem_NewTran,Hulhumale,2030,Fixed O&M: $m,5.746421587
+Scn03_LowDem_NewTran,Hulhumale,2030,Fuel costs: $m,5.018888938
+Scn03_LowDem_NewTran,Hulhumale,2030,Spinning reserve costs: $m,0.147597083
+Scn03_LowDem_NewTran,Hulhumale,2030,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Hulhumale,2030,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Hulhumale,2030,Variable O&M: $m,0.609296492
+Scn03_LowDem_NewTran,Hulhumale,2035,Fixed O&M: $m,6.01586856
+Scn03_LowDem_NewTran,Hulhumale,2035,Fuel costs: $m,0.845417822
+Scn03_LowDem_NewTran,Hulhumale,2035,Spinning reserve costs: $m,0.202618489
+Scn03_LowDem_NewTran,Hulhumale,2035,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Hulhumale,2035,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Hulhumale,2035,Variable O&M: $m,0.523033351
+Scn03_LowDem_NewTran,Hulhumale,2040,Fixed O&M: $m,6.073607956
+Scn03_LowDem_NewTran,Hulhumale,2040,Fuel costs: $m,0
+Scn03_LowDem_NewTran,Hulhumale,2040,Spinning reserve costs: $m,0.207800634
+Scn03_LowDem_NewTran,Hulhumale,2040,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Hulhumale,2040,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Hulhumale,2040,Variable O&M: $m,0.506163562
+Scn03_LowDem_NewTran,Hulhumale,2045,Fixed O&M: $m,3.853133984
+Scn03_LowDem_NewTran,Hulhumale,2045,Fuel costs: $m,0
+Scn03_LowDem_NewTran,Hulhumale,2045,Spinning reserve costs: $m,0.176655391
+Scn03_LowDem_NewTran,Hulhumale,2045,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Hulhumale,2045,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Hulhumale,2045,Variable O&M: $m,0.506147319
+Scn03_LowDem_NewTran,Hulhumale,2050,Fixed O&M: $m,3.774606619
+Scn03_LowDem_NewTran,Hulhumale,2050,Fuel costs: $m,0
+Scn03_LowDem_NewTran,Hulhumale,2050,Spinning reserve costs: $m,0.215594436
+Scn03_LowDem_NewTran,Hulhumale,2050,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Hulhumale,2050,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Hulhumale,2050,Variable O&M: $m,0.506118566
+Scn03_LowDem_NewTran,Male,2025,Fixed O&M: $m,3.609555116
+Scn03_LowDem_NewTran,Male,2025,Fuel costs: $m,72.20356023
+Scn03_LowDem_NewTran,Male,2025,Spinning reserve costs: $m,0.00776875
+Scn03_LowDem_NewTran,Male,2025,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Male,2025,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Male,2025,Variable O&M: $m,1.534357878
+Scn03_LowDem_NewTran,Male,2026,Fixed O&M: $m,3.609555116
+Scn03_LowDem_NewTran,Male,2026,Fuel costs: $m,75.77967587
+Scn03_LowDem_NewTran,Male,2026,Spinning reserve costs: $m,0.00773791
+Scn03_LowDem_NewTran,Male,2026,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Male,2026,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Male,2026,Variable O&M: $m,1.600273734
+Scn03_LowDem_NewTran,Male,2027,Fixed O&M: $m,3.609555116
+Scn03_LowDem_NewTran,Male,2027,Fuel costs: $m,80.29226899
+Scn03_LowDem_NewTran,Male,2027,Spinning reserve costs: $m,0.00783883
+Scn03_LowDem_NewTran,Male,2027,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Male,2027,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Male,2027,Variable O&M: $m,1.685022691
+Scn03_LowDem_NewTran,Male,2028,Fixed O&M: $m,3.720762274
+Scn03_LowDem_NewTran,Male,2028,Fuel costs: $m,82.03830366
+Scn03_LowDem_NewTran,Male,2028,Spinning reserve costs: $m,0.007140658
+Scn03_LowDem_NewTran,Male,2028,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Male,2028,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Male,2028,Variable O&M: $m,1.710268449
+Scn03_LowDem_NewTran,Male,2029,Fixed O&M: $m,4.436508989
+Scn03_LowDem_NewTran,Male,2029,Fuel costs: $m,63.60253441
+Scn03_LowDem_NewTran,Male,2029,Spinning reserve costs: $m,0.0004527
+Scn03_LowDem_NewTran,Male,2029,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Male,2029,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Male,2029,Variable O&M: $m,1.385989063
+Scn03_LowDem_NewTran,Male,2030,Fixed O&M: $m,4.768943633
+Scn03_LowDem_NewTran,Male,2030,Fuel costs: $m,48.45531444
+Scn03_LowDem_NewTran,Male,2030,Spinning reserve costs: $m,0.004114367
+Scn03_LowDem_NewTran,Male,2030,Transmission costs: $m,1.399225696
+Scn03_LowDem_NewTran,Male,2030,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Male,2030,Variable O&M: $m,1.051120962
+Scn03_LowDem_NewTran,Male,2035,Fixed O&M: $m,7.096221727
+Scn03_LowDem_NewTran,Male,2035,Fuel costs: $m,29.77040422
+Scn03_LowDem_NewTran,Male,2035,Spinning reserve costs: $m,0.080493618
+Scn03_LowDem_NewTran,Male,2035,Transmission costs: $m,1.399225696
+Scn03_LowDem_NewTran,Male,2035,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Male,2035,Variable O&M: $m,1.757223463
+Scn03_LowDem_NewTran,Male,2040,Fixed O&M: $m,16.54227646
+Scn03_LowDem_NewTran,Male,2040,Fuel costs: $m,1.118658772
+Scn03_LowDem_NewTran,Male,2040,Spinning reserve costs: $m,0.095722533
+Scn03_LowDem_NewTran,Male,2040,Transmission costs: $m,1.399225696
+Scn03_LowDem_NewTran,Male,2040,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Male,2040,Variable O&M: $m,3.649201225
+Scn03_LowDem_NewTran,Male,2045,Fixed O&M: $m,18.75606896
+Scn03_LowDem_NewTran,Male,2045,Fuel costs: $m,0
+Scn03_LowDem_NewTran,Male,2045,Spinning reserve costs: $m,0.121099996
+Scn03_LowDem_NewTran,Male,2045,Transmission costs: $m,1.399225696
+Scn03_LowDem_NewTran,Male,2045,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Male,2045,Variable O&M: $m,4.492542974
+Scn03_LowDem_NewTran,Male,2050,Fixed O&M: $m,20.16056784
+Scn03_LowDem_NewTran,Male,2050,Fuel costs: $m,0
+Scn03_LowDem_NewTran,Male,2050,Spinning reserve costs: $m,0.117745908
+Scn03_LowDem_NewTran,Male,2050,Transmission costs: $m,1.399225696
+Scn03_LowDem_NewTran,Male,2050,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Male,2050,Variable O&M: $m,5.413000919
+Scn03_LowDem_NewTran,Thilafushi,2025,Fixed O&M: $m,0.119819936
+Scn03_LowDem_NewTran,Thilafushi,2025,Fuel costs: $m,1.27046673
+Scn03_LowDem_NewTran,Thilafushi,2025,Spinning reserve costs: $m,0.00014664
+Scn03_LowDem_NewTran,Thilafushi,2025,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Thilafushi,2025,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Thilafushi,2025,Variable O&M: $m,0.026997985
+Scn03_LowDem_NewTran,Thilafushi,2026,Fixed O&M: $m,0.119819936
+Scn03_LowDem_NewTran,Thilafushi,2026,Fuel costs: $m,1.332788204
+Scn03_LowDem_NewTran,Thilafushi,2026,Spinning reserve costs: $m,0.00017328
+Scn03_LowDem_NewTran,Thilafushi,2026,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Thilafushi,2026,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Thilafushi,2026,Variable O&M: $m,0.028145092
+Scn03_LowDem_NewTran,Thilafushi,2027,Fixed O&M: $m,0.119819936
+Scn03_LowDem_NewTran,Thilafushi,2027,Fuel costs: $m,1.41140682
+Scn03_LowDem_NewTran,Thilafushi,2027,Spinning reserve costs: $m,0.0000766
+Scn03_LowDem_NewTran,Thilafushi,2027,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Thilafushi,2027,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Thilafushi,2027,Variable O&M: $m,0.029619944
+Scn03_LowDem_NewTran,Thilafushi,2028,Fixed O&M: $m,0.179819936
+Scn03_LowDem_NewTran,Thilafushi,2028,Fuel costs: $m,0.800329178
+Scn03_LowDem_NewTran,Thilafushi,2028,Spinning reserve costs: $m,0.005429185
+Scn03_LowDem_NewTran,Thilafushi,2028,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Thilafushi,2028,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Thilafushi,2028,Variable O&M: $m,0.048405498
+Scn03_LowDem_NewTran,Thilafushi,2029,Fixed O&M: $m,0.820956299
+Scn03_LowDem_NewTran,Thilafushi,2029,Fuel costs: $m,0.147087792
+Scn03_LowDem_NewTran,Thilafushi,2029,Spinning reserve costs: $m,0
+Scn03_LowDem_NewTran,Thilafushi,2029,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Thilafushi,2029,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Thilafushi,2029,Variable O&M: $m,0.034768419
+Scn03_LowDem_NewTran,Thilafushi,2030,Fixed O&M: $m,1.223847177
+Scn03_LowDem_NewTran,Thilafushi,2030,Fuel costs: $m,0.059267871
+Scn03_LowDem_NewTran,Thilafushi,2030,Spinning reserve costs: $m,0
+Scn03_LowDem_NewTran,Thilafushi,2030,Transmission costs: $m,33.30825035
+Scn03_LowDem_NewTran,Thilafushi,2030,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Thilafushi,2030,Variable O&M: $m,0.032940836
+Scn03_LowDem_NewTran,Thilafushi,2035,Fixed O&M: $m,1.638301562
+Scn03_LowDem_NewTran,Thilafushi,2035,Fuel costs: $m,0.036158849
+Scn03_LowDem_NewTran,Thilafushi,2035,Spinning reserve costs: $m,0.00046464
+Scn03_LowDem_NewTran,Thilafushi,2035,Transmission costs: $m,33.30825035
+Scn03_LowDem_NewTran,Thilafushi,2035,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Thilafushi,2035,Variable O&M: $m,0.032443317
+Scn03_LowDem_NewTran,Thilafushi,2040,Fixed O&M: $m,1.964122291
+Scn03_LowDem_NewTran,Thilafushi,2040,Fuel costs: $m,0
+Scn03_LowDem_NewTran,Thilafushi,2040,Spinning reserve costs: $m,0.000786624
+Scn03_LowDem_NewTran,Thilafushi,2040,Transmission costs: $m,33.30825035
+Scn03_LowDem_NewTran,Thilafushi,2040,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Thilafushi,2040,Variable O&M: $m,0.047052054
+Scn03_LowDem_NewTran,Thilafushi,2045,Fixed O&M: $m,1.844302355
+Scn03_LowDem_NewTran,Thilafushi,2045,Fuel costs: $m,0
+Scn03_LowDem_NewTran,Thilafushi,2045,Spinning reserve costs: $m,0.036090185
+Scn03_LowDem_NewTran,Thilafushi,2045,Transmission costs: $m,33.30825035
+Scn03_LowDem_NewTran,Thilafushi,2045,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Thilafushi,2045,Variable O&M: $m,0.047385661
+Scn03_LowDem_NewTran,Thilafushi,2050,Fixed O&M: $m,1.844302355
+Scn03_LowDem_NewTran,Thilafushi,2050,Fuel costs: $m,0
+Scn03_LowDem_NewTran,Thilafushi,2050,Spinning reserve costs: $m,0.062753848
+Scn03_LowDem_NewTran,Thilafushi,2050,Transmission costs: $m,33.30825035
+Scn03_LowDem_NewTran,Thilafushi,2050,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Thilafushi,2050,Variable O&M: $m,0.047550215
+Scn03_LowDem_NewTran,Villingili,2025,Fixed O&M: $m,0.205751958
+Scn03_LowDem_NewTran,Villingili,2025,Fuel costs: $m,2.548888047
+Scn03_LowDem_NewTran,Villingili,2025,Spinning reserve costs: $m,0
+Scn03_LowDem_NewTran,Villingili,2025,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Villingili,2025,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Villingili,2025,Variable O&M: $m,0.054165009
+Scn03_LowDem_NewTran,Villingili,2026,Fixed O&M: $m,0.205751958
+Scn03_LowDem_NewTran,Villingili,2026,Fuel costs: $m,2.677634849
+Scn03_LowDem_NewTran,Villingili,2026,Spinning reserve costs: $m,0
+Scn03_LowDem_NewTran,Villingili,2026,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Villingili,2026,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Villingili,2026,Variable O&M: $m,0.056544828
+Scn03_LowDem_NewTran,Villingili,2027,Fixed O&M: $m,0.205751958
+Scn03_LowDem_NewTran,Villingili,2027,Fuel costs: $m,2.840192137
+Scn03_LowDem_NewTran,Villingili,2027,Spinning reserve costs: $m,0
+Scn03_LowDem_NewTran,Villingili,2027,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Villingili,2027,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Villingili,2027,Variable O&M: $m,0.059604595
+Scn03_LowDem_NewTran,Villingili,2028,Fixed O&M: $m,0.205751958
+Scn03_LowDem_NewTran,Villingili,2028,Fuel costs: $m,2.97327371
+Scn03_LowDem_NewTran,Villingili,2028,Spinning reserve costs: $m,0
+Scn03_LowDem_NewTran,Villingili,2028,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Villingili,2028,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Villingili,2028,Variable O&M: $m,0.061984414
+Scn03_LowDem_NewTran,Villingili,2029,Fixed O&M: $m,0.205751958
+Scn03_LowDem_NewTran,Villingili,2029,Fuel costs: $m,3.139321438
+Scn03_LowDem_NewTran,Villingili,2029,Spinning reserve costs: $m,2.18e-7
+Scn03_LowDem_NewTran,Villingili,2029,Transmission costs: $m,0
+Scn03_LowDem_NewTran,Villingili,2029,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Villingili,2029,Variable O&M: $m,0.065044182
+Scn03_LowDem_NewTran,Villingili,2030,Fixed O&M: $m,0.341551958
+Scn03_LowDem_NewTran,Villingili,2030,Fuel costs: $m,0.483585803
+Scn03_LowDem_NewTran,Villingili,2030,Spinning reserve costs: $m,0.0000405
+Scn03_LowDem_NewTran,Villingili,2030,Transmission costs: $m,11.92414315
+Scn03_LowDem_NewTran,Villingili,2030,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Villingili,2030,Variable O&M: $m,0.009954017
+Scn03_LowDem_NewTran,Villingili,2035,Fixed O&M: $m,0.350551958
+Scn03_LowDem_NewTran,Villingili,2035,Fuel costs: $m,0.005930139
+Scn03_LowDem_NewTran,Villingili,2035,Spinning reserve costs: $m,0.0033015
+Scn03_LowDem_NewTran,Villingili,2035,Transmission costs: $m,11.92414315
+Scn03_LowDem_NewTran,Villingili,2035,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Villingili,2035,Variable O&M: $m,0.000131198
+Scn03_LowDem_NewTran,Villingili,2040,Fixed O&M: $m,0.357751958
+Scn03_LowDem_NewTran,Villingili,2040,Fuel costs: $m,0
+Scn03_LowDem_NewTran,Villingili,2040,Spinning reserve costs: $m,0.003912
+Scn03_LowDem_NewTran,Villingili,2040,Transmission costs: $m,11.92414315
+Scn03_LowDem_NewTran,Villingili,2040,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Villingili,2040,Variable O&M: $m,0.0000126
+Scn03_LowDem_NewTran,Villingili,2045,Fixed O&M: $m,0.152
+Scn03_LowDem_NewTran,Villingili,2045,Fuel costs: $m,0
+Scn03_LowDem_NewTran,Villingili,2045,Spinning reserve costs: $m,0
+Scn03_LowDem_NewTran,Villingili,2045,Transmission costs: $m,11.92414315
+Scn03_LowDem_NewTran,Villingili,2045,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Villingili,2045,Variable O&M: $m,0.0000131
+Scn03_LowDem_NewTran,Villingili,2050,Fixed O&M: $m,0.152
+Scn03_LowDem_NewTran,Villingili,2050,Fuel costs: $m,0
+Scn03_LowDem_NewTran,Villingili,2050,Spinning reserve costs: $m,0
+Scn03_LowDem_NewTran,Villingili,2050,Transmission costs: $m,11.92414315
+Scn03_LowDem_NewTran,Villingili,2050,Unmet demand costs: $m,0
+Scn03_LowDem_NewTran,Villingili,2050,Variable O&M: $m,0.000012
+Scn04_MDPhigh_NewTran,Gulhifalhu,2025,Fixed O&M: $m,0.087436169
+Scn04_MDPhigh_NewTran,Gulhifalhu,2025,Fuel costs: $m,0.07584876
+Scn04_MDPhigh_NewTran,Gulhifalhu,2025,Spinning reserve costs: $m,0
+Scn04_MDPhigh_NewTran,Gulhifalhu,2025,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Gulhifalhu,2025,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Gulhifalhu,2025,Variable O&M: $m,0.00161182
+Scn04_MDPhigh_NewTran,Gulhifalhu,2026,Fixed O&M: $m,0.087436169
+Scn04_MDPhigh_NewTran,Gulhifalhu,2026,Fuel costs: $m,0.081215117
+Scn04_MDPhigh_NewTran,Gulhifalhu,2026,Spinning reserve costs: $m,0
+Scn04_MDPhigh_NewTran,Gulhifalhu,2026,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Gulhifalhu,2026,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Gulhifalhu,2026,Variable O&M: $m,0.001715056
+Scn04_MDPhigh_NewTran,Gulhifalhu,2027,Fixed O&M: $m,0.087436169
+Scn04_MDPhigh_NewTran,Gulhifalhu,2027,Fuel costs: $m,0.087436095
+Scn04_MDPhigh_NewTran,Gulhifalhu,2027,Spinning reserve costs: $m,0
+Scn04_MDPhigh_NewTran,Gulhifalhu,2027,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Gulhifalhu,2027,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Gulhifalhu,2027,Variable O&M: $m,0.001834944
+Scn04_MDPhigh_NewTran,Gulhifalhu,2028,Fixed O&M: $m,0.087436169
+Scn04_MDPhigh_NewTran,Gulhifalhu,2028,Fuel costs: $m,0.091213616
+Scn04_MDPhigh_NewTran,Gulhifalhu,2028,Spinning reserve costs: $m,0.0000281
+Scn04_MDPhigh_NewTran,Gulhifalhu,2028,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Gulhifalhu,2028,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Gulhifalhu,2028,Variable O&M: $m,0.001901548
+Scn04_MDPhigh_NewTran,Gulhifalhu,2029,Fixed O&M: $m,0.541676351
+Scn04_MDPhigh_NewTran,Gulhifalhu,2029,Fuel costs: $m,0.002217729
+Scn04_MDPhigh_NewTran,Gulhifalhu,2029,Spinning reserve costs: $m,0.0000745
+Scn04_MDPhigh_NewTran,Gulhifalhu,2029,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Gulhifalhu,2029,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Gulhifalhu,2029,Variable O&M: $m,0.0000459
+Scn04_MDPhigh_NewTran,Gulhifalhu,2030,Fixed O&M: $m,0.657198498
+Scn04_MDPhigh_NewTran,Gulhifalhu,2030,Fuel costs: $m,0.00022966
+Scn04_MDPhigh_NewTran,Gulhifalhu,2030,Spinning reserve costs: $m,0.0000602
+Scn04_MDPhigh_NewTran,Gulhifalhu,2030,Transmission costs: $m,42.12715827
+Scn04_MDPhigh_NewTran,Gulhifalhu,2030,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Gulhifalhu,2030,Variable O&M: $m,0.00000473
+Scn04_MDPhigh_NewTran,Gulhifalhu,2035,Fixed O&M: $m,0.834809235
+Scn04_MDPhigh_NewTran,Gulhifalhu,2035,Fuel costs: $m,0.000281071
+Scn04_MDPhigh_NewTran,Gulhifalhu,2035,Spinning reserve costs: $m,0.000211689
+Scn04_MDPhigh_NewTran,Gulhifalhu,2035,Transmission costs: $m,42.12715827
+Scn04_MDPhigh_NewTran,Gulhifalhu,2035,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Gulhifalhu,2035,Variable O&M: $m,0.00000561
+Scn04_MDPhigh_NewTran,Gulhifalhu,2040,Fixed O&M: $m,1.014449915
+Scn04_MDPhigh_NewTran,Gulhifalhu,2040,Fuel costs: $m,0
+Scn04_MDPhigh_NewTran,Gulhifalhu,2040,Spinning reserve costs: $m,0.000686091
+Scn04_MDPhigh_NewTran,Gulhifalhu,2040,Transmission costs: $m,42.12715827
+Scn04_MDPhigh_NewTran,Gulhifalhu,2040,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Gulhifalhu,2040,Variable O&M: $m,0.019803694
+Scn04_MDPhigh_NewTran,Gulhifalhu,2045,Fixed O&M: $m,0.992590873
+Scn04_MDPhigh_NewTran,Gulhifalhu,2045,Fuel costs: $m,0
+Scn04_MDPhigh_NewTran,Gulhifalhu,2045,Spinning reserve costs: $m,0.002374404
+Scn04_MDPhigh_NewTran,Gulhifalhu,2045,Transmission costs: $m,42.12715827
+Scn04_MDPhigh_NewTran,Gulhifalhu,2045,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Gulhifalhu,2045,Variable O&M: $m,0.019803694
+Scn04_MDPhigh_NewTran,Gulhifalhu,2050,Fixed O&M: $m,0.927013746
+Scn04_MDPhigh_NewTran,Gulhifalhu,2050,Fuel costs: $m,0
+Scn04_MDPhigh_NewTran,Gulhifalhu,2050,Spinning reserve costs: $m,0
+Scn04_MDPhigh_NewTran,Gulhifalhu,2050,Transmission costs: $m,42.12715827
+Scn04_MDPhigh_NewTran,Gulhifalhu,2050,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Gulhifalhu,2050,Variable O&M: $m,0.019803694
+Scn04_MDPhigh_NewTran,Hulhumale,2025,Fixed O&M: $m,2.299001338
+Scn04_MDPhigh_NewTran,Hulhumale,2025,Fuel costs: $m,11.68674104
+Scn04_MDPhigh_NewTran,Hulhumale,2025,Spinning reserve costs: $m,0
+Scn04_MDPhigh_NewTran,Hulhumale,2025,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Hulhumale,2025,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Hulhumale,2025,Variable O&M: $m,0.248348463
+Scn04_MDPhigh_NewTran,Hulhumale,2026,Fixed O&M: $m,2.299001338
+Scn04_MDPhigh_NewTran,Hulhumale,2026,Fuel costs: $m,12.59997201
+Scn04_MDPhigh_NewTran,Hulhumale,2026,Spinning reserve costs: $m,0
+Scn04_MDPhigh_NewTran,Hulhumale,2026,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Hulhumale,2026,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Hulhumale,2026,Variable O&M: $m,0.266079315
+Scn04_MDPhigh_NewTran,Hulhumale,2027,Fixed O&M: $m,2.299001338
+Scn04_MDPhigh_NewTran,Hulhumale,2027,Fuel costs: $m,13.65998421
+Scn04_MDPhigh_NewTran,Hulhumale,2027,Spinning reserve costs: $m,0
+Scn04_MDPhigh_NewTran,Hulhumale,2027,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Hulhumale,2027,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Hulhumale,2027,Variable O&M: $m,0.286669983
+Scn04_MDPhigh_NewTran,Hulhumale,2028,Fixed O&M: $m,4.322986738
+Scn04_MDPhigh_NewTran,Hulhumale,2028,Fuel costs: $m,14.2997297
+Scn04_MDPhigh_NewTran,Hulhumale,2028,Spinning reserve costs: $m,0.002714148
+Scn04_MDPhigh_NewTran,Hulhumale,2028,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Hulhumale,2028,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Hulhumale,2028,Variable O&M: $m,0.298109242
+Scn04_MDPhigh_NewTran,Hulhumale,2029,Fixed O&M: $m,5.692532192
+Scn04_MDPhigh_NewTran,Hulhumale,2029,Fuel costs: $m,5.432277985
+Scn04_MDPhigh_NewTran,Hulhumale,2029,Spinning reserve costs: $m,0.118984782
+Scn04_MDPhigh_NewTran,Hulhumale,2029,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Hulhumale,2029,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Hulhumale,2029,Variable O&M: $m,0.618535557
+Scn04_MDPhigh_NewTran,Hulhumale,2030,Fixed O&M: $m,5.746421587
+Scn04_MDPhigh_NewTran,Hulhumale,2030,Fuel costs: $m,5.325239316
+Scn04_MDPhigh_NewTran,Hulhumale,2030,Spinning reserve costs: $m,0.149426253
+Scn04_MDPhigh_NewTran,Hulhumale,2030,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Hulhumale,2030,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Hulhumale,2030,Variable O&M: $m,0.615601726
+Scn04_MDPhigh_NewTran,Hulhumale,2035,Fixed O&M: $m,6.01586856
+Scn04_MDPhigh_NewTran,Hulhumale,2035,Fuel costs: $m,0.848009544
+Scn04_MDPhigh_NewTran,Hulhumale,2035,Spinning reserve costs: $m,0.201677303
+Scn04_MDPhigh_NewTran,Hulhumale,2035,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Hulhumale,2035,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Hulhumale,2035,Variable O&M: $m,0.523084744
+Scn04_MDPhigh_NewTran,Hulhumale,2040,Fixed O&M: $m,6.231426138
+Scn04_MDPhigh_NewTran,Hulhumale,2040,Fuel costs: $m,0
+Scn04_MDPhigh_NewTran,Hulhumale,2040,Spinning reserve costs: $m,0.213700472
+Scn04_MDPhigh_NewTran,Hulhumale,2040,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Hulhumale,2040,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Hulhumale,2040,Variable O&M: $m,0.506158057
+Scn04_MDPhigh_NewTran,Hulhumale,2045,Fixed O&M: $m,4.010952166
+Scn04_MDPhigh_NewTran,Hulhumale,2045,Fuel costs: $m,0
+Scn04_MDPhigh_NewTran,Hulhumale,2045,Spinning reserve costs: $m,0.159687189
+Scn04_MDPhigh_NewTran,Hulhumale,2045,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Hulhumale,2045,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Hulhumale,2045,Variable O&M: $m,0.506131755
+Scn04_MDPhigh_NewTran,Hulhumale,2050,Fixed O&M: $m,3.9324248
+Scn04_MDPhigh_NewTran,Hulhumale,2050,Fuel costs: $m,0
+Scn04_MDPhigh_NewTran,Hulhumale,2050,Spinning reserve costs: $m,0.17154669
+Scn04_MDPhigh_NewTran,Hulhumale,2050,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Hulhumale,2050,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Hulhumale,2050,Variable O&M: $m,0.506089285
+Scn04_MDPhigh_NewTran,Male,2025,Fixed O&M: $m,3.609555116
+Scn04_MDPhigh_NewTran,Male,2025,Fuel costs: $m,72.20356023
+Scn04_MDPhigh_NewTran,Male,2025,Spinning reserve costs: $m,0.00791539
+Scn04_MDPhigh_NewTran,Male,2025,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Male,2025,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Male,2025,Variable O&M: $m,1.534357878
+Scn04_MDPhigh_NewTran,Male,2026,Fixed O&M: $m,3.609555116
+Scn04_MDPhigh_NewTran,Male,2026,Fuel costs: $m,77.36363507
+Scn04_MDPhigh_NewTran,Male,2026,Spinning reserve costs: $m,0.00791539
+Scn04_MDPhigh_NewTran,Male,2026,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Male,2026,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Male,2026,Variable O&M: $m,1.633722918
+Scn04_MDPhigh_NewTran,Male,2027,Fixed O&M: $m,3.609555116
+Scn04_MDPhigh_NewTran,Male,2027,Fuel costs: $m,83.34628299
+Scn04_MDPhigh_NewTran,Male,2027,Spinning reserve costs: $m,0.00791539
+Scn04_MDPhigh_NewTran,Male,2027,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Male,2027,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Male,2027,Variable O&M: $m,1.749114577
+Scn04_MDPhigh_NewTran,Male,2028,Fixed O&M: $m,3.720762274
+Scn04_MDPhigh_NewTran,Male,2028,Fuel costs: $m,85.02587631
+Scn04_MDPhigh_NewTran,Male,2028,Spinning reserve costs: $m,0.007140658
+Scn04_MDPhigh_NewTran,Male,2028,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Male,2028,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Male,2028,Variable O&M: $m,1.772550956
+Scn04_MDPhigh_NewTran,Male,2029,Fixed O&M: $m,4.48095443
+Scn04_MDPhigh_NewTran,Male,2029,Fuel costs: $m,65.41433113
+Scn04_MDPhigh_NewTran,Male,2029,Spinning reserve costs: $m,0.000855684
+Scn04_MDPhigh_NewTran,Male,2029,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Male,2029,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Male,2029,Variable O&M: $m,1.446532435
+Scn04_MDPhigh_NewTran,Male,2030,Fixed O&M: $m,4.848174067
+Scn04_MDPhigh_NewTran,Male,2030,Fuel costs: $m,50.71389823
+Scn04_MDPhigh_NewTran,Male,2030,Spinning reserve costs: $m,0.00436179
+Scn04_MDPhigh_NewTran,Male,2030,Transmission costs: $m,1.399225696
+Scn04_MDPhigh_NewTran,Male,2030,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Male,2030,Variable O&M: $m,1.115316767
+Scn04_MDPhigh_NewTran,Male,2035,Fixed O&M: $m,7.181144815
+Scn04_MDPhigh_NewTran,Male,2035,Fuel costs: $m,31.25863687
+Scn04_MDPhigh_NewTran,Male,2035,Spinning reserve costs: $m,0.083589894
+Scn04_MDPhigh_NewTran,Male,2035,Transmission costs: $m,1.399225696
+Scn04_MDPhigh_NewTran,Male,2035,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Male,2035,Variable O&M: $m,1.810009093
+Scn04_MDPhigh_NewTran,Male,2040,Fixed O&M: $m,16.57706146
+Scn04_MDPhigh_NewTran,Male,2040,Fuel costs: $m,1.839178819
+Scn04_MDPhigh_NewTran,Male,2040,Spinning reserve costs: $m,0.095050764
+Scn04_MDPhigh_NewTran,Male,2040,Transmission costs: $m,1.399225696
+Scn04_MDPhigh_NewTran,Male,2040,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Male,2040,Variable O&M: $m,3.692508846
+Scn04_MDPhigh_NewTran,Male,2045,Fixed O&M: $m,20.82127934
+Scn04_MDPhigh_NewTran,Male,2045,Fuel costs: $m,0
+Scn04_MDPhigh_NewTran,Male,2045,Spinning reserve costs: $m,0.144565604
+Scn04_MDPhigh_NewTran,Male,2045,Transmission costs: $m,1.399225696
+Scn04_MDPhigh_NewTran,Male,2045,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Male,2045,Variable O&M: $m,5.009286183
+Scn04_MDPhigh_NewTran,Male,2050,Fixed O&M: $m,24.51646836
+Scn04_MDPhigh_NewTran,Male,2050,Fuel costs: $m,0
+Scn04_MDPhigh_NewTran,Male,2050,Spinning reserve costs: $m,0.170228485
+Scn04_MDPhigh_NewTran,Male,2050,Transmission costs: $m,1.399225696
+Scn04_MDPhigh_NewTran,Male,2050,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Male,2050,Variable O&M: $m,6.62098302
+Scn04_MDPhigh_NewTran,Thilafushi,2025,Fixed O&M: $m,0.119819936
+Scn04_MDPhigh_NewTran,Thilafushi,2025,Fuel costs: $m,1.27046673
+Scn04_MDPhigh_NewTran,Thilafushi,2025,Spinning reserve costs: $m,0
+Scn04_MDPhigh_NewTran,Thilafushi,2025,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Thilafushi,2025,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Thilafushi,2025,Variable O&M: $m,0.026997985
+Scn04_MDPhigh_NewTran,Thilafushi,2026,Fixed O&M: $m,0.119819936
+Scn04_MDPhigh_NewTran,Thilafushi,2026,Fuel costs: $m,1.360353209
+Scn04_MDPhigh_NewTran,Thilafushi,2026,Spinning reserve costs: $m,0
+Scn04_MDPhigh_NewTran,Thilafushi,2026,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Thilafushi,2026,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Thilafushi,2026,Variable O&M: $m,0.028727195
+Scn04_MDPhigh_NewTran,Thilafushi,2027,Fixed O&M: $m,0.119819936
+Scn04_MDPhigh_NewTran,Thilafushi,2027,Fuel costs: $m,1.464554596
+Scn04_MDPhigh_NewTran,Thilafushi,2027,Spinning reserve costs: $m,0
+Scn04_MDPhigh_NewTran,Thilafushi,2027,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Thilafushi,2027,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Thilafushi,2027,Variable O&M: $m,0.030735309
+Scn04_MDPhigh_NewTran,Thilafushi,2028,Fixed O&M: $m,0.179819936
+Scn04_MDPhigh_NewTran,Thilafushi,2028,Fuel costs: $m,0.831489785
+Scn04_MDPhigh_NewTran,Thilafushi,2028,Spinning reserve costs: $m,0.005429185
+Scn04_MDPhigh_NewTran,Thilafushi,2028,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Thilafushi,2028,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Thilafushi,2028,Variable O&M: $m,0.049055109
+Scn04_MDPhigh_NewTran,Thilafushi,2029,Fixed O&M: $m,0.820956299
+Scn04_MDPhigh_NewTran,Thilafushi,2029,Fuel costs: $m,0.152349795
+Scn04_MDPhigh_NewTran,Thilafushi,2029,Spinning reserve costs: $m,0
+Scn04_MDPhigh_NewTran,Thilafushi,2029,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Thilafushi,2029,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Thilafushi,2029,Variable O&M: $m,0.034877477
+Scn04_MDPhigh_NewTran,Thilafushi,2030,Fixed O&M: $m,1.223847177
+Scn04_MDPhigh_NewTran,Thilafushi,2030,Fuel costs: $m,0.095744578
+Scn04_MDPhigh_NewTran,Thilafushi,2030,Spinning reserve costs: $m,0
+Scn04_MDPhigh_NewTran,Thilafushi,2030,Transmission costs: $m,33.30825035
+Scn04_MDPhigh_NewTran,Thilafushi,2030,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Thilafushi,2030,Variable O&M: $m,0.033691698
+Scn04_MDPhigh_NewTran,Thilafushi,2035,Fixed O&M: $m,1.638301562
+Scn04_MDPhigh_NewTran,Thilafushi,2035,Fuel costs: $m,0.041022343
+Scn04_MDPhigh_NewTran,Thilafushi,2035,Spinning reserve costs: $m,0.00047436
+Scn04_MDPhigh_NewTran,Thilafushi,2035,Transmission costs: $m,33.30825035
+Scn04_MDPhigh_NewTran,Thilafushi,2035,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Thilafushi,2035,Variable O&M: $m,0.032540559
+Scn04_MDPhigh_NewTran,Thilafushi,2040,Fixed O&M: $m,1.985591626
+Scn04_MDPhigh_NewTran,Thilafushi,2040,Fuel costs: $m,0
+Scn04_MDPhigh_NewTran,Thilafushi,2040,Spinning reserve costs: $m,0.00082872
+Scn04_MDPhigh_NewTran,Thilafushi,2040,Transmission costs: $m,33.30825035
+Scn04_MDPhigh_NewTran,Thilafushi,2040,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Thilafushi,2040,Variable O&M: $m,0.051178197
+Scn04_MDPhigh_NewTran,Thilafushi,2045,Fixed O&M: $m,1.86577169
+Scn04_MDPhigh_NewTran,Thilafushi,2045,Fuel costs: $m,0
+Scn04_MDPhigh_NewTran,Thilafushi,2045,Spinning reserve costs: $m,0.037092709
+Scn04_MDPhigh_NewTran,Thilafushi,2045,Transmission costs: $m,33.30825035
+Scn04_MDPhigh_NewTran,Thilafushi,2045,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Thilafushi,2045,Variable O&M: $m,0.051825966
+Scn04_MDPhigh_NewTran,Thilafushi,2050,Fixed O&M: $m,1.86577169
+Scn04_MDPhigh_NewTran,Thilafushi,2050,Fuel costs: $m,0
+Scn04_MDPhigh_NewTran,Thilafushi,2050,Spinning reserve costs: $m,0.063019554
+Scn04_MDPhigh_NewTran,Thilafushi,2050,Transmission costs: $m,33.30825035
+Scn04_MDPhigh_NewTran,Thilafushi,2050,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Thilafushi,2050,Variable O&M: $m,0.052193216
+Scn04_MDPhigh_NewTran,Villingili,2025,Fixed O&M: $m,0.205751958
+Scn04_MDPhigh_NewTran,Villingili,2025,Fuel costs: $m,2.548888047
+Scn04_MDPhigh_NewTran,Villingili,2025,Spinning reserve costs: $m,0
+Scn04_MDPhigh_NewTran,Villingili,2025,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Villingili,2025,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Villingili,2025,Variable O&M: $m,0.054165009
+Scn04_MDPhigh_NewTran,Villingili,2026,Fixed O&M: $m,0.205751958
+Scn04_MDPhigh_NewTran,Villingili,2026,Fuel costs: $m,2.734821948
+Scn04_MDPhigh_NewTran,Villingili,2026,Spinning reserve costs: $m,0
+Scn04_MDPhigh_NewTran,Villingili,2026,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Villingili,2026,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Villingili,2026,Variable O&M: $m,0.057752474
+Scn04_MDPhigh_NewTran,Villingili,2027,Fixed O&M: $m,0.205751958
+Scn04_MDPhigh_NewTran,Villingili,2027,Fuel costs: $m,2.95045394
+Scn04_MDPhigh_NewTran,Villingili,2027,Spinning reserve costs: $m,0
+Scn04_MDPhigh_NewTran,Villingili,2027,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Villingili,2027,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Villingili,2027,Variable O&M: $m,0.061918562
+Scn04_MDPhigh_NewTran,Villingili,2028,Fixed O&M: $m,0.205751958
+Scn04_MDPhigh_NewTran,Villingili,2028,Fuel costs: $m,3.081136723
+Scn04_MDPhigh_NewTran,Villingili,2028,Spinning reserve costs: $m,0
+Scn04_MDPhigh_NewTran,Villingili,2028,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Villingili,2028,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Villingili,2028,Variable O&M: $m,0.064233056
+Scn04_MDPhigh_NewTran,Villingili,2029,Fixed O&M: $m,0.205751958
+Scn04_MDPhigh_NewTran,Villingili,2029,Fuel costs: $m,3.228636787
+Scn04_MDPhigh_NewTran,Villingili,2029,Spinning reserve costs: $m,0
+Scn04_MDPhigh_NewTran,Villingili,2029,Transmission costs: $m,0
+Scn04_MDPhigh_NewTran,Villingili,2029,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Villingili,2029,Variable O&M: $m,0.066894723
+Scn04_MDPhigh_NewTran,Villingili,2030,Fixed O&M: $m,0.341551958
+Scn04_MDPhigh_NewTran,Villingili,2030,Fuel costs: $m,0.481744716
+Scn04_MDPhigh_NewTran,Villingili,2030,Spinning reserve costs: $m,0
+Scn04_MDPhigh_NewTran,Villingili,2030,Transmission costs: $m,11.92414315
+Scn04_MDPhigh_NewTran,Villingili,2030,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Villingili,2030,Variable O&M: $m,0.00991612
+Scn04_MDPhigh_NewTran,Villingili,2035,Fixed O&M: $m,0.350551958
+Scn04_MDPhigh_NewTran,Villingili,2035,Fuel costs: $m,0.028474153
+Scn04_MDPhigh_NewTran,Villingili,2035,Spinning reserve costs: $m,0.00345225
+Scn04_MDPhigh_NewTran,Villingili,2035,Transmission costs: $m,11.92414315
+Scn04_MDPhigh_NewTran,Villingili,2035,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Villingili,2035,Variable O&M: $m,0.000581624
+Scn04_MDPhigh_NewTran,Villingili,2040,Fixed O&M: $m,0.357751958
+Scn04_MDPhigh_NewTran,Villingili,2040,Fuel costs: $m,0
+Scn04_MDPhigh_NewTran,Villingili,2040,Spinning reserve costs: $m,0.00407625
+Scn04_MDPhigh_NewTran,Villingili,2040,Transmission costs: $m,11.92414315
+Scn04_MDPhigh_NewTran,Villingili,2040,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Villingili,2040,Variable O&M: $m,0.0000129
+Scn04_MDPhigh_NewTran,Villingili,2045,Fixed O&M: $m,0.152
+Scn04_MDPhigh_NewTran,Villingili,2045,Fuel costs: $m,0
+Scn04_MDPhigh_NewTran,Villingili,2045,Spinning reserve costs: $m,0.00000803
+Scn04_MDPhigh_NewTran,Villingili,2045,Transmission costs: $m,11.92414315
+Scn04_MDPhigh_NewTran,Villingili,2045,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Villingili,2045,Variable O&M: $m,0.0000126
+Scn04_MDPhigh_NewTran,Villingili,2050,Fixed O&M: $m,0.152
+Scn04_MDPhigh_NewTran,Villingili,2050,Fuel costs: $m,0
+Scn04_MDPhigh_NewTran,Villingili,2050,Spinning reserve costs: $m,0
+Scn04_MDPhigh_NewTran,Villingili,2050,Transmission costs: $m,11.92414315
+Scn04_MDPhigh_NewTran,Villingili,2050,Unmet demand costs: $m,0
+Scn04_MDPhigh_NewTran,Villingili,2050,Variable O&M: $m,0.00000559
+Scn05_Moderate_NewTran,Gulhifalhu,2025,Fixed O&M: $m,0.087436169
+Scn05_Moderate_NewTran,Gulhifalhu,2025,Fuel costs: $m,0.07584876
+Scn05_Moderate_NewTran,Gulhifalhu,2025,Spinning reserve costs: $m,0
+Scn05_Moderate_NewTran,Gulhifalhu,2025,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Gulhifalhu,2025,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Gulhifalhu,2025,Variable O&M: $m,0.00161182
+Scn05_Moderate_NewTran,Gulhifalhu,2026,Fixed O&M: $m,0.087436169
+Scn05_Moderate_NewTran,Gulhifalhu,2026,Fuel costs: $m,0.079654023
+Scn05_Moderate_NewTran,Gulhifalhu,2026,Spinning reserve costs: $m,0
+Scn05_Moderate_NewTran,Gulhifalhu,2026,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Gulhifalhu,2026,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Gulhifalhu,2026,Variable O&M: $m,0.00168209
+Scn05_Moderate_NewTran,Gulhifalhu,2027,Fixed O&M: $m,0.087436169
+Scn05_Moderate_NewTran,Gulhifalhu,2027,Fuel costs: $m,0.086779587
+Scn05_Moderate_NewTran,Gulhifalhu,2027,Spinning reserve costs: $m,0
+Scn05_Moderate_NewTran,Gulhifalhu,2027,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Gulhifalhu,2027,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Gulhifalhu,2027,Variable O&M: $m,0.001821166
+Scn05_Moderate_NewTran,Gulhifalhu,2028,Fixed O&M: $m,0.087436169
+Scn05_Moderate_NewTran,Gulhifalhu,2028,Fuel costs: $m,0.090658358
+Scn05_Moderate_NewTran,Gulhifalhu,2028,Spinning reserve costs: $m,0.0000281
+Scn05_Moderate_NewTran,Gulhifalhu,2028,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Gulhifalhu,2028,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Gulhifalhu,2028,Variable O&M: $m,0.001889972
+Scn05_Moderate_NewTran,Gulhifalhu,2029,Fixed O&M: $m,0.541676351
+Scn05_Moderate_NewTran,Gulhifalhu,2029,Fuel costs: $m,0.002201842
+Scn05_Moderate_NewTran,Gulhifalhu,2029,Spinning reserve costs: $m,0.0000505
+Scn05_Moderate_NewTran,Gulhifalhu,2029,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Gulhifalhu,2029,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Gulhifalhu,2029,Variable O&M: $m,0.0000456
+Scn05_Moderate_NewTran,Gulhifalhu,2030,Fixed O&M: $m,0.657198498
+Scn05_Moderate_NewTran,Gulhifalhu,2030,Fuel costs: $m,0.000228896
+Scn05_Moderate_NewTran,Gulhifalhu,2030,Spinning reserve costs: $m,0.0000502
+Scn05_Moderate_NewTran,Gulhifalhu,2030,Transmission costs: $m,42.12715827
+Scn05_Moderate_NewTran,Gulhifalhu,2030,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Gulhifalhu,2030,Variable O&M: $m,0.00000471
+Scn05_Moderate_NewTran,Gulhifalhu,2035,Fixed O&M: $m,0.834809235
+Scn05_Moderate_NewTran,Gulhifalhu,2035,Fuel costs: $m,0.000279119
+Scn05_Moderate_NewTran,Gulhifalhu,2035,Spinning reserve costs: $m,0.000262051
+Scn05_Moderate_NewTran,Gulhifalhu,2035,Transmission costs: $m,42.12715827
+Scn05_Moderate_NewTran,Gulhifalhu,2035,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Gulhifalhu,2035,Variable O&M: $m,0.00000557
+Scn05_Moderate_NewTran,Gulhifalhu,2040,Fixed O&M: $m,1.051897825
+Scn05_Moderate_NewTran,Gulhifalhu,2040,Fuel costs: $m,0
+Scn05_Moderate_NewTran,Gulhifalhu,2040,Spinning reserve costs: $m,0.000608446
+Scn05_Moderate_NewTran,Gulhifalhu,2040,Transmission costs: $m,42.12715827
+Scn05_Moderate_NewTran,Gulhifalhu,2040,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Gulhifalhu,2040,Variable O&M: $m,0.039552447
+Scn05_Moderate_NewTran,Gulhifalhu,2045,Fixed O&M: $m,1.030038782
+Scn05_Moderate_NewTran,Gulhifalhu,2045,Fuel costs: $m,0
+Scn05_Moderate_NewTran,Gulhifalhu,2045,Spinning reserve costs: $m,0.002365395
+Scn05_Moderate_NewTran,Gulhifalhu,2045,Transmission costs: $m,42.12715827
+Scn05_Moderate_NewTran,Gulhifalhu,2045,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Gulhifalhu,2045,Variable O&M: $m,0.039552448
+Scn05_Moderate_NewTran,Gulhifalhu,2050,Fixed O&M: $m,1.039461656
+Scn05_Moderate_NewTran,Gulhifalhu,2050,Fuel costs: $m,0
+Scn05_Moderate_NewTran,Gulhifalhu,2050,Spinning reserve costs: $m,0
+Scn05_Moderate_NewTran,Gulhifalhu,2050,Transmission costs: $m,42.12715827
+Scn05_Moderate_NewTran,Gulhifalhu,2050,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Gulhifalhu,2050,Variable O&M: $m,0.079104895
+Scn05_Moderate_NewTran,Hulhumale,2025,Fixed O&M: $m,2.299001338
+Scn05_Moderate_NewTran,Hulhumale,2025,Fuel costs: $m,11.68674104
+Scn05_Moderate_NewTran,Hulhumale,2025,Spinning reserve costs: $m,0
+Scn05_Moderate_NewTran,Hulhumale,2025,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Hulhumale,2025,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Hulhumale,2025,Variable O&M: $m,0.248348463
+Scn05_Moderate_NewTran,Hulhumale,2026,Fixed O&M: $m,2.299001338
+Scn05_Moderate_NewTran,Hulhumale,2026,Fuel costs: $m,12.33185416
+Scn05_Moderate_NewTran,Hulhumale,2026,Spinning reserve costs: $m,0
+Scn05_Moderate_NewTran,Hulhumale,2026,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Hulhumale,2026,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Hulhumale,2026,Variable O&M: $m,0.260417349
+Scn05_Moderate_NewTran,Hulhumale,2027,Fixed O&M: $m,2.299001338
+Scn05_Moderate_NewTran,Hulhumale,2027,Fuel costs: $m,13.54722891
+Scn05_Moderate_NewTran,Hulhumale,2027,Spinning reserve costs: $m,0
+Scn05_Moderate_NewTran,Hulhumale,2027,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Hulhumale,2027,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Hulhumale,2027,Variable O&M: $m,0.284303687
+Scn05_Moderate_NewTran,Hulhumale,2028,Fixed O&M: $m,4.322986738
+Scn05_Moderate_NewTran,Hulhumale,2028,Fuel costs: $m,14.20436417
+Scn05_Moderate_NewTran,Hulhumale,2028,Spinning reserve costs: $m,0.002714148
+Scn05_Moderate_NewTran,Hulhumale,2028,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Hulhumale,2028,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Hulhumale,2028,Variable O&M: $m,0.296121139
+Scn05_Moderate_NewTran,Hulhumale,2029,Fixed O&M: $m,5.692532192
+Scn05_Moderate_NewTran,Hulhumale,2029,Fuel costs: $m,5.369759951
+Scn05_Moderate_NewTran,Hulhumale,2029,Spinning reserve costs: $m,0.118890705
+Scn05_Moderate_NewTran,Hulhumale,2029,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Hulhumale,2029,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Hulhumale,2029,Variable O&M: $m,0.617240534
+Scn05_Moderate_NewTran,Hulhumale,2030,Fixed O&M: $m,5.746421587
+Scn05_Moderate_NewTran,Hulhumale,2030,Fuel costs: $m,5.241424722
+Scn05_Moderate_NewTran,Hulhumale,2030,Spinning reserve costs: $m,0.14928904
+Scn05_Moderate_NewTran,Hulhumale,2030,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Hulhumale,2030,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Hulhumale,2030,Variable O&M: $m,0.613877065
+Scn05_Moderate_NewTran,Hulhumale,2035,Fixed O&M: $m,6.01586856
+Scn05_Moderate_NewTran,Hulhumale,2035,Fuel costs: $m,0.701750941
+Scn05_Moderate_NewTran,Hulhumale,2035,Spinning reserve costs: $m,0.20469715
+Scn05_Moderate_NewTran,Hulhumale,2035,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Hulhumale,2035,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Hulhumale,2035,Variable O&M: $m,0.520173294
+Scn05_Moderate_NewTran,Hulhumale,2040,Fixed O&M: $m,6.231426138
+Scn05_Moderate_NewTran,Hulhumale,2040,Fuel costs: $m,0
+Scn05_Moderate_NewTran,Hulhumale,2040,Spinning reserve costs: $m,0.213672639
+Scn05_Moderate_NewTran,Hulhumale,2040,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Hulhumale,2040,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Hulhumale,2040,Variable O&M: $m,0.50616775
+Scn05_Moderate_NewTran,Hulhumale,2045,Fixed O&M: $m,4.010952166
+Scn05_Moderate_NewTran,Hulhumale,2045,Fuel costs: $m,0
+Scn05_Moderate_NewTran,Hulhumale,2045,Spinning reserve costs: $m,0.158348717
+Scn05_Moderate_NewTran,Hulhumale,2045,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Hulhumale,2045,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Hulhumale,2045,Variable O&M: $m,0.506126961
+Scn05_Moderate_NewTran,Hulhumale,2050,Fixed O&M: $m,3.9324248
+Scn05_Moderate_NewTran,Hulhumale,2050,Fuel costs: $m,0
+Scn05_Moderate_NewTran,Hulhumale,2050,Spinning reserve costs: $m,0.170726084
+Scn05_Moderate_NewTran,Hulhumale,2050,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Hulhumale,2050,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Hulhumale,2050,Variable O&M: $m,0.506074477
+Scn05_Moderate_NewTran,Male,2025,Fixed O&M: $m,3.609555116
+Scn05_Moderate_NewTran,Male,2025,Fuel costs: $m,72.20356023
+Scn05_Moderate_NewTran,Male,2025,Spinning reserve costs: $m,0.00791539
+Scn05_Moderate_NewTran,Male,2025,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Male,2025,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Male,2025,Variable O&M: $m,1.534357878
+Scn05_Moderate_NewTran,Male,2026,Fixed O&M: $m,3.609555116
+Scn05_Moderate_NewTran,Male,2026,Fuel costs: $m,75.86108235
+Scn05_Moderate_NewTran,Male,2026,Spinning reserve costs: $m,0.00791539
+Scn05_Moderate_NewTran,Male,2026,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Male,2026,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Male,2026,Variable O&M: $m,1.601992832
+Scn05_Moderate_NewTran,Male,2027,Fixed O&M: $m,3.609555116
+Scn05_Moderate_NewTran,Male,2027,Fuel costs: $m,82.71439376
+Scn05_Moderate_NewTran,Male,2027,Spinning reserve costs: $m,0.00791539
+Scn05_Moderate_NewTran,Male,2027,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Male,2027,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Male,2027,Variable O&M: $m,1.735853678
+Scn05_Moderate_NewTran,Male,2028,Fixed O&M: $m,3.720762274
+Scn05_Moderate_NewTran,Male,2028,Fuel costs: $m,84.49144062
+Scn05_Moderate_NewTran,Male,2028,Spinning reserve costs: $m,0.007140658
+Scn05_Moderate_NewTran,Male,2028,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Male,2028,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Male,2028,Variable O&M: $m,1.761409472
+Scn05_Moderate_NewTran,Male,2029,Fixed O&M: $m,4.474410728
+Scn05_Moderate_NewTran,Male,2029,Fuel costs: $m,65.08373952
+Scn05_Moderate_NewTran,Male,2029,Spinning reserve costs: $m,0.000669
+Scn05_Moderate_NewTran,Male,2029,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Male,2029,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Male,2029,Variable O&M: $m,1.436295905
+Scn05_Moderate_NewTran,Male,2030,Fixed O&M: $m,4.821074668
+Scn05_Moderate_NewTran,Male,2030,Fuel costs: $m,50.74485925
+Scn05_Moderate_NewTran,Male,2030,Spinning reserve costs: $m,0.004204134
+Scn05_Moderate_NewTran,Male,2030,Transmission costs: $m,1.399225696
+Scn05_Moderate_NewTran,Male,2030,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Male,2030,Variable O&M: $m,1.115698356
+Scn05_Moderate_NewTran,Male,2035,Fixed O&M: $m,7.191357039
+Scn05_Moderate_NewTran,Male,2035,Fuel costs: $m,30.52797383
+Scn05_Moderate_NewTran,Male,2035,Spinning reserve costs: $m,0.081478074
+Scn05_Moderate_NewTran,Male,2035,Transmission costs: $m,1.399225696
+Scn05_Moderate_NewTran,Male,2035,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Male,2035,Variable O&M: $m,1.813014215
+Scn05_Moderate_NewTran,Male,2040,Fixed O&M: $m,16.55650576
+Scn05_Moderate_NewTran,Male,2040,Fuel costs: $m,0.561869641
+Scn05_Moderate_NewTran,Male,2040,Spinning reserve costs: $m,0.096842022
+Scn05_Moderate_NewTran,Male,2040,Transmission costs: $m,1.399225696
+Scn05_Moderate_NewTran,Male,2040,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Male,2040,Variable O&M: $m,3.647020377
+Scn05_Moderate_NewTran,Male,2045,Fixed O&M: $m,22.03955206
+Scn05_Moderate_NewTran,Male,2045,Fuel costs: $m,0
+Scn05_Moderate_NewTran,Male,2045,Spinning reserve costs: $m,0.147345297
+Scn05_Moderate_NewTran,Male,2045,Transmission costs: $m,1.399225696
+Scn05_Moderate_NewTran,Male,2045,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Male,2045,Variable O&M: $m,5.353017035
+Scn05_Moderate_NewTran,Male,2050,Fixed O&M: $m,27.99591064
+Scn05_Moderate_NewTran,Male,2050,Fuel costs: $m,0
+Scn05_Moderate_NewTran,Male,2050,Spinning reserve costs: $m,0.171869108
+Scn05_Moderate_NewTran,Male,2050,Transmission costs: $m,1.399225696
+Scn05_Moderate_NewTran,Male,2050,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Male,2050,Variable O&M: $m,7.644658663
+Scn05_Moderate_NewTran,Thilafushi,2025,Fixed O&M: $m,0.119819936
+Scn05_Moderate_NewTran,Thilafushi,2025,Fuel costs: $m,1.27046673
+Scn05_Moderate_NewTran,Thilafushi,2025,Spinning reserve costs: $m,0
+Scn05_Moderate_NewTran,Thilafushi,2025,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Thilafushi,2025,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Thilafushi,2025,Variable O&M: $m,0.026997985
+Scn05_Moderate_NewTran,Thilafushi,2026,Fixed O&M: $m,0.119819936
+Scn05_Moderate_NewTran,Thilafushi,2026,Fuel costs: $m,1.334204889
+Scn05_Moderate_NewTran,Thilafushi,2026,Spinning reserve costs: $m,0
+Scn05_Moderate_NewTran,Thilafushi,2026,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Thilafushi,2026,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Thilafushi,2026,Variable O&M: $m,0.028175009
+Scn05_Moderate_NewTran,Thilafushi,2027,Fixed O&M: $m,0.119819936
+Scn05_Moderate_NewTran,Thilafushi,2027,Fuel costs: $m,1.453558082
+Scn05_Moderate_NewTran,Thilafushi,2027,Spinning reserve costs: $m,0
+Scn05_Moderate_NewTran,Thilafushi,2027,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Thilafushi,2027,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Thilafushi,2027,Variable O&M: $m,0.030504535
+Scn05_Moderate_NewTran,Thilafushi,2028,Fixed O&M: $m,0.179819936
+Scn05_Moderate_NewTran,Thilafushi,2028,Fuel costs: $m,0.825915581
+Scn05_Moderate_NewTran,Thilafushi,2028,Spinning reserve costs: $m,0.005429185
+Scn05_Moderate_NewTran,Thilafushi,2028,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Thilafushi,2028,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Thilafushi,2028,Variable O&M: $m,0.048938903
+Scn05_Moderate_NewTran,Thilafushi,2029,Fixed O&M: $m,0.820956299
+Scn05_Moderate_NewTran,Thilafushi,2029,Fuel costs: $m,0.151530895
+Scn05_Moderate_NewTran,Thilafushi,2029,Spinning reserve costs: $m,0
+Scn05_Moderate_NewTran,Thilafushi,2029,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Thilafushi,2029,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Thilafushi,2029,Variable O&M: $m,0.034860503
+Scn05_Moderate_NewTran,Thilafushi,2030,Fixed O&M: $m,1.223847177
+Scn05_Moderate_NewTran,Thilafushi,2030,Fuel costs: $m,0.095431726
+Scn05_Moderate_NewTran,Thilafushi,2030,Spinning reserve costs: $m,0
+Scn05_Moderate_NewTran,Thilafushi,2030,Transmission costs: $m,33.30825035
+Scn05_Moderate_NewTran,Thilafushi,2030,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Thilafushi,2030,Variable O&M: $m,0.033685251
+Scn05_Moderate_NewTran,Thilafushi,2035,Fixed O&M: $m,1.638301562
+Scn05_Moderate_NewTran,Thilafushi,2035,Fuel costs: $m,0.064103451
+Scn05_Moderate_NewTran,Thilafushi,2035,Spinning reserve costs: $m,0.00056748
+Scn05_Moderate_NewTran,Thilafushi,2035,Transmission costs: $m,33.30825035
+Scn05_Moderate_NewTran,Thilafushi,2035,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Thilafushi,2035,Variable O&M: $m,0.033000802
+Scn05_Moderate_NewTran,Thilafushi,2040,Fixed O&M: $m,2.234356484
+Scn05_Moderate_NewTran,Thilafushi,2040,Fuel costs: $m,0
+Scn05_Moderate_NewTran,Thilafushi,2040,Spinning reserve costs: $m,0.000884328
+Scn05_Moderate_NewTran,Thilafushi,2040,Transmission costs: $m,33.30825035
+Scn05_Moderate_NewTran,Thilafushi,2040,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Thilafushi,2040,Variable O&M: $m,0.095888485
+Scn05_Moderate_NewTran,Thilafushi,2045,Fixed O&M: $m,2.114536548
+Scn05_Moderate_NewTran,Thilafushi,2045,Fuel costs: $m,0
+Scn05_Moderate_NewTran,Thilafushi,2045,Spinning reserve costs: $m,0.038348263
+Scn05_Moderate_NewTran,Thilafushi,2045,Transmission costs: $m,33.30825035
+Scn05_Moderate_NewTran,Thilafushi,2045,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Thilafushi,2045,Variable O&M: $m,0.097093943
+Scn05_Moderate_NewTran,Thilafushi,2050,Fixed O&M: $m,2.129645414
+Scn05_Moderate_NewTran,Thilafushi,2050,Fuel costs: $m,0
+Scn05_Moderate_NewTran,Thilafushi,2050,Spinning reserve costs: $m,0.070940297
+Scn05_Moderate_NewTran,Thilafushi,2050,Transmission costs: $m,33.30825035
+Scn05_Moderate_NewTran,Thilafushi,2050,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Thilafushi,2050,Variable O&M: $m,0.101504326
+Scn05_Moderate_NewTran,Villingili,2025,Fixed O&M: $m,0.205751958
+Scn05_Moderate_NewTran,Villingili,2025,Fuel costs: $m,2.548888047
+Scn05_Moderate_NewTran,Villingili,2025,Spinning reserve costs: $m,0
+Scn05_Moderate_NewTran,Villingili,2025,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Villingili,2025,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Villingili,2025,Variable O&M: $m,0.054165009
+Scn05_Moderate_NewTran,Villingili,2026,Fixed O&M: $m,0.205751958
+Scn05_Moderate_NewTran,Villingili,2026,Fuel costs: $m,2.68057394
+Scn05_Moderate_NewTran,Villingili,2026,Spinning reserve costs: $m,0
+Scn05_Moderate_NewTran,Villingili,2026,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Villingili,2026,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Villingili,2026,Variable O&M: $m,0.056606894
+Scn05_Moderate_NewTran,Villingili,2027,Fixed O&M: $m,0.205751958
+Scn05_Moderate_NewTran,Villingili,2027,Fuel costs: $m,2.927640277
+Scn05_Moderate_NewTran,Villingili,2027,Spinning reserve costs: $m,0
+Scn05_Moderate_NewTran,Villingili,2027,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Villingili,2027,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Villingili,2027,Variable O&M: $m,0.061439792
+Scn05_Moderate_NewTran,Villingili,2028,Fixed O&M: $m,0.205751958
+Scn05_Moderate_NewTran,Villingili,2028,Fuel costs: $m,3.061841513
+Scn05_Moderate_NewTran,Villingili,2028,Spinning reserve costs: $m,0
+Scn05_Moderate_NewTran,Villingili,2028,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Villingili,2028,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Villingili,2028,Variable O&M: $m,0.063830805
+Scn05_Moderate_NewTran,Villingili,2029,Fixed O&M: $m,0.205751958
+Scn05_Moderate_NewTran,Villingili,2029,Fuel costs: $m,3.213346725
+Scn05_Moderate_NewTran,Villingili,2029,Spinning reserve costs: $m,0
+Scn05_Moderate_NewTran,Villingili,2029,Transmission costs: $m,0
+Scn05_Moderate_NewTran,Villingili,2029,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Villingili,2029,Variable O&M: $m,0.066577926
+Scn05_Moderate_NewTran,Villingili,2030,Fixed O&M: $m,0.341551958
+Scn05_Moderate_NewTran,Villingili,2030,Fuel costs: $m,0.479203151
+Scn05_Moderate_NewTran,Villingili,2030,Spinning reserve costs: $m,0
+Scn05_Moderate_NewTran,Villingili,2030,Transmission costs: $m,11.92414315
+Scn05_Moderate_NewTran,Villingili,2030,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Villingili,2030,Variable O&M: $m,0.009863805
+Scn05_Moderate_NewTran,Villingili,2035,Fixed O&M: $m,0.350551958
+Scn05_Moderate_NewTran,Villingili,2035,Fuel costs: $m,0.023542141
+Scn05_Moderate_NewTran,Villingili,2035,Spinning reserve costs: $m,0.003834
+Scn05_Moderate_NewTran,Villingili,2035,Transmission costs: $m,11.92414315
+Scn05_Moderate_NewTran,Villingili,2035,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Villingili,2035,Variable O&M: $m,0.000483208
+Scn05_Moderate_NewTran,Villingili,2040,Fixed O&M: $m,0.357751958
+Scn05_Moderate_NewTran,Villingili,2040,Fuel costs: $m,0
+Scn05_Moderate_NewTran,Villingili,2040,Spinning reserve costs: $m,0.00411225
+Scn05_Moderate_NewTran,Villingili,2040,Transmission costs: $m,11.92414315
+Scn05_Moderate_NewTran,Villingili,2040,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Villingili,2040,Variable O&M: $m,0.0000105
+Scn05_Moderate_NewTran,Villingili,2045,Fixed O&M: $m,0.152
+Scn05_Moderate_NewTran,Villingili,2045,Fuel costs: $m,0
+Scn05_Moderate_NewTran,Villingili,2045,Spinning reserve costs: $m,0
+Scn05_Moderate_NewTran,Villingili,2045,Transmission costs: $m,11.92414315
+Scn05_Moderate_NewTran,Villingili,2045,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Villingili,2045,Variable O&M: $m,0.0000114
+Scn05_Moderate_NewTran,Villingili,2050,Fixed O&M: $m,0.152
+Scn05_Moderate_NewTran,Villingili,2050,Fuel costs: $m,0
+Scn05_Moderate_NewTran,Villingili,2050,Spinning reserve costs: $m,0
+Scn05_Moderate_NewTran,Villingili,2050,Transmission costs: $m,11.92414315
+Scn05_Moderate_NewTran,Villingili,2050,Unmet demand costs: $m,0
+Scn05_Moderate_NewTran,Villingili,2050,Variable O&M: $m,0.00000425

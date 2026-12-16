@@ -63,6 +63,10 @@ set dshdr /
   "Electricity demand for H2 production: GWh",
   "Total Demand (Including P to H2): GWh",
   "Total production: GWh",
+  "Storage charging: GWh",
+  "Storage discharging: GWh",
+  "Transmission losses: GWh",
+  "Primary generation excluding storage discharge: GWh",
   "Unmet demand: GWh",
   "Surplus generation: GWh",
   "Imports exchange: GWh",
@@ -966,11 +970,25 @@ pEnergyBalance(z, "Exports exchange: GWh", y) =
   (sum((sTopology(z, z2), q, d, t), vFlow.l(z, z2, q, d, t, y) * pHours(q, d, t))
    + sum((zext, q, d, t), vYearlyExportExternal.l(z, zext, q, d, t, y) * pHours(q, d, t))) / 1e3;
 
-pEnergyBalance(z, "Net interchange: GWh", y) =
-  pEnergyBalance(z, "Imports exchange: GWh", y) - pEnergyBalance(z, "Exports exchange: GWh", y);
+pEnergyBalance(z, "Net interchange: GWh", y)
+    = pEnergyBalance(z, "Imports exchange: GWh", y) - pEnergyBalance(z, "Exports exchange: GWh", y);
 
-pEnergyBalance(z, "Net interchange Ratio: GWh", y) $ pEnergyBalance(z, "Demand: GWh", y) =
-  pEnergyBalance(z, "Net interchange: GWh", y) / pEnergyBalance(z, "Demand: GWh", y);
+pEnergyBalance(z, "Net interchange Ratio: GWh", y) $ pEnergyBalance(z, "Demand: GWh", y)
+    = pEnergyBalance(z, "Net interchange: GWh", y) / pEnergyBalance(z, "Demand: GWh", y);
+  
+pEnergyBalance(z, "Storage charging: GWh", y)
+    = sum((gzmap(st,z),q,d,t), vStorInj.l(st,q,d,t,y)*pHours(q,d,t))/1e3;
+
+pEnergyBalance(z, "Storage discharging: GWh", y)
+    = sum(gzmap(st,z), pEnergyPlant(z,st,y));
+
+pEnergyBalance(z, "Transmission losses: GWh", y)
+    = sum((sTopology(z,z2),q,d,t), vFlow.l(z2,z,q,d,t,y) * pLossFactorInternal(z,z2,y) * pHours(q,d,t))/1e3;
+
+pEnergyBalance(z, "Primary generation excluding storage discharge: GWh", y)
+    =  pEnergyBalance(z, "Total production: GWh", y)
+        - pEnergyBalance(z, "Storage discharging: GWh", y);
+
 
 pEnergyBalanceCountry(c,dshdr,y) = sum(z$(zcmap(z,c)), pEnergyBalance(z,dshdr,y));
 

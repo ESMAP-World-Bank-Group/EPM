@@ -220,7 +220,11 @@ def _write_solver_metrics_table(
             "Peak Memory (Mb)",
         ]
     ]
-    df_metrics["Objective (Billion USD)"] = df_metrics["Objective (Billion USD)"].round(2)
+#   Corrected line df_metrics["Objective (Billion USD)"] = df_metrics["Objective (Billion USD)"].round(2)
+    df_metrics["Objective (Billion USD)"] = pd.to_numeric(
+        df_metrics["Objective (Billion USD)"],
+        errors="coerce"
+    ).round(2)
 
     def _format_time(seconds: Optional[float]) -> Optional[str]:
         if seconds is None or pd.isna(seconds):

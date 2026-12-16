@@ -369,10 +369,11 @@ def _extract_peak_memory_mb(log_text: str) -> Optional[float]:
 # Reference polygons and the loader that assembles them. Defined in
 # epm/geodata/zone_geometry.py so that the layer builder can use them without
 # importing this module, and re-exported here for existing callers.
-from epm.geodata.zone_geometry import ZONES_CUSTOM, load_zone_map  # noqa: E402,F401
+from epm.geodata.zone_geometry import ZONES_CUSTOM, load_zone_map, read_geojson_mapping  # noqa: E402,F401
+from epm.geodata import recipe  # noqa: E402
 
 
-def read_plot_specs():
+def read_plot_specs(folder_input=None):
     """
     Read the specifications for the plots from the resources files.
 
@@ -412,9 +413,14 @@ def read_plot_specs():
     # Merge colors: techfuel colors take precedence, then base colors
     all_colors = {**base_colors, **techfuel_colors}
 
-    zones = load_zone_map()
-
-    geojson_to_epm = pd.read_csv(GEOJSON_TO_EPM)
+    # Use the same per-input-folder sources as zone_layers.resolve().
+    if folder_input is not None:
+        zones_custom = recipe.resolve_zones_custom(folder_input)
+        zones = load_zone_map(zone_map=recipe.SHARED_ZONE_MAP, zones_custom=zones_custom)
+        geojson_to_epm = read_geojson_mapping(recipe.resolve_geojson_to_epm(folder_input))
+    else:
+        zones = load_zone_map()
+        geojson_to_epm = read_geojson_mapping(GEOJSON_TO_EPM)
 
     dict_specs = {
         'colors': all_colors,
@@ -1283,7 +1289,7 @@ def calculate_npv(data, discount_rate, start_year=None, end_year=None):
     return pd.DataFrame(results).set_index('scenario').squeeze()
 
 
-def process_simulation_results(FOLDER, SCENARIOS_RENAME=None, keys_results=None):
+def process_simulation_results(FOLDER, SCENARIOS_RENAME=None, keys_results=None, folder_input=None):
     # Create the folder path
     def adjust_color(color, factor=0.1):
         """Adjusts the color slightly by modifying its HSL components."""
@@ -1301,7 +1307,7 @@ def process_simulation_results(FOLDER, SCENARIOS_RENAME=None, keys_results=None)
     log_info(f"Processing simulation results from {RESULTS_FOLDER}")
 
     # Read the plot specifications
-    dict_specs = read_plot_specs()
+    dict_specs = read_plot_specs(folder_input=folder_input)
     try:
         from .plots import set_default_fuel_order  # Lazy import to avoid circular dependency
         set_default_fuel_order(dict_specs.get('techfuel_order'))
