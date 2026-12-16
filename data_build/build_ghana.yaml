@@ -1,0 +1,140 @@
+# Build of the EPM Ghana 2026 input set (Sankofa gas, Paris alignment check).
+#
+#   python data_build/build.py --config data_build/build_ghana.yaml --check
+#   python data_build/build.py --config data_build/build_ghana.yaml --apply
+#
+# Run from EPM/. This file is the only hand-edited file of the chain: the target folder is
+# reproduced from it and from the tables under data_build/. A file of the reference that no
+# resource below declares is copied over unchanged.
+#
+# Study tracking: ghana_2026/ROADMAP.md (steps and status), ghana_2026/LOG.md (every action,
+# with hashes and commits). The branch ghana_2026 is never pushed.
+#
+# Reference: the WAPP model as found on origin/wapp_2026 at 0debcdbd (7 Oct 2026), committed
+# unchanged as epm/input/data_wapp (commit ba8b0b1a). The target data_ghana is not written
+# until the model choice (Ghana alone with neighbours as external zones, or the full WAPP)
+# and the first data blocks are agreed (ROADMAP step 3): it never holds the plain WAPP data
+# under the Ghana name.
+
+deployment:
+  source: epm/input/data_wapp           # WAPP model, wapp_2026 0debcdbd
+  target: epm/input/data_ghana          # what we build
+  datapackage: epm/input/datapackage.json
+
+
+# -- Sources --------------------------------------------------------------------------
+# One entry per source, described once. "register" gives the ids in
+# ghana_2026/Context/sources_inbox/MANIFEST.csv (title, publisher, date, URL, sha1 and the
+# pages used). The resources cite a source by its key here, with the table, page or
+# paragraph in their own note.
+#
+#   access   public | internal_wb | client_confidential | assumption
+#   grade    primary      a source on Ghana itself, from the regulator, the operators or the
+#                         Government
+#            secondary    an earlier model, a global dataset or a document that quotes a
+#                         figure
+#            placeholder  an assumption, a decision, or a stand-in until data is received
+#   covers   the country codes of zcmap.csv the source speaks for
+
+sources:
+
+  wapp_model:
+    name: WAPP EPM model, branch wapp_2026 (L. Atarody), epm/input/data_wapp
+    date: 2026-10-07
+    access: public
+    grade: secondary
+    covers: [Ghana]
+    register: []
+    note: >
+      Reference folder of the build. Ghana as found: ROADMAP step 2. Demand is the IPSMP 2023
+      Reference (peak equal, energy within 0.7%); gas one pool at 6.5 USD/MMBtu.
+
+  ec_es_2026:
+    name: Energy Commission, National Energy Statistics 2026
+    date: 2026-05
+    access: public
+    grade: primary
+    covers: [Ghana]
+    register: [ec_es_2026]
+    note: >
+      Capacity (Table 3.4, printed p. 9), plants (Table 3.5, p. 10), generation (Table 3.7,
+      p. 12), trade (Table 3.8, p. 14), peaks (Table 3.9, p. 16).
+
+  ec_eo_2026:
+    name: Energy Commission, Energy Outlook for Ghana 2026
+    date: 2026-02
+    access: public
+    grade: primary
+    covers: [Ghana]
+    register: [ec_eo_2026]
+    note: >
+      2025 gas flows by source (printed p. 44); 2026 gas supply and demand (pp. 51, 52, 54).
+
+  gridco_esp_2025:
+    name: GRIDCo (PPTC), 2025 Electricity Supply Plan
+    date: 2025-11
+    access: public
+    grade: primary
+    covers: [Ghana]
+    register: [gridco_esp_2025]
+    note: >
+      Demand 2026-2030 (Tables 6.1, 6.2, printed p. 91); projects (Table 6.4, pp. 94-95);
+      gas balance (Table 6.5, printed p. 96).
+
+  ec_ipsmp_2023:
+    name: Energy Commission, 2023 Integrated Power Sector Master Plan
+    date: 2023-03
+    access: public
+    grade: primary
+    covers: [Ghana]
+    register: [ec_ipsmp_2023_v1, ec_ipsmp_2023_v2]
+    note: >
+      Reference demand to 2040 (Vol. 2, Tables 13 and 14, printed pp. 59-60); gas prices
+      (printed p. 35).
+
+  wb_sankofa_pad_2015:
+    name: World Bank, Sankofa Gas Project PAD (P152670)
+    date: 2015-07
+    access: public
+    grade: primary
+    covers: [Ghana]
+    register: [wb_sankofa_pad_2015]
+    note: >
+      Contract quantity 62 Bscf a year, take-or-pay 90%, USD 9.80/MMBtu (2014 USD) (PDF p. 59);
+      IDA guarantee to 31 Dec 2038 (PDF p. 8).
+
+  imf_sip_2026_086:
+    name: IMF, Ghana Selected Issues SIP/2026/086
+    date: 2026-08
+    access: public
+    grade: secondary
+    covers: [Ghana]
+    register: [imf_sip_2026_086]
+    note: >
+      Gas prices by source (PDF p. 10).
+
+  mofep_midyear_2026:
+    name: Ministry of Finance, 2026 Mid-Year Fiscal Policy Review
+    date: 2026-07
+    access: public
+    grade: primary
+    covers: [Ghana]
+    register: [mofep_midyear_2026]
+    note: >
+      OCTP expansion 270 to 350 MMscfd (para 538).
+
+  wb_prime_gas_pad_2026:
+    name: World Bank, PRIME-Gas PAD (P515614)
+    date: 2026-06
+    access: public
+    grade: secondary
+    covers: [Ghana]
+    register: [wb_pad_prime_gas_2026]
+    note: >
+      Paris path used for gas in the WAPP: 80% GHG cut by 2040 against the unconstrained case,
+      net zero 2060 (PDF p. 55).
+
+
+# -- Resources --------------------------------------------------------------------------
+# None yet: every file of data_wapp is copied unchanged until the data blocks of step 4.
+resources: {}
