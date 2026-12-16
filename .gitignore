@@ -230,3 +230,6 @@ celerybeat.pid
 dmypy.json
 .pyre/
 .claude/
+
+# Renewables.ninja API token used by the pre-analysis pipelines (secret, never committed)
+pre-analysis/config/api_tokens.ini
