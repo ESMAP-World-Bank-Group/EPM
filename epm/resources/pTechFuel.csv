@@ -10,6 +10,7 @@ ICE,Gas,0,0,2
 ICE,LNG,0,0,33
 ImportTransmission,Import,0,0,6
 ST,Uranium,0,0,9
+CCGT,Diesel,0,0,12
 OCGT,Diesel,0,0,12
 OCGT,Gas,0,0,2
 OCGT,Gas_Moz,0,0,21
@@ -50,3 +51,4 @@ INT,DSM-PB,0,0,29
 INT,DSM-HH,0,0,30
 OCE,Ocean,0,1,31
 ST,Gas,0,0,32
+ST,HFO,0,0,7
