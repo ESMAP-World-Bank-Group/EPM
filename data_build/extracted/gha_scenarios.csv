@@ -1,0 +1,7 @@
+paramNames,calib2025
+y,y_calib2025.csv
+pSettings,pSettings_calib2025.csv
+pGenDataInput,supply/pGenDataInput_calib2025.csv
+pDemandForecast,load/pDemandForecast_calib2025.csv
+pAvailability,supply/pAvailabilityCustom_calib2025.csv
+pFuelPrice,supply/pFuelPrice_calib2025.csv

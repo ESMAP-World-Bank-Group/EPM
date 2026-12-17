@@ -150,7 +150,7 @@ def act_table(header, rows, spec, path):
         raise IOError("resource '{}': table missing ({}). Run the matching "
                       "extractor.".format(path, spec["from"]))
     new_header, new_rows = read_csv(src)
-    if not new_rows:
+    if not new_rows and not spec.get("allow_empty"):
         raise IOError("resource '{}': table {} is empty.".format(path, spec["from"]))
     widths = {len(r) for r in new_rows} | {len(new_header)}
     if len(widths) > 1:
@@ -214,7 +214,8 @@ def act_files(spec, out_dir, name):
         if os.path.exists(dst):
             raise IOError("resource '{}': {} is a file of the reference or listed twice; "
                           "change it with the verb table.".format(name, rel))
-        new_header, new_rows = act_table([], [], {"from": r[fi].strip()}, rel)
+        new_header, new_rows = act_table([], [], {"from": r[fi].strip(),
+                                                  "allow_empty": spec.get("allow_empty")}, rel)
         write_csv(dst, new_header, new_rows)
         written.append(rel)
     return written

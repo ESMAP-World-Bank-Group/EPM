@@ -1,0 +1,7 @@
+path,from,scenario,input
+y_calib2025.csv,extracted/gha_calib2025_y.csv,calib2025,y
+pSettings_calib2025.csv,extracted/gha_calib2025_pSettings.csv,calib2025,pSettings
+supply/pGenDataInput_calib2025.csv,extracted/gha_calib2025_pGenDataInput.csv,calib2025,pGenDataInput
+load/pDemandForecast_calib2025.csv,extracted/gha_calib2025_pDemandForecast.csv,calib2025,pDemandForecast
+supply/pAvailabilityCustom_calib2025.csv,extracted/gha_calib2025_pAvailabilityCustom.csv,calib2025,pAvailability
+supply/pFuelPrice_calib2025.csv,extracted/gha_calib2025_pFuelPrice.csv,calib2025,pFuelPrice

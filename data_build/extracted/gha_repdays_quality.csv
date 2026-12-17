@@ -1,0 +1,4 @@
+series,duration_curve_rmse_over_range,energy_gap,max_gap
+load,0.00995,0.0,0.0
+pv,0.00593,0.0,-0.05365
+wind,0.01281,-1e-06,-0.01952

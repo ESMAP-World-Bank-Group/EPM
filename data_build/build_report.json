@@ -116,7 +116,324 @@
         "wb_pad_prime_gas_2026"
       ],
       "note": "Paris path used for gas in the WAPP: 80% GHG cut by 2040 against the unconstrained case, net zero 2060 (PDF p. 55).\n"
+    },
+    "gnpc_gas_2026": {
+      "name": "GNPC, demand and supply outlook 2026-2040, and OCTP Sankofa NAG upgrade price model (shared with the World Bank)",
+      "date": "2026-09",
+      "access": "internal_wb",
+      "grade": "primary",
+      "covers": [
+        "Ghana"
+      ],
+      "register": [
+        "gnpc_gas_outlook_2026",
+        "gnpc_octp_upgrade_model"
+      ],
+      "note": "Gas supply by source 2026-2040 (Table 2); industry demand 40 to 173 MMscfd (text); Sankofa price 2025-2042 (sheet Gas Price Reconciliation, columns I, J, K), 1,100 Btu/scf.\n"
+    },
+    "wb_dispatch_2022": {
+      "name": "World Bank, Ghana dispatch model 2022 (EPM 8.5, T. Nikolakakis), WB_EPM_8_5.gdx",
+      "date": "2024-03",
+      "access": "internal_wb",
+      "grade": "secondary",
+      "covers": [
+        "Ghana"
+      ],
+      "register": [
+        "sp_country_models_ghana",
+        "wb_ghana_dispatch_2024"
+      ],
+      "note": "Hourly system load 2022 (pDemandData, 8,760 h, peak 3,469 MW); heat rates and first fuel by plant (pGenDataExcel, ECG plant data); monthly availability of Akosombo and Bui from 2022 generation (pAvailability).\n"
+    },
+    "ninja_2022": {
+      "name": "Renewables.ninja, MERRA-2, hourly PV and wind of 2022 at five Ghana sites",
+      "date": "2026-12-17",
+      "access": "public",
+      "grade": "secondary",
+      "covers": [
+        "Ghana"
+      ],
+      "register": [],
+      "note": "Context/sources_inbox/vre/ninja_2022 (fetch_vre_ninja.py: sites, settings); PV weighted by the IPSMP 2023 reference PV limits of the four zones (Vol. 2 Table 25).\n"
     }
   },
-  "resources": []
+  "resources": [
+    {
+      "action": "set",
+      "path": "pSettings.csv",
+      "key": "Abbreviation",
+      "value": "Value",
+      "set": {
+        "fEnableInternalExchange": 0
+      },
+      "note": "WAPP settings; internal exchange off, one zone (input_verification.py refuses it without losses).",
+      "resource": "pSettings",
+      "rows_in": 71,
+      "rows_out": 71
+    },
+    {
+      "action": "table",
+      "path": "zcmap.csv",
+      "from": "extracted/gha_zcmap.csv",
+      "note": "Ghana alone, one zone.",
+      "resource": "zcmap",
+      "rows_in": 16,
+      "rows_out": 1
+    },
+    {
+      "action": "table",
+      "path": "pHours.csv",
+      "from": "extracted/gha_pHours.csv",
+      "note": "12 months x 5 representative days of 2025, weights by day (gha_timeseries.py).",
+      "resource": "pHours",
+      "rows_in": 8,
+      "rows_out": 60
+    },
+    {
+      "action": "table",
+      "path": "load/pDemandProfile.csv",
+      "from": "extracted/gha_pDemandProfile.csv",
+      "note": "2022 system load (wb_dispatch_2022) moved month by month to 2025 (ec_eo_2026 Figures 1-2), over the 2025 peak.",
+      "resource": "pDemandProfile",
+      "rows_in": 128,
+      "rows_out": 60
+    },
+    {
+      "action": "table",
+      "path": "load/pDemandForecast.csv",
+      "from": "extracted/gha_pDemandForecast.csv",
+      "note": "WAPP model's Ghana rows = IPSMP 2023 Reference Total Ghana, with exports, VALCO and losses (no external exchange in the base).",
+      "resource": "pDemandForecast",
+      "rows_in": 34,
+      "rows_out": 2
+    },
+    {
+      "action": "table",
+      "path": "supply/pGenDataInput.csv",
+      "from": "extracted/gha_pGenDataInput.csv",
+      "note": "WAPP Ghana plants; capacities of ec_es_2026 Table 3.5; heat rates and first fuels of wb_dispatch_2022; committed plants 2026-2029 of gridco_esp_2025 Table 6.4; new gas plants on LNG.",
+      "resource": "pGenDataInput",
+      "rows_in": 511,
+      "rows_out": 51
+    },
+    {
+      "action": "table",
+      "path": "supply/pGenDataInputDefault.csv",
+      "from": "extracted/gha_pGenDataInputDefault.csv",
+      "note": "WAPP model's Ghana rows.",
+      "resource": "pGenDataInputDefault",
+      "rows_in": 325,
+      "rows_out": 20
+    },
+    {
+      "action": "table",
+      "path": "supply/pAvailabilityCustom.csv",
+      "from": "extracted/gha_pAvailabilityCustom.csv",
+      "note": "WAPP seasonal factors set on the months (dry Jan-May, Nov-Dec); Akosombo and Bui at the WAPP annual factor with the 2022 monthly shape of wb_dispatch_2022.",
+      "resource": "pAvailability",
+      "rows_in": 568,
+      "rows_out": 52
+    },
+    {
+      "action": "table",
+      "path": "supply/pAvailabilityDefault.csv",
+      "from": "extracted/gha_pAvailabilityDefault.csv",
+      "note": "WAPP model's Ghana rows on the months.",
+      "resource": "pAvailabilityDefault",
+      "rows_in": 294,
+      "rows_out": 18
+    },
+    {
+      "action": "empty",
+      "path": "supply/pEvolutionAvailability.csv",
+      "note": "No row for Ghana.",
+      "resource": "pEvolutionAvailability",
+      "rows_in": 1,
+      "rows_out": 0
+    },
+    {
+      "action": "table",
+      "path": "supply/pCapexTrajectoriesDefault.csv",
+      "from": "extracted/gha_pCapexTrajectoriesDefault.csv",
+      "note": "WAPP model's Ghana rows.",
+      "resource": "pCapexTrajectoriesDefault",
+      "rows_in": 308,
+      "rows_out": 19
+    },
+    {
+      "action": "empty",
+      "path": "supply/pCSPData.csv",
+      "note": "No CSP in Ghana.",
+      "resource": "pCSPData",
+      "rows_in": 2,
+      "rows_out": 0
+    },
+    {
+      "action": "table",
+      "path": "supply/pFuelPrice.csv",
+      "from": "extracted/gha_pFuelPrice.csv",
+      "note": "WAPP model's Ghana prices; Gas = weighted average of the four sources (gnpc_gas_2026 volumes; imf_sip_2026_086 and gnpc_gas_2026 prices).",
+      "resource": "pFuelPrice",
+      "rows_in": 79,
+      "rows_out": 5
+    },
+    {
+      "action": "empty",
+      "path": "supply/pVREgenProfile.csv",
+      "note": "No plant profile in Ghana; plants take the zone profile.",
+      "resource": "pVREgenProfile",
+      "rows_in": 2,
+      "rows_out": 0
+    },
+    {
+      "action": "table",
+      "path": "supply/pVREProfile.csv",
+      "from": "extracted/gha_pVREProfile.csv",
+      "note": "PV and wind of 2022 (ninja_2022) on the representative days.",
+      "resource": "pVREProfile",
+      "rows_in": 320,
+      "rows_out": 120
+    },
+    {
+      "action": "table",
+      "path": "supply/pStorageDataInput.csv",
+      "from": "extracted/gha_pStorageDataInput.csv",
+      "note": "WAPP model's Ghana battery candidate.",
+      "resource": "pStorageDataInput",
+      "rows_in": 44,
+      "rows_out": 1
+    },
+    {
+      "action": "table",
+      "path": "reserve/pPlanningReserveMargin.csv",
+      "from": "extracted/gha_pPlanningReserveMargin.csv",
+      "note": "WAPP model's 10% for Ghana (GRIDCo's 18% as a sensitivity).",
+      "resource": "pPlanningReserveMargin",
+      "rows_in": 15,
+      "rows_out": 1
+    },
+    {
+      "action": "table",
+      "path": "reserve/pSpinningReserveReqCountry.csv",
+      "from": "extracted/gha_pSpinningReserveReqCountry.csv",
+      "note": "WAPP model's Ghana row (constraint off).",
+      "resource": "pSpinningReserveReqCountry",
+      "rows_in": 15,
+      "rows_out": 1
+    },
+    {
+      "action": "table",
+      "path": "constraint/pEmissionsCountry.csv",
+      "from": "extracted/gha_pEmissionsCountry.csv",
+      "note": "WAPP values converted from Mt to t (the equation is in t); switched off until S1.",
+      "resource": "pEmissionsCountry",
+      "rows_in": 18,
+      "rows_out": 1
+    },
+    {
+      "action": "table",
+      "path": "constraint/pMaxFuellimit.csv",
+      "from": "extracted/gha_pMaxFuellimit.csv",
+      "note": "Gas = GNPC supply less industry, at 1,100 Btu/scf; LNG = Tema terminal (400 MMscfd, gridco_esp_2025 p. 96) less the Shell contract, from 2028.",
+      "resource": "pMaxFuellimit",
+      "rows_in": 18,
+      "rows_out": 2
+    },
+    {
+      "action": "empty",
+      "path": "constraint/pMaxGenerationByFuel.csv",
+      "note": "No row for Ghana.",
+      "resource": "pMaxGenerationByFuel",
+      "rows_in": 2,
+      "rows_out": 0
+    },
+    {
+      "action": "empty",
+      "path": "trade/pLossFactorInternal.csv",
+      "note": "One zone.",
+      "resource": "pLossFactorInternal",
+      "rows_in": 58,
+      "rows_out": 0
+    },
+    {
+      "action": "empty",
+      "path": "trade/pMaxAnnualExternalTradeShare.csv",
+      "note": "No external exchange in the base.",
+      "resource": "pMaxAnnualExternalTradeShare",
+      "rows_in": 19,
+      "rows_out": 0
+    },
+    {
+      "action": "empty",
+      "path": "trade/pNewTransmission.csv",
+      "note": "One zone.",
+      "resource": "pNewTransmission",
+      "rows_in": 24,
+      "rows_out": 0
+    },
+    {
+      "action": "empty",
+      "path": "trade/pTransferLimit_100_2028.csv",
+      "note": "One zone.",
+      "resource": "pTransferLimit",
+      "rows_in": 84,
+      "rows_out": 0
+    },
+    {
+      "action": "empty",
+      "path": "h2/pAvailabilityH2.csv",
+      "note": "No hydrogen; its seasons were the WAPP ones.",
+      "resource": "pAvailabilityH2",
+      "rows_in": 3,
+      "rows_out": 0
+    },
+    {
+      "action": "empty",
+      "path": "h2/pExternalH2.csv",
+      "note": "No hydrogen.",
+      "resource": "pExternalH2",
+      "rows_in": 2,
+      "rows_out": 0
+    },
+    {
+      "action": "table",
+      "path": "scenarios.csv",
+      "from": "extracted/gha_scenarios.csv",
+      "note": "calib2025, the 2025 check with the fleet of 2025 (gha_assemble.py).",
+      "resource": "scenarios",
+      "rows_in": 50,
+      "rows_out": 6
+    },
+    {
+      "action": "files",
+      "from": "extracted/gha_scenario_files.csv",
+      "note": "Tables of calib2025.",
+      "resource": "scenario tables",
+      "path": "extracted/gha_scenario_files.csv",
+      "rows_in": 0,
+      "rows_out": 6,
+      "files": [
+        "y_calib2025.csv",
+        "pSettings_calib2025.csv",
+        "supply/pGenDataInput_calib2025.csv",
+        "load/pDemandForecast_calib2025.csv",
+        "supply/pAvailabilityCustom_calib2025.csv",
+        "supply/pFuelPrice_calib2025.csv"
+      ]
+    },
+    {
+      "action": "files",
+      "allow_empty": true,
+      "from": "extracted/gha_new_files.csv",
+      "note": "pContractedTradeFlag and pContractedTradeEnergy, read by current EPM and missing from data_wapp; headers only, as in data_test.",
+      "resource": "new trade tables",
+      "path": "extracted/gha_new_files.csv",
+      "rows_in": 0,
+      "rows_out": 2,
+      "files": [
+        "trade/pContractedTradeFlag.csv",
+        "trade/pContractedTradeEnergy.csv"
+      ]
+    }
+  ]
 }
