@@ -20,6 +20,8 @@ OCGT,HFO,GT-HFO,saddlebrown
 ICE,Diesel,ICE-Diesel,lightsalmon
 ICE,HFO,ICE-HFO,sandybrown
 ICE,Gas,ICE-Gas,rosybrown
+ST,Gas,ST-Gas,coral
+ICE,LNG,ICE-LNG,indianred
 BiomassPlant,Biomass,Biomass,green
 ST,Biomass,ST-Biomass,forestgreen
 ReservoirHydro,Water,Reservoir,darkblue

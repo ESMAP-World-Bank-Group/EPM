@@ -7,6 +7,7 @@ CSPPlant,CSP,0,1,10
 ICE,Diesel,0,0,12
 ICE,HFO,0,0,7
 ICE,Gas,0,0,2
+ICE,LNG,0,0,33
 ImportTransmission,Import,0,0,6
 ST,Uranium,0,0,9
 OCGT,Diesel,0,0,12
@@ -48,3 +49,4 @@ INT,Import_BWA,0,0,28
 INT,DSM-PB,0,0,29
 INT,DSM-HH,0,0,30
 OCE,Ocean,0,1,31
+ST,Gas,0,0,32
