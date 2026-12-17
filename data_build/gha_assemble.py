@@ -126,6 +126,11 @@ for g in ("KTPP1_IPP", "CENIT_IPP", "TT1PP"):
     setv(g, fuel="Gas")
 # KTPP steam turbine, +110 to 330 MW combined cycle, Q1 2028 (ESP 2025): the open cycle retires, a 330 MW CCGT enters
 setv("KTPP1_IPP", RetrYr=2028)
+# yearly build limits of solar and batteries: the WAPP model's 250 MW a year (no source given; Changes2026.docx
+# names build limits as a 2026 change) leaves 20% of the 2040 demand unserved in the Ghana base (run ghana_v3); the
+# base sets the yearly limit to the candidate's total potential (30,000 MW), the variant build_wapp keeps 250 MW
+WAPP_LIMITS = {"PV_CAND_Ghana": byg["PV_CAND_Ghana"][I["BuildLimitperYear"]]}
+setv("PV_CAND_Ghana", BuildLimitperYear=float(byg["PV_CAND_Ghana"][I["Capacity"]]))
 # new gas plants burn LNG, the room of the Tema terminal above the Shell contract
 for g in ("CC_GAS_LNG_GHA", "GT_Ghana"):
     setv(g, fuel="LNG")
@@ -153,6 +158,11 @@ for r in added:
         r[I[k]] = byg["TAPCO_IPP"][I[k]] if r[I["tech"]] == "CCGT" else r[I[k]]
 gen_base = list(byg.values()) + added
 write("gha_pGenDataInput.csv", h, gen_base)
+gen_wapp = [list(r) for r in gen_base]
+for r in gen_wapp:
+    if r[I["g"]] in WAPP_LIMITS:
+        r[I["BuildLimitperYear"]] = WAPP_LIMITS[r[I["g"]]]
+write("gha_build_wapp_pGenDataInput.csv", h, gen_wapp)
 GHA_GENS = [r[I["g"]] for r in gen_base]
 
 # calibration fleet, 2025: the plants in service in 2025, nothing to build
@@ -182,10 +192,33 @@ for g22, g in (("Akosombo", "Akosombo"), ("Bui", "Bui_IPP")):
     vals = [float(s[f"M{m}"]) for m in range(1, 13)]
     mean = sum(vals) / 12
     shape[g] = [v / mean for v in vals]
-def monthly(g, dry, wet):
+# hydro of the base: GRIDCo's sustainable generation, held flat (ESP 2025 section 4.2.2, PDF pp. 64-65: Akosombo
+# 6,450, Kpong 1,000, Bui 1,211 GWh, 8,661 in all, "the sustainable generation from VRA hydro ... based on a risk
+# analysis"); over the installed MW of ES26 Table 3.5; monthly shape of 2022 for the two reservoirs, flat for Kpong.
+# Variant hydro_low: the WAPP model's factors (Akosombo 0.6, Bui 0.21, Kpong 0.48 dry and 0.52 wet).
+PLAN = {"Akosombo": 6450 / (1020 * 8.76), "Bui_IPP": 1211 / (404 * 8.76), "Kpong": 1000 / (160 * 8.76)}
+# existing solar: 2025 output 207 GWh (Energy Outlook 2026 PDF p. 3) over the output of the 2025 solar fleet at the
+# Renewables.ninja yield of the model (computed below from pVREProfile and pHours); new solar keeps the full yield
+EXISTING_PV = {"BUI (BXC solar)_IPP": 105, "Kaleo": 28, "Winneba (BXC solar)_IPP": 20, "Meinenergy_IPP": 20,
+               "Lawra": 6.5, "Navrongo": 2.5}                                    # ES26 Table 3.5, MW
+def _pv_yield():
+    hrs = {(r[0], r[1]): float(r[2]) for r in csv.reader(open(OUT / "gha_pHours.csv", encoding="utf-8")) if r[0] != "q"}
+    e = sum(sum(float(v) for v in r[4:]) * hrs[(r[2], r[3])] for r in csv.reader(open(OUT / "gha_pVREProfile.csv",
+            encoding="utf-8")) if r[1] == "PV")
+    return e                                                                 # MWh a year per MW
+PV_YIELD = _pv_yield()
+PV_FACTOR = 207e3 / (sum(EXISTING_PV.values()) * PV_YIELD)
+
+def monthly(g, dry, wet, plan=True):
+    if g in PLAN and plan:
+        if g in shape:
+            return [round(min(PLAN[g] * f, 1.0), 4) for f in shape[g]]
+        return [round(PLAN[g], 4)] * 12
     if g in shape:
         base = (7 * float(dry) + 5 * float(wet)) / 12
         return [round(min(base * f, 1.0), 4) for f in shape[g]]
+    if g in EXISTING_PV and plan:
+        return [round(float(dry) * PV_FACTOR, 4)] * 12
     return [dry if m in DRY else wet for m in range(1, 13)]
 LIKE = {"KTPP_CC": "TAPCO_IPP", "AKSA_Anwomaso_CC": "TAPCO_IPP", "AKSA_Anwomaso_III": "TAPCO_IPP",
         "CENIT_Anwomaso": "AMERI_6units_IPP", "CENIT_Anwomaso_II": "TAPCO_IPP", "Rotan_Aboadze": "TAPCO_IPP",
@@ -197,6 +230,14 @@ for g in GHA_GENS + ["AKSA_Anwomaso"]:
         continue
     avail_rows.append([g] + monthly(g, src[1], src[2]))
 write("gha_pAvailabilityCustom.csv", ["g"] + MONTHS, avail_rows)
+low_rows = []
+for g in GHA_GENS + ["AKSA_Anwomaso"]:
+    src = av.get(g) or av.get(LIKE.get(g, ""))
+    if src is None:
+        continue
+    low_rows.append([g] + (monthly(g, src[1], src[2], plan=False) if g in PLAN else
+                           next(r[1:] for r in avail_rows if r[0] == g)))
+write("gha_hydro_low_pAvailabilityCustom.csv", ["g"] + MONTHS, low_rows)
 # calibration 2025: the reservoirs at their 2025 output (Energy Outlook 2026 Figure 7, PDF p. 23: Akosombo 6,330,
 # Kpong 1,082, Bui 1,340 GWh) over their installed MW, with the 2022 monthly shape
 ACT = {"Akosombo": 6330 / (1020 * 8.76), "Bui_IPP": 1340 / (404 * 8.76), "Kpong": 1082 / (160 * 8.76)}
@@ -207,6 +248,8 @@ for r in avail_rows:
         cal_av.append([g] + [round(min(ACT[g] * f, 1.0), 4) for f in shape[g]])
     elif g == "Kpong":
         cal_av.append([g] + [round(ACT[g], 4)] * 12)
+    elif g in EXISTING_PV:
+        cal_av.append(r)                                     # same derating as the base
     else:
         cal_av.append(r)
 write("gha_calib2025_pAvailabilityCustom.csv", ["g"] + MONTHS, cal_av)
@@ -228,7 +271,14 @@ ghana_rows("supply/pCapexTrajectoriesDefault.csv", out="gha_pCapexTrajectoriesDe
 ghana_rows("reserve/pPlanningReserveMargin.csv", out="gha_pPlanningReserveMargin.csv")
 ghana_rows("reserve/pSpinningReserveReqCountry.csv", out="gha_pSpinningReserveReqCountry.csv")
 hs, rs = read("supply/pStorageDataInput.csv")
-write("gha_pStorageDataInput.csv", hs, [r for r in rs if r[1] == "Ghana"])
+st_wapp = [list(r) for r in rs if r[1] == "Ghana"]
+st_base = [list(r) for r in st_wapp]
+ib, ic = hs.index("BuildLimitperYear"), hs.index("Capacity")
+for r in st_base:
+    if r[hs.index("Status")] == "3":
+        r[ib] = r[ic]                                   # as solar: the yearly limit at the total potential
+write("gha_pStorageDataInput.csv", hs, st_base)
+write("gha_build_wapp_pStorageDataInput.csv", hs, st_wapp)
 # emission cap: the WAPP values are Mt, the equation is in t (base.gms eEmissionsCountry; main.gms: "tons");
 # switched off (fApplyCountryCo2Constraint 0) until S1 sets its own path
 he, re_ = read("constraint/pEmissionsCountry.csv")
@@ -288,9 +338,23 @@ CAL = [("y", "y_calib2025.csv", "gha_calib2025_y.csv"),
        ("pDemandForecast", "load/pDemandForecast_calib2025.csv", "gha_calib2025_pDemandForecast.csv"),
        ("pAvailability", "supply/pAvailabilityCustom_calib2025.csv", "gha_calib2025_pAvailabilityCustom.csv"),
        ("pFuelPrice", "supply/pFuelPrice_calib2025.csv", "gha_calib2025_pFuelPrice.csv")]
-write("gha_scenarios.csv", ["paramNames", "calib2025"], [[p_, path] for p_, path, _ in CAL])
+VARIANTS = {
+    "hydro_low": [("pAvailability", "supply/pAvailabilityCustom_hydro_low.csv", "gha_hydro_low_pAvailabilityCustom.csv")],
+    "build_wapp": [("pGenDataInput", "supply/pGenDataInput_build_wapp.csv", "gha_build_wapp_pGenDataInput.csv"),
+                   ("pStorageDataInput", "supply/pStorageDataInput_build_wapp.csv",
+                    "gha_build_wapp_pStorageDataInput.csv")],
+}
+params = [p_ for p_, _, _ in CAL] + ["pStorageDataInput"]
+cols = ["calib2025"] + list(VARIANTS)
+tab = []
+for p_ in params:
+    row = [p_, next((path for q, path, _ in CAL if q == p_), "")]
+    row += [next((path for q, path, _ in VARIANTS[v] if q == p_), "") for v in VARIANTS]
+    tab.append(row)
+write("gha_scenarios.csv", ["paramNames"] + cols, tab)
 write("gha_scenario_files.csv", ["path", "from", "scenario", "input"],
-      [[path, f"extracted/{src}", "calib2025", p_] for p_, path, src in CAL])
+      [[path, f"extracted/{src}", "calib2025", p_] for p_, path, src in CAL]
+      + [[path, f"extracted/{src}", v, p_] for v, items in VARIANTS.items() for p_, path, src in items])
 # the two trade tables that current EPM reads and data_wapp lacks: headers only, as in data_test
 write("gha_pContractedTradeFlag.csv", ["zone1", "zone2", "q", "value"], [])
 write("gha_pContractedTradeEnergy.csv", ["zone1", "zone2", "q"], [])
@@ -300,5 +364,7 @@ write("gha_zcmap.csv", ["z", "c"], [["Ghana", "Ghana"]])
 
 print("gas 2026/2030/2035/2040: wacog", [round(wacog(y), 2) for y in (2026, 2030, 2035, 2040)],
       "cap", [round(gas_cap(y), 1) for y in (2025, 2026, 2030, 2035, 2040)], "lng", [round(lng_cap(y), 1) for y in (2028, 2040)])
+print("PV yield MWh/MW", round(PV_YIELD), "existing PV factor", round(PV_FACTOR, 4),
+      "hydro plan CF", {k: round(v, 4) for k, v in PLAN.items()})
 print("plants", len(gen_base), "calibration fleet", len(calib), "MW",
       round(sum(float(r[I["Capacity"]] or 0) for r in calib)))

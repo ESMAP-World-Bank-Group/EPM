@@ -163,19 +163,65 @@ write("gha_pHours.csv", ["q", "d"] + T, ph_rows)
 write("gha_pDemandProfile.csv", ["z", "q", "d"] + T, dp_rows)
 write("gha_pVREProfile.csv", ["z", "tech", "q", "d"] + T, vre_rows)
 
-# ---- quality: the weighted days against the 8,760 hours -------------------------------------------------------
-wts = np.array([v for r in ph_rows for v in r[2:]], float)   # one per hour of the representative days
-rep = {"load": np.array([v for r in dp_rows for v in r[3:]]) * load.max(),
-       "pv": np.array([v for r in vre_rows if r[1] == "PV" for v in r[4:]]),
-       "wind": np.array([v for r in vre_rows if r[1] == "OnshoreWind" for v in r[4:]])}
-full = {"load": load, "pv": pv, "wind": wind}
-for k in full:
-    x = np.sort(full[k])[::-1]
-    r = np.repeat(rep[k], wts.astype(int)); r = np.sort(r)[::-1]
-    dc = float(np.sqrt(np.mean((x - r) ** 2)) / (x.max() - x.min()))
-    en = float((rep[k] * wts).sum() / full[k].sum() - 1)
-    quality.append([k, round(dc, 5), round(en, 6), round(float(r.max() / x.max() - 1), 5)])
-write("gha_repdays_quality.csv", ["series", "duration_curve_rmse_over_range", "energy_gap", "max_gap"], quality)
+# ---- quality: the weighted days against the 8,760 hours (Poncelet et al. 2017, as cameroon_2026) -------------
+# DC   rms of the gap between the sorted year and the sorted weighted days, over the range of the year
+# RDC  the same for the changes from one hour to the next within the day
+# P    largest gap between the mean day of the month (year) and that of the weighted days, over the largest hour of
+#      the former; mean over the months
+# DDC  DC of the daily sums (PV, wind); LOW: lowest daily sum kept less the lowest of the month, over the mean
+#      daily sum, mean and largest over the months
+# CE   |correlation over the weighted days - correlation over the year|, for each pair of series
+# RL   DC of the residual load, load less 2,000 MW of solar (about the solar of the WAPP run 0 in 2035-2040)
+# energy_before: gap of the weighted days to the year before the rescale; energy_written: after
+wday = {}
+for r in sel_rows:
+    wday.setdefault(r[0], []).append((days.index(date.fromisoformat(r[2])), r[3], r[4]))
+REP = {"load": [], "pv": [], "wind": []}
+RAW = {"load": [], "pv": [], "wind": []}
+WTS, MON = [], []
+for r_dp, r_pv, r_w, r_h in zip(dp_rows, [v for v in vre_rows if v[1] == "PV"],
+                                [v for v in vre_rows if v[1] == "OnshoreWind"], ph_rows):
+    m = int(r_h[0][1:]); k = int(r_h[1]) - 1
+    dd = sorted(wday[m])[k][0]
+    REP["load"].append(np.array(r_dp[3:], float) * load.max()); REP["pv"].append(np.array(r_pv[4:], float))
+    REP["wind"].append(np.array(r_w[4:], float))
+    RAW["load"].append(L[dd]); RAW["pv"].append(P[dd]); RAW["wind"].append(W[dd])
+    WTS.append(int(r_h[2])); MON.append(m)
+WTS = np.array(WTS); MON = np.array(MON)
+FULL = {"load": L, "pv": P, "wind": W}
+
+def dc(full, rep_days, w):
+    x = np.sort(full.ravel())[::-1]
+    r = np.sort(np.repeat(np.array(rep_days), w, axis=0).ravel())[::-1]
+    return float(np.sqrt(np.mean((x - r) ** 2)) / (x.max() - x.min()))
+
+quality = []
+for k in ("load", "pv", "wind"):
+    rep_d, full_d = np.array(REP[k]), FULL[k]
+    quality.append(["DC", k, dc(full_d, rep_d, WTS)])
+    quality.append(["RDC", k, dc(np.diff(full_d, axis=1), np.diff(rep_d, axis=1), WTS)])
+    pm = []
+    for m in range(1, 13):
+        yr = full_d[month_of_day == m].mean(0)
+        dm = (rep_d[MON == m] * WTS[MON == m, None]).sum(0) / WTS[MON == m].sum()
+        pm.append(np.abs(yr - dm).max() / yr.max() if yr.max() > 0 else 0.0)
+    quality.append(["P", k, float(np.mean(pm))])
+    if k != "load":
+        quality.append(["DDC", k, dc(full_d.sum(1, keepdims=True), rep_d.sum(1, keepdims=True), WTS)])
+        low = []
+        for m in range(1, 13):
+            ds = full_d[month_of_day == m].sum(1)
+            kept_low = rep_d[MON == m].sum(1).min()
+            low.append((kept_low - ds.min()) / ds.mean())
+        quality.append(["LOW_mean", k, float(np.mean(low))]); quality.append(["LOW_max", k, float(np.max(low))])
+    quality.append(["energy_before", k, float((np.array(RAW[k]) * WTS[:, None]).sum() / full_d.sum() - 1)])
+    quality.append(["energy_written", k, float((rep_d * WTS[:, None]).sum() / full_d.sum() - 1)])
+for a, b in (("load", "pv"), ("load", "wind"), ("pv", "wind")):
+    cy = np.corrcoef(FULL[a].ravel(), FULL[b].ravel())[0, 1]
+    ra, rb = np.repeat(np.array(REP[a]), WTS, axis=0).ravel(), np.repeat(np.array(REP[b]), WTS, axis=0).ravel()
+    quality.append(["CE", f"{a}-{b}", float(abs(np.corrcoef(ra, rb)[0, 1] - cy))])
+quality.append(["RL", "load less 2,000 MW of solar", dc(L - 2000 * P, np.array(REP["load"]) - 2000 * np.array(REP["pv"]), WTS)])
+write("gha_repdays_quality.csv", ["metric", "series", "value"], [[a, b, round(c, 6)] for a, b, c in quality])
 for q in quality:
-    print(q)
+    print(q[0], q[1], round(q[2], 4))
 print("months done; hours", sum(sum(r[2:]) for r in ph_rows), "peak", round(load.max(), 1), "energy GWh", round(load.sum() / 1e3, 1))
