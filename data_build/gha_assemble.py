@@ -330,6 +330,13 @@ for r in fp25:
     if r[1] == "Gas":
         r[hf.index("2025")] = num(round(wacog(2025), 4))
 write("gha_calib2025_pFuelPrice.csv", hf, fp25)
+# calib2025_gasact: the same 2025 check with the gas for power at its 2025 actual, 143.41 million MMBtu (Energy
+# Outlook 2026, PDF pp. 3 and 26), to see the liquid fuels come in as they did (3.09 million barrels)
+mf25 = [list(r) for r in mf]
+for r in mf25:
+    if r[1] == "Gas":
+        r[hm.index("2025")] = "143.41"
+write("gha_calib2025_gasact_pMaxFuellimit.csv", hm, mf25)
 
 # ---- scenario tables, new files ---------------------------------------------------------------------------------
 CAL = [("y", "y_calib2025.csv", "gha_calib2025_y.csv"),
@@ -338,13 +345,15 @@ CAL = [("y", "y_calib2025.csv", "gha_calib2025_y.csv"),
        ("pDemandForecast", "load/pDemandForecast_calib2025.csv", "gha_calib2025_pDemandForecast.csv"),
        ("pAvailability", "supply/pAvailabilityCustom_calib2025.csv", "gha_calib2025_pAvailabilityCustom.csv"),
        ("pFuelPrice", "supply/pFuelPrice_calib2025.csv", "gha_calib2025_pFuelPrice.csv")]
+CAL_GAS = CAL + [("pMaxFuellimit", "constraint/pMaxFuellimit_calib2025_gasact.csv", "gha_calib2025_gasact_pMaxFuellimit.csv")]
 VARIANTS = {
+    "calib2025_gasact": CAL_GAS,
     "hydro_low": [("pAvailability", "supply/pAvailabilityCustom_hydro_low.csv", "gha_hydro_low_pAvailabilityCustom.csv")],
     "build_wapp": [("pGenDataInput", "supply/pGenDataInput_build_wapp.csv", "gha_build_wapp_pGenDataInput.csv"),
                    ("pStorageDataInput", "supply/pStorageDataInput_build_wapp.csv",
                     "gha_build_wapp_pStorageDataInput.csv")],
 }
-params = [p_ for p_, _, _ in CAL] + ["pStorageDataInput"]
+params = [p_ for p_, _, _ in CAL] + ["pMaxFuellimit", "pStorageDataInput"]
 cols = ["calib2025"] + list(VARIANTS)
 tab = []
 for p_ in params:
@@ -354,7 +363,8 @@ for p_ in params:
 write("gha_scenarios.csv", ["paramNames"] + cols, tab)
 write("gha_scenario_files.csv", ["path", "from", "scenario", "input"],
       [[path, f"extracted/{src}", "calib2025", p_] for p_, path, src in CAL]
-      + [[path, f"extracted/{src}", v, p_] for v, items in VARIANTS.items() for p_, path, src in items])
+      + [[path, f"extracted/{src}", v, p_] for v, items in VARIANTS.items() for p_, path, src in items
+         if not (v == "calib2025_gasact" and (p_, path, src) in CAL)])
 # the two trade tables that current EPM reads and data_wapp lacks: headers only, as in data_test
 write("gha_pContractedTradeFlag.csv", ["zone1", "zone2", "q", "value"], [])
 write("gha_pContractedTradeEnergy.csv", ["zone1", "zone2", "q"], [])

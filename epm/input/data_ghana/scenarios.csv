@@ -1,8 +1,9 @@
-paramNames,calib2025,hydro_low,build_wapp
-y,y_calib2025.csv,,
-pSettings,pSettings_calib2025.csv,,
-pGenDataInput,supply/pGenDataInput_calib2025.csv,,supply/pGenDataInput_build_wapp.csv
-pDemandForecast,load/pDemandForecast_calib2025.csv,,
-pAvailability,supply/pAvailabilityCustom_calib2025.csv,supply/pAvailabilityCustom_hydro_low.csv,
-pFuelPrice,supply/pFuelPrice_calib2025.csv,,
-pStorageDataInput,,,supply/pStorageDataInput_build_wapp.csv
+paramNames,calib2025,calib2025_gasact,hydro_low,build_wapp
+y,y_calib2025.csv,y_calib2025.csv,,
+pSettings,pSettings_calib2025.csv,pSettings_calib2025.csv,,
+pGenDataInput,supply/pGenDataInput_calib2025.csv,supply/pGenDataInput_calib2025.csv,,supply/pGenDataInput_build_wapp.csv
+pDemandForecast,load/pDemandForecast_calib2025.csv,load/pDemandForecast_calib2025.csv,,
+pAvailability,supply/pAvailabilityCustom_calib2025.csv,supply/pAvailabilityCustom_calib2025.csv,supply/pAvailabilityCustom_hydro_low.csv,
+pFuelPrice,supply/pFuelPrice_calib2025.csv,supply/pFuelPrice_calib2025.csv,,
+pMaxFuellimit,,constraint/pMaxFuellimit_calib2025_gasact.csv,,
+pStorageDataInput,,,,supply/pStorageDataInput_build_wapp.csv
