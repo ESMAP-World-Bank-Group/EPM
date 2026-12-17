@@ -11,10 +11,11 @@ Usage:
     - single_country_<country>/: Folder with modified trade files
         - zcmap_<country>.csv: Only zones belonging to focus country
         - zext_<country>.csv: Neighbors as external zones
-        - pTradePrice_<country>.csv: Border prices from pHourlyPrice, capped by default at
-          the neighbour's most expensive generator (pZoneMaxVarCost) so hours with unserved
-          energy in the regional run do not price the border at VoLL
-        - border_price_cap_<country>.csv: The cap applied and how often it binds
+        - pTradePrice_<country>.csv: Border prices from pHourlyPrice. By default the scarcity
+          hours (price above the most expensive generator of the region, i.e. set by unserved
+          energy or a reserve penalty) take the higher of the neighbour's most expensive
+          generator and its highest normal price, so the border is not priced at VoLL
+        - border_price_cap_<country>.csv: Threshold, replacement and hours replaced
         - pExtTransferLimit_<country>.csv: Border capacities
         - pExtTradeEnergy_<country>.csv: Seasonal traded volumes per border and direction
           (GWh), used as caps by the single-country model (eExtTradeEnergyImport/Export)
@@ -507,9 +508,9 @@ def _process_hourly_price_for_neighbors(
 ) -> pd.DataFrame:
     """Convert pHourlyPrice to pTradePrice format for neighbor zones.
 
-    With price_cap_df (zone, year, price_cap), each neighbour's price is capped at its most
-    expensive generator: above it the regional price is set by unserved energy (VoLL) or a
-    reserve penalty, which the single-country model would read as a real export market.
+    With price_cap_df (zone, year, price_cap = most expensive generator of each zone), the
+    scarcity hours are replaced (see _apply_price_cap): set by unserved energy (VoLL) or a
+    reserve penalty, the single-country model would read them as a real export market.
     """
     df = _filter_to_scenario(hourly_price_df, scenario_reference)
 
@@ -630,36 +631,55 @@ def _zone_price_cap(zone_max_cost_df: pd.DataFrame, scenario_reference: str) -> 
 
 def _apply_price_cap(prices: pd.DataFrame, price_cap_df: pd.DataFrame,
                      cap_report_path: Path = None) -> pd.DataFrame:
-    """Clip neighbour hourly prices at their zone cap and write a summary of the clipping."""
+    """Replace the scarcity hours of neighbour prices and write a summary.
+
+    A neighbour's hourly price is a scarcity price when it is above the most expensive
+    generator of the whole regional system that year (no generator sets it: unserved energy
+    or a reserve penalty does). Only those hours are changed. They take the higher of the
+    neighbour's own most expensive generator and its highest non-scarcity price that year
+    (falling back on the system threshold when neither exists). Prices set by water value or
+    by trade, below the system threshold, are kept: a hydro zone whose own generators cost
+    almost nothing keeps its regional price.
+    """
     prices = prices.copy()
     key_zone = prices['zone'].astype(str)
     key_year = pd.to_numeric(prices['year'].astype(str)).astype(int)
-    caps = price_cap_df.set_index(['zone', 'year'])['price_cap']
-    cap = pd.Series(
-        caps.reindex(pd.MultiIndex.from_arrays([key_zone, key_year])).to_numpy(),
+
+    threshold_by_year = price_cap_df.groupby('year')['price_cap'].max()
+    own_caps = price_cap_df.set_index(['zone', 'year'])['price_cap']
+    threshold = pd.Series(key_year.map(threshold_by_year).to_numpy(), index=prices.index)
+    own = pd.Series(
+        own_caps.reindex(pd.MultiIndex.from_arrays([key_zone, key_year])).to_numpy(),
         index=prices.index
     )
-    capped = cap.notna() & (prices['value'] > cap)
+    scarcity = threshold.notna() & (prices['value'] > threshold + 1e-6)
+
+    normal_max = (prices['value'].where(~scarcity)
+                  .groupby([key_zone, key_year]).transform('max'))
+    replacement = pd.concat([own, normal_max], axis=1).max(axis=1, skipna=True)
+    replacement = replacement.fillna(threshold)
 
     report = pd.DataFrame({
-        'zext': key_zone, 'year': key_year, 'price_cap': cap,
-        'regional_price': prices['value'], 'capped': capped
+        'zext': key_zone, 'year': key_year,
+        'system_threshold': threshold, 'own_max_gen_cost': own,
+        'max_normal_price': normal_max, 'replacement_price': replacement.where(scarcity),
+        'regional_price': prices['value'], 'scarcity': scarcity
     }).groupby(['zext', 'year'], observed=True).agg(
-        price_cap=('price_cap', 'first'),
+        system_threshold=('system_threshold', 'first'),
+        own_max_gen_cost=('own_max_gen_cost', 'first'),
+        max_normal_price=('max_normal_price', 'first'),
         max_regional_price=('regional_price', 'max'),
-        hours_capped=('capped', 'sum'),
-        hours=('capped', 'size'),
+        replacement_price=('replacement_price', 'max'),
+        hours_replaced=('scarcity', 'sum'),
+        hours=('scarcity', 'size'),
     ).reset_index()
-    report['share_hours_capped'] = report['hours_capped'] / report['hours']
+    report['share_hours_replaced'] = report['hours_replaced'] / report['hours']
     if cap_report_path is not None:
         report.to_csv(cap_report_path, index=False)
 
-    missing = sorted(set(key_zone[cap.isna()]))
-    if missing:
-        logger.warning(f"No price cap for {missing} (no generator with capacity): prices kept as is")
-    logger.info(f"Border prices capped at the neighbour's most expensive generator in "
-                f"{int(capped.sum())} of {len(prices)} hourly values")
-    prices.loc[capped, 'value'] = cap[capped]
+    logger.info(f"Border prices: {int(scarcity.sum())} of {len(prices)} hourly values above the "
+                f"most expensive generator of the region replaced")
+    prices.loc[scarcity, 'value'] = replacement[scarcity]
     return prices
 
 

@@ -506,7 +506,7 @@ def launch_epm_multi_scenarios(config='config.csv',
                                interco_assessment=None,
                                outage_assessment=None,
                                outage_import_margin=0.10,
-                               outage_import_floor=0.20,
+                               outage_import_floor=0.0,
                                simple=None,
                                simulation_label=None,
                                modeltype='MIP',
@@ -544,8 +544,8 @@ def launch_epm_multi_scenarios(config='config.csv',
     outage_import_margin: float, optional, default 0.10
         Outage runs: cross-border imports of the plant's country may exceed the reference
         imports by this share.
-    outage_import_floor: float, optional, default 0.20
-        Outage runs: the import cap is at least this share of the country's demand.
+    outage_import_floor: float, optional, default 0.0
+        Outage runs: the import cap is at least this share of the country's demand (off by default).
 
     Returns
     -------
@@ -1074,9 +1074,9 @@ def main(test_args=None):
     parser.add_argument(
         "--outage_import_floor",
         type=float,
-        default=0.20,
+        default=0.0,
         help="Outage assessment: the import cap is at least this share of the country's demand "
-             "(default: 0.20)"
+             "(default: 0, off: the cap is the reference imports + margin)"
     )
 
     parser.add_argument(

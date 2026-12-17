@@ -1831,11 +1831,12 @@ def prepare_outage_assessment(outage_assessment, s):
     return plan
 
 
-def compute_outage_import_caps(plan, results_folder, margin=0.10, floor_share=0.20):
+def compute_outage_import_caps(plan, results_folder, margin=0.10, floor_share=0.0):
     """Import caps (GWh) of the outage scenarios, from the solved reference scenarios.
 
     For each reference and each country with an outaged plant, in every model year:
     cap = max((1 + margin) x reference cross-border imports, floor_share x demand).
+    The floor is off by default (floor_share = 0): the cap is the reference imports + margin.
     """
     from postprocessing.outage import read_outage_results, country_gross_imports, country_demand
 
@@ -1854,8 +1855,9 @@ def compute_outage_import_caps(plan, results_folder, margin=0.10, floor_share=0.
                 rows.append({'reference': reference, 'country': country, 'year': int(year),
                              'reference_imports_gwh': ref_imports, 'demand_gwh': float(dem),
                              'cap_gwh': cap,
-                             'cap_rule': 'reference +{:.0%}'.format(margin) if cap > floor_share * float(dem)
-                             else '{:.0%} of demand'.format(floor_share)})
+                             'cap_rule': '{:.0%} of demand'.format(floor_share)
+                             if floor_share > 0 and floor_share * float(dem) > (1 + margin) * ref_imports
+                             else 'reference +{:.0%}'.format(margin)})
     return pd.DataFrame(rows)
 
 
@@ -1863,10 +1865,10 @@ def create_outage_scenarios(plan, s, caps, folder):
     """Scenario inputs of the outage runs, written in ``folder`` (the run folder).
 
     Each outage scenario is its reference with pGenOutage (generator, year) = 1, the import
-    cap file of its reference and solvemode 2. When the reference caps the volumes traded on
-    each border (pExtTradeEnergy, from --focus_country), the outage scenarios keep the export
-    caps but drop the import caps: imports are then limited by the country cap only, which
-    already allows the margin over the reference. Returns {scenario name: pd.Series}.
+    cap file of its reference and solvemode 2. The border volume caps of the reference
+    (pExtTradeEnergy, from --focus_country) are not applied: the only limit on trade volumes
+    in the outage runs is the country import cap, set relative to the reference (plus the
+    hourly transfer limits). Returns {scenario name: pd.Series}.
     """
     folder = os.path.abspath(folder)
     os.makedirs(folder, exist_ok=True)
@@ -1879,16 +1881,8 @@ def create_outage_scenarios(plan, s, caps, folder):
         table.to_csv(path)
         cap_files[reference] = path
 
-    trade_files = {}
-    for reference in caps['reference'].unique():
-        source = s[reference].get('pExtTradeEnergy') if 'pExtTradeEnergy' in s[reference] else None
-        if not isinstance(source, str) or not os.path.isfile(source):
-            continue
-        volumes = pd.read_csv(source)
-        volumes = volumes[volumes['type'].astype(str).str.lower() != 'import']
-        path = os.path.join(folder, f'pExtTradeEnergy_{_outage_label(reference)}_exports.csv')
-        volumes.to_csv(path, index=False)
-        trade_files[reference] = path
+    no_trade_cap = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                'resources', 'optional_empty', 'pExtTradeEnergy.csv')
 
     scenarios = {}
     for row in plan.itertuples(index=False):
@@ -1897,8 +1891,8 @@ def create_outage_scenarios(plan, s, caps, folder):
         scenario = s[row.reference].copy()
         scenario['pGenOutage'] = path
         scenario['pMaxAnnualImportCountry'] = cap_files[row.reference]
-        if row.reference in trade_files:
-            scenario['pExtTradeEnergy'] = trade_files[row.reference]
+        if 'pExtTradeEnergy' in scenario:
+            scenario['pExtTradeEnergy'] = no_trade_cap
         scenario['solvemode'] = 2
         scenarios[row.scenario] = scenario
     return scenarios
