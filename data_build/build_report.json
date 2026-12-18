@@ -402,7 +402,7 @@
       "note": "calib2025, the 2025 check with the fleet of 2025 (gha_assemble.py).",
       "resource": "scenarios",
       "rows_in": 50,
-      "rows_out": 8
+      "rows_out": 7
     },
     {
       "action": "files",
@@ -411,7 +411,7 @@
       "resource": "scenario tables",
       "path": "extracted/gha_scenario_files.csv",
       "rows_in": 0,
-      "rows_out": 10,
+      "rows_out": 9,
       "files": [
         "y_calib2025.csv",
         "pSettings_calib2025.csv",
@@ -419,7 +419,6 @@
         "load/pDemandForecast_calib2025.csv",
         "supply/pAvailabilityCustom_calib2025.csv",
         "supply/pFuelPrice_calib2025.csv",
-        "constraint/pMaxFuellimit_calib2025_gasact.csv",
         "supply/pAvailabilityCustom_hydro_low.csv",
         "supply/pGenDataInput_build_wapp.csv",
         "supply/pStorageDataInput_build_wapp.csv"

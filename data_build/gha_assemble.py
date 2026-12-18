@@ -87,14 +87,23 @@ def wacog(y):
     v = {k: sup(k, y) for k in GAS_SUP}
     cost = v["jubtem"] * P_JUB + v["sankofa"] * p_sankofa(y) + v["ngas"] * P_NGAS + v["lng"] * P_LNG
     return cost / sum(v.values())
-def gas_cap(y):
+def gas_cap_raw(y):
     return (sum(sup(k, y) for k in GAS_SUP) - industry(y)) * MMSCFD_TO_MMMBTU
+# delivery factor: the gas that reached the power plants in 2025, 143.41 million MMBtu (Energy Outlook 2026, PDF pp.
+# 3 and 26), over the 2025 flows less industry at 1,100 Btu/scf; it holds what the nominal flows miss (maintenance at
+# the onshore facility, WAGP pigging, N-Gas shortfalls, heat content); applied to every year
+GAS_2025_BURNED = 143.41
+DELIVERY = GAS_2025_BURNED / gas_cap_raw(2025)
+def gas_cap(y):
+    return gas_cap_raw(y) * DELIVERY
 def lng_cap(y):          # Tema terminal 400 MMscfd (GRIDCo ESP 2025 p. 96) less the Shell contract; first LNG Q4 2027
     return (400 - sup("lng", y)) * MMSCFD_TO_MMMBTU if y >= 2028 else 0.0
 gas_rows = [[y, *(round(sup(k, y), 1) for k in GAS_SUP), round(industry(y), 1), round(p_sankofa(y), 3),
-             round(wacog(y), 3), round(gas_cap(y), 2), round(lng_cap(y), 2)] for y in YEARS]
+             round(wacog(y), 3), round(gas_cap_raw(y), 2), round(DELIVERY, 4), round(gas_cap(y), 2),
+             round(lng_cap(y), 2)] for y in YEARS]
 write("gha_gas_supply.csv", ["y", "jubilee_ten", "sankofa", "ngas", "shell_lng", "industry", "price_sankofa",
-                             "wacog", "cap_gas_mmmbtu", "cap_lng_mmmbtu"], gas_rows)
+                             "wacog", "cap_gas_nominal_mmmbtu", "delivery_factor", "cap_gas_mmmbtu", "cap_lng_mmmbtu"],
+      gas_rows)
 
 # ---- plants ----------------------------------------------------------------------------------------------------
 h, rows = read("supply/pGenDataInput.csv")
@@ -330,14 +339,6 @@ for r in fp25:
     if r[1] == "Gas":
         r[hf.index("2025")] = num(round(wacog(2025), 4))
 write("gha_calib2025_pFuelPrice.csv", hf, fp25)
-# calib2025_gasact: the same 2025 check with the gas for power at its 2025 actual, 143.41 million MMBtu (Energy
-# Outlook 2026, PDF pp. 3 and 26), to see the liquid fuels come in as they did (3.09 million barrels)
-mf25 = [list(r) for r in mf]
-for r in mf25:
-    if r[1] == "Gas":
-        r[hm.index("2025")] = "143.41"
-write("gha_calib2025_gasact_pMaxFuellimit.csv", hm, mf25)
-
 # ---- scenario tables, new files ---------------------------------------------------------------------------------
 CAL = [("y", "y_calib2025.csv", "gha_calib2025_y.csv"),
        ("pSettings", "pSettings_calib2025.csv", "gha_calib2025_pSettings.csv"),
@@ -345,15 +346,13 @@ CAL = [("y", "y_calib2025.csv", "gha_calib2025_y.csv"),
        ("pDemandForecast", "load/pDemandForecast_calib2025.csv", "gha_calib2025_pDemandForecast.csv"),
        ("pAvailability", "supply/pAvailabilityCustom_calib2025.csv", "gha_calib2025_pAvailabilityCustom.csv"),
        ("pFuelPrice", "supply/pFuelPrice_calib2025.csv", "gha_calib2025_pFuelPrice.csv")]
-CAL_GAS = CAL + [("pMaxFuellimit", "constraint/pMaxFuellimit_calib2025_gasact.csv", "gha_calib2025_gasact_pMaxFuellimit.csv")]
 VARIANTS = {
-    "calib2025_gasact": CAL_GAS,
     "hydro_low": [("pAvailability", "supply/pAvailabilityCustom_hydro_low.csv", "gha_hydro_low_pAvailabilityCustom.csv")],
     "build_wapp": [("pGenDataInput", "supply/pGenDataInput_build_wapp.csv", "gha_build_wapp_pGenDataInput.csv"),
                    ("pStorageDataInput", "supply/pStorageDataInput_build_wapp.csv",
                     "gha_build_wapp_pStorageDataInput.csv")],
 }
-params = [p_ for p_, _, _ in CAL] + ["pMaxFuellimit", "pStorageDataInput"]
+params = [p_ for p_, _, _ in CAL] + ["pStorageDataInput"]
 cols = ["calib2025"] + list(VARIANTS)
 tab = []
 for p_ in params:
@@ -363,8 +362,7 @@ for p_ in params:
 write("gha_scenarios.csv", ["paramNames"] + cols, tab)
 write("gha_scenario_files.csv", ["path", "from", "scenario", "input"],
       [[path, f"extracted/{src}", "calib2025", p_] for p_, path, src in CAL]
-      + [[path, f"extracted/{src}", v, p_] for v, items in VARIANTS.items() for p_, path, src in items
-         if not (v == "calib2025_gasact" and (p_, path, src) in CAL)])
+      + [[path, f"extracted/{src}", v, p_] for v, items in VARIANTS.items() for p_, path, src in items])
 # the two trade tables that current EPM reads and data_wapp lacks: headers only, as in data_test
 write("gha_pContractedTradeFlag.csv", ["zone1", "zone2", "q", "value"], [])
 write("gha_pContractedTradeEnergy.csv", ["zone1", "zone2", "q"], [])
@@ -374,6 +372,7 @@ write("gha_zcmap.csv", ["z", "c"], [["Ghana", "Ghana"]])
 
 print("gas 2026/2030/2035/2040: wacog", [round(wacog(y), 2) for y in (2026, 2030, 2035, 2040)],
       "cap", [round(gas_cap(y), 1) for y in (2025, 2026, 2030, 2035, 2040)], "lng", [round(lng_cap(y), 1) for y in (2028, 2040)])
+print("gas delivery factor", round(DELIVERY, 4))
 print("PV yield MWh/MW", round(PV_YIELD), "existing PV factor", round(PV_FACTOR, 4),
       "hydro plan CF", {k: round(v, 4) for k, v in PLAN.items()})
 print("plants", len(gen_base), "calibration fleet", len(calib), "MW",
