@@ -735,11 +735,14 @@ def make_stacked_areaplot(
             ax.set_xticklabels([str(lbl) for lbl in display_labels], rotation=rotation)
             if x_tick_interval:
                 try:
-                    base = index_values[0]
-                    tick_candidates = [
-                        val for val in index_values
-                        if (val - base) % x_tick_interval == 0
-                    ]
+                    # Label round years (multiples of the interval) plus the first and last
+                    # year, so irregular year sets (2026..2040, 2045, 2050) keep their labels
+                    first, last = index_values[0], index_values[-1]
+                    tick_candidates = [val for val in index_values if val % x_tick_interval == 0]
+                    if not tick_candidates or tick_candidates[0] - first >= 2:
+                        tick_candidates.insert(0, first)
+                    if last - tick_candidates[-1] >= 2:
+                        tick_candidates.append(last)
                     if tick_candidates:
                         ax.set_xticks(tick_candidates)
                         ax.set_xticklabels([str(rename_x.get(val, val)) for val in tick_candidates], rotation=rotation)

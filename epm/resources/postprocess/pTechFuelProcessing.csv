@@ -5,6 +5,8 @@ ST,Uranium,ST-Nuclear,palevioletred
 CCGT,Gas,CCGT-Gas,lightcoral
 CCGT,LNG,CCGT-LNG,indianred
 CCGT,Diesel,CCGT-Diesel,salmon
+CCGT,HFO,CCGT-HFO,chocolate
+OCGT,LPG,OCGT-LPG,salmon
 ST,Coal,ST-Coal,dimgray
 ST,DomesticCoal,ST-DomesticCoal,gray
 ST,ImportedCoal,ST-ImportedCoal,silver
