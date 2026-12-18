@@ -580,6 +580,97 @@ for r in spc_set:
     if len(r) > 1 and r[1] in ("fEnableCarbonPrice", "fEnableInternalExchange"):
         r[2] = "1"
 write("gha_spc_pSettings.csv", hp, spc_set)
+# ---- sensitivities added on 18 Dec 2026 (ROADMAP phase 5, "not run" items) -------------------------------------
+# solar pace: a yearly build limit on the solar candidate (split between the zones as its potential), between the
+# WAPP model's 250 MW (build_wapp) and the pace D1 needs (about 2 GW a year in 2031-35, 4 GW in 2036-40)
+for lim in (1000, 2000):
+    g_ = [list(r) for r in gen_base]
+    for r in g_:
+        if r[I["g"]] == "PV_CAND_Ghana":
+            r[I["BuildLimitperYear"]] = num(float(lim))
+    write_gen(f"gha_pv{lim}_pGenDataInput.csv", g_)
+# cheaper storage: the battery candidate's capex (per MW and per MWh) halved, which puts a 4-hour system in 2026 at
+# about 120 USD/kWh against 240 at the WAPP model's costs; BNEF's 2025 survey: global average turnkey battery system
+# 117 USD/kWh, four-hour systems 110 (Energy-Storage.news, "Battery storage system prices continue to fall sharply,
+# BNEF and Ember reports find")
+st_cheap = [list(r) for r in st_base]
+for r in st_cheap:
+    if r[0].startswith("Storage_CAND"):
+        for k in ("Capex", "CapexMWh"):
+            r[hs.index(k)] = num(round(float(r[hs.index(k)]) * 0.5, 6))
+write_st("gha_stcheap_pStorageDataInput.csv", st_cheap)
+# nuclear: one candidate in the South-West (IPSMP 2023 Vol. 2 section 6.4.2: Strategy II, 1,000 MW in SouthWestGH;
+# Strategy V adds 2,688 MW in the mid-2030s, the bound used here), from 2034 (7 years of construction, Table 21, from
+# 2027); costs of IPSMP 2023 Vol. 2 Table 21 (printed p. 73) in 2016 dollars: capital cost with interest during
+# construction 6,233 USD/kW, fixed O&M 100 USD/kW a year, variable O&M 2.3 USD/MWh, heat rate 10,300 Btu/kWh, life
+# 40 years (Table 11); fuel 1.28 USD/MMBtu (section 5.7.5); all times 1.307, US CPI-U 2016 to 2024 (240.0 to 313.7)
+CPI_16_24 = 313.689 / 240.007
+nuc = newrow("NUC_CAND_GHA", "Nuclear", "Uranium", 3, 2034, 2073, 2688, 10.3, "CC_GAS_LNG_GHA")
+for k, v_ in (("z", ZONE_SW), ("BuildLimitperYear", "2688"), ("Life", "40"), ("Capex", num(round(6.233 * CPI_16_24, 4))),
+              ("FOMperMW", num(round(100e3 * CPI_16_24))), ("VOM", num(round(2.3 * CPI_16_24, 2))),
+              ("RampUpRate", "0.15"), ("RampDnRate", "0.15"), ("ResLimShare", "0"), ("UnitSize", "")):
+    nuc[I[k]] = v_
+write_gen("gha_nuc_pGenDataInput.csv", gen_base + [nuc])
+write("gha_nuc_pFuelPrice.csv", hf, [list(r) for r in fp] + [["Ghana", "Uranium"] + [num(round(1.28 * CPI_16_24, 4))
+                                                                                    if i in yi.values() else ""
+                                                                                    for i in range(2, len(hf))]])
+# trade with the neighbours: Cote d'Ivoire (from the South-West, Prestea-Abobo), Togo and Burkina Faso (from the
+# rest) as external zones. Prices: the WAPP baseline of January 2026 (2026_NewFramework/Results/baseline,
+# pHourlyPrice), mean of its representative days weighted by data_wapp pHours, its wet season (154 days) on June to
+# October, its years interpolated and held after 2040; capped at 155 USD/MWh, LCO or DFO (17.24 USD/MMBtu) in the
+# WAPP generic open cycle (9.0 MMBtu/MWh), the neighbours' costliest own supply (higher prices in the WAPP run are its
+# unserved energy). Limits: the WAPP model's lines (pTransferLimit_100_2028: Cote d'Ivoire 117 MW, 569 from 2029; Togo 200;
+# Burkina 220); exports less the 2024 contracted exports already in Ghana's demand (ESP 2025 Table 2.7: CIE 376.8,
+# CEB 586.9, SONABEL 1,149.2 GWh, as mean MW). Annual trade share uncapped (1). Imports carry no CO2 in Ghana's cap.
+EXT = {"IvoryCoast": (ZONE_SW, 376.8), "Togo": (ZONE, 586.9), "Burkina": (ZONE, 1149.2)}
+P_CAP = round(LIQ * OC_HR, 1)
+WAPP_RES = STUDY / "Context" / "sources_inbox" / "sharepoint_wapp" / "WAPP" / "2026_NewFramework" / "Results" / "baseline"
+hh, rh = read("pHours.csv")
+wday = {(r[0], r[1]): float(r[2]) for r in rh}
+acc = {}
+with open(WAPP_RES / "output_csv" / "pHourlyPrice.csv", encoding="utf-8-sig", newline="") as fh:
+    for r in csv.DictReader(fh):
+        if r["z"] in EXT:
+            try:
+                val = float(r["value"])
+            except ValueError:                              # GAMS EPS: zero
+                val = 0.0
+            k = (r["z"], r["q"], int(r["y"]), r["t"])
+            a = acc.setdefault(k, [0.0, 0.0]); w_ = wday[(r["q"], r["d"])]
+            a[0] += min(val, P_CAP) * w_; a[1] += w_
+WY = sorted({k[2] for k in acc})
+def wapp_price(z, season, y, t):
+    y = min(max(y, WY[0]), WY[-1])
+    lo = max(x for x in WY if x <= y); hi = min(x for x in WY if x >= y)
+    p = lambda yy: acc[(z, season, yy, t)][0] / acc[(z, season, yy, t)][1]
+    return p(lo) if lo == hi else p(lo) + (p(hi) - p(lo)) * (y - lo) / (hi - lo)
+HOURS = [f"t{h:02d}" for h in range(1, 25)]
+with open(OUT / "gha_pHours.csv", encoding="utf-8", newline="") as fh:   # data_ghana's days (gha_timeseries.py)
+    GHA_DAYS = sorted({r[1] for r in list(csv.reader(fh))[1:]}, key=int)
+tp = []
+for z in EXT:
+    for m in range(1, 13):
+        season = "wet" if 6 <= m <= 10 else "dry"
+        for d in GHA_DAYS:
+            for y in YEARS:
+                tp.append([z, f"Q{m}", d, str(y)] + [num(round(wapp_price(z, season, y, t), 2)) for t in HOURS])
+write("gha_trade_pTradePrice.csv", ["zext", "q", "d", "y"] + HOURS, tp)
+lim = {"IvoryCoast": lambda y: 117 if y <= 2028 else 569, "Togo": lambda y: 200, "Burkina": lambda y: 220}
+el = []
+for z, (zi, gwh) in EXT.items():
+    for m in MONTHS:
+        for io in ("Import", "Export"):
+            el.append([zi, z, m, io] + [num(round(lim[z](y) - (gwh / 8.76 if io == "Export" else 0.0), 1)) for y in YEARS])
+write("gha_trade_pExtTransferLimit.csv", ["Internal zone", "External zone", "Seasons", "Import-Export"]
+      + [str(y) for y in YEARS], el)
+write("gha_trade_zext.csv", ["z"], [[z] for z in EXT])
+write("gha_trade_pMaxAnnualExternalTradeShare.csv", ["y", "Ghana"], [[str(y), "1"] for y in YEARS])
+for tag, base in (("trade", rp), ("Dtrade", d_set)):
+    s_ = [list(r) for r in base]
+    for r in s_:
+        if len(r) > 1 and r[1] in ("fEnableExternalExchange", "fEnableInternalExchange"):
+            r[2] = "1"
+    write(f"gha_{tag}_pSettings.csv", hp, s_)
 # ---- scenario tables, new files ---------------------------------------------------------------------------------
 CAL = [("y", "y_calib2025.csv", "gha_calib2025_y.csv"),
        ("pSettings", "pSettings_calib2025.csv", "gha_calib2025_pSettings.csv"),
@@ -629,6 +720,22 @@ SENS = {**GAS_LOW, **RF_HIGH_FILES, "D1_gaslow": D_CAP + GAS_LOW["B1_gaslow"],
                        ("pStorageDataInput", "supply/pStorageDataInput_refloor.csv", "gha_refloor_pStorageDataInput.csv")],
         "D1_buildwapp": D_CAP + BUILD_WAPP,
         "D1_pvx": D_CAP + [("pGenDataInput", "supply/pGenDataInput_pvx.csv", "gha_pvx_pGenDataInput.csv")]}
+PV_PACE = {k: [("pGenDataInput", f"supply/pGenDataInput_pv{k}.csv", f"gha_pv{k}_pGenDataInput.csv")] for k in (1000, 2000)}
+ST_CHEAP = [("pStorageDataInput", "supply/pStorageDataInput_stcheap.csv", "gha_stcheap_pStorageDataInput.csv")]
+NUC = [("pGenDataInput", "supply/pGenDataInput_nuc.csv", "gha_nuc_pGenDataInput.csv"),
+       ("pFuelPrice", "supply/pFuelPrice_nuc.csv", "gha_nuc_pFuelPrice.csv")]
+TRADE = [("zext", "trade/zext_trade.csv", "gha_trade_zext.csv"),
+         ("pExtTransferLimit", "trade/pExtTransferLimit_trade.csv", "gha_trade_pExtTransferLimit.csv"),
+         ("pTradePrice", "trade/pTradePrice_trade.csv", "gha_trade_pTradePrice.csv"),
+         ("pMaxAnnualExternalTradeShare", "trade/pMaxAnnualExternalTradeShare_trade.csv",
+          "gha_trade_pMaxAnnualExternalTradeShare.csv")]
+SENS.update({"B1_pv1000": PV_PACE[1000], "D1_pv1000": D_CAP + PV_PACE[1000], "D1_pv2000": D_CAP + PV_PACE[2000],
+             "B1_stcheap": ST_CHEAP, "D1_stcheap": D_CAP + ST_CHEAP,
+             "B1_nuc": NUC, "D1_nuc": D_CAP + NUC,
+             "B1_trade": TRADE + [("pSettings", "pSettings_trade.csv", "gha_trade_pSettings.csv")],
+             "B2_trade": TRADE + [("pSettings", "pSettings_trade.csv", "gha_trade_pSettings.csv")]
+                         + SANKOFA_CASES["B2_noupgrade"],
+             "D1_trade": D_CAP[:1] + TRADE + [("pSettings", "pSettings_Dtrade.csv", "gha_Dtrade_pSettings.csv")]})
 VARIANTS = {**SANKOFA_CASES,
     "D1": D_CAP, "D2_noupgrade": D_CAP + SANKOFA_CASES["B2_noupgrade"], "D3_nosankofa": D_CAP + SANKOFA_CASES["B3_nosankofa"],
     "hydro_low": HYDRO_LOW,
