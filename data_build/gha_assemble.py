@@ -63,7 +63,12 @@ GAS_SUP = {
 # 270 MMscfd (MoF 2026 Mid-Year Review para 538: exports 270 to 350 with the upgrade) and nothing after the current GSA
 # term, 2036 (GNPC price model, rows "CURRENT GSA TERM" 2025-2036), at the contract price without the term-sheet
 # discounts (column I); placeholder until GNPC's own profile; "none": no Sankofa gas from 2026
+# gas low ("<case>_low", sensitivity): Jubilee/TEN and N-Gas held at their 2025 flows (87 and 89.5 MMscfd, Energy
+# Outlook 2026 printed p. 44) wherever GNPC's outlook is above them (2026: 116 and 100); Sankofa and Shell as the case
+def base_case(case):
+    return case[:-4] if case.endswith("_low") else case
 def sk_vol(y, case="up"):
+    case = base_case(case)
     v = GAS_SUP["sankofa"][min(y, 2040) - 2025]
     if y <= 2025 or case == "up":
         return v
@@ -71,7 +76,10 @@ def sk_vol(y, case="up"):
         return 0.0
     return min(v, 270.0) if y <= 2036 else 0.0
 def sup(src, y, case="up"):
-    return sk_vol(y, case) if src == "sankofa" else GAS_SUP[src][min(y, 2040) - 2025]
+    if src == "sankofa":
+        return sk_vol(y, case)
+    v = GAS_SUP[src][min(y, 2040) - 2025]
+    return min(v, GAS_SUP[src][0]) if case.endswith("_low") and src in ("jubtem", "ngas") and y >= 2026 else v
 def industry(y):
     return 40 * 1.11 ** (min(y, 2040) - 2026) if y >= 2026 else 40 / 1.11
 # prices, USD/MMBtu: IMF SIP/2026/086 PDF p. 10 (Jubilee/TEN about 2.90, N-Gas about 8.75); Sankofa from the GNPC
@@ -93,7 +101,7 @@ def p_sankofa(y, case="up"):
     v = sup("sankofa", y, case)
     if y < 2026:
         return SK[2025]["I"]
-    if case == "noup":
+    if base_case(case) == "noup":
         return SK[min(y, 2036)]["I"]
     if v <= 0:
         return 0.0
@@ -115,7 +123,7 @@ def gas_cap(y, case="up"):
     return max(gas_cap_raw(y, case), 0.0) * DELIVERY
 def lng_cap(y):          # Tema terminal 400 MMscfd (GRIDCo ESP 2025 p. 96) less the Shell contract; first LNG Q4 2027
     return (400 - sup("lng", y)) * MMSCFD_TO_MMMBTU if y >= 2028 else 0.0
-for case, suffix in (("up", ""), ("noup", "_noup"), ("none", "_none")):
+for case, suffix in (("up", ""), ("noup", "_noup"), ("none", "_none"), ("up_low", "_low"), ("noup_low", "_noup_low")):
     gas_rows = [[y, *(round(sup(k, y, case), 1) for k in GAS_SUP), round(industry(y), 1),
                  round(p_sankofa(y, case), 3), round(wacog(y, case), 3), round(gas_cap_raw(y, case), 2),
                  round(DELIVERY, 4), round(gas_cap(y, case), 2), round(lng_cap(y), 2)] for y in YEARS]
@@ -207,6 +215,18 @@ for r in gen_wapp:
     if r[I["g"]] in WAPP_LIMITS:
         r[I["BuildLimitperYear"]] = WAPP_LIMITS[r[I["g"]]]
 write("gha_build_wapp_pGenDataInput.csv", h, gen_wapp)
+# renewable floor (sensitivity B1_refloor; gha_re_floor.py, Mission 300 Compact PDF pp. 7-8): the solar that takes
+# solar and wind to 10% of the 2030 installed capacity of B1, committed in 2030 at the candidate's costs
+RE_FLOOR = {r[0]: float(r[1]) for r in csv.reader(open(OUT / "gha_RE_floor.csv", encoding="utf-8")) if r[0] != "item"}
+gen_ref = [list(r) for r in gen_base] + [newrow("PV_Compact_2030", "PV", "Solar", 2, 2030, 2055,
+                                                round(RE_FLOOR["solar_to_add_mw"], 1), None, "PV_CAND_Ghana")]
+write("gha_refloor_pGenDataInput.csv", h, gen_ref)
+# solar without the WAPP model's total of 30,000 MW (no source given; D1 reaches it in 2040): 100,000 MW
+gen_pvx = [list(r) for r in gen_base]
+for r in gen_pvx:
+    if r[I["g"]] == "PV_CAND_Ghana":
+        r[I["Capacity"]] = r[I["BuildLimitperYear"]] = num(100000.0)
+write("gha_pvx_pGenDataInput.csv", h, gen_pvx)
 GHA_GENS = [r[I["g"]] for r in gen_base]
 
 # calibration fleet, 2025: the plants in service in 2025, nothing to build
@@ -323,6 +343,13 @@ for r in st_base:
         r[ib] = r[ic]                                   # as solar: the yearly limit at the total potential
 write("gha_pStorageDataInput.csv", hs, st_base)
 write("gha_build_wapp_pStorageDataInput.csv", hs, st_wapp)
+st_ref = [list(r) for r in st_base]
+bess = list(next(r for r in st_base if r[0].startswith("Storage_CAND")))
+for k, v in (("g", "BESS_Compact_2030"), ("Status", "2"), ("StYr", "2030"), ("RetrYr", "2050"), ("Capacity", num(RE_FLOOR["battery_mw"])),
+             ("BuildLimitperYear", num(RE_FLOOR["battery_mw"])), ("CapacityMWh", num(RE_FLOOR["battery_mwh"]))):
+    bess[hs.index(k)] = v
+st_ref.append(bess)
+write("gha_refloor_pStorageDataInput.csv", hs, st_ref)
 # emission cap: the WAPP values are Mt, the equation is in t (base.gms eEmissionsCountry; main.gms: "tons");
 # switched off (fApplyCountryCo2Constraint 0) until S1 sets its own path
 he, re_ = read("constraint/pEmissionsCountry.csv")
@@ -362,7 +389,7 @@ def fuel_tables(case):
 fp, mf = fuel_tables("up")
 write("gha_pFuelPrice.csv", hf, fp)
 write("gha_pMaxFuellimit.csv", hm, mf)
-for case, tag in (("noup", "B2"), ("none", "B3")):
+for case, tag in (("noup", "B2"), ("none", "B3"), ("up_low", "GL1"), ("noup_low", "GL2")):
     f_, m_ = fuel_tables(case)
     write(f"gha_{tag}_pFuelPrice.csv", hf, f_)
     write(f"gha_{tag}_pMaxFuellimit.csv", hm, m_)
@@ -416,12 +443,23 @@ SANKOFA_CASES = {
 }
 D_CAP = [("pEmissionsCountry", "constraint/pEmissionsCountry_D.csv", "gha_D_pEmissionsCountry.csv"),
          ("pSettings", "pSettings_D.csv", "gha_D_pSettings.csv")]
+GAS_LOW = {
+    "B1_gaslow": [("pFuelPrice", "supply/pFuelPrice_gaslow.csv", "gha_GL1_pFuelPrice.csv"),
+                  ("pMaxFuellimit", "constraint/pMaxFuellimit_gaslow.csv", "gha_GL1_pMaxFuellimit.csv")],
+    "B2_gaslow": [("pFuelPrice", "supply/pFuelPrice_B2_gaslow.csv", "gha_GL2_pFuelPrice.csv"),
+                  ("pMaxFuellimit", "constraint/pMaxFuellimit_B2_gaslow.csv", "gha_GL2_pMaxFuellimit.csv")],
+}
+BUILD_WAPP = [("pGenDataInput", "supply/pGenDataInput_build_wapp.csv", "gha_build_wapp_pGenDataInput.csv"),
+              ("pStorageDataInput", "supply/pStorageDataInput_build_wapp.csv", "gha_build_wapp_pStorageDataInput.csv")]
+SENS = {**GAS_LOW, "D1_gaslow": D_CAP + GAS_LOW["B1_gaslow"],
+        "B1_refloor": [("pGenDataInput", "supply/pGenDataInput_refloor.csv", "gha_refloor_pGenDataInput.csv"),
+                       ("pStorageDataInput", "supply/pStorageDataInput_refloor.csv", "gha_refloor_pStorageDataInput.csv")],
+        "D1_buildwapp": D_CAP + BUILD_WAPP,
+        "D1_pvx": D_CAP + [("pGenDataInput", "supply/pGenDataInput_pvx.csv", "gha_pvx_pGenDataInput.csv")]}
 VARIANTS = {**SANKOFA_CASES,
     "D1": D_CAP, "D2_noupgrade": D_CAP + SANKOFA_CASES["B2_noupgrade"], "D3_nosankofa": D_CAP + SANKOFA_CASES["B3_nosankofa"],
     "hydro_low": [("pAvailability", "supply/pAvailabilityCustom_hydro_low.csv", "gha_hydro_low_pAvailabilityCustom.csv")],
-    "build_wapp": [("pGenDataInput", "supply/pGenDataInput_build_wapp.csv", "gha_build_wapp_pGenDataInput.csv"),
-                   ("pStorageDataInput", "supply/pStorageDataInput_build_wapp.csv",
-                    "gha_build_wapp_pStorageDataInput.csv")],
+    "build_wapp": BUILD_WAPP, **SENS,
 }
 params = [p_ for p_, _, _ in CAL] + ["pMaxFuellimit", "pStorageDataInput", "pEmissionsCountry"]
 cols = ["calib2025"] + list(VARIANTS)

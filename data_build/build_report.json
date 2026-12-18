@@ -411,7 +411,7 @@
       "resource": "scenario tables",
       "path": "extracted/gha_scenario_files.csv",
       "rows_in": 0,
-      "rows_out": 15,
+      "rows_out": 22,
       "files": [
         "y_calib2025.csv",
         "pSettings_calib2025.csv",
@@ -427,7 +427,14 @@
         "pSettings_D.csv",
         "supply/pAvailabilityCustom_hydro_low.csv",
         "supply/pGenDataInput_build_wapp.csv",
-        "supply/pStorageDataInput_build_wapp.csv"
+        "supply/pStorageDataInput_build_wapp.csv",
+        "supply/pFuelPrice_gaslow.csv",
+        "constraint/pMaxFuellimit_gaslow.csv",
+        "supply/pFuelPrice_B2_gaslow.csv",
+        "constraint/pMaxFuellimit_B2_gaslow.csv",
+        "supply/pGenDataInput_refloor.csv",
+        "supply/pStorageDataInput_refloor.csv",
+        "supply/pGenDataInput_pvx.csv"
       ]
     },
     {

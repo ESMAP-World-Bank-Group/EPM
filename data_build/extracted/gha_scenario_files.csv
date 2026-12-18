@@ -14,3 +14,10 @@ pSettings_D.csv,extracted/gha_D_pSettings.csv,D1,pSettings
 supply/pAvailabilityCustom_hydro_low.csv,extracted/gha_hydro_low_pAvailabilityCustom.csv,hydro_low,pAvailability
 supply/pGenDataInput_build_wapp.csv,extracted/gha_build_wapp_pGenDataInput.csv,build_wapp,pGenDataInput
 supply/pStorageDataInput_build_wapp.csv,extracted/gha_build_wapp_pStorageDataInput.csv,build_wapp,pStorageDataInput
+supply/pFuelPrice_gaslow.csv,extracted/gha_GL1_pFuelPrice.csv,B1_gaslow,pFuelPrice
+constraint/pMaxFuellimit_gaslow.csv,extracted/gha_GL1_pMaxFuellimit.csv,B1_gaslow,pMaxFuellimit
+supply/pFuelPrice_B2_gaslow.csv,extracted/gha_GL2_pFuelPrice.csv,B2_gaslow,pFuelPrice
+constraint/pMaxFuellimit_B2_gaslow.csv,extracted/gha_GL2_pMaxFuellimit.csv,B2_gaslow,pMaxFuellimit
+supply/pGenDataInput_refloor.csv,extracted/gha_refloor_pGenDataInput.csv,B1_refloor,pGenDataInput
+supply/pStorageDataInput_refloor.csv,extracted/gha_refloor_pStorageDataInput.csv,B1_refloor,pStorageDataInput
+supply/pGenDataInput_pvx.csv,extracted/gha_pvx_pGenDataInput.csv,D1_pvx,pGenDataInput
