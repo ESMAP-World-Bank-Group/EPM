@@ -275,7 +275,7 @@
       "note": "WAPP model's Ghana prices; Gas = weighted average of the four sources (gnpc_gas_2026 volumes; imf_sip_2026_086 and gnpc_gas_2026 prices).",
       "resource": "pFuelPrice",
       "rows_in": 79,
-      "rows_out": 5
+      "rows_out": 6
     },
     {
       "action": "empty",
@@ -402,7 +402,7 @@
       "note": "calib2025, the 2025 check with the fleet of 2025 (gha_assemble.py).",
       "resource": "scenarios",
       "rows_in": 50,
-      "rows_out": 7
+      "rows_out": 9
     },
     {
       "action": "files",
@@ -411,7 +411,7 @@
       "resource": "scenario tables",
       "path": "extracted/gha_scenario_files.csv",
       "rows_in": 0,
-      "rows_out": 9,
+      "rows_out": 15,
       "files": [
         "y_calib2025.csv",
         "pSettings_calib2025.csv",
@@ -419,6 +419,12 @@
         "load/pDemandForecast_calib2025.csv",
         "supply/pAvailabilityCustom_calib2025.csv",
         "supply/pFuelPrice_calib2025.csv",
+        "supply/pFuelPrice_B2_noupgrade.csv",
+        "constraint/pMaxFuellimit_B2_noupgrade.csv",
+        "supply/pFuelPrice_B3_nosankofa.csv",
+        "constraint/pMaxFuellimit_B3_nosankofa.csv",
+        "constraint/pEmissionsCountry_D.csv",
+        "pSettings_D.csv",
         "supply/pAvailabilityCustom_hydro_low.csv",
         "supply/pGenDataInput_build_wapp.csv",
         "supply/pStorageDataInput_build_wapp.csv"

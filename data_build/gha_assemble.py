@@ -11,13 +11,15 @@ Demand: the WAPP model's Ghana forecast, which is the IPSMP 2023 Reference "Tota
 includes exports, VALCO and transmission losses; so external exchange stays off in the base (no double count).
 The neighbours as external zones (Cote d'Ivoire, Togo, Burkina) are written as the tables of a variant (gha_trade_*).
 
-Gas: EPM gives each plant one fuel (main.gms lines 404-422: gfmap from the primary fuel only; the fuel2 mapping is
-commented out), so the four supply sources cannot be four pools that every plant draws from. One pool "Gas" holds
-the four sources of GNPC's outlook (Jubilee/TEN, Sankofa, N-Gas, Shell LNG) for the existing and committed plants:
+Gas: one pool "Gas" holds the four sources of GNPC's outlook (Jubilee/TEN, Sankofa, N-Gas, Shell LNG) for the
+existing and committed plants (EPM maps a plant to its first fuel and one second fuel, not to four sources):
   cap   = GNPC supply less industry demand, million MMBtu;
   price = the volume-weighted average of the four (the principle of PURC's weighted average cost of gas, WACOG).
 New gas plants burn "LNG", the Tema terminal's room above the Shell contract, at the WAPP model's LNG price.
 Sankofa's use is read after the run, in the order Jubilee/TEN, Sankofa, N-Gas, Shell LNG.
+Dual fuel: the plants that can burn LCO, DFO or HFO when gas is short get it as second fuel (fuel2, HeatRate2), read
+by main.gms since the change of 18 Dec 2026 (approved by the user); see DUAL below.
+Decarbonization runs D1-D3: the CO2 cap of gha_co2_path.py (run it on B1 first; it writes extracted/gha_D_path.csv).
 """
 import csv, sys
 from pathlib import Path
@@ -57,8 +59,19 @@ GAS_SUP = {
     "ngas": [89.5, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100, 100],
     "lng": [0, 0, 5, 65, 90, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140, 140],
 }                                                       # 2025, 2026 ... 2040; held at 2040 after (placeholder)
-def sup(src, y):
-    return GAS_SUP[src][min(y, 2040) - 2025]
+# Sankofa cases: "up" the outlook (with the upgrade); "noup" without the upgrade: nothing above the pre-upgrade
+# 270 MMscfd (MoF 2026 Mid-Year Review para 538: exports 270 to 350 with the upgrade) and nothing after the current GSA
+# term, 2036 (GNPC price model, rows "CURRENT GSA TERM" 2025-2036), at the contract price without the term-sheet
+# discounts (column I); placeholder until GNPC's own profile; "none": no Sankofa gas from 2026
+def sk_vol(y, case="up"):
+    v = GAS_SUP["sankofa"][min(y, 2040) - 2025]
+    if y <= 2025 or case == "up":
+        return v
+    if case == "none":
+        return 0.0
+    return min(v, 270.0) if y <= 2036 else 0.0
+def sup(src, y, case="up"):
+    return sk_vol(y, case) if src == "sankofa" else GAS_SUP[src][min(y, 2040) - 2025]
 def industry(y):
     return 40 * 1.11 ** (min(y, 2040) - 2026) if y >= 2026 else 40 / 1.11
 # prices, USD/MMBtu: IMF SIP/2026/086 PDF p. 10 (Jubilee/TEN about 2.90, N-Gas about 8.75); Sankofa from the GNPC
@@ -75,35 +88,40 @@ for r in ws.iter_rows(min_row=6, max_row=23, values_only=True):
     if isinstance(y, int):
         SK[y] = dict(I=r[8], J=r[9], K=r[10], P10=bool(r[4]))
 assert abs(SK[2026]["J"] - 9.77) < 0.01 and abs(SK[2040]["K"] - 7.9646) < 1e-3, SK[2026]
-def p_sankofa(y):
+def p_sankofa(y, case="up"):
     s = SK[min(y, 2042)]
-    v = sup("sankofa", y)
+    v = sup("sankofa", y, case)
     if y < 2026:
         return SK[2025]["I"]
+    if case == "noup":
+        return SK[min(y, 2036)]["I"]
+    if v <= 0:
+        return 0.0
     if y >= 2034:                                   # P10 threshold passed during 2033 (column E); 2033 kept split
         return s["K"]
     return (min(v, 230) * s["J"] + max(v - 230, 0) * s["K"]) / v
-def wacog(y):
-    v = {k: sup(k, y) for k in GAS_SUP}
-    cost = v["jubtem"] * P_JUB + v["sankofa"] * p_sankofa(y) + v["ngas"] * P_NGAS + v["lng"] * P_LNG
+def wacog(y, case="up"):
+    v = {k: sup(k, y, case) for k in GAS_SUP}
+    cost = v["jubtem"] * P_JUB + v["sankofa"] * p_sankofa(y, case) + v["ngas"] * P_NGAS + v["lng"] * P_LNG
     return cost / sum(v.values())
-def gas_cap_raw(y):
-    return (sum(sup(k, y) for k in GAS_SUP) - industry(y)) * MMSCFD_TO_MMMBTU
+def gas_cap_raw(y, case="up"):
+    return (sum(sup(k, y, case) for k in GAS_SUP) - industry(y)) * MMSCFD_TO_MMMBTU
 # delivery factor: the gas that reached the power plants in 2025, 143.41 million MMBtu (Energy Outlook 2026, PDF pp.
 # 3 and 26), over the 2025 flows less industry at 1,100 Btu/scf; it holds what the nominal flows miss (maintenance at
 # the onshore facility, WAGP pigging, N-Gas shortfalls, heat content); applied to every year
 GAS_2025_BURNED = 143.41
 DELIVERY = GAS_2025_BURNED / gas_cap_raw(2025)
-def gas_cap(y):
-    return gas_cap_raw(y) * DELIVERY
+def gas_cap(y, case="up"):
+    return max(gas_cap_raw(y, case), 0.0) * DELIVERY
 def lng_cap(y):          # Tema terminal 400 MMscfd (GRIDCo ESP 2025 p. 96) less the Shell contract; first LNG Q4 2027
     return (400 - sup("lng", y)) * MMSCFD_TO_MMMBTU if y >= 2028 else 0.0
-gas_rows = [[y, *(round(sup(k, y), 1) for k in GAS_SUP), round(industry(y), 1), round(p_sankofa(y), 3),
-             round(wacog(y), 3), round(gas_cap_raw(y), 2), round(DELIVERY, 4), round(gas_cap(y), 2),
-             round(lng_cap(y), 2)] for y in YEARS]
-write("gha_gas_supply.csv", ["y", "jubilee_ten", "sankofa", "ngas", "shell_lng", "industry", "price_sankofa",
-                             "wacog", "cap_gas_nominal_mmmbtu", "delivery_factor", "cap_gas_mmmbtu", "cap_lng_mmmbtu"],
-      gas_rows)
+for case, suffix in (("up", ""), ("noup", "_noup"), ("none", "_none")):
+    gas_rows = [[y, *(round(sup(k, y, case), 1) for k in GAS_SUP), round(industry(y), 1),
+                 round(p_sankofa(y, case), 3), round(wacog(y, case), 3), round(gas_cap_raw(y, case), 2),
+                 round(DELIVERY, 4), round(gas_cap(y, case), 2), round(lng_cap(y), 2)] for y in YEARS]
+    write(f"gha_gas_supply{suffix}.csv", ["y", "jubilee_ten", "sankofa", "ngas", "shell_lng", "industry",
+                                         "price_sankofa", "wacog", "cap_gas_nominal_mmmbtu", "delivery_factor",
+                                         "cap_gas_mmmbtu", "cap_lng_mmmbtu"], gas_rows)
 
 # ---- plants ----------------------------------------------------------------------------------------------------
 h, rows = read("supply/pGenDataInput.csv")
@@ -140,19 +158,36 @@ setv("KTPP1_IPP", RetrYr=2028)
 # base sets the yearly limit to the candidate's total potential (30,000 MW), the variant build_wapp keeps 250 MW
 WAPP_LIMITS = {"PV_CAND_Ghana": byg["PV_CAND_Ghana"][I["BuildLimitperYear"]]}
 setv("PV_CAND_Ghana", BuildLimitperYear=float(byg["PV_CAND_Ghana"][I["Capacity"]]))
+# second fuels (EPM fuel2 = the FuelIndex of resources/pTechFuel.csv for the plant's technology; the mapping of fuel2
+# is enabled in main.gms since 18 Dec 2026, the user's approval): GRIDCo ESP 2025 PDF p. 44: "TAPCO, TICO, TT1PP,
+# Sunon Asogli, Cenpower and Twin City can run on Natural gas, Light Crude Oil and DFO whilst KTPP runs on DFO and
+# Natural Gas"; World Bank 2022 dispatch model (pGenDataExcel fuel2, HeatRate2): Karpowership on HFO, and the heat
+# rates on the second fuel; where that model has none, the heat rate plus 0.5, the step of each of its pairs.
+# LCO and DFO enter EPM as LFO (CCGT 21, OCGT 22) and Diesel (OCGT 12), HFO as HFO (OCGT 7). The WAPP model's fuel2 =
+# LNG on Ghana's combined cycles (inactive until now) is cleared: one second fuel a plant, liquids being the fallback
+# the study needs; more LNG reaches the system through the new gas plants.
+for g in byg:
+    byg[g][I["fuel2"]] = ""
+    byg[g][I["HeatRate2"]] = ""
+DUAL = {"TAPCO_IPP": (21, 8.82), "TICO": (21, 8.82), "SUNSONASOGLI_IPP": (21, 9.70), "SUNSONASOGLI2_IPP": (21, 8.70),
+        "CENPOWER_IPP": (21, 8.80), "Amandi_IPP": (21, 8.72), "TT1PP": (22, 12.70), "KTPP1_IPP": (12, 11.70),
+        "KARPOWERIII_IPP": (7, 9.00)}
+for g, (idx, hr2) in DUAL.items():
+    setv(g, fuel2=idx, HeatRate2=hr2)
 # new gas plants burn LNG, the room of the Tema terminal above the Shell contract
 for g in ("CC_GAS_LNG_GHA", "GT_Ghana"):
     setv(g, fuel="LNG")
 
-def newrow(g, tech, fuel, status, styr, retr, cap, hr, like):
+def newrow(g, tech, fuel, status, styr, retr, cap, hr, like, fuel2=None):
     r = list(byg[like]); r[I["g"]] = g; r[I["tech"]] = tech; r[I["fuel"]] = fuel; r[I["Status"]] = str(status)
+    r[I["fuel2"]], r[I["HeatRate2"]] = (num(fuel2[0]), num(round(fuel2[1], 2))) if fuel2 else ("", "")
     r[I["StYr"]] = str(styr); r[I["RetrYr"]] = str(retr); r[I["Capacity"]] = num(float(cap))
     r[I["BuildLimitperYear"]] = num(float(cap)); r[I["HeatRate"]] = num(float(hr)) if hr else ""
     return r
 CC_HR, OC_HR = 6.4, 9.0                                         # WAPP generic heat rates
 added = [
     # ESP 2025 Table 6.4 and section 6.2.3 (printed pp. 94-95); Energy Outlook 2026 printed p. 29
-    newrow("KTPP_CC", "CCGT", "Gas", 2, 2028, 2058, 330, CC_HR, "TAPCO_IPP"),
+    newrow("KTPP_CC", "CCGT", "Gas", 2, 2028, 2058, 330, CC_HR, "TAPCO_IPP", fuel2=(21, CC_HR + 0.5)),
     newrow("AKSA_Anwomaso_CC", "CCGT", "Gas", 2, 2026, 2056, 205, CC_HR, "TAPCO_IPP"),        # 141 + 64 MW ST, 2026
     newrow("AKSA_Anwomaso_III", "CCGT", "Gas", 2, 2028, 2058, 150, CC_HR, "TAPCO_IPP"),       # +150 MW, 2028
     newrow("CENIT_Anwomaso", "OCGT", "Gas", 2, 2026, 2056, 110, OC_HR, "AMERI_6units_IPP"),   # April 2026
@@ -293,27 +328,44 @@ write("gha_build_wapp_pStorageDataInput.csv", hs, st_wapp)
 he, re_ = read("constraint/pEmissionsCountry.csv")
 write("gha_pEmissionsCountry.csv", he, [[r[0]] + [v if float(v) > 1e8 else num(float(v) * 1e6) for v in r[1:]]
                                         for r in re_ if r[0] == "Ghana"])
+# liquid fuels: LCO and DFO at USD 100 a barrel, the Energy Commission's cost of the liquid fuel that replaces gas
+# in 2026 (Energy Outlook 2026, Table 7, PDF p. 45: "DFO or LCO"), at 5.8 MMBtu a barrel: 17.24 USD/MMBtu, held;
+# HFO: the WAPP model's 12 USD/MMBtu
+LIQ = 100 / 5.8
 hf, rf = read("supply/pFuelPrice.csv")
 yi = {int(c): i for i, c in enumerate(hf) if c.isdigit()}
-fp = []
-for r in rf:
-    if r[0] != "Ghana":
-        continue
-    r = list(r)
-    if r[1] == "Gas":
-        for y, i in yi.items():
-            r[i] = num(round(wacog(y), 4))
-    fp.append(r)
-write("gha_pFuelPrice.csv", hf, fp)
 hm, rm = read("constraint/pMaxFuellimit.csv")
 ym = {int(c): i for i, c in enumerate(hm) if c.isdigit()}
-mf = []
-for f, fn in (("Gas", gas_cap), ("LNG", lng_cap)):
-    r = ["Ghana", f] + [""] * (len(hm) - 2)
-    for y, i in ym.items():
-        r[i] = num(round(max(fn(y), 1e-7), 4))
-    mf.append(r)
+def fuel_tables(case):
+    fp = []
+    for r in rf:
+        if r[0] != "Ghana":
+            continue
+        r = list(r)
+        if r[1] == "Gas":
+            for y, i in yi.items():
+                r[i] = num(round(wacog(y, case), 4))
+        if r[1] == "Diesel":
+            for y, i in yi.items():
+                r[i] = num(round(LIQ, 4))
+        fp.append(r)
+    fp.append(["Ghana", "LFO"] + [""] * (len(hf) - 2))
+    for y, i in yi.items():
+        fp[-1][i] = num(round(LIQ, 4))
+    mf = []
+    for f, fn in (("Gas", lambda y: gas_cap(y, case)), ("LNG", lng_cap)):
+        r = ["Ghana", f] + [""] * (len(hm) - 2)
+        for y, i in ym.items():
+            r[i] = num(round(max(fn(y), 1e-7), 4))
+        mf.append(r)
+    return fp, mf
+fp, mf = fuel_tables("up")
+write("gha_pFuelPrice.csv", hf, fp)
 write("gha_pMaxFuellimit.csv", hm, mf)
+for case, tag in (("noup", "B2"), ("none", "B3")):
+    f_, m_ = fuel_tables(case)
+    write(f"gha_{tag}_pFuelPrice.csv", hf, f_)
+    write(f"gha_{tag}_pMaxFuellimit.csv", hm, m_)
 
 # ---- calibration 2025 ------------------------------------------------------------------------------------------
 write("gha_calib2025_y.csv", ["y"], [[2025]])
@@ -339,6 +391,16 @@ for r in fp25:
     if r[1] == "Gas":
         r[hf.index("2025")] = num(round(wacog(2025), 4))
 write("gha_calib2025_pFuelPrice.csv", hf, fp25)
+# decarbonization runs D1-D3: the CO2 cap of gha_co2_path.py (from B1's emissions; PRIME-Gas PAD, PDF p. 55), in t;
+# no cap to 2030 (the value data_wapp uses for "none"); the country constraint on, its backstop at 500 USD/t (pSettings)
+dpath = {int(r[0]): r[2] for r in csv.reader(open(OUT / "gha_D_path.csv", encoding="utf-8")) if r[0] != "y"}
+write("gha_D_pEmissionsCountry.csv", he, [["Ghana"] + [num(round(float(dpath[int(y)]) * 1e6)) if dpath.get(int(y)) else "999999999"
+                                                       for y in he[1:]]])
+d_set = [list(r) for r in rp]                          # the base settings (build_ghana.yaml) with the CO2 cap on
+for r in d_set:
+    if len(r) > 1 and r[1] in ("fApplyCountryCo2Constraint", "fEnableInternalExchange"):
+        r[2] = "1" if r[1] == "fApplyCountryCo2Constraint" else "0"
+write("gha_D_pSettings.csv", hp, d_set)
 # ---- scenario tables, new files ---------------------------------------------------------------------------------
 CAL = [("y", "y_calib2025.csv", "gha_calib2025_y.csv"),
        ("pSettings", "pSettings_calib2025.csv", "gha_calib2025_pSettings.csv"),
@@ -346,13 +408,22 @@ CAL = [("y", "y_calib2025.csv", "gha_calib2025_y.csv"),
        ("pDemandForecast", "load/pDemandForecast_calib2025.csv", "gha_calib2025_pDemandForecast.csv"),
        ("pAvailability", "supply/pAvailabilityCustom_calib2025.csv", "gha_calib2025_pAvailabilityCustom.csv"),
        ("pFuelPrice", "supply/pFuelPrice_calib2025.csv", "gha_calib2025_pFuelPrice.csv")]
-VARIANTS = {
+SANKOFA_CASES = {
+    "B2_noupgrade": [("pFuelPrice", "supply/pFuelPrice_B2_noupgrade.csv", "gha_B2_pFuelPrice.csv"),
+                     ("pMaxFuellimit", "constraint/pMaxFuellimit_B2_noupgrade.csv", "gha_B2_pMaxFuellimit.csv")],
+    "B3_nosankofa": [("pFuelPrice", "supply/pFuelPrice_B3_nosankofa.csv", "gha_B3_pFuelPrice.csv"),
+                     ("pMaxFuellimit", "constraint/pMaxFuellimit_B3_nosankofa.csv", "gha_B3_pMaxFuellimit.csv")],
+}
+D_CAP = [("pEmissionsCountry", "constraint/pEmissionsCountry_D.csv", "gha_D_pEmissionsCountry.csv"),
+         ("pSettings", "pSettings_D.csv", "gha_D_pSettings.csv")]
+VARIANTS = {**SANKOFA_CASES,
+    "D1": D_CAP, "D2_noupgrade": D_CAP + SANKOFA_CASES["B2_noupgrade"], "D3_nosankofa": D_CAP + SANKOFA_CASES["B3_nosankofa"],
     "hydro_low": [("pAvailability", "supply/pAvailabilityCustom_hydro_low.csv", "gha_hydro_low_pAvailabilityCustom.csv")],
     "build_wapp": [("pGenDataInput", "supply/pGenDataInput_build_wapp.csv", "gha_build_wapp_pGenDataInput.csv"),
                    ("pStorageDataInput", "supply/pStorageDataInput_build_wapp.csv",
                     "gha_build_wapp_pStorageDataInput.csv")],
 }
-params = [p_ for p_, _, _ in CAL] + ["pStorageDataInput"]
+params = [p_ for p_, _, _ in CAL] + ["pMaxFuellimit", "pStorageDataInput", "pEmissionsCountry"]
 cols = ["calib2025"] + list(VARIANTS)
 tab = []
 for p_ in params:
@@ -360,9 +431,14 @@ for p_ in params:
     row += [next((path for q, path, _ in VARIANTS[v] if q == p_), "") for v in VARIANTS]
     tab.append(row)
 write("gha_scenarios.csv", ["paramNames"] + cols, tab)
+def _first_use(seen, variants):                      # a file shared by several variants is written once
+    for v, items in variants.items():
+        for p_, path, src in items:
+            seen.setdefault(path, [path, f"extracted/{src}", v, p_])
+    return seen
 write("gha_scenario_files.csv", ["path", "from", "scenario", "input"],
       [[path, f"extracted/{src}", "calib2025", p_] for p_, path, src in CAL]
-      + [[path, f"extracted/{src}", v, p_] for v, items in VARIANTS.items() for p_, path, src in items])
+      + list(_first_use({}, VARIANTS).values()))
 # the two trade tables that current EPM reads and data_wapp lacks: headers only, as in data_test
 write("gha_pContractedTradeFlag.csv", ["zone1", "zone2", "q", "value"], [])
 write("gha_pContractedTradeEnergy.csv", ["zone1", "zone2", "q"], [])
