@@ -19,8 +19,10 @@ import gams.transfer as gt
 
 run = Path(sys.argv[1])
 d = gt.Container(str(run / "epmresults.gdx"))["pCapacityTechFuel"].records
-d = d[(d.iloc[:, 0] == "Ghana") & (d.iloc[:, 3] == "2030")]
-cap = {(str(r.iloc[1]), str(r.iloc[2])): float(r.iloc[-1]) for _, r in d.iterrows()}
+d = d[d.iloc[:, 0].astype(str).str.startswith("Ghana") & (d.iloc[:, 3] == "2030")]   # both zones
+cap = {}
+for _, r in d.iterrows():
+    k = (str(r.iloc[1]), str(r.iloc[2])); cap[k] = cap.get(k, 0.0) + float(r.iloc[-1])
 T = sum(v for (t, f), v in cap.items() if t != "Storage")
 R = sum(v for (t, f), v in cap.items() if f in ("Solar", "Wind", "Biomass"))
 X = max(0.0, (0.10 * T - R) / 0.90)

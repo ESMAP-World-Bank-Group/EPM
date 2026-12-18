@@ -176,13 +176,13 @@ resources:
     key: Abbreviation
     value: Value
     set:
-      fEnableInternalExchange: 0
-    note: WAPP settings; internal exchange off, one zone (input_verification.py refuses it without losses).
+      fEnableInternalExchange: 1
+    note: WAPP settings; internal exchange on between the two zones (South-West and the rest).
   zcmap:
     action: table
     path: zcmap.csv
     from: extracted/gha_zcmap.csv
-    note: Ghana alone, one zone.
+    note: Ghana alone, two zones, South-West (Ghana_SW) and the rest (Ghana), one country.
   pHours:
     action: table
     path: pHours.csv
@@ -191,7 +191,7 @@ resources:
   pDemandProfile:
     action: table
     path: load/pDemandProfile.csv
-    from: extracted/gha_pDemandProfile.csv
+    from: extracted/gha_z_pDemandProfile.csv
     note: 2022 system load (wb_dispatch_2022) moved month by month to 2025 (ec_eo_2026 Figures 1-2), over the 2025 peak.
   pDemandForecast:
     action: table
@@ -243,7 +243,7 @@ resources:
   pVREProfile:
     action: table
     path: supply/pVREProfile.csv
-    from: extracted/gha_pVREProfile.csv
+    from: extracted/gha_z_pVREProfile.csv
     note: PV and wind of 2022 (ninja_2022) on the representative days.
   pStorageDataInput:
     action: table
@@ -275,9 +275,10 @@ resources:
     path: constraint/pMaxGenerationByFuel.csv
     note: No row for Ghana.
   pLossFactorInternal:
-    action: empty
+    action: table
     path: trade/pLossFactorInternal.csv
-    note: One zone.
+    from: extracted/gha_pLossFactorInternal.csv
+    note: 1% on transfers between the zones (gha_assemble.py).
   pMaxAnnualExternalTradeShare:
     action: empty
     path: trade/pMaxAnnualExternalTradeShare.csv
@@ -287,9 +288,10 @@ resources:
     path: trade/pNewTransmission.csv
     note: One zone.
   pTransferLimit:
-    action: empty
+    action: table
     path: trade/pTransferLimit_100_2028.csv
-    note: One zone.
+    from: extracted/gha_pTransferLimit.csv
+    note: South-West to the rest and back, IPSMP 2023 Table 29 firm (N-1) plus the WAGP reverse and forward flows as power (gha_assemble.py).
   pAvailabilityH2:
     action: empty
     path: h2/pAvailabilityH2.csv

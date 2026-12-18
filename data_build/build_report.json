@@ -164,9 +164,9 @@
       "key": "Abbreviation",
       "value": "Value",
       "set": {
-        "fEnableInternalExchange": 0
+        "fEnableInternalExchange": 1
       },
-      "note": "WAPP settings; internal exchange off, one zone (input_verification.py refuses it without losses).",
+      "note": "WAPP settings; internal exchange on between the two zones (South-West and the rest).",
       "resource": "pSettings",
       "rows_in": 71,
       "rows_out": 71
@@ -175,10 +175,10 @@
       "action": "table",
       "path": "zcmap.csv",
       "from": "extracted/gha_zcmap.csv",
-      "note": "Ghana alone, one zone.",
+      "note": "Ghana alone, two zones, South-West (Ghana_SW) and the rest (Ghana), one country.",
       "resource": "zcmap",
       "rows_in": 16,
-      "rows_out": 1
+      "rows_out": 2
     },
     {
       "action": "table",
@@ -192,11 +192,11 @@
     {
       "action": "table",
       "path": "load/pDemandProfile.csv",
-      "from": "extracted/gha_pDemandProfile.csv",
+      "from": "extracted/gha_z_pDemandProfile.csv",
       "note": "2022 system load (wb_dispatch_2022) moved month by month to 2025 (ec_eo_2026 Figures 1-2), over the 2025 peak.",
       "resource": "pDemandProfile",
       "rows_in": 128,
-      "rows_out": 60
+      "rows_out": 120
     },
     {
       "action": "table",
@@ -205,7 +205,7 @@
       "note": "WAPP model's Ghana rows = IPSMP 2023 Reference Total Ghana, with exports, VALCO and losses (no external exchange in the base).",
       "resource": "pDemandForecast",
       "rows_in": 34,
-      "rows_out": 2
+      "rows_out": 4
     },
     {
       "action": "table",
@@ -214,7 +214,7 @@
       "note": "WAPP Ghana plants; capacities of ec_es_2026 Table 3.5; heat rates and first fuels of wb_dispatch_2022; committed plants 2026-2029 of gridco_esp_2025 Table 6.4; new gas plants on LNG.",
       "resource": "pGenDataInput",
       "rows_in": 511,
-      "rows_out": 51
+      "rows_out": 52
     },
     {
       "action": "table",
@@ -223,7 +223,7 @@
       "note": "WAPP model's Ghana rows.",
       "resource": "pGenDataInputDefault",
       "rows_in": 325,
-      "rows_out": 20
+      "rows_out": 40
     },
     {
       "action": "table",
@@ -241,7 +241,7 @@
       "note": "WAPP model's Ghana rows on the months.",
       "resource": "pAvailabilityDefault",
       "rows_in": 294,
-      "rows_out": 18
+      "rows_out": 36
     },
     {
       "action": "empty",
@@ -258,7 +258,7 @@
       "note": "WAPP model's Ghana rows.",
       "resource": "pCapexTrajectoriesDefault",
       "rows_in": 308,
-      "rows_out": 19
+      "rows_out": 38
     },
     {
       "action": "empty",
@@ -288,11 +288,11 @@
     {
       "action": "table",
       "path": "supply/pVREProfile.csv",
-      "from": "extracted/gha_pVREProfile.csv",
+      "from": "extracted/gha_z_pVREProfile.csv",
       "note": "PV and wind of 2022 (ninja_2022) on the representative days.",
       "resource": "pVREProfile",
       "rows_in": 320,
-      "rows_out": 120
+      "rows_out": 240
     },
     {
       "action": "table",
@@ -301,7 +301,7 @@
       "note": "WAPP model's Ghana battery candidate.",
       "resource": "pStorageDataInput",
       "rows_in": 44,
-      "rows_out": 1
+      "rows_out": 2
     },
     {
       "action": "table",
@@ -348,12 +348,13 @@
       "rows_out": 0
     },
     {
-      "action": "empty",
+      "action": "table",
       "path": "trade/pLossFactorInternal.csv",
-      "note": "One zone.",
+      "from": "extracted/gha_pLossFactorInternal.csv",
+      "note": "1% on transfers between the zones (gha_assemble.py).",
       "resource": "pLossFactorInternal",
       "rows_in": 58,
-      "rows_out": 0
+      "rows_out": 2
     },
     {
       "action": "empty",
@@ -372,12 +373,13 @@
       "rows_out": 0
     },
     {
-      "action": "empty",
+      "action": "table",
       "path": "trade/pTransferLimit_100_2028.csv",
-      "note": "One zone.",
+      "from": "extracted/gha_pTransferLimit.csv",
+      "note": "South-West to the rest and back, IPSMP 2023 Table 29 firm (N-1) plus the WAGP reverse and forward flows as power (gha_assemble.py).",
       "resource": "pTransferLimit",
       "rows_in": 84,
-      "rows_out": 0
+      "rows_out": 24
     },
     {
       "action": "empty",
@@ -402,7 +404,7 @@
       "note": "calib2025, the 2025 check with the fleet of 2025 (gha_assemble.py).",
       "resource": "scenarios",
       "rows_in": 50,
-      "rows_out": 9
+      "rows_out": 12
     },
     {
       "action": "files",
@@ -411,7 +413,7 @@
       "resource": "scenario tables",
       "path": "extracted/gha_scenario_files.csv",
       "rows_in": 0,
-      "rows_out": 22,
+      "rows_out": 37,
       "files": [
         "y_calib2025.csv",
         "pSettings_calib2025.csv",
@@ -432,9 +434,24 @@
         "constraint/pMaxFuellimit_gaslow.csv",
         "supply/pFuelPrice_B2_gaslow.csv",
         "constraint/pMaxFuellimit_B2_gaslow.csv",
+        "trade/pTransferLimit_rfhigh.csv",
+        "trade/pTransferLimit_linkN.csv",
+        "load/pDemandForecast_demhigh.csv",
+        "load/pDemandForecast_demlow.csv",
+        "supply/pFuelPrice_sknet.csv",
+        "constraint/pMaxFuellimit_sknet.csv",
+        "supply/pFuelPrice_nolng.csv",
+        "constraint/pMaxFuellimit_nolng.csv",
+        "constraint/pCarbonPrice_spclow.csv",
+        "pSettings_spc.csv",
+        "constraint/pCarbonPrice_spchigh.csv",
+        "reserve/pPlanningReserveMargin_res18.csv",
+        "constraint/pEmissionsCountry_Detip.csv",
+        "supply/pGenDataInput_nonewgas.csv",
         "supply/pGenDataInput_refloor.csv",
         "supply/pStorageDataInput_refloor.csv",
-        "supply/pGenDataInput_pvx.csv"
+        "supply/pGenDataInput_pvx.csv",
+        "supply/pAvailabilityCustom_calib2025_outages.csv"
       ]
     },
     {

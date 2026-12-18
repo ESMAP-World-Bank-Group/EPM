@@ -7,8 +7,11 @@ target by 2060". Applied to Ghana:
   - 2031-2040: straight line from B1's 2030 emissions to 20% of B1's 2040 emissions;
   - 2041-2060: straight line from there to zero in 2060 (2045: 15%, 2050: 10% of B1's 2040 emissions).
 The same cap for D1, D2 and D3: the path belongs to the country, not to the gas case.
+Variant ETIP (Energy Transition and Investment Plan, Sept 2023, executive summary: emissions "peak around mid 2030s
+and begin a rapid decline thereafter", net zero by 2060; its power path is only a chart): no cap to 2035, then a
+straight line from B1's 2035 emissions to zero in 2060.
 
-Usage (epm_env): python -I gha_co2_path.py B1_RUN_DIR   ->  extracted/gha_D_path.csv (y, b1_mt, cap_mt)
+Usage (epm_env): python -I gha_co2_path.py B1_RUN_DIR   ->  extracted/gha_D_path.csv (y, b1_mt, cap_mt, etip_mt)
 """
 import csv, sys, warnings
 from pathlib import Path
@@ -17,7 +20,10 @@ import gams.transfer as gt
 
 run = Path(sys.argv[1])
 e = gt.Container(str(run / "epmresults.gdx"))["pEmissionsZone"].records
-b1 = {int(r.iloc[1]): float(r.iloc[-1]) for _, r in e.iterrows() if r.iloc[0] == "Ghana"}   # Mt
+b1 = {}
+for _, r in e.iterrows():                                # Mt, summed over the zones of Ghana
+    if str(r.iloc[0]).startswith("Ghana"):
+        b1[int(r.iloc[1])] = b1.get(int(r.iloc[1]), 0.0) + float(r.iloc[-1])
 e30, e40 = b1[2030], b1[2040]
 end40 = 0.2 * e40
 
@@ -30,12 +36,17 @@ def cap(y):
     return end40 * max(0.0, (2060 - y) / 20)
 
 
+def etip(y):
+    return None if y <= 2035 else b1[2035] * max(0.0, (2060 - y) / 25)
+
+
 out = Path(__file__).parent / "extracted" / "gha_D_path.csv"
 with open(out, "w", newline="", encoding="utf-8") as fh:
     w = csv.writer(fh, lineterminator="\n")
-    w.writerow(["y", "b1_mt", "cap_mt"])
+    w.writerow(["y", "b1_mt", "cap_mt", "etip_mt"])
     for y in sorted(b1):
-        c = cap(y)
-        w.writerow([y, round(b1[y], 4), "" if c is None else round(c, 4)])
+        cy, ey = cap(y), etip(y)
+        w.writerow([y, round(b1[y], 4), "" if cy is None else round(cy, 4), "" if ey is None else round(ey, 4)])
 print(f"B1 run {run.parent.name}/{run.name}: 2030 {e30:.3f} Mt, 2040 {e40:.3f} Mt; cap 2035 {cap(2035):.3f}, "
-      f"2040 {cap(2040):.3f}, 2045 {cap(2045):.3f}, 2050 {cap(2050):.3f} Mt -> {out.name}")
+      f"2040 {cap(2040):.3f}, 2045 {cap(2045):.3f}, 2050 {cap(2050):.3f} Mt; ETIP 2040 {etip(2040):.3f}, 2050 "
+      f"{etip(2050):.3f} Mt -> {out.name}")
