@@ -6,10 +6,10 @@
 Writes data_build/extracted/gha_*.csv, read by build_ghana.yaml. Every change from data_wapp is listed here with its
 source; everything else is the WAPP model's Ghana rows, unchanged.
 
-Model: Ghana alone, one zone; 12 months x 5 representative days (gha_timeseries.py); years as data_wapp.
+Model: Ghana alone, two zones (South-West and the rest) in one country; 12 months x 5 representative days
+(gha_timeseries.py); years as data_wapp.
 Demand: the WAPP model's Ghana forecast, which is the IPSMP 2023 Reference "Total Ghana" (Vol. 2 Tables 13-14), and
-includes exports, VALCO and transmission losses; so external exchange stays off in the base (no double count).
-The neighbours as external zones (Cote d'Ivoire, Togo, Burkina) are written as the tables of a variant (gha_trade_*).
+includes exports, VALCO and transmission losses; so external exchange stays off (no double count).
 
 Gas: two pools, West ("Gas": Jubilee/TEN and Sankofa, less industry and the WAGP reverse flow) and East ("LNG": N-Gas,
 the Tema LNG terminal, the reverse flow), each capped (GNPC outlook flows, million MMBtu, times the 2025 delivery
@@ -66,7 +66,7 @@ GAS_SUP = {
 # Sankofa at its net cost ("<case>_net", sensitivity): GNPC price model column Q, "Weighted Average Final Gas Price Net
 # of Royalties and GNPC's share" (7.29 USD/MMBtu in 2026, 8.42 in 2033, 5.38 in 2034; IMF SIP/2026/086 fn 13 puts the
 # net cost to Ghana below 4.5); no LNG beyond the Shell contract ("<case>_nolng"): the Tema terminal's room left out
-FLAGS = ("_low", "_net", "_nolng")
+FLAGS = ("_low", "_net", "_nolng", "_indlow")
 def base_case(case):
     for f in FLAGS:
         case = case.replace(f, "")
@@ -84,7 +84,11 @@ def sup(src, y, case="up"):
         return sk_vol(y, case)
     v = GAS_SUP[src][min(y, 2040) - 2025]
     return min(v, GAS_SUP[src][0]) if "_low" in case and src in ("jubtem", "ngas") and y >= 2026 else v
-def industry(y):
+# industry low ("<case>_indlow", sensitivity): held at 36 MMscfd from 2026, where the Energy Commission expects it to
+# "rise and stabilise" (Energy Outlook 2026 section 5.1.4), instead of GNPC's 11% a year to 173 MMscfd in 2040
+def industry(y, case="up"):
+    if "_indlow" in case and y >= 2026:
+        return 36.0
     return 40 * 1.11 ** (min(y, 2040) - 2026) if y >= 2026 else 40 / 1.11
 # prices, USD/MMBtu: IMF SIP/2026/086 PDF p. 10 (Jubilee/TEN about 2.90, N-Gas about 8.75); Sankofa from the GNPC
 # price model (OCTP Sankofa NAG upgrade model_WB.xlsx, sheet Gas Price Reconciliation): column J (price less 0.60)
@@ -115,12 +119,16 @@ def p_sankofa(y, case="up"):
         return s["K"]
     return (min(v, 230) * s["J"] + max(v - 230, 0) * s["K"]) / v
 def gas_cap_raw(y, case="up"):
-    return (sum(sup(k, y, case) for k in GAS_SUP) - industry(y)) * MMSCFD_TO_MMMBTU
-# delivery factor: the gas that reached the power plants in 2025, 143.41 million MMBtu (Energy Outlook 2026, PDF pp.
-# 3 and 26), over the 2025 flows less industry at 1,100 Btu/scf; it holds what the nominal flows miss (maintenance at
-# the onshore facility, WAGP pigging, N-Gas shortfalls, heat content); applied to every year
+    return (sum(sup(k, y, case) for k in GAS_SUP) - industry(y, case)) * MMSCFD_TO_MMMBTU
+# delivery factors, from 2025: 143.41 million MMBtu reached the power plants (Energy Outlook 2026, PDF pp. 3 and 26)
+# against 152.6 for the 2025 flows less industry at 1,100 Btu/scf (0.94 overall). The East received its N-Gas in
+# full (36.51 TBtu delivered, PDF p. 50, against 35.9 at 1,100 Btu/scf): factor 1 for the East, pipeline and LNG. The
+# West carries the gap (maintenance at the onshore facility and at Atuabo, what was not taken): the 2025 burn less
+# N-Gas over the western flows less industry, 0.921, kept for every year
 GAS_2025_BURNED = 143.41
-DELIVERY = GAS_2025_BURNED / gas_cap_raw(2025)
+DELIVERY_E = 1.0
+DELIVERY = (GAS_2025_BURNED - GAS_SUP["ngas"][0] * MMSCFD_TO_MMMBTU) / (
+    (GAS_SUP["jubtem"][0] + GAS_SUP["sankofa"][0] - industry(2025)) * MMSCFD_TO_MMMBTU)
 # two zones and two gas pools. Ghana's gas lands in the West and its imports in the East (GRIDCo ESP 2025 sections
 # 2.6-2.7: liquids burned "due to the consistent limitation on gas supply to the Eastern enclave"; Western enclave
 # "heavy power transfers"; GNGC transport proposal PDF pp. 11-13). The model has two zones, South-West ("Ghana_SW":
@@ -144,20 +152,21 @@ RF_BASE, RF_HIGH, FF_WEST = 75.0, 225.0, 128.0
 def pools(y, case="up"):
     s = {k: sup(k, y, case) for k in GAS_SUP}
     W, E = s["jubtem"] + s["sankofa"], s["ngas"] + s["lng"]
-    ind = industry(y); iw = min(ind, W); ie = ind - iw
-    room = 400 - s["lng"] if y >= 2028 and "_nolng" not in case else 0.0
+    ind = industry(y, case); iw = min(ind, W); ie = ind - iw
+    room_p = 400 - s["lng"] if y >= 2028 else 0.0              # the price counts the room in every case, so that
+    room = room_p if "_nolng" not in case else 0.0           # "_nolng" changes the volume only
     pw = (s["jubtem"] * P_JUB + s["sankofa"] * p_sankofa(y, case)) / W if W else 0.0
-    pe = (s["ngas"] * P_NGAS + (s["lng"] + room) * P_LNG) / (s["ngas"] + s["lng"] + room)
+    pe = (s["ngas"] * P_NGAS + (s["lng"] + room_p) * P_LNG) / (s["ngas"] + s["lng"] + room_p)
     return dict(W=W, E=E, iw=iw, ie=ie, room=room, pw=pw, pe=pe,
                 capW=max(W - iw, 0.0) * MMSCFD_TO_MMMBTU * DELIVERY,
-                capE=max(E - ie, 0.0) * MMSCFD_TO_MMMBTU * DELIVERY + room * MMSCFD_TO_MMMBTU)
+                capE=(max(E - ie, 0.0) + room) * MMSCFD_TO_MMMBTU * DELIVERY_E)
 GAS_TABLES = (("up", ""), ("noup", "_noup"), ("none", "_none"), ("up_low", "_low"), ("noup_low", "_noup_low"),
-              ("up_net", "_net"), ("up_nolng", "_nolng"))
+              ("up_net", "_net"), ("up_nolng", "_nolng"), ("noup_nolng", "_noup_nolng"), ("up_indlow", "_indlow"))
 for case, suffix in GAS_TABLES:
     gas_rows = []
     for y in YEARS:
         p = pools(y, case)
-        gas_rows.append([y, *(round(sup(k, y, case), 1) for k in GAS_SUP), round(industry(y), 1), round(p["iw"], 1),
+        gas_rows.append([y, *(round(sup(k, y, case), 1) for k in GAS_SUP), round(industry(y, case), 1), round(p["iw"], 1),
                          round(p["ie"], 1), round(p["room"], 1), round(p_sankofa(y, case), 3), round(p["pw"], 3),
                          round(p["pe"], 3), round(DELIVERY, 4), round(p["capW"], 2), round(p["capE"], 2)])
     write(f"gha_gas_supply{suffix}.csv", ["y", "jubilee_ten", "sankofa", "ngas", "shell_lng", "industry", "industry_west",
@@ -192,8 +201,10 @@ for g, v in HR.items():
 # same model: KTPP, CENIT and TT1PP burn natural gas as first fuel (fuel1 = 1, NaturalGas)
 for g in ("KTPP1_IPP", "CENIT_IPP", "TT1PP"):
     setv(g, fuel="Gas")
-# KTPP steam turbine, +110 to 330 MW combined cycle, Q1 2028 (ESP 2025): the open cycle retires, a 330 MW CCGT enters
-setv("KTPP1_IPP", RetrYr=2028)
+# KTPP steam turbine, +110 to 330 MW combined cycle, Q1 2028 (ESP 2025): the open cycle retires, a 330 MW CCGT enters.
+# EPM keeps an existing plant through its RetrYr when economic retirement is off (main.gms, vCap.fx for RetrYr >= y),
+# so the open cycle's last year is 2027 (as AKSA_IPP 2027 and its conversion 2028)
+setv("KTPP1_IPP", RetrYr=2027)
 # yearly build limits of solar and batteries: the WAPP model's 250 MW a year (no source given; Changes2026.docx
 # names build limits as a 2026 change) leaves 20% of the 2040 demand unserved in the Ghana base (run ghana_v3); the
 # base sets the yearly limit to the candidate's total potential (30,000 MW), the variant build_wapp keeps 250 MW
@@ -291,8 +302,8 @@ write_gen("gha_pvx_pGenDataInput.csv", gen_pvx)
 # no new gas plants (sensitivity on D1): the generic gas candidates cannot be built; committed plants stay
 gen_nng = [list(r) for r in gen_base]
 for r in gen_nng:
-    if r[I["g"]] in ("CC_GAS_LNG_GHA", "GT_Ghana"):
-        r[I["Capacity"]] = r[I["BuildLimitperYear"]] = "0"
+    if r[I["g"]] in ("CC_GAS_LNG_GHA", "GT_Ghana", "AKSA_IPP_Conv"):    # GT_Ghana has no capacity in data_wapp:
+        r[I["Capacity"]] = r[I["BuildLimitperYear"]] = "0"                  # never buildable, in any run
 write_gen("gha_nonewgas_pGenDataInput.csv", gen_nng)
 GHA_GENS = [r[I["g"]] for r in gen_base]
 
@@ -517,7 +528,7 @@ fp, mf = fuel_tables("up")
 write("gha_pFuelPrice.csv", hf, fp)
 write("gha_pMaxFuellimit.csv", hm, mf)
 for case, tag in (("noup", "B2"), ("none", "B3"), ("up_low", "GL1"), ("noup_low", "GL2"), ("up_net", "SKN"),
-                  ("up_nolng", "NOLNG")):
+                  ("up_nolng", "NOLNG"), ("noup_nolng", "NOLNG2"), ("up_indlow", "INDLOW")):
     f_, m_ = fuel_tables(case)
     write(f"gha_{tag}_pFuelPrice.csv", hf, f_)
     write(f"gha_{tag}_pMaxFuellimit.csv", hm, m_)
@@ -593,7 +604,7 @@ GAS_LOW = {
 BUILD_WAPP = [("pGenDataInput", "supply/pGenDataInput_build_wapp.csv", "gha_build_wapp_pGenDataInput.csv"),
               ("pStorageDataInput", "supply/pStorageDataInput_build_wapp.csv", "gha_build_wapp_pStorageDataInput.csv")]
 RFH_LINK = [("pTransferLimit", "trade/pTransferLimit_rfhigh.csv", "gha_rfhigh_pTransferLimit.csv")]
-RF_HIGH_FILES = {"B1_rfhigh": RFH_LINK, "B2_rfhigh": RFH_LINK + SANKOFA_CASES["B2_noupgrade"],
+RF_HIGH_FILES = {"B1_rfhigh": RFH_LINK,
                  "B1_linkN": [("pTransferLimit", "trade/pTransferLimit_linkN.csv", "gha_linkN_pTransferLimit.csv")]}
 D_ETIP = [("pEmissionsCountry", "constraint/pEmissionsCountry_Detip.csv", "gha_Detip_pEmissionsCountry.csv"),
           ("pSettings", "pSettings_D.csv", "gha_D_pSettings.csv")]
@@ -608,6 +619,8 @@ SENS = {**GAS_LOW, **RF_HIGH_FILES, "D1_gaslow": D_CAP + GAS_LOW["B1_gaslow"],
         "B1_demhigh": DEM["high"], "B1_demlow": DEM["low"], "D1_demlow": D_CAP + DEM["low"],
         "D1_hydrolow": D_CAP + HYDRO_LOW,
         "B1_sknet": fuel_files("SKN", "sknet"), "B1_nolng": fuel_files("NOLNG", "nolng"),
+        "B2_nolng": fuel_files("NOLNG2", "B2_nolng"),
+        "B1_indlow": fuel_files("INDLOW", "indlow"), "D1_indlow": D_CAP + fuel_files("INDLOW", "indlow"),
         "B1_spclow": SPC["low"], "B1_spchigh": SPC["high"],
         "B1_res18": [("pPlanningReserveMargin", "reserve/pPlanningReserveMargin_res18.csv", "gha_res18_pPlanningReserveMargin.csv")],
         "D1_etip": D_ETIP, "D2_etip": D_ETIP + SANKOFA_CASES["B2_noupgrade"],
@@ -657,7 +670,7 @@ for name in ("pDemandProfile", "pVREProfile"):
 TTC = {"firm": {"out": (614, 1084), "in": (527, 891)}, "N": {"out": (2049, 2461), "in": (1731, 2007)}}
 east_cc = [r for r in gen_base if r[I["g"]] in EAST and r[I["tech"]] == "CCGT" and r[I["Status"]] == "1"]
 HR_LINK = sum(float(r[I["HeatRate"]]) * float(r[I["Capacity"]]) for r in east_cc) / sum(float(r[I["Capacity"]]) for r in east_cc)
-MW_PER_MMSCFD = 1100 / 24 * DELIVERY / HR_LINK          # MMBtu an hour per MMscfd, delivered, over MMBtu/MWh
+MW_PER_MMSCFD = 1100 / 24 * DELIVERY / HR_LINK          # western gas: MMBtu an hour per MMscfd, delivered, over MMBtu/MWh
 def links(ttc="firm", rf=RF_BASE):
     rows_ = []
     for z, z2, d in ((ZONE_SW, ZONE, "out"), (ZONE, ZONE_SW, "in")):
@@ -665,7 +678,8 @@ def links(ttc="firm", rf=RF_BASE):
             vals = []
             for y in YEARS:
                 v = TTC[ttc][d][0 if y <= 2025 else 1]
-                v += rf * MW_PER_MMSCFD if d == "out" else (FF_WEST * MW_PER_MMSCFD if y >= 2028 else 0.0)
+                v += rf * MW_PER_MMSCFD if d == "out" else (FF_WEST * MW_PER_MMSCFD * DELIVERY_E / DELIVERY
+                                                            if y >= 2028 else 0.0)
                 vals.append(num(round(v, 1)))
             rows_.append([z, z2, q] + vals)
     return rows_

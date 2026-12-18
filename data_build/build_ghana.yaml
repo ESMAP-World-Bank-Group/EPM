@@ -212,7 +212,7 @@ resources:
     action: table
     path: supply/pAvailabilityCustom.csv
     from: extracted/gha_pAvailabilityCustom.csv
-    note: WAPP seasonal factors set on the months (dry Jan-May, Nov-Dec); Akosombo and Bui at the WAPP annual factor with the 2022 monthly shape of wb_dispatch_2022.
+    note: WAPP seasonal factors set on the months (dry Jan-May, Nov-Dec); hydro at GRIDCo's sustainable output (gridco_esp_2025) with the 2022 monthly shape of wb_dispatch_2022; existing solar at 0.82 of the Renewables.ninja yield.
   pAvailabilityDefault:
     action: table
     path: supply/pAvailabilityDefault.csv
@@ -235,7 +235,7 @@ resources:
     action: table
     path: supply/pFuelPrice.csv
     from: extracted/gha_pFuelPrice.csv
-    note: WAPP model's Ghana prices; Gas = weighted average of the four sources (gnpc_gas_2026 volumes; imf_sip_2026_086 and gnpc_gas_2026 prices).
+    note: WAPP model's Ghana prices; Gas = West pool (Jubilee/TEN, Sankofa), LNG = East pool (N-Gas, Shell, Tema room), each at the volume-weighted price of its sources; LCO, DFO 17.24 and HFO 15.16 (ec_eo_2026).
   pVREgenProfile:
     action: empty
     path: supply/pVREgenProfile.csv
@@ -269,7 +269,7 @@ resources:
     action: table
     path: constraint/pMaxFuellimit.csv
     from: extracted/gha_pMaxFuellimit.csv
-    note: Gas = GNPC supply less industry, at 1,100 Btu/scf; LNG = Tema terminal (400 MMscfd, gridco_esp_2025 p. 96) less the Shell contract, from 2028.
+    note: Gas = West pool, GNPC flows less industry at 1,100 Btu/scf, times 0.921 (2025); LNG = East pool, N-Gas and Shell less what industry the West cannot serve, plus the Tema room (gridco_esp_2025 p. 96) from 2028.
   pMaxGenerationByFuel:
     action: empty
     path: constraint/pMaxGenerationByFuel.csv
@@ -286,7 +286,7 @@ resources:
   pNewTransmission:
     action: empty
     path: trade/pNewTransmission.csv
-    note: One zone.
+    note: No new line between the two zones; the 2026-40 limits of IPSMP 2023 Table 29 hold the planned ones.
   pTransferLimit:
     action: table
     path: trade/pTransferLimit_100_2028.csv

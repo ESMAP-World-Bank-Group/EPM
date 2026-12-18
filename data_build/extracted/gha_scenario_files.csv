@@ -26,6 +26,10 @@ supply/pFuelPrice_sknet.csv,extracted/gha_SKN_pFuelPrice.csv,B1_sknet,pFuelPrice
 constraint/pMaxFuellimit_sknet.csv,extracted/gha_SKN_pMaxFuellimit.csv,B1_sknet,pMaxFuellimit
 supply/pFuelPrice_nolng.csv,extracted/gha_NOLNG_pFuelPrice.csv,B1_nolng,pFuelPrice
 constraint/pMaxFuellimit_nolng.csv,extracted/gha_NOLNG_pMaxFuellimit.csv,B1_nolng,pMaxFuellimit
+supply/pFuelPrice_B2_nolng.csv,extracted/gha_NOLNG2_pFuelPrice.csv,B2_nolng,pFuelPrice
+constraint/pMaxFuellimit_B2_nolng.csv,extracted/gha_NOLNG2_pMaxFuellimit.csv,B2_nolng,pMaxFuellimit
+supply/pFuelPrice_indlow.csv,extracted/gha_INDLOW_pFuelPrice.csv,B1_indlow,pFuelPrice
+constraint/pMaxFuellimit_indlow.csv,extracted/gha_INDLOW_pMaxFuellimit.csv,B1_indlow,pMaxFuellimit
 constraint/pCarbonPrice_spclow.csv,extracted/gha_spclow_pCarbonPrice.csv,B1_spclow,pCarbonPrice
 pSettings_spc.csv,extracted/gha_spc_pSettings.csv,B1_spclow,pSettings
 constraint/pCarbonPrice_spchigh.csv,extracted/gha_spchigh_pCarbonPrice.csv,B1_spchigh,pCarbonPrice
