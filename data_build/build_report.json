@@ -413,7 +413,7 @@
       "resource": "scenario tables",
       "path": "extracted/gha_scenario_files.csv",
       "rows_in": 0,
-      "rows_out": 52,
+      "rows_out": 57,
       "files": [
         "y_calib2025.csv",
         "pSettings_calib2025.csv",
@@ -466,6 +466,11 @@
         "trade/pMaxAnnualExternalTradeShare_trade.csv",
         "pSettings_trade.csv",
         "pSettings_Dtrade.csv",
+        "supply/pFuelPrice_notema.csv",
+        "constraint/pMaxFuellimit_notema.csv",
+        "trade/pTransferLimit_notema.csv",
+        "supply/pFuelPrice_B2_notema.csv",
+        "constraint/pMaxFuellimit_B2_notema.csv",
         "supply/pAvailabilityCustom_calib2025_outages.csv"
       ]
     },

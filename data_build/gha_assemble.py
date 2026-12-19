@@ -65,8 +65,10 @@ GAS_SUP = {
 # Outlook 2026 printed p. 44) wherever GNPC's outlook is above them (2026: 116 and 100); Sankofa and Shell as the case
 # Sankofa at its net cost ("<case>_net", sensitivity): GNPC price model column Q, "Weighted Average Final Gas Price Net
 # of Royalties and GNPC's share" (7.29 USD/MMBtu in 2026, 8.42 in 2033, 5.38 in 2034; IMF SIP/2026/086 fn 13 puts the
-# net cost to Ghana below 4.5); no LNG beyond the Shell contract ("<case>_nolng"): the Tema terminal's room left out
-FLAGS = ("_low", "_net", "_nolng", "_indlow")
+# net cost to Ghana below 4.5); no LNG beyond the Shell contract ("<case>_nolng"): the Tema terminal's room left out;
+# no LNG at all ("<case>_notema"): Tema lands no cargo (none received as of March 2026, Citi Newsroom "The Merry
+# Alchemists of Tema"), neither the Shell contract nor the room; the East keeps N-Gas only, at its price
+FLAGS = ("_low", "_net", "_nolng", "_indlow", "_notema")
 def base_case(case):
     for f in FLAGS:
         case = case.replace(f, "")
@@ -82,6 +84,8 @@ def sk_vol(y, case="up"):
 def sup(src, y, case="up"):
     if src == "sankofa":
         return sk_vol(y, case)
+    if src == "lng" and "_notema" in case:
+        return 0.0
     v = GAS_SUP[src][min(y, 2040) - 2025]
     return min(v, GAS_SUP[src][0]) if "_low" in case and src in ("jubtem", "ngas") and y >= 2026 else v
 # industry low ("<case>_indlow", sensitivity): held at 36 MMscfd from 2026, where the Energy Commission expects it to
@@ -153,15 +157,16 @@ def pools(y, case="up"):
     s = {k: sup(k, y, case) for k in GAS_SUP}
     W, E = s["jubtem"] + s["sankofa"], s["ngas"] + s["lng"]
     ind = industry(y, case); iw = min(ind, W); ie = ind - iw
-    room_p = 400 - s["lng"] if y >= 2028 else 0.0              # the price counts the room in every case, so that
-    room = room_p if "_nolng" not in case else 0.0           # "_nolng" changes the volume only
+    room_p = 400 - s["lng"] if y >= 2028 and "_notema" not in case else 0.0  # the price counts the room in every
+    room = room_p if "_nolng" not in case else 0.0           # case but "_notema", so that "_nolng" changes the volume only
     pw = (s["jubtem"] * P_JUB + s["sankofa"] * p_sankofa(y, case)) / W if W else 0.0
     pe = (s["ngas"] * P_NGAS + (s["lng"] + room_p) * P_LNG) / (s["ngas"] + s["lng"] + room_p)
     return dict(W=W, E=E, iw=iw, ie=ie, room=room, pw=pw, pe=pe,
                 capW=max(W - iw, 0.0) * MMSCFD_TO_MMMBTU * DELIVERY,
                 capE=(max(E - ie, 0.0) + room) * MMSCFD_TO_MMMBTU * DELIVERY_E)
 GAS_TABLES = (("up", ""), ("noup", "_noup"), ("none", "_none"), ("up_low", "_low"), ("noup_low", "_noup_low"),
-              ("up_net", "_net"), ("up_nolng", "_nolng"), ("noup_nolng", "_noup_nolng"), ("up_indlow", "_indlow"))
+              ("up_net", "_net"), ("up_nolng", "_nolng"), ("noup_nolng", "_noup_nolng"), ("up_indlow", "_indlow"),
+              ("up_notema", "_notema"), ("noup_notema", "_noup_notema"))
 for case, suffix in GAS_TABLES:
     gas_rows = []
     for y in YEARS:
@@ -528,7 +533,8 @@ fp, mf = fuel_tables("up")
 write("gha_pFuelPrice.csv", hf, fp)
 write("gha_pMaxFuellimit.csv", hm, mf)
 for case, tag in (("noup", "B2"), ("none", "B3"), ("up_low", "GL1"), ("noup_low", "GL2"), ("up_net", "SKN"),
-                  ("up_nolng", "NOLNG"), ("noup_nolng", "NOLNG2"), ("up_indlow", "INDLOW")):
+                  ("up_nolng", "NOLNG"), ("noup_nolng", "NOLNG2"), ("up_indlow", "INDLOW"),
+                  ("up_notema", "NOTEMA"), ("noup_notema", "NOTEMA2")):
     f_, m_ = fuel_tables(case)
     write(f"gha_{tag}_pFuelPrice.csv", hf, f_)
     write(f"gha_{tag}_pMaxFuellimit.csv", hm, m_)
@@ -736,6 +742,14 @@ SENS.update({"B1_pv1000": PV_PACE[1000], "D1_pv1000": D_CAP + PV_PACE[1000], "D1
              "B2_trade": TRADE + [("pSettings", "pSettings_trade.csv", "gha_trade_pSettings.csv")]
                          + SANKOFA_CASES["B2_noupgrade"],
              "D1_trade": D_CAP[:1] + TRADE + [("pSettings", "pSettings_Dtrade.csv", "gha_Dtrade_pSettings.csv")]})
+# added on 20 Dec 2026 (after S. Siggini's WAPP single-country run, LOG 19 Dec): no LNG at all at Tema, the PCN's
+# premise, on both paths; and the upgrade on the Paris path at a solar pace of 1 GW a year
+NOTEMA_LINK = [("pTransferLimit", "trade/pTransferLimit_notema.csv", "gha_notema_pTransferLimit.csv")]
+SENS.update({"B1_notema": fuel_files("NOTEMA", "notema") + NOTEMA_LINK,
+             "B2_notema": fuel_files("NOTEMA2", "B2_notema") + NOTEMA_LINK,
+             "D1_notema": D_CAP + fuel_files("NOTEMA", "notema") + NOTEMA_LINK,
+             "D2_notema": D_CAP + fuel_files("NOTEMA2", "B2_notema") + NOTEMA_LINK,
+             "D2_pv1000": D_CAP + SANKOFA_CASES["B2_noupgrade"] + PV_PACE[1000]})
 VARIANTS = {**SANKOFA_CASES,
     "D1": D_CAP, "D2_noupgrade": D_CAP + SANKOFA_CASES["B2_noupgrade"], "D3_nosankofa": D_CAP + SANKOFA_CASES["B3_nosankofa"],
     "hydro_low": HYDRO_LOW,
@@ -778,14 +792,14 @@ TTC = {"firm": {"out": (614, 1084), "in": (527, 891)}, "N": {"out": (2049, 2461)
 east_cc = [r for r in gen_base if r[I["g"]] in EAST and r[I["tech"]] == "CCGT" and r[I["Status"]] == "1"]
 HR_LINK = sum(float(r[I["HeatRate"]]) * float(r[I["Capacity"]]) for r in east_cc) / sum(float(r[I["Capacity"]]) for r in east_cc)
 MW_PER_MMSCFD = 1100 / 24 * DELIVERY / HR_LINK          # western gas: MMBtu an hour per MMscfd, delivered, over MMBtu/MWh
-def links(ttc="firm", rf=RF_BASE):
+def links(ttc="firm", rf=RF_BASE, ff=FF_WEST):
     rows_ = []
     for z, z2, d in ((ZONE_SW, ZONE, "out"), (ZONE, ZONE_SW, "in")):
         for q in MONTHS:
             vals = []
             for y in YEARS:
                 v = TTC[ttc][d][0 if y <= 2025 else 1]
-                v += rf * MW_PER_MMSCFD if d == "out" else (FF_WEST * MW_PER_MMSCFD * DELIVERY_E / DELIVERY
+                v += rf * MW_PER_MMSCFD if d == "out" else (ff * MW_PER_MMSCFD * DELIVERY_E / DELIVERY
                                                             if y >= 2028 else 0.0)
                 vals.append(num(round(v, 1)))
             rows_.append([z, z2, q] + vals)
@@ -793,6 +807,8 @@ def links(ttc="firm", rf=RF_BASE):
 write("gha_pTransferLimit.csv", ["z", "z2", "q"] + [str(y) for y in YEARS], links())
 write("gha_linkN_pTransferLimit.csv", ["z", "z2", "q"] + [str(y) for y in YEARS], links("N"))
 write("gha_rfhigh_pTransferLimit.csv", ["z", "z2", "q"] + [str(y) for y in YEARS], links(rf=RF_HIGH))
+# no LNG at all ("_notema"): no forward flow to the West from 2028 either (it carries Tema's LNG), as in 2026-27
+write("gha_notema_pTransferLimit.csv", ["z", "z2", "q"] + [str(y) for y in YEARS], links(ff=0.0))
 # losses on the transfers: 1%, small because the demand already holds the transmission losses (4.0% in 2025, Energy
 # Statistics 2026 Table 3.10); EPM needs a positive value when the zones exchange
 write("gha_pLossFactorInternal.csv", ["z", "z2", "2018", "2050"], [[ZONE_SW, ZONE, "0.01", "0.01"], [ZONE, ZONE_SW, "0.01", "0.01"]])
