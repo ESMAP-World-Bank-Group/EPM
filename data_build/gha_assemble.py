@@ -22,6 +22,12 @@ Added 21 Dec 2026 (D. Chattopadhyay's proposals, e-mail of 21 Dec 2026): Sankofa
 ("noup80"), the CCDR net-zero cap (4 Mt in 2040), nuclear with solar at 1 GW a year.
 Model v10 (21 Dec 2026, the user's decision): one zone (ONE_ZONE; the two gas pools stay, tied to the plants) and the
 model years MODEL_YEARS (every year to 2035, then every two years to 2050).
+Model v11 (22 Dec 2026, after a review of the inputs, the code and the results; the user: "Tout comme recommande"):
+solar at 250 MW a year from 2027; batteries at 250 MW a year, 4 hours; spinning reserve on; every year to 2040;
+LNG to the western plants by the WAGP (fuel LNGW); hydro candidates later; offshore wind at offshore cost; an open-cycle
+candidate; thermal plants retired at 40 years; HHV emission factors; reserve margin 18%; the inputs the team agreed on
+21 Dec 2026 in the base (Sankofa without the upgrade, CCDR limits, gas prices, CO2 backstop 300 USD/t); nuclear a
+candidate in every run.
 """
 import csv, sys
 from pathlib import Path
@@ -35,7 +41,8 @@ YEARS = [2025] + list(range(2026, 2051))
 # model years (v10; the user, 21 Dec 2026: "run entre 2035 et 45 aussi ... des 2-steps"): every year to 2035, then
 # every two years to 2050, so 2040 (the year of the Paris and CCDR caps) and 2042 (the end of the extended GSA and of
 # the IDA guarantee) are in; data_wapp had 2026-2035, 2040, 2045, 2050
-MODEL_YEARS = list(range(2026, 2036)) + list(range(2036, 2051, 2))
+MODEL_YEARS = list(range(2026, 2041)) + list(range(2042, 2051, 2))
+# v11: every year to 2040, the study horizon (with two-year steps, 2038 also stood for 2037 with 2038's gas caps)
 # one zone (v10, the user's decision of 21 Dec 2026): in v9 the link between the South-West and the rest never bound
 # (B1 with the link at its non-firm limit, or with the reverse flow at 225 MMscfd: the same results to the fourth
 # decimal, LOG 21 Dec 2026), so the zones are merged; the two gas pools (West, East) stay, tied to the plants. With
@@ -85,10 +92,12 @@ GAS_SUP = {
 # PA check", 21 Dec 2026, table "w/o Sankofa Gye Nyame"; D. Sahai: "I'm okay with the assumptions"): GNPC's outlook
 # less 80 MMscfd in 2028-2035 (253, ..., 252, 208, 154), the outlook itself before and after; priced as the upgrade
 # case ("up"), so that only the volume differs, as in the team's runs
-# the team's prices ("<case>_teamp", variant; S. Siggini, e-mail of 21 Dec 2026, from B. Sinanan's 'Domestic Gas vs
-# LNG' note): LNG at 10 USD/MMBtu with no volume limit (D. Chattopadhyay, same thread: "LNG (unlimited volume ...)"),
-# here the Tema room at 2,000 MMscfd from 2028; the gas of the WAGP (N-Gas) delivered at 9.70 USD/MMBtu
-FLAGS = ("_low", "_net", "_nolng", "_indlow", "_notema", "_teamp")
+# gas prices of the base since v11, the inputs the team agreed on 21 Dec 2026 (S. Siggini, e-mail of 21 Dec 2026, from
+# B. Sinanan's 'Domestic Gas vs LNG' note; D. Chattopadhyay, same thread: "LNG (unlimited volume ...)"; D. Sahai: "I'm
+# okay with the assumptions"): LNG at 10 USD/MMBtu with no volume limit (the Tema room at 2,000 MMscfd from 2028), the
+# gas of the WAGP (N-Gas) delivered at 9.70 USD/MMBtu; the prices of v9-v10 (N-Gas 8.75, LNG 11, the room at 400
+# MMscfd) as the variant "<case>_v9p"
+FLAGS = ("_low", "_net", "_nolng", "_indlow", "_notema", "_v9p")
 P_NGAS_TEAM, P_LNG_TEAM, ROOM_TEAM = 9.70, 10.0, 2000.0
 def base_case(case):
     for f in FLAGS:
@@ -133,7 +142,7 @@ for r in ws.iter_rows(min_row=6, max_row=23, values_only=True):
 assert abs(SK[2026]["J"] - 9.77) < 0.01 and abs(SK[2040]["K"] - 7.9646) < 1e-3, SK[2026]
 def p_sankofa(y, case="up"):
     s = SK[min(y, 2042)]
-    v = sup("sankofa", y, case)
+    v = sup("sankofa", y, "up" if base_case(case) == "noup80" else case)   # noup80: the upgrade's price per MMBtu
     if y < 2026:
         return SK[2025]["I"]
     if "_net" in case:
@@ -180,29 +189,36 @@ def pools(y, case="up"):
     s = {k: sup(k, y, case) for k in GAS_SUP}
     W, E = s["jubtem"] + s["sankofa"], s["ngas"] + s["lng"]
     ind = industry(y, case); iw = min(ind, W); ie = ind - iw
-    team = "_teamp" in case
+    team = "_v9p" not in case                                 # the team's prices since v11
     room_p = ((ROOM_TEAM if team else 400) - s["lng"]) if y >= 2028 and "_notema" not in case else 0.0  # the price
     room = room_p if "_nolng" not in case else 0.0  # counts the room in every case but "_notema", so "_nolng" changes the volume only
     pw = (s["jubtem"] * P_JUB + s["sankofa"] * p_sankofa(y, case)) / W if W else 0.0
     pn, pl = (P_NGAS_TEAM, P_LNG_TEAM) if team else (P_NGAS, P_LNG)
     pe = (s["ngas"] * pn + (s["lng"] + room_p) * pl) / (s["ngas"] + s["lng"] + room_p)
-    return dict(W=W, E=E, iw=iw, ie=ie, room=room, pw=pw, pe=pe,
+    # forward flow (v11): LNG landed at Tema sent west by the WAGP, up to its capacity at Takoradi, 128 MMscfd (IPSMP
+    # 2023 Vol. 2 PDF p. 36), from 2028, as the fuel "LNGW" of the western gas plants without a liquid second fuel, at
+    # the LNG price; taken from the East's imports
+    eav = max(E - ie, 0.0) + room
+    ff = min(FF_WEST, eav) if y >= 2028 and "_notema" not in case else 0.0
+    return dict(W=W, E=E, iw=iw, ie=ie, room=room, pw=pw, pe=pe, ff=ff, pl=pl,
                 capW=max(W - iw, 0.0) * MMSCFD_TO_MMMBTU * DELIVERY,
-                capE=(max(E - ie, 0.0) + room) * MMSCFD_TO_MMMBTU * DELIVERY_E)
-GAS_TABLES = (("up", ""), ("noup", "_noup"), ("none", "_none"), ("up_low", "_low"), ("noup_low", "_noup_low"),
-              ("up_net", "_net"), ("up_nolng", "_nolng"), ("noup_nolng", "_noup_nolng"), ("up_indlow", "_indlow"),
-              ("up_notema", "_notema"), ("noup_notema", "_noup_notema"), ("noup80", "_noup80"),
-              ("up_teamp", "_teamp"), ("noup80_teamp", "_noup80_teamp"))
+                capE=(eav - ff) * MMSCFD_TO_MMMBTU * DELIVERY_E, capF=ff * MMSCFD_TO_MMMBTU)
+GAS_TABLES = (("up", ""), ("noup", "_noup"), ("none", "_none"), ("up_low", "_low"), ("noup80_low", "_noup80_low"),
+              ("up_net", "_net"), ("up_nolng", "_nolng"), ("noup80_nolng", "_noup80_nolng"), ("up_indlow", "_indlow"),
+              ("up_notema", "_notema"), ("noup80_notema", "_noup80_notema"), ("noup80", "_noup80"),
+              ("up_v9p", "_v9p"), ("noup80_v9p", "_noup80_v9p"))
 for case, suffix in GAS_TABLES:
     gas_rows = []
     for y in YEARS:
         p = pools(y, case)
         gas_rows.append([y, *(round(sup(k, y, case), 1) for k in GAS_SUP), round(industry(y, case), 1), round(p["iw"], 1),
                          round(p["ie"], 1), round(p["room"], 1), round(p_sankofa(y, case), 3), round(p["pw"], 3),
-                         round(p["pe"], 3), round(DELIVERY, 4), round(p["capW"], 2), round(p["capE"], 2)])
+                         round(p["pe"], 3), round(DELIVERY, 4), round(p["capW"], 2), round(p["capE"], 2),
+                         round(p["ff"], 1), round(p["capF"], 2)])
     write(f"gha_gas_supply{suffix}.csv", ["y", "jubilee_ten", "sankofa", "ngas", "shell_lng", "industry", "industry_west",
                                          "industry_east", "lng_room", "price_sankofa", "price_west", "price_east",
-                                         "delivery_factor", "cap_west_mmmbtu", "cap_east_mmmbtu"], gas_rows)
+                                         "delivery_factor", "cap_west_mmmbtu", "cap_east_mmmbtu", "ff_west",
+                                         "cap_ff_mmmbtu"], gas_rows)
 
 # ---- plants ----------------------------------------------------------------------------------------------------
 h, rows = read("supply/pGenDataInput.csv")
@@ -236,11 +252,26 @@ for g in ("KTPP1_IPP", "CENIT_IPP", "TT1PP"):
 # EPM keeps an existing plant through its RetrYr when economic retirement is off (main.gms, vCap.fx for RetrYr >= y),
 # so the open cycle's last year is 2027 (as AKSA_IPP 2027 and its conversion 2028)
 setv("KTPP1_IPP", RetrYr=2027)
-# yearly build limits of solar and batteries: the WAPP model's 250 MW a year (no source given; Changes2026.docx
-# names build limits as a 2026 change) leaves 20% of the 2040 demand unserved in the Ghana base (run ghana_v3); the
-# base sets the yearly limit to the candidate's total potential (30,000 MW), the variant build_wapp keeps 250 MW
+# yearly build limit of solar (v11, the user's decision of 21 Dec 2026: "un cap plus realiste ... pas 1GW par an"): the
+# WAPP model's 250 MW a year (data_wapp; S. Siggini's single-country run: 225 MW a year plus 130 MW of solar with
+# storage; Ghana added about 182 MW in 2025); candidates from 2027 (the committed 416 MW of 2026-28 aside)
 WAPP_LIMITS = {"PV_CAND_Ghana": byg["PV_CAND_Ghana"][I["BuildLimitperYear"]]}
-setv("PV_CAND_Ghana", BuildLimitperYear=float(byg["PV_CAND_Ghana"][I["Capacity"]]))
+setv("PV_CAND_Ghana", BuildLimitperYear=250, StYr=2027)
+# v11, after the review of 22 Dec 2026:
+# - "OFSHORE_WIND_GHA" carried the onshore cost (1.3 USD m/MW, FOM 40,000): the WAPP model's own OffshoreWind default
+#   (data_wapp pGenDataInputDefault: 3.0 USD m/MW, FOM 70,000)
+setv("OFSHORE_WIND_GHA", Capex=3.0, FOMperMW=70000)
+# - hydro candidates: none under construction in 2026 (Pwalugu, Juale, Hemang; the generic 604 MW): the named sites from
+#   2033, the generic from 2035 (6-8 years of construction; data_wapp had 2027-2030)
+for g_h, yh in (("Pwalugu", 2033), ("Juale", 2033), ("Hemang", 2033), ("HYD_CAND_GHA", 2035)):
+    setv(g_h, StYr=yh)
+# - an open-cycle candidate on LNG (data_wapp GT_Ghana: WAPP generic costs, 0.8 USD m/MW, heat rate 9.0, from 2030; it
+#   had no capacity): up to 500 MW a year, as the combined-cycle candidate, 5,000 MW in all
+setv("GT_Ghana", Capacity=5000, BuildLimitperYear=500)
+# - existing thermal plants retire at 40 years at the latest (TAPCO 1997: 2037 instead of 2047; TT1PP 2009: 2049)
+for g_t, r_t in byg.items():
+    if r_t[I["Status"]] == "1" and r_t[I["tech"]] in ("CCGT", "OCGT", "ICE") and r_t[I["StYr"]] and r_t[I["RetrYr"]]:
+        r_t[I["RetrYr"]] = num(min(int(float(r_t[I["RetrYr"]])), int(float(r_t[I["StYr"]])) + 40))
 # second fuels (EPM fuel2 = the FuelIndex of resources/pTechFuel.csv for the plant's technology; the mapping of fuel2
 # is enabled in main.gms since 18 Dec 2026, the user's approval): GRIDCo ESP 2025 PDF p. 44: "TAPCO, TICO, TT1PP,
 # Sunon Asogli, Cenpower and Twin City can run on Natural gas, Light Crude Oil and DFO whilst KTPP runs on DFO and
@@ -287,6 +318,26 @@ for r in added:
     for k in ("Capex",):
         r[I[k]] = byg["TAPCO_IPP"][I[k]] if r[I["tech"]] == "CCGT" else r[I[k]]
 gen_base = list(byg.values()) + added
+# forward flow (v11): the western gas plants without a liquid second fuel can burn LNG sent west by the WAGP, the fuel
+# "LNGW" (FuelIndex 36 for combined cycles, 37 for open cycles in the data_ghana copy of pTechFuel), at their heat rate
+LNGW_IDX = {"CCGT": 36, "OCGT": 37}
+for r in gen_base:
+    if r[I["fuel"]] == "Gas" and not r[I["fuel2"]] and r[I["tech"]] in LNGW_IDX and r[I["Status"]] in ("1", "2"):
+        r[I["fuel2"]], r[I["HeatRate2"]] = num(LNGW_IDX[r[I["tech"]]]), r[I["HeatRate"]]
+# nuclear (v11: a candidate in every run; the team agreed to include it if the CO2 limits cannot be met otherwise, D.
+# Sahai and D. Chattopadhyay, 21 Dec 2026): one candidate (IPSMP 2023 Vol. 2 section 6.4.2: Strategy V, 2,688 MW in the
+# mid-2030s, the bound used here), from 2036 (CCDR energy annex: nuclear "commissioned after 2035"), 1,000 MW a year at
+# most; costs of IPSMP 2023 Vol. 2 Table 21 (printed p. 73) in 2016 dollars: capital cost with interest during
+# construction 6,233 USD/kW, fixed O&M 100 USD/kW a year, variable O&M 2.3 USD/MWh, heat rate 10,300 Btu/kWh, life 40
+# years (Table 11); fuel 1.28 USD/MMBtu (section 5.7.5); all times 1.307, US CPI-U 2016 to 2024 (240.0 to 313.7)
+CPI_16_24 = 313.689 / 240.007
+nuc = newrow("NUC_CAND_GHA", "Nuclear", "Uranium", 3, 2036, 2075, 2688, 10.3, "CC_GAS_LNG_GHA")
+for k, v_ in (("z", "Ghana"), ("BuildLimitperYear", "1000"), ("Life", "40"), ("Capex", num(round(6.233 * CPI_16_24, 4))),
+              ("FOMperMW", num(round(100e3 * CPI_16_24))), ("VOM", num(round(2.3 * CPI_16_24, 2))),
+              ("RampUpRate", "0.15"), ("RampDnRate", "0.15"), ("ResLimShare", "0"), ("UnitSize", "")):
+    nuc[I[k]] = v_
+gen_base_nonuc = [list(r) for r in gen_base]
+gen_base = gen_base + [nuc]
 # zones: the South-West ("Ghana_SW", IPSMP 2023 zone South-West: Western, Western North, Central regions) holds the
 # Aboadze and Takoradi plants, the Karpowership at Sekondi, Genser's mine plants (Tarkwa, Damang, Edikan, Wassa,
 # Chirano; ESP 2025 Table 4.1), Rotan at Aboadze, and the Winneba and Gomoa solar plants; everything else is in the
@@ -490,7 +541,8 @@ for tag, (fe, fk) in {"high": (31267 / 28992, 5017 / 4581), "low": (26984 / 2899
     write(f"gha_dem{tag}_pDemandForecast.csv", hd_, split_demand(hd_, rows_))
 ghana_rows("supply/pGenDataInputDefault.csv", out="gha_pGenDataInputDefault.csv", both_zones=True)
 ghana_rows("supply/pCapexTrajectoriesDefault.csv", out="gha_pCapexTrajectoriesDefault.csv", both_zones=True)
-ghana_rows("reserve/pPlanningReserveMargin.csv", out="gha_pPlanningReserveMargin.csv")
+# v11: GRIDCo's adequacy criterion, 18% (ESP 2025 Table 4.3), in the base (data_wapp: 10%)
+write("gha_pPlanningReserveMargin.csv", ["c", "value"], [["Ghana", "0.18"]])
 # planning reserve 18% (sensitivity): GRIDCo's adequacy criterion, "Reserve Capacity required for Supply Adequacy (18%
 # of A)" (ESP 2025 Table 4.3); the WAPP model's 10% in the base
 write("gha_res18_pPlanningReserveMargin.csv", ["c", "value"], [["Ghana", "0.18"]])
@@ -499,9 +551,10 @@ hs, rs = read("supply/pStorageDataInput.csv")
 st_wapp = [list(r) for r in rs if r[1] == "Ghana"]
 st_base = [list(r) for r in st_wapp]
 ib, ic = hs.index("BuildLimitperYear"), hs.index("Capacity")
-for r in st_base:
-    if r[hs.index("Status")] == "3":
-        r[ib] = r[ic]                                   # as solar: the yearly limit at the total potential
+i_dur = next(i for i, c in enumerate(hs) if c.strip() == "StorageDuration")
+for r in st_base:                                   # v11: the WAPP model's yearly limit (250 MW) kept; 4 hours fixed
+    if r[hs.index("Status")] == "3":                # (EPM: vCapStor = vCap x StorageDuration; CapacityMWh left empty)
+        r[i_dur], r[hs.index("CapacityMWh")] = "4", ""
 def write_st(name, rows):
     out = []
     for r in rows:
@@ -515,6 +568,7 @@ bess = list(next(r for r in st_base if r[0].startswith("Storage_CAND")))
 for k, v in (("g", "BESS_Compact_2030"), ("Status", "2"), ("StYr", "2030"), ("RetrYr", "2050"), ("Capacity", num(RE_FLOOR["battery_mw"])),
              ("BuildLimitperYear", num(RE_FLOOR["battery_mw"])), ("CapacityMWh", num(RE_FLOOR["battery_mwh"]))):
     bess[hs.index(k)] = v
+bess[i_dur] = ""                                    # a committed battery with its MWh (EPM: not both)
 st_ref.append(bess)
 write_st("gha_refloor_pStorageDataInput.csv", st_ref)
 # emission cap: the WAPP values are Mt, the equation is in t (base.gms eEmissionsCountry; main.gms: "tons");
@@ -558,8 +612,15 @@ def fuel_tables(case):
     fp.append(["Ghana", "LFO"] + [""] * (len(hf) - 2))
     for y, i in yi.items():
         fp[-1][i] = num(round(LIQ, 4))
+    fp.append(["Ghana", "LNGW"] + [""] * (len(hf) - 2))          # v11: LNG sent west by the WAGP, at the LNG price
+    for y, i in yi.items():
+        fp[-1][i] = num(round(pools(y, case)["pl"], 4))
+    fp.append(["Ghana", "Uranium"] + [""] * (len(hf) - 2))       # v11: nuclear a candidate in every run
+    for y, i in yi.items():
+        fp[-1][i] = num(round(1.28 * 313.689 / 240.007, 4))
     mf = []
-    for f, fn in (("Gas", lambda y: pools(y, case)["capW"]), ("LNG", lambda y: pools(y, case)["capE"])):
+    for f, fn in (("Gas", lambda y: pools(y, case)["capW"]), ("LNG", lambda y: pools(y, case)["capE"]),
+                  ("LNGW", lambda y: pools(y, case)["capF"])):
         r = ["Ghana", f] + [""] * (len(hm) - 2)
         for y, i in ym.items():                         # a zero would read as no limit (base.gms eFuelLimit)
             r[i] = num(max(round(fn(y), 4), 1e-6))
@@ -568,10 +629,10 @@ def fuel_tables(case):
 fp, mf = fuel_tables("up")
 write("gha_pFuelPrice.csv", hf, fp)
 write("gha_pMaxFuellimit.csv", hm, mf)
-for case, tag in (("noup", "B2"), ("none", "B3"), ("up_low", "GL1"), ("noup_low", "GL2"), ("up_net", "SKN"),
-                  ("up_nolng", "NOLNG"), ("noup_nolng", "NOLNG2"), ("up_indlow", "INDLOW"),
-                  ("up_notema", "NOTEMA"), ("noup_notema", "NOTEMA2"), ("noup80", "NOUP80"),
-                  ("up_teamp", "TEAMP"), ("noup80_teamp", "TEAMP2")):
+for case, tag in (("noup", "B2"), ("none", "B3"), ("up_low", "GL1"), ("noup80_low", "GL2"), ("up_net", "SKN"),
+                  ("up_nolng", "NOLNG"), ("noup80_nolng", "NOLNG2"), ("up_indlow", "INDLOW"),
+                  ("up_notema", "NOTEMA"), ("noup80_notema", "NOTEMA2"), ("noup80", "NOUP80"),
+                  ("up_v9p", "V9P"), ("noup80_v9p", "V9P2")):
     f_, m_ = fuel_tables(case)
     write(f"gha_{tag}_pFuelPrice.csv", hf, f_)
     write(f"gha_{tag}_pMaxFuellimit.csv", hm, m_)
@@ -592,6 +653,14 @@ INTX = () if ONE_ZONE else ("fEnableInternalExchange",)  # one zone: no exchange
 for r in rp:
     if ONE_ZONE and len(r) > 1 and r[1] == "fEnableInternalExchange":
         r[2] = "0"
+# v11 (build_ghana.yaml sets the same in the base pSettings): the CO2 backstop of the team, 300 USD/t (D.
+# Chattopadhyay, e-mail of 21 Dec 2026); the country spinning reserve on (GRIDCo requirement of data_wapp, plus 15% of
+# the solar and wind output, sVREForecastErrorPct); the reserve margin of GRIDCo, 18% (ESP 2025 Table 4.3)
+V11_SET = {"CO2backstop": "300", "fApplyCountrySpinReserveConstraint": "1", "sReserveMarginPct": "0.18"}
+for r in rp:
+    if len(r) > 2 and r[1] in V11_SET:
+        r[2] = V11_SET[r[1]]
+assert all(any(len(r) > 1 and r[1] == k for r in rp) for k in V11_SET)
 cal_set = [list(r) for r in rp]
 for r in cal_set:
     if len(r) > 1 and r[1] in ("fEnableCapacityExpansion",):
@@ -601,9 +670,10 @@ write("gha_calib2025_pSettings.csv", hp, cal_set)
 # LNG; caps of the two pools sum to the 143.41 million MMBtu burned); the file is kept for the scenario's structure
 write("gha_calib2025_pFuelPrice.csv", hf, [list(r) for r in fp])
 # decarbonization runs D1-D3: the CO2 cap of gha_co2_path.py (from B1's emissions; PRIME-Gas PAD, PDF p. 55), in t;
-# no cap to 2030 (the value data_wapp uses for "none"); the country constraint on, its backstop at 500 USD/t (pSettings)
+# no cap to 2030 (the value data_wapp uses for "none"); the country constraint on, its backstop at 300 USD/t since v11
 dpath = {int(r[0]): r[2] for r in csv.reader(open(OUT / "gha_D_path.csv", encoding="utf-8")) if r[0] != "y"}
-write("gha_D_pEmissionsCountry.csv", he, [["Ghana"] + [num(round(float(dpath[int(y)]) * 1e6)) if dpath.get(int(y)) else "999999999"
+# v11: -80% (PRIME-Gas) as a sensitivity
+write("gha_Dm80_pEmissionsCountry.csv", he, [["Ghana"] + [num(round(float(dpath[int(y)]) * 1e6)) if dpath.get(int(y)) else "999999999"
                                                        for y in he[1:]]])
 d_set = [list(r) for r in rp]                          # the base settings (build_ghana.yaml) with the CO2 cap on
 for r in d_set:
@@ -616,9 +686,10 @@ write("gha_D_pSettings.csv", hp, d_set)
 epath = {int(r[0]): (r[3] if len(r) > 3 else "") for r in csv.reader(open(OUT / "gha_D_path.csv", encoding="utf-8")) if r[0] != "y"}
 write("gha_Detip_pEmissionsCountry.csv", he, [["Ghana"] + [num(round(float(epath[int(y)]) * 1e6)) if epath.get(int(y)) else "999999999"
                                                            for y in he[1:]]])
-# CCDR path (sensitivity, 21 Dec 2026): the limits the team agreed, derived from the Ghana CCDR (gha_co2_path.py)
+# CCDR path: the limits the team agreed on 21 Dec 2026, derived from the Ghana CCDR (gha_co2_path.py); the base since v11
 kpath = {int(r[0]): (r[4] if len(r) > 4 else "") for r in csv.reader(open(OUT / "gha_D_path.csv", encoding="utf-8")) if r[0] != "y"}
-write("gha_Dccdr_pEmissionsCountry.csv", he, [["Ghana"] + [num(round(float(kpath[int(y)]) * 1e6)) if kpath.get(int(y)) else "999999999"
+# v11: the CCDR limits of the team, the Paris path of the base
+write("gha_D_pEmissionsCountry.csv", he, [["Ghana"] + [num(round(float(kpath[int(y)]) * 1e6)) if kpath.get(int(y)) else "999999999"
                                                             for y in he[1:]]])
 # shadow price of carbon (sensitivity on B1): the WAPP model's low and high paths (EPM resources pCarbonPrice_low and
 # _high: World Bank 2017 guidance, 50 and 100 USD/t in 2030 in 2017 dollars, times 1.30), carbon price switched on
@@ -655,22 +726,8 @@ write_st("gha_stcheap_pStorageDataInput.csv", st_cheap)
 # 2027); costs of IPSMP 2023 Vol. 2 Table 21 (printed p. 73) in 2016 dollars: capital cost with interest during
 # construction 6,233 USD/kW, fixed O&M 100 USD/kW a year, variable O&M 2.3 USD/MWh, heat rate 10,300 Btu/kWh, life
 # 40 years (Table 11); fuel 1.28 USD/MMBtu (section 5.7.5); all times 1.307, US CPI-U 2016 to 2024 (240.0 to 313.7)
-CPI_16_24 = 313.689 / 240.007
-nuc = newrow("NUC_CAND_GHA", "Nuclear", "Uranium", 3, 2034, 2073, 2688, 10.3, "CC_GAS_LNG_GHA")
-for k, v_ in (("z", ZONE_SW), ("BuildLimitperYear", "2688"), ("Life", "40"), ("Capex", num(round(6.233 * CPI_16_24, 4))),
-              ("FOMperMW", num(round(100e3 * CPI_16_24))), ("VOM", num(round(2.3 * CPI_16_24, 2))),
-              ("RampUpRate", "0.15"), ("RampDnRate", "0.15"), ("ResLimShare", "0"), ("UnitSize", "")):
-    nuc[I[k]] = v_
-write_gen("gha_nuc_pGenDataInput.csv", gen_base + [nuc])
-# nuclear with solar at 1 GW a year (21 Dec 2026): the nuclear candidate above added to the solar-pace table
-g_ = [list(r) for r in gen_base]
-for r in g_:
-    if r[I["g"]] == "PV_CAND_Ghana":
-        r[I["BuildLimitperYear"]] = num(1000.0)
-write_gen("gha_nucpv1000_pGenDataInput.csv", g_ + [nuc])
-write("gha_nuc_pFuelPrice.csv", hf, [list(r) for r in fp] + [["Ghana", "Uranium"] + [num(round(1.28 * CPI_16_24, 4))
-                                                                                    if i in yi.values() else ""
-                                                                                    for i in range(2, len(hf))]])
+# nuclear: in gen_base since v11 (above); the sensitivity without it
+write_gen("gha_nonuc_pGenDataInput.csv", gen_base_nonuc)
 # trade with the neighbours: Cote d'Ivoire (from the South-West, Prestea-Abobo), Togo and Burkina Faso (from the
 # rest) as external zones. Prices: the WAPP baseline of January 2026 (2026_NewFramework/Results/baseline,
 # pHourlyPrice), mean of its representative days weighted by data_wapp pHours, its wet season (154 days) on June to
@@ -735,88 +792,66 @@ CAL = [("y", "y_calib2025.csv", "gha_calib2025_y.csv"),
        ("pDemandForecast", "load/pDemandForecast_calib2025.csv", "gha_calib2025_pDemandForecast.csv"),
        ("pAvailability", "supply/pAvailabilityCustom_calib2025.csv", "gha_calib2025_pAvailabilityCustom.csv"),
        ("pFuelPrice", "supply/pFuelPrice_calib2025.csv", "gha_calib2025_pFuelPrice.csv")]
-SANKOFA_CASES = {
-    "B2_noupgrade": [("pFuelPrice", "supply/pFuelPrice_B2_noupgrade.csv", "gha_B2_pFuelPrice.csv"),
-                     ("pMaxFuellimit", "constraint/pMaxFuellimit_B2_noupgrade.csv", "gha_B2_pMaxFuellimit.csv")],
-    "B3_nosankofa": [("pFuelPrice", "supply/pFuelPrice_B3_nosankofa.csv", "gha_B3_pFuelPrice.csv"),
-                     ("pMaxFuellimit", "constraint/pMaxFuellimit_B3_nosankofa.csv", "gha_B3_pMaxFuellimit.csv")],
-}
+# v11 (22 Dec 2026): the core cases on the inputs the team agreed on 21 Dec 2026. "No upgrade" is the team's Sankofa
+# table (noup80, GNPC's outlook less 80 MMscfd in 2028-35); the Paris path is the CCDR limits of the team (D_CAP);
+# nuclear is a candidate in every run. Sensitivities: v9's no-upgrade case (270 MMscfd to 2036, contract price; B2_270),
+# the -80% path of PRIME-Gas (m80), v9's gas prices (v9p), no nuclear on the path (nonuc), and those of v9-v10.
+def fuel_files(tag, name):
+    return [("pFuelPrice", f"supply/pFuelPrice_{name}.csv", f"gha_{tag}_pFuelPrice.csv"),
+            ("pMaxFuellimit", f"constraint/pMaxFuellimit_{name}.csv", f"gha_{tag}_pMaxFuellimit.csv")]
+SANKOFA_CASES = {"B2_noupgrade": fuel_files("NOUP80", "B2_noupgrade"), "B3_nosankofa": fuel_files("B3", "B3_nosankofa")}
 D_CAP = [("pEmissionsCountry", "constraint/pEmissionsCountry_D.csv", "gha_D_pEmissionsCountry.csv"),
          ("pSettings", "pSettings_D.csv", "gha_D_pSettings.csv")]
-GAS_LOW = {
-    "B1_gaslow": [("pFuelPrice", "supply/pFuelPrice_gaslow.csv", "gha_GL1_pFuelPrice.csv"),
-                  ("pMaxFuellimit", "constraint/pMaxFuellimit_gaslow.csv", "gha_GL1_pMaxFuellimit.csv")],
-    "B2_gaslow": [("pFuelPrice", "supply/pFuelPrice_B2_gaslow.csv", "gha_GL2_pFuelPrice.csv"),
-                  ("pMaxFuellimit", "constraint/pMaxFuellimit_B2_gaslow.csv", "gha_GL2_pMaxFuellimit.csv")],
-}
-BUILD_WAPP = [("pGenDataInput", "supply/pGenDataInput_build_wapp.csv", "gha_build_wapp_pGenDataInput.csv"),
-              ("pStorageDataInput", "supply/pStorageDataInput_build_wapp.csv", "gha_build_wapp_pStorageDataInput.csv")]
-RFH_LINK = [("pTransferLimit", "trade/pTransferLimit_rfhigh.csv", "gha_rfhigh_pTransferLimit.csv")]
-RF_HIGH_FILES = {"B1_rfhigh": RFH_LINK,
-                 "B1_linkN": [("pTransferLimit", "trade/pTransferLimit_linkN.csv", "gha_linkN_pTransferLimit.csv")]}
+D_M80 = [("pEmissionsCountry", "constraint/pEmissionsCountry_Dm80.csv", "gha_Dm80_pEmissionsCountry.csv"),
+         ("pSettings", "pSettings_D.csv", "gha_D_pSettings.csv")]
 D_ETIP = [("pEmissionsCountry", "constraint/pEmissionsCountry_Detip.csv", "gha_Detip_pEmissionsCountry.csv"),
           ("pSettings", "pSettings_D.csv", "gha_D_pSettings.csv")]
 HYDRO_LOW = [("pAvailability", "supply/pAvailabilityCustom_hydro_low.csv", "gha_hydro_low_pAvailabilityCustom.csv")]
 DEM = {t: [("pDemandForecast", f"load/pDemandForecast_dem{t}.csv", f"gha_dem{t}_pDemandForecast.csv")] for t in ("high", "low")}
 SPC = {t: [("pCarbonPrice", f"constraint/pCarbonPrice_spc{t}.csv", f"gha_spc{t}_pCarbonPrice.csv"),
            ("pSettings", "pSettings_spc.csv", "gha_spc_pSettings.csv")] for t in ("low", "high")}
-def fuel_files(tag, name):
-    return [("pFuelPrice", f"supply/pFuelPrice_{name}.csv", f"gha_{tag}_pFuelPrice.csv"),
-            ("pMaxFuellimit", f"constraint/pMaxFuellimit_{name}.csv", f"gha_{tag}_pMaxFuellimit.csv")]
-SENS = {**GAS_LOW, **({} if ONE_ZONE else RF_HIGH_FILES), "D1_gaslow": D_CAP + GAS_LOW["B1_gaslow"],
-        "B1_demhigh": DEM["high"], "B1_demlow": DEM["low"], "D1_demlow": D_CAP + DEM["low"],
-        "D1_hydrolow": D_CAP + HYDRO_LOW,
-        "B1_sknet": fuel_files("SKN", "sknet"), "B1_nolng": fuel_files("NOLNG", "nolng"),
-        "B2_nolng": fuel_files("NOLNG2", "B2_nolng"),
-        "B1_indlow": fuel_files("INDLOW", "indlow"), "D1_indlow": D_CAP + fuel_files("INDLOW", "indlow"),
-        "B1_spclow": SPC["low"], "B1_spchigh": SPC["high"],
-        "B1_res18": [("pPlanningReserveMargin", "reserve/pPlanningReserveMargin_res18.csv", "gha_res18_pPlanningReserveMargin.csv")],
-        "D1_etip": D_ETIP, "D2_etip": D_ETIP + SANKOFA_CASES["B2_noupgrade"],
-        "D1_nonewgas": D_CAP + [("pGenDataInput", "supply/pGenDataInput_nonewgas.csv", "gha_nonewgas_pGenDataInput.csv")],
-        "B1_refloor": [("pGenDataInput", "supply/pGenDataInput_refloor.csv", "gha_refloor_pGenDataInput.csv"),
-                       ("pStorageDataInput", "supply/pStorageDataInput_refloor.csv", "gha_refloor_pStorageDataInput.csv")],
-        "D1_buildwapp": D_CAP + BUILD_WAPP,
-        "D1_pvx": D_CAP + [("pGenDataInput", "supply/pGenDataInput_pvx.csv", "gha_pvx_pGenDataInput.csv")]}
 PV_PACE = {k: [("pGenDataInput", f"supply/pGenDataInput_pv{k}.csv", f"gha_pv{k}_pGenDataInput.csv")] for k in (1000, 2000)}
 ST_CHEAP = [("pStorageDataInput", "supply/pStorageDataInput_stcheap.csv", "gha_stcheap_pStorageDataInput.csv")]
-NUC = [("pGenDataInput", "supply/pGenDataInput_nuc.csv", "gha_nuc_pGenDataInput.csv"),
-       ("pFuelPrice", "supply/pFuelPrice_nuc.csv", "gha_nuc_pFuelPrice.csv")]
+NONUC = [("pGenDataInput", "supply/pGenDataInput_nonuc.csv", "gha_nonuc_pGenDataInput.csv")]
 TRADE = [("zext", "trade/zext_trade.csv", "gha_trade_zext.csv"),
          ("pExtTransferLimit", "trade/pExtTransferLimit_trade.csv", "gha_trade_pExtTransferLimit.csv"),
          ("pTradePrice", "trade/pTradePrice_trade.csv", "gha_trade_pTradePrice.csv"),
          ("pMaxAnnualExternalTradeShare", "trade/pMaxAnnualExternalTradeShare_trade.csv",
           "gha_trade_pMaxAnnualExternalTradeShare.csv")]
-SENS.update({"B1_pv1000": PV_PACE[1000], "D1_pv1000": D_CAP + PV_PACE[1000], "D1_pv2000": D_CAP + PV_PACE[2000],
-             "B1_stcheap": ST_CHEAP, "D1_stcheap": D_CAP + ST_CHEAP,
-             "B1_nuc": NUC, "D1_nuc": D_CAP + NUC,
-             "B1_trade": TRADE + [("pSettings", "pSettings_trade.csv", "gha_trade_pSettings.csv")],
-             "B2_trade": TRADE + [("pSettings", "pSettings_trade.csv", "gha_trade_pSettings.csv")]
-                         + SANKOFA_CASES["B2_noupgrade"],
-             "D1_trade": D_CAP[:1] + TRADE + [("pSettings", "pSettings_Dtrade.csv", "gha_Dtrade_pSettings.csv")]})
-# added on 20 Dec 2026 (after S. Siggini's WAPP single-country run, LOG 19 Dec): no LNG at all at Tema, the PCN's
-# premise, on both paths; and the upgrade on the Paris path at a solar pace of 1 GW a year
-NOTEMA_LINK = [] if ONE_ZONE else [("pTransferLimit", "trade/pTransferLimit_notema.csv", "gha_notema_pTransferLimit.csv")]
-SENS.update({"B1_notema": fuel_files("NOTEMA", "notema") + NOTEMA_LINK,
-             "B2_notema": fuel_files("NOTEMA2", "B2_notema") + NOTEMA_LINK,
-             "D1_notema": D_CAP + fuel_files("NOTEMA", "notema") + NOTEMA_LINK,
-             "D2_notema": D_CAP + fuel_files("NOTEMA2", "B2_notema") + NOTEMA_LINK,
-             "D2_pv1000": D_CAP + SANKOFA_CASES["B2_noupgrade"] + PV_PACE[1000]})
-# added on 21 Dec 2026 (D. Chattopadhyay's proposals, e-mail of 21 Dec 2026): Sankofa without the upgrade as GNPC's
-# outlook less 80 MMscfd; the CCDR net-zero cap; nuclear when solar is held to 1 GW a year
-SENS.update({"B2_80": fuel_files("NOUP80", "B2_80"),
-             "D1_ccdr": [("pEmissionsCountry", "constraint/pEmissionsCountry_Dccdr.csv", "gha_Dccdr_pEmissionsCountry.csv"),
-                         ("pSettings", "pSettings_D.csv", "gha_D_pSettings.csv")],
-             "D1_nuc_pv1000": D_CAP + [("pGenDataInput", "supply/pGenDataInput_nucpv1000.csv",
-                                        "gha_nucpv1000_pGenDataInput.csv"),
-                                       ("pFuelPrice", "supply/pFuelPrice_nuc.csv", "gha_nuc_pFuelPrice.csv")]})
-# aligned with the inputs the team agreed on 21 Dec 2026 (e-mails of D. Chattopadhyay, S. Siggini, D. Sahai): the Paris
-# runs on the CCDR limits without the upgrade (the team's Sankofa table), and the team's gas prices
-SENS.update({"D2_ccdr": SENS["D1_ccdr"] + fuel_files("NOUP80", "B2_80"),
-             "B1_teamp": fuel_files("TEAMP", "teamp"), "B2_80_teamp": fuel_files("TEAMP2", "B2_80_teamp")})
+B2F = SANKOFA_CASES["B2_noupgrade"]
+SENS = {
+    # Sankofa
+    "B2_270": fuel_files("B2", "B2_270"), "D2_270": D_CAP + fuel_files("B2", "B2_270"),
+    "B1_sknet": fuel_files("SKN", "sknet"),
+    # gas
+    "B1_gaslow": fuel_files("GL1", "gaslow"), "B2_gaslow": fuel_files("GL2", "B2_gaslow"),
+    "D1_gaslow": D_CAP + fuel_files("GL1", "gaslow"),
+    "B1_nolng": fuel_files("NOLNG", "nolng"), "B2_nolng": fuel_files("NOLNG2", "B2_nolng"),
+    "B1_notema": fuel_files("NOTEMA", "notema"), "B2_notema": fuel_files("NOTEMA2", "B2_notema"),
+    "D1_notema": D_CAP + fuel_files("NOTEMA", "notema"), "D2_notema": D_CAP + fuel_files("NOTEMA2", "B2_notema"),
+    "B1_indlow": fuel_files("INDLOW", "indlow"), "D1_indlow": D_CAP + fuel_files("INDLOW", "indlow"),
+    "B1_v9p": fuel_files("V9P", "v9p"), "B2_v9p": fuel_files("V9P2", "B2_v9p"),
+    # demand and hydro
+    "B1_demhigh": DEM["high"], "B1_demlow": DEM["low"], "D1_demlow": D_CAP + DEM["low"],
+    "hydro_low": HYDRO_LOW, "D1_hydrolow": D_CAP + HYDRO_LOW,
+    # solar, storage, nuclear, gas plants
+    "B1_pv1000": PV_PACE[1000], "D1_pv1000": D_CAP + PV_PACE[1000], "D2_pv1000": D_CAP + B2F + PV_PACE[1000],
+    "D1_pv2000": D_CAP + PV_PACE[2000],
+    "B1_stcheap": ST_CHEAP, "D1_stcheap": D_CAP + ST_CHEAP, "D1_nonuc": D_CAP + NONUC,
+    "B1_refloor": [("pGenDataInput", "supply/pGenDataInput_refloor.csv", "gha_refloor_pGenDataInput.csv"),
+                   ("pStorageDataInput", "supply/pStorageDataInput_refloor.csv", "gha_refloor_pStorageDataInput.csv")],
+    "D1_nonewgas": D_CAP + [("pGenDataInput", "supply/pGenDataInput_nonewgas.csv", "gha_nonewgas_pGenDataInput.csv")],
+    # CO2 paths and prices
+    "D1_m80": D_M80, "D2_m80": D_M80 + B2F, "D1_etip": D_ETIP, "D2_etip": D_ETIP + B2F,
+    "B1_spclow": SPC["low"], "B1_spchigh": SPC["high"],
+    # trade
+    "B1_trade": TRADE + [("pSettings", "pSettings_trade.csv", "gha_trade_pSettings.csv")],
+    "B2_trade": TRADE + [("pSettings", "pSettings_trade.csv", "gha_trade_pSettings.csv")] + B2F,
+    "D1_trade": D_CAP[:1] + TRADE + [("pSettings", "pSettings_Dtrade.csv", "gha_Dtrade_pSettings.csv")],
+}
 VARIANTS = {**SANKOFA_CASES,
-    "D1": D_CAP, "D2_noupgrade": D_CAP + SANKOFA_CASES["B2_noupgrade"], "D3_nosankofa": D_CAP + SANKOFA_CASES["B3_nosankofa"],
-    "hydro_low": HYDRO_LOW,
-    "build_wapp": BUILD_WAPP, **SENS,
+    "D1": D_CAP, "D2_noupgrade": D_CAP + B2F, "D3_nosankofa": D_CAP + SANKOFA_CASES["B3_nosankofa"],
+    **SENS,
     "calib2025_outages": [x for x in CAL if x[0] != "pAvailability"]
                          + [("pAvailability", "supply/pAvailabilityCustom_calib2025_outages.csv",
                              "gha_calib2025_outages_pAvailabilityCustom.csv")],
@@ -836,11 +871,35 @@ def _first_use(seen, variants):                      # a file shared by several 
     return seen
 write("gha_scenario_files.csv", ["path", "from", "scenario", "input"],
       list(_first_use({path: [path, f"extracted/{src}", "calib2025", p_] for p_, path, src in CAL}, VARIANTS).values()))
+# v11: emission factors on the higher heating value, as the model's MMBtu (gas at 1,100 Btu/scf; heat rates checked
+# against the fuel burned in 2025, Energy Outlook 2026): US EPA, GHG Emission Factors Hub (2024), Table 1, kg CO2 per
+# MMBtu: natural gas 53.06, residual fuel oil No. 6 75.10, crude oil 74.54 (LFO: light crude oil and DFO), distillate
+# No. 2 73.96 (Diesel); the EPM resource had the IPCC net-calorific values (gas 0.0592), about 11% higher. LNGW, the LNG
+# sent west, as gas. Read through config.csv (input_readers.gms: pFuelCarbonContent, pTechFuel), not the resources
+RES = HERE.parent / "epm" / "resources"
+with open(RES / "pFuelCarbonContent.csv", encoding="utf-8-sig", newline="") as fh:
+    fc = list(csv.reader(fh))
+EF = {"Gas": 0.05306, "LNG": 0.05306, "HFO": 0.07510, "LFO": 0.07454, "Diesel": 0.07396}
+fc_out = [[r[0], num(EF[r[0]]) if r[0] in EF else r[1]] for r in fc[1:] if r]
+fc_out.append(["LNGW", num(EF["LNG"])])
+write("gha_pFuelCarbonContent.csv", fc[0], fc_out)
+with open(RES / "pTechFuel.csv", encoding="utf-8-sig", newline="") as fh:
+    tf = list(csv.reader(fh))
+assert not any(r and r[0] in ("CCGT", "OCGT") and r[1] == "LNGW" for r in tf)
+assert max(int(float(r[4])) for r in tf[1:] if r and r[4]) < min(LNGW_IDX.values())
+write("gha_pTechFuel.csv", tf[0], [r for r in tf[1:] if r] + [["CCGT", "LNGW", "0", "0", str(LNGW_IDX["CCGT"])],
+                                                             ["OCGT", "LNGW", "0", "0", str(LNGW_IDX["OCGT"])]])
+hc, rc = read("config.csv")
+write("gha_config.csv", hc, [list(r) for r in rc] + [
+    ["Fuel CO2 content, HHV (Unit: tCO2/MMBtu)", "pFuelCarbonContent", "supply/pFuelCarbonContent.csv"],
+    ["Technology-fuel map with LNGW (Unit: index)", "pTechFuel", "supply/pTechFuel.csv"]])
 # the two trade tables that current EPM reads and data_wapp lacks: headers only, as in data_test
 write("gha_pContractedTradeFlag.csv", ["zone1", "zone2", "q", "value"], [])
 write("gha_pContractedTradeEnergy.csv", ["zone1", "zone2", "q"], [])
 write("gha_new_files.csv", ["path", "from"], [["trade/pContractedTradeFlag.csv", "extracted/gha_pContractedTradeFlag.csv"],
-                                              ["trade/pContractedTradeEnergy.csv", "extracted/gha_pContractedTradeEnergy.csv"]])
+                                              ["trade/pContractedTradeEnergy.csv", "extracted/gha_pContractedTradeEnergy.csv"],
+                                              ["supply/pFuelCarbonContent.csv", "extracted/gha_pFuelCarbonContent.csv"],
+                                              ["supply/pTechFuel.csv", "extracted/gha_pTechFuel.csv"]])
 write("gha_zcmap.csv", ["z", "c"], [[ZONE, "Ghana"]] + ([] if ONE_ZONE else [[ZONE_SW, "Ghana"]]))
 write("gha_y.csv", ["y"], [[y] for y in MODEL_YEARS])
 # hourly shapes of gha_timeseries.py for both zones

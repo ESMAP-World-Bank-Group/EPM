@@ -164,12 +164,24 @@
       "key": "Abbreviation",
       "value": "Value",
       "set": {
-        "fEnableInternalExchange": 0
+        "fEnableInternalExchange": 0,
+        "CO2backstop": 300,
+        "fApplyCountrySpinReserveConstraint": 1,
+        "sReserveMarginPct": 0.18
       },
-      "note": "WAPP settings; one zone since v10 (21 Dec 2026), so no exchange between internal zones.",
+      "note": "WAPP settings; one zone since v10 (no exchange between internal zones); v11 CO2 backstop 300 USD/t (the team), country spinning reserve on, reserve margin 18% (GRIDCo ESP 2025 Table 4.3).",
       "resource": "pSettings",
       "rows_in": 71,
       "rows_out": 71
+    },
+    {
+      "action": "table",
+      "path": "config.csv",
+      "from": "extracted/gha_config.csv",
+      "note": "v11 - data_wapp config plus pFuelCarbonContent and pTechFuel read from data_ghana (HHV emission factors; the LNGW fuel).",
+      "resource": "config",
+      "rows_in": 51,
+      "rows_out": 53
     },
     {
       "action": "table",
@@ -187,7 +199,7 @@
       "note": "Model years since v10 (21 Dec 2026, the user) - every year to 2035, then every two years to 2050 (data_wapp had 2026-2035, 2040, 2045, 2050).",
       "resource": "y",
       "rows_in": 13,
-      "rows_out": 18
+      "rows_out": 20
     },
     {
       "action": "table",
@@ -223,7 +235,7 @@
       "note": "WAPP Ghana plants; capacities of ec_es_2026 Table 3.5; heat rates and first fuels of wb_dispatch_2022; committed plants 2026-2029 of gridco_esp_2025 Table 6.4; new gas plants on LNG.",
       "resource": "pGenDataInput",
       "rows_in": 511,
-      "rows_out": 51
+      "rows_out": 52
     },
     {
       "action": "table",
@@ -284,7 +296,7 @@
       "note": "WAPP model's Ghana prices; Gas = West pool (Jubilee/TEN, Sankofa), LNG = East pool (N-Gas, Shell, Tema room), each at the volume-weighted price of its sources; LCO, DFO 17.24 and HFO 15.16 (ec_eo_2026).",
       "resource": "pFuelPrice",
       "rows_in": 79,
-      "rows_out": 6
+      "rows_out": 8
     },
     {
       "action": "empty",
@@ -346,7 +358,7 @@
       "note": "Gas = West pool, GNPC flows less industry at 1,100 Btu/scf, times 0.921 (2025); LNG = East pool, N-Gas and Shell less what industry the West cannot serve, plus the Tema room (gridco_esp_2025 p. 96) from 2028.",
       "resource": "pMaxFuellimit",
       "rows_in": 18,
-      "rows_out": 2
+      "rows_out": 3
     },
     {
       "action": "empty",
@@ -411,7 +423,7 @@
       "note": "calib2025, the 2025 check with the fleet of 2025 (gha_assemble.py).",
       "resource": "scenarios",
       "rows_in": 50,
-      "rows_out": 15
+      "rows_out": 14
     },
     {
       "action": "files",
@@ -420,7 +432,7 @@
       "resource": "scenario tables",
       "path": "extracted/gha_scenario_files.csv",
       "rows_in": 0,
-      "rows_out": 62,
+      "rows_out": 56,
       "files": [
         "y_calib2025.csv",
         "pSettings_calib2025.csv",
@@ -434,55 +446,49 @@
         "constraint/pMaxFuellimit_B3_nosankofa.csv",
         "constraint/pEmissionsCountry_D.csv",
         "pSettings_D.csv",
-        "supply/pAvailabilityCustom_hydro_low.csv",
-        "supply/pGenDataInput_build_wapp.csv",
-        "supply/pStorageDataInput_build_wapp.csv",
+        "supply/pFuelPrice_B2_270.csv",
+        "constraint/pMaxFuellimit_B2_270.csv",
+        "supply/pFuelPrice_sknet.csv",
+        "constraint/pMaxFuellimit_sknet.csv",
         "supply/pFuelPrice_gaslow.csv",
         "constraint/pMaxFuellimit_gaslow.csv",
         "supply/pFuelPrice_B2_gaslow.csv",
         "constraint/pMaxFuellimit_B2_gaslow.csv",
-        "load/pDemandForecast_demhigh.csv",
-        "load/pDemandForecast_demlow.csv",
-        "supply/pFuelPrice_sknet.csv",
-        "constraint/pMaxFuellimit_sknet.csv",
         "supply/pFuelPrice_nolng.csv",
         "constraint/pMaxFuellimit_nolng.csv",
         "supply/pFuelPrice_B2_nolng.csv",
         "constraint/pMaxFuellimit_B2_nolng.csv",
+        "supply/pFuelPrice_notema.csv",
+        "constraint/pMaxFuellimit_notema.csv",
+        "supply/pFuelPrice_B2_notema.csv",
+        "constraint/pMaxFuellimit_B2_notema.csv",
         "supply/pFuelPrice_indlow.csv",
         "constraint/pMaxFuellimit_indlow.csv",
-        "constraint/pCarbonPrice_spclow.csv",
-        "pSettings_spc.csv",
-        "constraint/pCarbonPrice_spchigh.csv",
-        "reserve/pPlanningReserveMargin_res18.csv",
-        "constraint/pEmissionsCountry_Detip.csv",
-        "supply/pGenDataInput_nonewgas.csv",
-        "supply/pGenDataInput_refloor.csv",
-        "supply/pStorageDataInput_refloor.csv",
-        "supply/pGenDataInput_pvx.csv",
+        "supply/pFuelPrice_v9p.csv",
+        "constraint/pMaxFuellimit_v9p.csv",
+        "supply/pFuelPrice_B2_v9p.csv",
+        "constraint/pMaxFuellimit_B2_v9p.csv",
+        "load/pDemandForecast_demhigh.csv",
+        "load/pDemandForecast_demlow.csv",
+        "supply/pAvailabilityCustom_hydro_low.csv",
         "supply/pGenDataInput_pv1000.csv",
         "supply/pGenDataInput_pv2000.csv",
         "supply/pStorageDataInput_stcheap.csv",
-        "supply/pGenDataInput_nuc.csv",
-        "supply/pFuelPrice_nuc.csv",
+        "supply/pGenDataInput_nonuc.csv",
+        "supply/pGenDataInput_refloor.csv",
+        "supply/pStorageDataInput_refloor.csv",
+        "supply/pGenDataInput_nonewgas.csv",
+        "constraint/pEmissionsCountry_Dm80.csv",
+        "constraint/pEmissionsCountry_Detip.csv",
+        "constraint/pCarbonPrice_spclow.csv",
+        "pSettings_spc.csv",
+        "constraint/pCarbonPrice_spchigh.csv",
         "trade/zext_trade.csv",
         "trade/pExtTransferLimit_trade.csv",
         "trade/pTradePrice_trade.csv",
         "trade/pMaxAnnualExternalTradeShare_trade.csv",
         "pSettings_trade.csv",
         "pSettings_Dtrade.csv",
-        "supply/pFuelPrice_notema.csv",
-        "constraint/pMaxFuellimit_notema.csv",
-        "supply/pFuelPrice_B2_notema.csv",
-        "constraint/pMaxFuellimit_B2_notema.csv",
-        "supply/pFuelPrice_B2_80.csv",
-        "constraint/pMaxFuellimit_B2_80.csv",
-        "constraint/pEmissionsCountry_Dccdr.csv",
-        "supply/pGenDataInput_nucpv1000.csv",
-        "supply/pFuelPrice_teamp.csv",
-        "constraint/pMaxFuellimit_teamp.csv",
-        "supply/pFuelPrice_B2_80_teamp.csv",
-        "constraint/pMaxFuellimit_B2_80_teamp.csv",
         "supply/pAvailabilityCustom_calib2025_outages.csv"
       ]
     },
@@ -490,14 +496,16 @@
       "action": "files",
       "allow_empty": true,
       "from": "extracted/gha_new_files.csv",
-      "note": "pContractedTradeFlag and pContractedTradeEnergy, read by current EPM and missing from data_wapp; headers only, as in data_test.",
+      "note": "pContractedTradeFlag and pContractedTradeEnergy, read by current EPM and missing from data_wapp (headers only, as in data_test); v11 - supply/pFuelCarbonContent.csv (US EPA GHG Emission Factors Hub 2024, HHV; LNGW as gas) and supply/pTechFuel.csv (EPM resource plus LNGW, FuelIndex 36 and 37), read through config.csv.",
       "resource": "new trade tables",
       "path": "extracted/gha_new_files.csv",
       "rows_in": 0,
-      "rows_out": 2,
+      "rows_out": 4,
       "files": [
         "trade/pContractedTradeFlag.csv",
-        "trade/pContractedTradeEnergy.csv"
+        "trade/pContractedTradeEnergy.csv",
+        "supply/pFuelCarbonContent.csv",
+        "supply/pTechFuel.csv"
       ]
     }
   ]

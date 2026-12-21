@@ -1,3 +1,5 @@
 path,from
 trade/pContractedTradeFlag.csv,extracted/gha_pContractedTradeFlag.csv
 trade/pContractedTradeEnergy.csv,extracted/gha_pContractedTradeEnergy.csv
+supply/pFuelCarbonContent.csv,extracted/gha_pFuelCarbonContent.csv
+supply/pTechFuel.csv,extracted/gha_pTechFuel.csv

@@ -177,7 +177,15 @@ resources:
     value: Value
     set:
       fEnableInternalExchange: 0
-    note: WAPP settings; one zone since v10 (21 Dec 2026), so no exchange between internal zones.
+      CO2backstop: 300
+      fApplyCountrySpinReserveConstraint: 1
+      sReserveMarginPct: 0.18
+    note: WAPP settings; one zone since v10 (no exchange between internal zones); v11 CO2 backstop 300 USD/t (the team), country spinning reserve on, reserve margin 18% (GRIDCo ESP 2025 Table 4.3).
+  config:
+    action: table
+    path: config.csv
+    from: extracted/gha_config.csv
+    note: v11 - data_wapp config plus pFuelCarbonContent and pTechFuel read from data_ghana (HHV emission factors; the LNGW fuel).
   zcmap:
     action: table
     path: zcmap.csv
@@ -316,4 +324,4 @@ resources:
     action: files
     allow_empty: true
     from: extracted/gha_new_files.csv
-    note: pContractedTradeFlag and pContractedTradeEnergy, read by current EPM and missing from data_wapp; headers only, as in data_test.
+    note: pContractedTradeFlag and pContractedTradeEnergy, read by current EPM and missing from data_wapp (headers only, as in data_test); v11 - supply/pFuelCarbonContent.csv (US EPA GHG Emission Factors Hub 2024, HHV; LNGW as gas) and supply/pTechFuel.csv (EPM resource plus LNGW, FuelIndex 36 and 37), read through config.csv.
