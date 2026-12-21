@@ -81,11 +81,15 @@ GAS_SUP = {
 # net cost to Ghana below 4.5); no LNG beyond the Shell contract ("<case>_nolng"): the Tema terminal's room left out;
 # no LNG at all ("<case>_notema"): Tema lands no cargo (none received as of March 2026, Citi Newsroom "The Merry
 # Alchemists of Tema"), neither the Shell contract nor the room; the East keeps N-Gas only, at its price
-# "noup80" (option a of D. Chattopadhyay, e-mail of 21 Dec 2026, after D. Sahai, 18 Dec 2026: the upgrade "enables
-# the production of an additional 80 mmscfd of gas from 2028 - 2036 through an acceleration of production"; "Since
-# Sankofa volume drops below 80 mmscfd beyond 2036 - I suggest we use those numbers rather than 80"): GNPC's outlook
-# less 80 MMscfd from 2028, or less all of it where it is below 80 (2040 on); priced as "noup" (no term-sheet terms)
-FLAGS = ("_low", "_net", "_nolng", "_indlow", "_notema")
+# "noup80": the Sankofa table the team agreed on 21 Dec 2026 (D. Chattopadhyay, e-mail "RE: Ghana least cost plan for
+# PA check", 21 Dec 2026, table "w/o Sankofa Gye Nyame"; D. Sahai: "I'm okay with the assumptions"): GNPC's outlook
+# less 80 MMscfd in 2028-2035 (253, ..., 252, 208, 154), the outlook itself before and after; priced as the upgrade
+# case ("up"), so that only the volume differs, as in the team's runs
+# the team's prices ("<case>_teamp", variant; S. Siggini, e-mail of 21 Dec 2026, from B. Sinanan's 'Domestic Gas vs
+# LNG' note): LNG at 10 USD/MMBtu with no volume limit (D. Chattopadhyay, same thread: "LNG (unlimited volume ...)"),
+# here the Tema room at 2,000 MMscfd from 2028; the gas of the WAGP (N-Gas) delivered at 9.70 USD/MMBtu
+FLAGS = ("_low", "_net", "_nolng", "_indlow", "_notema", "_teamp")
+P_NGAS_TEAM, P_LNG_TEAM, ROOM_TEAM = 9.70, 10.0, 2000.0
 def base_case(case):
     for f in FLAGS:
         case = case.replace(f, "")
@@ -98,7 +102,7 @@ def sk_vol(y, case="up"):
     if case == "none":
         return 0.0
     if case == "noup80":
-        return v if y <= 2027 else max(v - 80.0, 0.0)
+        return v - 80.0 if 2028 <= y <= 2035 else v
     return min(v, 270.0) if y <= 2036 else 0.0
 def sup(src, y, case="up"):
     if src == "sankofa":
@@ -134,7 +138,7 @@ def p_sankofa(y, case="up"):
         return SK[2025]["I"]
     if "_net" in case:
         return SK[min(y, 2042)]["Q"]
-    if base_case(case) in ("noup", "noup80"):
+    if base_case(case) == "noup":
         return SK[min(y, 2036)]["I"]
     if v <= 0:
         return 0.0
@@ -176,16 +180,19 @@ def pools(y, case="up"):
     s = {k: sup(k, y, case) for k in GAS_SUP}
     W, E = s["jubtem"] + s["sankofa"], s["ngas"] + s["lng"]
     ind = industry(y, case); iw = min(ind, W); ie = ind - iw
-    room_p = 400 - s["lng"] if y >= 2028 and "_notema" not in case else 0.0  # the price counts the room in every
-    room = room_p if "_nolng" not in case else 0.0           # case but "_notema", so that "_nolng" changes the volume only
+    team = "_teamp" in case
+    room_p = ((ROOM_TEAM if team else 400) - s["lng"]) if y >= 2028 and "_notema" not in case else 0.0  # the price
+    room = room_p if "_nolng" not in case else 0.0  # counts the room in every case but "_notema", so "_nolng" changes the volume only
     pw = (s["jubtem"] * P_JUB + s["sankofa"] * p_sankofa(y, case)) / W if W else 0.0
-    pe = (s["ngas"] * P_NGAS + (s["lng"] + room_p) * P_LNG) / (s["ngas"] + s["lng"] + room_p)
+    pn, pl = (P_NGAS_TEAM, P_LNG_TEAM) if team else (P_NGAS, P_LNG)
+    pe = (s["ngas"] * pn + (s["lng"] + room_p) * pl) / (s["ngas"] + s["lng"] + room_p)
     return dict(W=W, E=E, iw=iw, ie=ie, room=room, pw=pw, pe=pe,
                 capW=max(W - iw, 0.0) * MMSCFD_TO_MMMBTU * DELIVERY,
                 capE=(max(E - ie, 0.0) + room) * MMSCFD_TO_MMMBTU * DELIVERY_E)
 GAS_TABLES = (("up", ""), ("noup", "_noup"), ("none", "_none"), ("up_low", "_low"), ("noup_low", "_noup_low"),
               ("up_net", "_net"), ("up_nolng", "_nolng"), ("noup_nolng", "_noup_nolng"), ("up_indlow", "_indlow"),
-              ("up_notema", "_notema"), ("noup_notema", "_noup_notema"), ("noup80", "_noup80"))
+              ("up_notema", "_notema"), ("noup_notema", "_noup_notema"), ("noup80", "_noup80"),
+              ("up_teamp", "_teamp"), ("noup80_teamp", "_noup80_teamp"))
 for case, suffix in GAS_TABLES:
     gas_rows = []
     for y in YEARS:
@@ -563,7 +570,8 @@ write("gha_pFuelPrice.csv", hf, fp)
 write("gha_pMaxFuellimit.csv", hm, mf)
 for case, tag in (("noup", "B2"), ("none", "B3"), ("up_low", "GL1"), ("noup_low", "GL2"), ("up_net", "SKN"),
                   ("up_nolng", "NOLNG"), ("noup_nolng", "NOLNG2"), ("up_indlow", "INDLOW"),
-                  ("up_notema", "NOTEMA"), ("noup_notema", "NOTEMA2"), ("noup80", "NOUP80")):
+                  ("up_notema", "NOTEMA"), ("noup_notema", "NOTEMA2"), ("noup80", "NOUP80"),
+                  ("up_teamp", "TEAMP"), ("noup80_teamp", "TEAMP2")):
     f_, m_ = fuel_tables(case)
     write(f"gha_{tag}_pFuelPrice.csv", hf, f_)
     write(f"gha_{tag}_pMaxFuellimit.csv", hm, m_)
@@ -608,8 +616,7 @@ write("gha_D_pSettings.csv", hp, d_set)
 epath = {int(r[0]): (r[3] if len(r) > 3 else "") for r in csv.reader(open(OUT / "gha_D_path.csv", encoding="utf-8")) if r[0] != "y"}
 write("gha_Detip_pEmissionsCountry.csv", he, [["Ghana"] + [num(round(float(epath[int(y)]) * 1e6)) if epath.get(int(y)) else "999999999"
                                                            for y in he[1:]]])
-# CCDR path (sensitivity, 21 Dec 2026): the Ghana CCDR energy annex net-zero cap, 4 Mt in 2040 (Table 1, PDF p. 3),
-# on the shape of the D path (gha_co2_path.py)
+# CCDR path (sensitivity, 21 Dec 2026): the limits the team agreed, derived from the Ghana CCDR (gha_co2_path.py)
 kpath = {int(r[0]): (r[4] if len(r) > 4 else "") for r in csv.reader(open(OUT / "gha_D_path.csv", encoding="utf-8")) if r[0] != "y"}
 write("gha_Dccdr_pEmissionsCountry.csv", he, [["Ghana"] + [num(round(float(kpath[int(y)]) * 1e6)) if kpath.get(int(y)) else "999999999"
                                                             for y in he[1:]]])
@@ -802,6 +809,10 @@ SENS.update({"B2_80": fuel_files("NOUP80", "B2_80"),
              "D1_nuc_pv1000": D_CAP + [("pGenDataInput", "supply/pGenDataInput_nucpv1000.csv",
                                         "gha_nucpv1000_pGenDataInput.csv"),
                                        ("pFuelPrice", "supply/pFuelPrice_nuc.csv", "gha_nuc_pFuelPrice.csv")]})
+# aligned with the inputs the team agreed on 21 Dec 2026 (e-mails of D. Chattopadhyay, S. Siggini, D. Sahai): the Paris
+# runs on the CCDR limits without the upgrade (the team's Sankofa table), and the team's gas prices
+SENS.update({"D2_ccdr": SENS["D1_ccdr"] + fuel_files("NOUP80", "B2_80"),
+             "B1_teamp": fuel_files("TEAMP", "teamp"), "B2_80_teamp": fuel_files("TEAMP2", "B2_80_teamp")})
 VARIANTS = {**SANKOFA_CASES,
     "D1": D_CAP, "D2_noupgrade": D_CAP + SANKOFA_CASES["B2_noupgrade"], "D3_nosankofa": D_CAP + SANKOFA_CASES["B3_nosankofa"],
     "hydro_low": HYDRO_LOW,

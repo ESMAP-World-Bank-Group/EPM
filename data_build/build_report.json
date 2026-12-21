@@ -420,7 +420,7 @@
       "resource": "scenario tables",
       "path": "extracted/gha_scenario_files.csv",
       "rows_in": 0,
-      "rows_out": 58,
+      "rows_out": 62,
       "files": [
         "y_calib2025.csv",
         "pSettings_calib2025.csv",
@@ -479,6 +479,10 @@
         "constraint/pMaxFuellimit_B2_80.csv",
         "constraint/pEmissionsCountry_Dccdr.csv",
         "supply/pGenDataInput_nucpv1000.csv",
+        "supply/pFuelPrice_teamp.csv",
+        "constraint/pMaxFuellimit_teamp.csv",
+        "supply/pFuelPrice_B2_80_teamp.csv",
+        "constraint/pMaxFuellimit_B2_80_teamp.csv",
         "supply/pAvailabilityCustom_calib2025_outages.csv"
       ]
     },

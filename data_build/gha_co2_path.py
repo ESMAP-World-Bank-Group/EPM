@@ -10,10 +10,11 @@ The same cap for D1, D2 and D3: the path belongs to the country, not to the gas 
 Variant ETIP (Energy Transition and Investment Plan, Sept 2023, executive summary: emissions "peak around mid 2030s
 and begin a rapid decline thereafter", net zero by 2060; its power path is only a chart): no cap to 2035, then a
 straight line from B1's 2035 emissions to zero in 2060.
-Variant CCDR (added 21 Dec 2026, proposed by D. Chattopadhyay, e-mail of 21 Dec 2026): the net-zero cap of the Ghana
-CCDR energy annex, "4 Mton CO2eq in 2040" (A. Pechevy, Dec 2022, Table 1, PDF p. 3; the annex gives no other year).
-Same shape as the D path, only the 2040 end point changes: no cap to 2030; 2031-2040 a straight line from B1's 2030
-emissions to 4 Mt; 2041-2060 a straight line to zero in 2060 (2045: 3 Mt, 2050: 2 Mt).
+Variant CCDR: the limits the team agreed on 21 Dec 2026 (S. Siggini, e-mail "Re: Ghana least cost plan for PA
+check", 21 Dec 2026, "derived from the CCDR note"; confirmed by S. Pandey and D. Sahai, same thread): 5.62 Mt in 2031
+to 4 Mt in 2040 and 3.77 Mt in 2045 (CCDR energy annex: "4 Mton CO2eq in 2040", Table 1, PDF p. 3); no cap to 2030;
+after 2045 held at the 2045 value (placeholder: the team's runs stop in 2045). It replaces the straight line of the
+first CCDR run (21 Dec 2026, B1's 2030 emissions to 4 Mt in 2040).
 
 Usage (epm_env): python -I gha_co2_path.py B1_RUN_DIR   ->  extracted/gha_D_path.csv (y, b1_mt, cap_mt, etip_mt, ccdr_mt)
 """
@@ -44,15 +45,15 @@ def etip(y):
     return None if y <= 2035 else b1[2035] * max(0.0, (2060 - y) / 25)
 
 
-CCDR_2040 = 4.0
+CCDR_TEAM = {2031: 5.624503906, 2032: 5.409226842, 2033: 5.272776906, 2034: 5.102383471, 2035: 4.940320479,
+             2036: 4.742382764, 2037: 4.556155942, 2038: 4.332469307, 2039: 4.182194187, 2040: 4.0,
+             2041: 3.991613106, 2042: 3.966198508, 2043: 3.921750961, 2044: 3.85609037, 2045: 3.766848439}
 
 
 def ccdr(y):
     if y <= 2030:
         return None
-    if y <= 2040:
-        return e30 + (CCDR_2040 - e30) * (y - 2030) / 10
-    return CCDR_2040 * max(0.0, (2060 - y) / 20)
+    return CCDR_TEAM.get(y, CCDR_TEAM[2045])
 
 
 out = Path(__file__).parent / "extracted" / "gha_D_path.csv"
