@@ -3,6 +3,7 @@ tech,fuel,Processing,Color
 Nuclear,Uranium,Nuclear,pink
 CCGT,Gas,Gas,lightcoral
 CCGT,LNG,Gas,lightcoral
+CCGT,LNGW,Gas,lightcoral
 ST,Coal,Coal,dimgray
 ST,DomesticCoal,Coal,dimgray
 ST,ImportedCoal,Coal,silver
@@ -11,6 +12,7 @@ ST,Lignite,Coal,lightgray
 OCGT,Diesel,Diesel,saddlebrown
 OCGT,Gas,Gas,lightcoral
 OCGT,LNG,Gas,lightcoral
+OCGT,LNGW,Gas,lightcoral
 OCGT,HFO,Diesel,saddlebrown
 ICE,Diesel,Diesel,saddlebrown
 ICE,HFO,Diesel,saddlebrown
