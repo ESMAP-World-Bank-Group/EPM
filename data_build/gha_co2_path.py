@@ -59,10 +59,10 @@ out = Path(__file__).parent / "extracted" / "gha_D_path.csv"
 with open(out, "w", newline="", encoding="utf-8") as fh:
     w = csv.writer(fh, lineterminator="\n")
     w.writerow(["y", "b1_mt", "cap_mt", "etip_mt", "ccdr_mt"])
-    for y in sorted(b1):
+    for y in range(2025, 2051):                          # every year (v10): the rules are formulas of B1's years
         cy, ey, ky = cap(y), etip(y), ccdr(y)
-        w.writerow([y, round(b1[y], 4), "" if cy is None else round(cy, 4), "" if ey is None else round(ey, 4),
-                    "" if ky is None else round(ky, 4)])
+        w.writerow([y, round(b1[y], 4) if y in b1 else "", "" if cy is None else round(cy, 4),
+                    "" if ey is None else round(ey, 4), "" if ky is None else round(ky, 4)])
 print(f"B1 run {run.parent.name}/{run.name}: 2030 {e30:.3f} Mt, 2040 {e40:.3f} Mt; cap 2035 {cap(2035):.3f}, "
       f"2040 {cap(2040):.3f}, 2045 {cap(2045):.3f}, 2050 {cap(2050):.3f} Mt; ETIP 2040 {etip(2040):.3f}, 2050 "
       f"{etip(2050):.3f} Mt; CCDR 2035 {ccdr(2035):.3f}, 2040 {ccdr(2040):.3f} Mt -> {out.name}")

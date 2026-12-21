@@ -20,6 +20,8 @@ by main.gms since the change of 18 Dec 2026 (approved by the user); see DUAL bel
 Decarbonization runs D1-D3: the CO2 cap of gha_co2_path.py (run it on B1 first; it writes extracted/gha_D_path.csv).
 Added 21 Dec 2026 (D. Chattopadhyay's proposals, e-mail of 21 Dec 2026): Sankofa without the upgrade as +80 MMscfd
 ("noup80"), the CCDR net-zero cap (4 Mt in 2040), nuclear with solar at 1 GW a year.
+Model v10 (21 Dec 2026, the user's decision): one zone (ONE_ZONE; the two gas pools stay, tied to the plants) and the
+model years MODEL_YEARS (every year to 2035, then every two years to 2050).
 """
 import csv, sys
 from pathlib import Path
@@ -30,6 +32,15 @@ HERE = Path(__file__).resolve().parent
 REF = HERE.parent / "epm" / "input" / "data_wapp"
 OUT = HERE / "extracted"
 YEARS = [2025] + list(range(2026, 2051))
+# model years (v10; the user, 21 Dec 2026: "run entre 2035 et 45 aussi ... des 2-steps"): every year to 2035, then
+# every two years to 2050, so 2040 (the year of the Paris and CCDR caps) and 2042 (the end of the extended GSA and of
+# the IDA guarantee) are in; data_wapp had 2026-2035, 2040, 2045, 2050
+MODEL_YEARS = list(range(2026, 2036)) + list(range(2036, 2051, 2))
+# one zone (v10, the user's decision of 21 Dec 2026): in v9 the link between the South-West and the rest never bound
+# (B1 with the link at its non-firm limit, or with the reverse flow at 225 MMscfd: the same results to the fourth
+# decimal, LOG 21 Dec 2026), so the zones are merged; the two gas pools (West, East) stay, tied to the plants. With
+# ONE_ZONE False the code builds the two zones of v9.
+ONE_ZONE = True
 MONTHS = [f"Q{m}" for m in range(1, 13)]
 DRY = {1, 2, 3, 4, 5, 11, 12}               # WAPP 2026 seasons: dry Jan-May, Nov-Dec; wet Jun-Oct (Changes2026.docx)
 MMSCFD_TO_MMMBTU = 365 * 1100 / 1e6        # million MMBtu a year per MMscfd, at 1,100 Btu/scf (GNPC price model)
@@ -274,7 +285,7 @@ gen_base = list(byg.values()) + added
 # Chirano; ESP 2025 Table 4.1), Rotan at Aboadze, and the Winneba and Gomoa solar plants; everything else is in the
 # rest ("Ghana"). The solar candidate is split between the zones as the IPSMP 2023 limits on new solar by zone (Table
 # 25: South-West 845 of 3,462.5 MW), the battery candidate the same way.
-ZONE, ZONE_SW = "Ghana", "Ghana_SW"
+ZONE, ZONE_SW = "Ghana", ("Ghana" if ONE_ZONE else "Ghana_SW")
 SW_PLANTS = {"TAPCO_IPP", "TAPCO_T3", "TICO", "Amandi_IPP", "KARPOWERIII_IPP", "Genser", "Rotan_Aboadze",
              "Winneba (BXC solar)_IPP", "Meinenergy_IPP"}
 assert SW_PLANTS <= {r[I["g"]] for r in gen_base}, SW_PLANTS - {r[I["g"]] for r in gen_base}
@@ -292,7 +303,7 @@ def write_gen(name, rows):
         if r[I["g"]] in SW_PLANTS:
             r[I["z"]] = ZONE_SW
         out += (split_candidate(r, I["g"], I["z"], (I["Capacity"], I["BuildLimitperYear"]), "PV_CAND_SW")
-                if r[I["g"]] == "PV_CAND_Ghana" else [r])
+                if r[I["g"]] == "PV_CAND_Ghana" and not ONE_ZONE else [r])
     write(name, h, out)
 write_gen("gha_pGenDataInput.csv", gen_base)
 gen_wapp = [list(r) for r in gen_base]
@@ -417,7 +428,7 @@ write("gha_calib2025_outages_pAvailabilityCustom.csv", ["g"] + MONTHS,
       [[r[0]] + [round(OUTAGES_2025[r[0]], 4)] * 12 if r[0] in OUTAGES_2025 else r for r in cal_av])
 hd, rows_d = read("supply/pAvailabilityDefault.csv")
 avd = [r[:3] + [r[3] if m in DRY else r[4] for m in range(1, 13)] for r in rows_d if r[0] == "Ghana"]
-write("gha_pAvailabilityDefault.csv", hd[:3] + MONTHS, avd + [[ZONE_SW] + r[1:] for r in avd])
+write("gha_pAvailabilityDefault.csv", hd[:3] + MONTHS, avd + ([] if ONE_ZONE else [[ZONE_SW] + r[1:] for r in avd]))
 
 # ---- zone rows, fuels, caps, emissions -------------------------------------------------------------------------
 def ghana_rows(rel, col=0, out=None, fix=None, both_zones=False):
@@ -425,7 +436,8 @@ def ghana_rows(rel, col=0, out=None, fix=None, both_zones=False):
     sel = [r for r in rr if r[col] == "Ghana"]
     if fix:
         sel = [fix(hh, r) for r in sel]
-    write(out, hh, sel + ([[ZONE_SW if i == col else v for i, v in enumerate(r)] for r in sel] if both_zones else []))
+    write(out, hh, sel + ([[ZONE_SW if i == col else v for i, v in enumerate(r)] for r in sel]
+                          if both_zones and not ONE_ZONE else []))
     return hh, sel
 # demand by zone: South-West 23.1% of the demand in 2025: 23.6% of domestic demand (IPSMP 2018 assumptions book,
 # sheet DemandProjections_RefCase row 16, 2017 generation requirement by zone, without exports) and the exports to
@@ -444,6 +456,8 @@ def sw_share(y):
     y = min(max(y, 2025), 2040)
     return SW_2025 * (Z18[y][0] / Z18[2025][0]) / ((Z18[y][1] - VALCO_18) / (Z18[2025][1] - VALCO_18))
 def split_demand(hh, rows):
+    if ONE_ZONE:
+        return [[ZONE] + list(r)[1:] for r in rows]
     out = []
     for zone, f in ((ZONE, lambda y: 1 - sw_share(y)), (ZONE_SW, sw_share)):
         for r in rows:
@@ -485,7 +499,7 @@ def write_st(name, rows):
     out = []
     for r in rows:
         out += (split_candidate(r, 0, 1, (hs.index("Capacity"), hs.index("BuildLimitperYear"), hs.index("CapacityMWh")),
-                                "Storage_CAND_SW") if r[0].startswith("Storage_CAND") else [list(r)])
+                                "Storage_CAND_SW") if r[0].startswith("Storage_CAND") and not ONE_ZONE else [list(r)])
     write(name, hs, out)
 write_st("gha_pStorageDataInput.csv", st_base)
 write_st("gha_build_wapp_pStorageDataInput.csv", st_wapp)
@@ -498,9 +512,16 @@ st_ref.append(bess)
 write_st("gha_refloor_pStorageDataInput.csv", st_ref)
 # emission cap: the WAPP values are Mt, the equation is in t (base.gms eEmissionsCountry; main.gms: "tons");
 # switched off (fApplyCountryCo2Constraint 0) until S1 sets its own path
-he, re_ = read("constraint/pEmissionsCountry.csv")
-write("gha_pEmissionsCountry.csv", he, [[r[0]] + [v if float(v) > 1e8 else num(float(v) * 1e6) for v in r[1:]]
-                                        for r in re_ if r[0] == "Ghana"])
+he0, re_ = read("constraint/pEmissionsCountry.csv")
+he = ["c"] + [str(y) for y in range(2026, 2051)]          # every year (v10): the data_wapp header holds 13 years
+def _interp(hh, r, y):                                    # data_wapp's value of year y, linear between its years
+    pts = sorted((int(c), float(v)) for c, v in zip(hh[1:], r[1:]))
+    lo = max((p_ for p_ in pts if p_[0] <= y), default=pts[0]); hi = min((p_ for p_ in pts if p_[0] >= y), default=pts[-1])
+    if lo[1] > 1e8 or hi[1] > 1e8:                        # 999999999: no cap
+        return 999999999.0 if lo[1] > 1e8 and (y < hi[0] or hi[1] > 1e8) else hi[1]
+    return lo[1] if hi[0] == lo[0] else lo[1] + (hi[1] - lo[1]) * (y - lo[0]) / (hi[0] - lo[0])
+write("gha_pEmissionsCountry.csv", he, [[r[0]] + [(lambda v: "999999999" if v > 1e8 else num(round(v * 1e6)))(_interp(he0, r, int(c)))
+                                                  for c in he[1:]] for r in re_ if r[0] == "Ghana"])
 # liquid fuels: LCO and DFO at USD 100 a barrel, the Energy Commission's cost of the liquid fuel that replaces gas
 # in 2026 (Energy Outlook 2026, Table 7, PDF p. 45: "DFO or LCO"), at 5.8 MMBtu a barrel: 17.24 USD/MMBtu, held;
 # HFO: USD 95.30 a barrel delivered (Energy Outlook 2026 section 3.3.2, the 2026 assumption; GRIDCo ESP 2025 PDF
@@ -559,6 +580,10 @@ for r in rd2:
     cal_dem.append(r)
 write("gha_calib2025_pDemandForecast.csv", hd2, split_demand(hd2, cal_dem))
 hp, rp = read("pSettings.csv")
+INTX = () if ONE_ZONE else ("fEnableInternalExchange",)  # one zone: no exchange between internal zones
+for r in rp:
+    if ONE_ZONE and len(r) > 1 and r[1] == "fEnableInternalExchange":
+        r[2] = "0"
 cal_set = [list(r) for r in rp]
 for r in cal_set:
     if len(r) > 1 and r[1] in ("fEnableCapacityExpansion",):
@@ -574,7 +599,7 @@ write("gha_D_pEmissionsCountry.csv", he, [["Ghana"] + [num(round(float(dpath[int
                                                        for y in he[1:]]])
 d_set = [list(r) for r in rp]                          # the base settings (build_ghana.yaml) with the CO2 cap on
 for r in d_set:
-    if len(r) > 1 and r[1] in ("fApplyCountryCo2Constraint", "fEnableInternalExchange"):
+    if len(r) > 1 and r[1] in ("fApplyCountryCo2Constraint",) + INTX:
         r[2] = "1"
 write("gha_D_pSettings.csv", hp, d_set)
 # ETIP path (sensitivity): Ghana's Energy Transition and Investment Plan (Sept 2023) has emissions "peak around mid
@@ -596,7 +621,7 @@ for tag in ("low", "high"):
     write(f"gha_spc{tag}_pCarbonPrice.csv", cp[0], cp[1:])
 spc_set = [list(r) for r in rp]
 for r in spc_set:
-    if len(r) > 1 and r[1] in ("fEnableCarbonPrice", "fEnableInternalExchange"):
+    if len(r) > 1 and r[1] in ("fEnableCarbonPrice",) + INTX:
         r[2] = "1"
 write("gha_spc_pSettings.csv", hp, spc_set)
 # ---- sensitivities added on 18 Dec 2026 (ROADMAP phase 5, "not run" items) -------------------------------------
@@ -693,7 +718,7 @@ write("gha_trade_pMaxAnnualExternalTradeShare.csv", ["y", "Ghana"], [[str(y), "1
 for tag, base in (("trade", rp), ("Dtrade", d_set)):
     s_ = [list(r) for r in base]
     for r in s_:
-        if len(r) > 1 and r[1] in ("fEnableExternalExchange", "fEnableInternalExchange"):
+        if len(r) > 1 and r[1] in ("fEnableExternalExchange",) + INTX:
             r[2] = "1"
     write(f"gha_{tag}_pSettings.csv", hp, s_)
 # ---- scenario tables, new files ---------------------------------------------------------------------------------
@@ -731,7 +756,7 @@ SPC = {t: [("pCarbonPrice", f"constraint/pCarbonPrice_spc{t}.csv", f"gha_spc{t}_
 def fuel_files(tag, name):
     return [("pFuelPrice", f"supply/pFuelPrice_{name}.csv", f"gha_{tag}_pFuelPrice.csv"),
             ("pMaxFuellimit", f"constraint/pMaxFuellimit_{name}.csv", f"gha_{tag}_pMaxFuellimit.csv")]
-SENS = {**GAS_LOW, **RF_HIGH_FILES, "D1_gaslow": D_CAP + GAS_LOW["B1_gaslow"],
+SENS = {**GAS_LOW, **({} if ONE_ZONE else RF_HIGH_FILES), "D1_gaslow": D_CAP + GAS_LOW["B1_gaslow"],
         "B1_demhigh": DEM["high"], "B1_demlow": DEM["low"], "D1_demlow": D_CAP + DEM["low"],
         "D1_hydrolow": D_CAP + HYDRO_LOW,
         "B1_sknet": fuel_files("SKN", "sknet"), "B1_nolng": fuel_files("NOLNG", "nolng"),
@@ -763,7 +788,7 @@ SENS.update({"B1_pv1000": PV_PACE[1000], "D1_pv1000": D_CAP + PV_PACE[1000], "D1
              "D1_trade": D_CAP[:1] + TRADE + [("pSettings", "pSettings_Dtrade.csv", "gha_Dtrade_pSettings.csv")]})
 # added on 20 Dec 2026 (after S. Siggini's WAPP single-country run, LOG 19 Dec): no LNG at all at Tema, the PCN's
 # premise, on both paths; and the upgrade on the Paris path at a solar pace of 1 GW a year
-NOTEMA_LINK = [("pTransferLimit", "trade/pTransferLimit_notema.csv", "gha_notema_pTransferLimit.csv")]
+NOTEMA_LINK = [] if ONE_ZONE else [("pTransferLimit", "trade/pTransferLimit_notema.csv", "gha_notema_pTransferLimit.csv")]
 SENS.update({"B1_notema": fuel_files("NOTEMA", "notema") + NOTEMA_LINK,
              "B2_notema": fuel_files("NOTEMA2", "B2_notema") + NOTEMA_LINK,
              "D1_notema": D_CAP + fuel_files("NOTEMA", "notema") + NOTEMA_LINK,
@@ -805,12 +830,13 @@ write("gha_pContractedTradeFlag.csv", ["zone1", "zone2", "q", "value"], [])
 write("gha_pContractedTradeEnergy.csv", ["zone1", "zone2", "q"], [])
 write("gha_new_files.csv", ["path", "from"], [["trade/pContractedTradeFlag.csv", "extracted/gha_pContractedTradeFlag.csv"],
                                               ["trade/pContractedTradeEnergy.csv", "extracted/gha_pContractedTradeEnergy.csv"]])
-write("gha_zcmap.csv", ["z", "c"], [[ZONE, "Ghana"], [ZONE_SW, "Ghana"]])
+write("gha_zcmap.csv", ["z", "c"], [[ZONE, "Ghana"]] + ([] if ONE_ZONE else [[ZONE_SW, "Ghana"]]))
+write("gha_y.csv", ["y"], [[y] for y in MODEL_YEARS])
 # hourly shapes of gha_timeseries.py for both zones
 for name in ("pDemandProfile", "pVREProfile"):
     with open(OUT / f"gha_{name}.csv", encoding="utf-8", newline="") as fh:
         pr = list(csv.reader(fh))
-    write(f"gha_z_{name}.csv", pr[0], pr[1:] + [[ZONE_SW] + r[1:] for r in pr[1:] if r[0] == ZONE])
+    write(f"gha_z_{name}.csv", pr[0], pr[1:] + ([] if ONE_ZONE else [[ZONE_SW] + r[1:] for r in pr[1:] if r[0] == ZONE]))
 # transfer limits between the zones, MW: IPSMP 2023 Table 29 (Vol. 2 PDF p. 90), firm (N-1) transfer capability
 # between the South-West and the other zones, 2023-25 and 2026-40, held after; plus the gas pipeline as power: the
 # reverse flow (to the rest) and, from 2028, the forward flow (to the South-West) at the heat rate of the eastern
@@ -831,20 +857,23 @@ def links(ttc="firm", rf=RF_BASE, ff=FF_WEST):
                 vals.append(num(round(v, 1)))
             rows_.append([z, z2, q] + vals)
     return rows_
-write("gha_pTransferLimit.csv", ["z", "z2", "q"] + [str(y) for y in YEARS], links())
-write("gha_linkN_pTransferLimit.csv", ["z", "z2", "q"] + [str(y) for y in YEARS], links("N"))
-write("gha_rfhigh_pTransferLimit.csv", ["z", "z2", "q"] + [str(y) for y in YEARS], links(rf=RF_HIGH))
-# no LNG at all ("_notema"): no forward flow to the West from 2028 either (it carries Tema's LNG), as in 2026-27
-write("gha_notema_pTransferLimit.csv", ["z", "z2", "q"] + [str(y) for y in YEARS], links(ff=0.0))
-# losses on the transfers: 1%, small because the demand already holds the transmission losses (4.0% in 2025, Energy
-# Statistics 2026 Table 3.10); EPM needs a positive value when the zones exchange
-write("gha_pLossFactorInternal.csv", ["z", "z2", "2018", "2050"], [[ZONE_SW, ZONE, "0.01", "0.01"], [ZONE, ZONE_SW, "0.01", "0.01"]])
+if not ONE_ZONE:                                          # v9: two zones (with one zone, no link: build_ghana.yaml)
+    write("gha_pTransferLimit.csv", ["z", "z2", "q"] + [str(y) for y in YEARS], links())
+    write("gha_linkN_pTransferLimit.csv", ["z", "z2", "q"] + [str(y) for y in YEARS], links("N"))
+    write("gha_rfhigh_pTransferLimit.csv", ["z", "z2", "q"] + [str(y) for y in YEARS], links(rf=RF_HIGH))
+    # no LNG at all ("_notema"): no forward flow to the West from 2028 either (it carries Tema's LNG), as in 2026-27
+    write("gha_notema_pTransferLimit.csv", ["z", "z2", "q"] + [str(y) for y in YEARS], links(ff=0.0))
+    # losses on the transfers: 1%, small because the demand already holds the transmission losses (4.0% in 2025,
+    # Energy Statistics 2026 Table 3.10); EPM needs a positive value when the zones exchange
+    write("gha_pLossFactorInternal.csv", ["z", "z2", "2018", "2050"], [[ZONE_SW, ZONE, "0.01", "0.01"],
+                                                                         [ZONE, ZONE_SW, "0.01", "0.01"]])
 
 for y in (2025, 2026, 2028, 2030, 2035, 2040):
     p = pools(y)
     print(y, "west cap %.1f price %.2f | east cap %.1f price %.2f | LNG room %.0f | South-West demand %.1f%%" % (
         p["capW"], p["pw"], p["capE"], p["pe"], p["room"], 100 * sw_share(y)))
-print("link: %.2f MW per MMscfd (eastern combined cycles at %.2f MMBtu/MWh)" % (MW_PER_MMSCFD, HR_LINK))
+print("one zone" if ONE_ZONE else "link: %.2f MW per MMscfd (eastern combined cycles at %.2f MMBtu/MWh)" % (
+    MW_PER_MMSCFD, HR_LINK), "| model years", MODEL_YEARS)
 print("gas delivery factor", round(DELIVERY, 4))
 print("PV yield MWh/MW", round(PV_YIELD), "existing PV factor", round(PV_FACTOR, 4),
       "hydro plan CF", {k: round(v, 4) for k, v in PLAN.items()})

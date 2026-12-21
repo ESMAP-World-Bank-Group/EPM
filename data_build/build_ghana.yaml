@@ -176,13 +176,18 @@ resources:
     key: Abbreviation
     value: Value
     set:
-      fEnableInternalExchange: 1
-    note: WAPP settings; internal exchange on between the two zones (South-West and the rest).
+      fEnableInternalExchange: 0
+    note: WAPP settings; one zone since v10 (21 Dec 2026), so no exchange between internal zones.
   zcmap:
     action: table
     path: zcmap.csv
     from: extracted/gha_zcmap.csv
-    note: Ghana alone, two zones, South-West (Ghana_SW) and the rest (Ghana), one country.
+    note: Ghana alone, one zone since v10 (21 Dec 2026; v9 had the South-West and the rest, whose link never bound).
+  y:
+    action: table
+    path: y.csv
+    from: extracted/gha_y.csv
+    note: Model years since v10 (21 Dec 2026, the user) - every year to 2035, then every two years to 2050 (data_wapp had 2026-2035, 2040, 2045, 2050).
   pHours:
     action: table
     path: pHours.csv
@@ -275,10 +280,9 @@ resources:
     path: constraint/pMaxGenerationByFuel.csv
     note: No row for Ghana.
   pLossFactorInternal:
-    action: table
+    action: empty
     path: trade/pLossFactorInternal.csv
-    from: extracted/gha_pLossFactorInternal.csv
-    note: 1% on transfers between the zones (gha_assemble.py).
+    note: One zone since v10 - no transfer between internal zones.
   pMaxAnnualExternalTradeShare:
     action: empty
     path: trade/pMaxAnnualExternalTradeShare.csv
@@ -286,12 +290,11 @@ resources:
   pNewTransmission:
     action: empty
     path: trade/pNewTransmission.csv
-    note: No new line between the two zones; the 2026-40 limits of IPSMP 2023 Table 29 hold the planned ones.
+    note: One zone since v10 - no line between internal zones.
   pTransferLimit:
-    action: table
+    action: empty
     path: trade/pTransferLimit_100_2028.csv
-    from: extracted/gha_pTransferLimit.csv
-    note: South-West to the rest and back, IPSMP 2023 Table 29 firm (N-1) plus the WAGP reverse and forward flows as power (gha_assemble.py).
+    note: One zone since v10 - no transfer limit between internal zones (v9 - IPSMP 2023 Table 29 firm limits plus the WAGP as power; never binding).
   pAvailabilityH2:
     action: empty
     path: h2/pAvailabilityH2.csv

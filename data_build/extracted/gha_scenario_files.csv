@@ -18,8 +18,6 @@ supply/pFuelPrice_gaslow.csv,extracted/gha_GL1_pFuelPrice.csv,B1_gaslow,pFuelPri
 constraint/pMaxFuellimit_gaslow.csv,extracted/gha_GL1_pMaxFuellimit.csv,B1_gaslow,pMaxFuellimit
 supply/pFuelPrice_B2_gaslow.csv,extracted/gha_GL2_pFuelPrice.csv,B2_gaslow,pFuelPrice
 constraint/pMaxFuellimit_B2_gaslow.csv,extracted/gha_GL2_pMaxFuellimit.csv,B2_gaslow,pMaxFuellimit
-trade/pTransferLimit_rfhigh.csv,extracted/gha_rfhigh_pTransferLimit.csv,B1_rfhigh,pTransferLimit
-trade/pTransferLimit_linkN.csv,extracted/gha_linkN_pTransferLimit.csv,B1_linkN,pTransferLimit
 load/pDemandForecast_demhigh.csv,extracted/gha_demhigh_pDemandForecast.csv,B1_demhigh,pDemandForecast
 load/pDemandForecast_demlow.csv,extracted/gha_demlow_pDemandForecast.csv,B1_demlow,pDemandForecast
 supply/pFuelPrice_sknet.csv,extracted/gha_SKN_pFuelPrice.csv,B1_sknet,pFuelPrice
@@ -52,7 +50,6 @@ pSettings_trade.csv,extracted/gha_trade_pSettings.csv,B1_trade,pSettings
 pSettings_Dtrade.csv,extracted/gha_Dtrade_pSettings.csv,D1_trade,pSettings
 supply/pFuelPrice_notema.csv,extracted/gha_NOTEMA_pFuelPrice.csv,B1_notema,pFuelPrice
 constraint/pMaxFuellimit_notema.csv,extracted/gha_NOTEMA_pMaxFuellimit.csv,B1_notema,pMaxFuellimit
-trade/pTransferLimit_notema.csv,extracted/gha_notema_pTransferLimit.csv,B1_notema,pTransferLimit
 supply/pFuelPrice_B2_notema.csv,extracted/gha_NOTEMA2_pFuelPrice.csv,B2_notema,pFuelPrice
 constraint/pMaxFuellimit_B2_notema.csv,extracted/gha_NOTEMA2_pMaxFuellimit.csv,B2_notema,pMaxFuellimit
 supply/pFuelPrice_B2_80.csv,extracted/gha_NOUP80_pFuelPrice.csv,B2_80,pFuelPrice
