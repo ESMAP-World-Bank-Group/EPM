@@ -18,6 +18,8 @@ Sankofa's use is read after the run (validation/scripts/sankofa_use.py).
 Dual fuel: the plants that can burn LCO, DFO or HFO when gas is short get it as second fuel (fuel2, HeatRate2), read
 by main.gms since the change of 18 Dec 2026 (approved by the user); see DUAL below.
 Decarbonization runs D1-D3: the CO2 cap of gha_co2_path.py (run it on B1 first; it writes extracted/gha_D_path.csv).
+Added 21 Dec 2026 (D. Chattopadhyay's proposals, e-mail of 21 Dec 2026): Sankofa without the upgrade as +80 MMscfd
+("noup80"), the CCDR net-zero cap (4 Mt in 2040), nuclear with solar at 1 GW a year.
 """
 import csv, sys
 from pathlib import Path
@@ -68,6 +70,10 @@ GAS_SUP = {
 # net cost to Ghana below 4.5); no LNG beyond the Shell contract ("<case>_nolng"): the Tema terminal's room left out;
 # no LNG at all ("<case>_notema"): Tema lands no cargo (none received as of March 2026, Citi Newsroom "The Merry
 # Alchemists of Tema"), neither the Shell contract nor the room; the East keeps N-Gas only, at its price
+# "noup80" (option a of D. Chattopadhyay, e-mail of 21 Dec 2026, after D. Sahai, 18 Dec 2026: the upgrade "enables
+# the production of an additional 80 mmscfd of gas from 2028 - 2036 through an acceleration of production"; "Since
+# Sankofa volume drops below 80 mmscfd beyond 2036 - I suggest we use those numbers rather than 80"): GNPC's outlook
+# less 80 MMscfd from 2028, or less all of it where it is below 80 (2040 on); priced as "noup" (no term-sheet terms)
 FLAGS = ("_low", "_net", "_nolng", "_indlow", "_notema")
 def base_case(case):
     for f in FLAGS:
@@ -80,6 +86,8 @@ def sk_vol(y, case="up"):
         return v
     if case == "none":
         return 0.0
+    if case == "noup80":
+        return v if y <= 2027 else max(v - 80.0, 0.0)
     return min(v, 270.0) if y <= 2036 else 0.0
 def sup(src, y, case="up"):
     if src == "sankofa":
@@ -115,7 +123,7 @@ def p_sankofa(y, case="up"):
         return SK[2025]["I"]
     if "_net" in case:
         return SK[min(y, 2042)]["Q"]
-    if base_case(case) == "noup":
+    if base_case(case) in ("noup", "noup80"):
         return SK[min(y, 2036)]["I"]
     if v <= 0:
         return 0.0
@@ -166,7 +174,7 @@ def pools(y, case="up"):
                 capE=(max(E - ie, 0.0) + room) * MMSCFD_TO_MMMBTU * DELIVERY_E)
 GAS_TABLES = (("up", ""), ("noup", "_noup"), ("none", "_none"), ("up_low", "_low"), ("noup_low", "_noup_low"),
               ("up_net", "_net"), ("up_nolng", "_nolng"), ("noup_nolng", "_noup_nolng"), ("up_indlow", "_indlow"),
-              ("up_notema", "_notema"), ("noup_notema", "_noup_notema"))
+              ("up_notema", "_notema"), ("noup_notema", "_noup_notema"), ("noup80", "_noup80"))
 for case, suffix in GAS_TABLES:
     gas_rows = []
     for y in YEARS:
@@ -534,7 +542,7 @@ write("gha_pFuelPrice.csv", hf, fp)
 write("gha_pMaxFuellimit.csv", hm, mf)
 for case, tag in (("noup", "B2"), ("none", "B3"), ("up_low", "GL1"), ("noup_low", "GL2"), ("up_net", "SKN"),
                   ("up_nolng", "NOLNG"), ("noup_nolng", "NOLNG2"), ("up_indlow", "INDLOW"),
-                  ("up_notema", "NOTEMA"), ("noup_notema", "NOTEMA2")):
+                  ("up_notema", "NOTEMA"), ("noup_notema", "NOTEMA2"), ("noup80", "NOUP80")):
     f_, m_ = fuel_tables(case)
     write(f"gha_{tag}_pFuelPrice.csv", hf, f_)
     write(f"gha_{tag}_pMaxFuellimit.csv", hm, m_)
@@ -575,6 +583,11 @@ write("gha_D_pSettings.csv", hp, d_set)
 epath = {int(r[0]): (r[3] if len(r) > 3 else "") for r in csv.reader(open(OUT / "gha_D_path.csv", encoding="utf-8")) if r[0] != "y"}
 write("gha_Detip_pEmissionsCountry.csv", he, [["Ghana"] + [num(round(float(epath[int(y)]) * 1e6)) if epath.get(int(y)) else "999999999"
                                                            for y in he[1:]]])
+# CCDR path (sensitivity, 21 Dec 2026): the Ghana CCDR energy annex net-zero cap, 4 Mt in 2040 (Table 1, PDF p. 3),
+# on the shape of the D path (gha_co2_path.py)
+kpath = {int(r[0]): (r[4] if len(r) > 4 else "") for r in csv.reader(open(OUT / "gha_D_path.csv", encoding="utf-8")) if r[0] != "y"}
+write("gha_Dccdr_pEmissionsCountry.csv", he, [["Ghana"] + [num(round(float(kpath[int(y)]) * 1e6)) if kpath.get(int(y)) else "999999999"
+                                                            for y in he[1:]]])
 # shadow price of carbon (sensitivity on B1): the WAPP model's low and high paths (EPM resources pCarbonPrice_low and
 # _high: World Bank 2017 guidance, 50 and 100 USD/t in 2030 in 2017 dollars, times 1.30), carbon price switched on
 for tag in ("low", "high"):
@@ -617,6 +630,12 @@ for k, v_ in (("z", ZONE_SW), ("BuildLimitperYear", "2688"), ("Life", "40"), ("C
               ("RampUpRate", "0.15"), ("RampDnRate", "0.15"), ("ResLimShare", "0"), ("UnitSize", "")):
     nuc[I[k]] = v_
 write_gen("gha_nuc_pGenDataInput.csv", gen_base + [nuc])
+# nuclear with solar at 1 GW a year (21 Dec 2026): the nuclear candidate above added to the solar-pace table
+g_ = [list(r) for r in gen_base]
+for r in g_:
+    if r[I["g"]] == "PV_CAND_Ghana":
+        r[I["BuildLimitperYear"]] = num(1000.0)
+write_gen("gha_nucpv1000_pGenDataInput.csv", g_ + [nuc])
 write("gha_nuc_pFuelPrice.csv", hf, [list(r) for r in fp] + [["Ghana", "Uranium"] + [num(round(1.28 * CPI_16_24, 4))
                                                                                     if i in yi.values() else ""
                                                                                     for i in range(2, len(hf))]])
@@ -750,6 +769,14 @@ SENS.update({"B1_notema": fuel_files("NOTEMA", "notema") + NOTEMA_LINK,
              "D1_notema": D_CAP + fuel_files("NOTEMA", "notema") + NOTEMA_LINK,
              "D2_notema": D_CAP + fuel_files("NOTEMA2", "B2_notema") + NOTEMA_LINK,
              "D2_pv1000": D_CAP + SANKOFA_CASES["B2_noupgrade"] + PV_PACE[1000]})
+# added on 21 Dec 2026 (D. Chattopadhyay's proposals, e-mail of 21 Dec 2026): Sankofa without the upgrade as GNPC's
+# outlook less 80 MMscfd; the CCDR net-zero cap; nuclear when solar is held to 1 GW a year
+SENS.update({"B2_80": fuel_files("NOUP80", "B2_80"),
+             "D1_ccdr": [("pEmissionsCountry", "constraint/pEmissionsCountry_Dccdr.csv", "gha_Dccdr_pEmissionsCountry.csv"),
+                         ("pSettings", "pSettings_D.csv", "gha_D_pSettings.csv")],
+             "D1_nuc_pv1000": D_CAP + [("pGenDataInput", "supply/pGenDataInput_nucpv1000.csv",
+                                        "gha_nucpv1000_pGenDataInput.csv"),
+                                       ("pFuelPrice", "supply/pFuelPrice_nuc.csv", "gha_nuc_pFuelPrice.csv")]})
 VARIANTS = {**SANKOFA_CASES,
     "D1": D_CAP, "D2_noupgrade": D_CAP + SANKOFA_CASES["B2_noupgrade"], "D3_nosankofa": D_CAP + SANKOFA_CASES["B3_nosankofa"],
     "hydro_low": HYDRO_LOW,

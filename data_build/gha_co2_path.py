@@ -10,8 +10,12 @@ The same cap for D1, D2 and D3: the path belongs to the country, not to the gas 
 Variant ETIP (Energy Transition and Investment Plan, Sept 2023, executive summary: emissions "peak around mid 2030s
 and begin a rapid decline thereafter", net zero by 2060; its power path is only a chart): no cap to 2035, then a
 straight line from B1's 2035 emissions to zero in 2060.
+Variant CCDR (added 21 Dec 2026, proposed by D. Chattopadhyay, e-mail of 21 Dec 2026): the net-zero cap of the Ghana
+CCDR energy annex, "4 Mton CO2eq in 2040" (A. Pechevy, Dec 2022, Table 1, PDF p. 3; the annex gives no other year).
+Same shape as the D path, only the 2040 end point changes: no cap to 2030; 2031-2040 a straight line from B1's 2030
+emissions to 4 Mt; 2041-2060 a straight line to zero in 2060 (2045: 3 Mt, 2050: 2 Mt).
 
-Usage (epm_env): python -I gha_co2_path.py B1_RUN_DIR   ->  extracted/gha_D_path.csv (y, b1_mt, cap_mt, etip_mt)
+Usage (epm_env): python -I gha_co2_path.py B1_RUN_DIR   ->  extracted/gha_D_path.csv (y, b1_mt, cap_mt, etip_mt, ccdr_mt)
 """
 import csv, sys, warnings
 from pathlib import Path
@@ -40,13 +44,25 @@ def etip(y):
     return None if y <= 2035 else b1[2035] * max(0.0, (2060 - y) / 25)
 
 
+CCDR_2040 = 4.0
+
+
+def ccdr(y):
+    if y <= 2030:
+        return None
+    if y <= 2040:
+        return e30 + (CCDR_2040 - e30) * (y - 2030) / 10
+    return CCDR_2040 * max(0.0, (2060 - y) / 20)
+
+
 out = Path(__file__).parent / "extracted" / "gha_D_path.csv"
 with open(out, "w", newline="", encoding="utf-8") as fh:
     w = csv.writer(fh, lineterminator="\n")
-    w.writerow(["y", "b1_mt", "cap_mt", "etip_mt"])
+    w.writerow(["y", "b1_mt", "cap_mt", "etip_mt", "ccdr_mt"])
     for y in sorted(b1):
-        cy, ey = cap(y), etip(y)
-        w.writerow([y, round(b1[y], 4), "" if cy is None else round(cy, 4), "" if ey is None else round(ey, 4)])
+        cy, ey, ky = cap(y), etip(y), ccdr(y)
+        w.writerow([y, round(b1[y], 4), "" if cy is None else round(cy, 4), "" if ey is None else round(ey, 4),
+                    "" if ky is None else round(ky, 4)])
 print(f"B1 run {run.parent.name}/{run.name}: 2030 {e30:.3f} Mt, 2040 {e40:.3f} Mt; cap 2035 {cap(2035):.3f}, "
       f"2040 {cap(2040):.3f}, 2045 {cap(2045):.3f}, 2050 {cap(2050):.3f} Mt; ETIP 2040 {etip(2040):.3f}, 2050 "
-      f"{etip(2050):.3f} Mt -> {out.name}")
+      f"{etip(2050):.3f} Mt; CCDR 2035 {ccdr(2035):.3f}, 2040 {ccdr(2040):.3f} Mt -> {out.name}")
