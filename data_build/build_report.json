@@ -235,7 +235,7 @@
       "note": "WAPP Ghana plants; capacities of ec_es_2026 Table 3.5; heat rates and first fuels of wb_dispatch_2022; committed plants 2026-2029 of gridco_esp_2025 Table 6.4; new gas plants on LNG.",
       "resource": "pGenDataInput",
       "rows_in": 511,
-      "rows_out": 52
+      "rows_out": 53
     },
     {
       "action": "table",

@@ -25,7 +25,7 @@ model years MODEL_YEARS (every year to 2035, then every two years to 2050).
 Model v11 (22 Dec 2026, after a review of the inputs, the code and the results; the user: "Tout comme recommande"):
 solar at 250 MW a year from 2027; batteries at 250 MW a year, 4 hours; spinning reserve on; every year to 2040;
 LNG to the western plants by the WAGP (fuel LNGW); hydro candidates later; offshore wind at offshore cost; an open-cycle
-candidate; thermal plants retired at 40 years; HHV emission factors; reserve margin 18%; the inputs the team agreed on
+candidate; a combined-cycle candidate on western gas; thermal plants retired at 40 years; HHV emission factors; reserve margin 18%; the inputs the team agreed on
 21 Dec 2026 in the base (Sankofa without the upgrade, CCDR limits, gas prices, CO2 backstop 300 USD/t); nuclear a
 candidate in every run.
 """
@@ -324,6 +324,16 @@ LNGW_IDX = {"CCGT": 36, "OCGT": 37}
 for r in gen_base:
     if r[I["fuel"]] == "Gas" and not r[I["fuel2"]] and r[I["tech"]] in LNGW_IDX and r[I["Status"]] in ("1", "2"):
         r[I["fuel2"]], r[I["HeatRate2"]] = num(LNGW_IDX[r[I["tech"]]]), r[I["HeatRate"]]
+# a combined-cycle candidate in the West (v11, 22 Dec 2026): the generic candidate CC_GAS_LNG_GHA burns only the East
+# pool, so on a CO2 path the model could replace the western plants (heat rate 8.3-8.5) only by new plants on LNG and
+# Sankofa's gas looked stranded (run D1 before this candidate: 43% of the take-or-pay in 2032). New gas plants are sited
+# where the gas lands (Rotan, 600 MW at Aboadze, committed for 2028; the Karpowership moved to Takoradi in 2019): the
+# same generic plant on the West pool, LNG sent west as its second fuel; 500 MW a year as the LNG candidate, 3,000 MW in
+# all (about what the West pool and the forward flow can feed at heat rate 6.4)
+cc_west = newrow("CC_GAS_WEST_GHA", "CCGT", "Gas", 3, 2030, 2060, 3000, CC_HR, "CC_GAS_LNG_GHA",
+                 fuel2=(LNGW_IDX["CCGT"], CC_HR))
+cc_west[I["BuildLimitperYear"]] = byg["CC_GAS_LNG_GHA"][I["BuildLimitperYear"]]
+gen_base.append(cc_west)
 # nuclear (v11: a candidate in every run; the team agreed to include it if the CO2 limits cannot be met otherwise, D.
 # Sahai and D. Chattopadhyay, 21 Dec 2026): one candidate (IPSMP 2023 Vol. 2 section 6.4.2: Strategy V, 2,688 MW in the
 # mid-2030s, the bound used here), from 2036 (CCDR energy annex: nuclear "commissioned after 2035"), 1,000 MW a year at
@@ -344,7 +354,7 @@ gen_base = gen_base + [nuc]
 # rest ("Ghana"). The solar candidate is split between the zones as the IPSMP 2023 limits on new solar by zone (Table
 # 25: South-West 845 of 3,462.5 MW), the battery candidate the same way.
 ZONE, ZONE_SW = "Ghana", ("Ghana" if ONE_ZONE else "Ghana_SW")
-SW_PLANTS = {"TAPCO_IPP", "TAPCO_T3", "TICO", "Amandi_IPP", "KARPOWERIII_IPP", "Genser", "Rotan_Aboadze",
+SW_PLANTS = {"TAPCO_IPP", "TAPCO_T3", "TICO", "Amandi_IPP", "KARPOWERIII_IPP", "Genser", "Rotan_Aboadze", "CC_GAS_WEST_GHA",
              "Winneba (BXC solar)_IPP", "Meinenergy_IPP"}
 assert SW_PLANTS <= {r[I["g"]] for r in gen_base}, SW_PLANTS - {r[I["g"]] for r in gen_base}
 SW_SOLAR = 845 / (1440 + 960 + 845 + 217.5)
@@ -384,8 +394,8 @@ write_gen("gha_pvx_pGenDataInput.csv", gen_pvx)
 # no new gas plants (sensitivity on D1): the generic gas candidates cannot be built; committed plants stay
 gen_nng = [list(r) for r in gen_base]
 for r in gen_nng:
-    if r[I["g"]] in ("CC_GAS_LNG_GHA", "GT_Ghana", "AKSA_IPP_Conv"):    # GT_Ghana has no capacity in data_wapp:
-        r[I["Capacity"]] = r[I["BuildLimitperYear"]] = "0"                  # never buildable, in any run
+    if r[I["g"]] in ("CC_GAS_LNG_GHA", "CC_GAS_WEST_GHA", "GT_Ghana", "AKSA_IPP_Conv"):
+        r[I["Capacity"]] = r[I["BuildLimitperYear"]] = "0"
 write_gen("gha_nonewgas_pGenDataInput.csv", gen_nng)
 GHA_GENS = [r[I["g"]] for r in gen_base]
 
