@@ -1,0 +1,195 @@
+﻿g,dry,wet
+23 MWp Solar PV,1,1
+Jambur,1,1
+Solar Park P1,1,1
+Solar Park P2,1,1
+Albatros,0.85,0.85
+Arafat Rehab (2 gr),0.9,0.9
+Aska Balkou,0.85,0.85
+Bafata Project ,1,1
+Balingue,0.85,0.85
+Balingue Deutz,0.85,0.85
+BalingueBID,0.85,0.85
+Bel-airTAG4,0.85,0.85
+Beni Naji,1,1
+BESS Walo Storage 2h,1,1
+Bissau,1,1
+Bor(BOAD),0.85,0.85
+Boulenouar,1,1
+Boulenouar II,1,1
+Boutoute (G805-806-807),1,1
+Boutoute Ext (G805-806-807),1,1
+Boutoute G831_836,1,1
+Brikama3,0.85,0.85
+C6_BelAir,0.934,0.934
+Cap-des-BichesTAG2,0.9,0.9
+CC_GAS_CAND_MAU,0.9,0.9
+CCGT Saint Louis,0.881,0.881
+CCGT Saint Louis - Extension,0.866,0.866
+CCGT Saint Louis - ST,0.84,0.84
+CCGT WAE,0.775,0.775
+CCGT WAE Cap des Biches - LNG,0.745,0.745
+CCGT WAE Cap des Biches Ext- Dual,0.745,0.745
+Centrale BID Sirakoro (100 MW),0.85,0.85
+Solar_Energy Resource,1,1
+Solar_Innovent,1,1
+CIII_Vapeur,0.85,0.85
+CIV_Diesel_E,1,1
+CIV_Diesel_E_Glo,1,1
+Contour Global_IPP,0.963,0.963
+CONTOURGLGlo-Dual,0.963,0.963
+CVI- Dual,0.934,0.934
+Darsalam,0.85,0.85
+Solar_Solarie Diass,1,1
+Djenne,0.181,0.299
+DO_Tamba,0.85,0.85
+Eolien sarreole,1,1
+EPC CCGT GTI2_Domestic Gas- Dual,0.913,0.913
+EPC CCGT GTI2_GNL ELTON,0.913,0.913
+FELOU_MAL,0.335,0.484
+Felou_MAU,0.691,0.725
+FELOU_SEN,0.45,0.65
+Gouina_Water,0.283,0.759
+Gouina_mali,0.43,0.43
+Gouina_SEN,0.37,0.53
+Gourbassi_MAU,0.31,0.57
+GT_CAND_MAU,0.9,0.9
+GT_Mali,0.85,0.85
+HFO IPP_Contour Global_GNL ELTON,0.963,0.963
+HFO IPP_Malicounda_GNL ELTON,0.87,0.87
+HFO IPP_Tobene Power_GNL ELTON,0.976,0.976
+HFO Senelec_C-4_Ext_GNL ELTON,1,1
+HFO Senelec_C-6_GNL ELTON,0.934,0.934
+HFO/GAS Karpower 125 MW ,0.91,0.91
+HFO/GAS Karpower 220 MW,0.957,0.957
+HFO_NEW_Gambia,0.85,0.85
+HFO_NEW_GuineaBissau,0.85,0.85
+HYD_CAND_MAL,0.4,0.5
+Kahone,0.85,0.85
+Kahoune _ CVII_Diesel,0.888,0.888
+Kahoune _HFO Senelec_C-7_Domestic Gas,0.888,0.888
+Kahoune _HFO Senelec_C-7_GNL ELTON,0.888,0.888
+Karpower 125 MW,0.917,0.917
+Karpower 220 MW,0.917,0.917
+Karpower_IPP,0.85,0.85
+Kotu G5,0.85,0.85
+Koukoutamba + Boureya,0.374,0.486
+Kounoune_IPP,0.85,0.85
+Loc. AKSA Sirakoro - 30 MW,0.85,0.85
+Loc. BDK Kati,0.85,0.85
+Malicounda - Dual,0.87,0.87
+Malicounda_IPP_HFO,0.87,0.87
+MANANTALI_mali,0.48,0.48
+Manantali_MAU,0.351,0.645
+MANANTALI_Sen,0.48,0.48
+Mboro_IPP_AESA,1,1
+Mboro_IPP_AESA - Ext,1,1
+Nouadhibou_New_Plant,0.36,0.36
+Nouakchott_Dual_Power,0.9,0.9
+Nouakchott_Est_Solar,1,1
+Nouakchott_Wharf_Plant,0.33,0.33
+Nouakchott_Wind_Plant,1,1
+Nouakchott_Zayed_Solar,1,1
+OFSHORE_WIND_GAM,0.85,1
+OFSHORE_WIND_GBI,0.85,1
+OFSHORE_WIND_MAU,0.85,1
+Powership1_IPP,0.85,0.85
+Powership2_IPP,0.85,0.85
+PV_Akuo,1,1
+PV_CAND_Gambia,1,1
+PV_CAND_GuineaBissau,1,1
+PV_CAND_Mali,1,1
+PV_CAND_Mauritania_grid,1,1
+Rehab Arafat 4 gr,0.9,0.9
+Rehab Wharf,0.33,0.33
+Saltinho,0.03,0.49
+Sambangalou_SEN_IPP,0.341,0.483
+SELINGUE,0.14,0.5
+Sendou1,0.92,0.92
+SES Darsalam - 10 MW,0.85,0.85
+SES(Lafia_Badala),0.85,0.85
+Solar_Kima Solaria,1,1
+Solar_Minersol,1,1
+Solar_Scaling Kahone,1,1
+Solar_Scaling Touba,1,1
+Solar Kiffa 50 MWc,1,1
+Soma_4h_Gambia,1,1
+Sotuba,0.596,0.421
+Storage_CAND_2030_Senegal,1,1
+Storage_CAND_2027_Gambia,1,1
+Battery Candidate ,1,1
+Battery 10MW/40MWh,1,1
+Battery Bafata,1,1
+Storage_CAND_2027_Mali,1,1
+Storage_CAND_2030_Mauritania_grid,1,1
+Tobene - Dual,0.976,0.976
+Tobene_IPP,0.976,0.976
+Brikama II 1,0.85,0.85
+Water_Kaleta_viaGuinea,0.46,0.46
+Water_Koukoutamba,0.29,0.29
+Water_Souapiti_viaGuinea,0.51,0.51
+WIND_CAND_GAM,1,1
+WIND_CAND_GBI,1,1
+WIND_CAND_MAL,1,1
+WIND_CAND_MAU,1,1
+Extension centrale duale Wärtsilä,0.9,0.9
+Solar Nema 50 MWc,1,1
+WIND_CAND_SEN,1,1
+PV_CAND_SEN,1,1
+Solar_Senergy,1,1
+Solar_Senergy 2,1,1
+Solar_Tenergy,1,1
+Solar_WALO PV,1,1
+Solar_NEA_Kolda 1,1,1
+Solar_NEA_Kolda 2,1,1
+Solar_NEXENTURY-PV,1,1
+Solar_SENSOLAR_SAS,1,1
+Solar_SENSOLAR_TAMBA,1,1
+Solar_SERENGETI_TAMBA_SOLAR,1,1
+Solar_Solniakhar PV,1,1
+Solar_TAMBA_SOLAR,1,1
+Projet EPC Senelec F 1 PV,1,1
+Projet EPC Senelec F 2 PV,1,1
+Projet EPC JETP PV 1,1,1
+Projet EPC JETP PV 2,1,1
+Projet EPCF Linguère ,1,1
+Projet EPCF Kolda,1,1
+Projet BESS KIAT,1,1
+Projet BESS Kfw - AFD,1,1
+Projet NIAKHAR BESS,1,1
+Projet NEA BESS KOLDA 1,1,1
+Projet NEA BESS KOLDA 2,1,1
+Projet NEXENTURY BESS,1,1
+Projet LEKELA BESS,1,1
+Projet SENSOLAR TAMBA BESS,1,1
+Projet SERENGETI TAMBA BESS,1,1
+Projet SENSOLAR SAS BESS,1,1
+Projet SOLAR TAMBA BESS,1,1
+Projet EPC Senelec F 1 BESS,1,1
+Projet EPC Senelec F 2 BESS,1,1
+Projet EPC JETP 1 BESS,1,1
+Projet EPC JETP 2 BESS,1,1
+Projet EPC Kolda BESS,1,1
+Projet EPCF Linguere BESS,1,1
+CC_GAS_LNG_SEN,0.85,0.85
+Regional Solar Park Phase I,1,1
+BESS 10 MW,1,1
+Brikama I 7,0.85,0.85
+Kotu 8,0.85,0.85
+Basse I,0.85,0.85
+Basse II,0.85,0.85
+Faraffenni I,0.85,0.85
+Faraffenni II,0.85,0.85
+Centrale d'appoint 2023,0.9,0.9
+Groupes supplementaires HFO,0.9,0.9
+Ndiago,0.9,0.9
+CCGT_CCS_CAND_MAU,0.9,0.9
+Gen_HFO_MAU,0.9,0.9
+Banda_p1,0.9,0.9
+Banda_p2,0.9,0.9
+WIND_CAND_MAU_2,1,1
+Sahelia_Wind,1,1
+PV_CAND2_Mauritania_grid,1,1
+Sahelia_PV,1,1
+Storage_CAND_2051_Mauritania_grid,1,1
+Sahelia_BESS,1,1

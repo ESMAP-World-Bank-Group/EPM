@@ -1,0 +1,6 @@
+z,z2,Life,EarliestEntry,MaximumNumOfLines,CapacityPerLine,CostPerLine
+Senegal,Gambia,30,2028,1,300,300
+Senegal,Mali,30,2028,1,750,400
+Mauritania_grid,Mali,30,2029,1,750,400
+GuineaBissau,Gambia,30,2028,1,300,300
+Senegal,Mauritania_grid,30,2028,1,500,350

@@ -1,0 +1,162 @@
+﻿g,z,tech,fuel,Status,StYr,RetrYr,Capacity,DescreteCap,fuel2,HeatRate2,BuildLimitperYear,Life,HeatRate,RampUpRate,RampDnRate,OverLoadFactor,ResLimShare,Capex,FOMperMW,VOM,UnitSize
+EPC CCGT GTI2_Domestic Gas- Dual,Senegal,CCGT,Gas,1,2035,2055,250,,15,6.4,250,30,6.4,1,1,,0.05,0.9,30000,2,250
+EPC CCGT GTI2_GNL ELTON,Senegal,CCGT,LNG,1,2030,2034,250,,,6.8,0,30,6.4,1,1,,0.05,0.225,30000,2,0
+Arafat Rehab (2 gr),Mauritania_grid,ICE,HFO,1,2024,2054,14,,,,14,30,9.738,1,1,,0.2,,17000,10,14
+Beni Naji,Mauritania_grid,ICE,Diesel,1,2010,2040,4.5,,,,4.5,30,9.738,1,1,,0.2,,8000,10,4.5
+Centrale d'appoint 2023,Mauritania_grid,ICE,HFO,1,2023,2053,50,,,,50,30,9.738,1,1,,0.2,,17000,10,50
+Groupes supplementaires HFO,Mauritania_grid,ICE,HFO,1,2024,2054,35.75,,,,35.75,30,9.738,1,1,,0.2,,17000,10,35.75
+Nouadhibou_New_Plant,Mauritania_grid,ICE,HFO,1,2002,2032,33,,,,33,30,9.372,1,1,,0.2,,17000,10,35
+Nouakchott_Dual_Power,Mauritania_grid,ICE,HFO,1,2015,2045,180,1,,,180,30,8.218,1,1,,0.2,,17000,10,180
+Nouakchott_Wharf_Plant,Mauritania_grid,ICE,HFO,1,2012,2042,20,,,,20,30,9.012,1,1,,0.2,,17000,10,20
+Rehab Arafat 4 gr,Mauritania_grid,ICE,HFO,1,2024,2054,28,,,,28,30,9.738,1,1,,0.2,,17000,10,28
+Rehab Wharf,Mauritania_grid,ICE,HFO,1,2024,2054,16,,,,16,30,9.012,1,1,,0.2,,17000,10,16
+Boulenouar,Mauritania_grid,OnshoreWind,Wind,1,2023,2048,102.6,,,,102.6,25,,1,1,,,1.3,32000,,100
+Nouakchott_Wind_Plant,Mauritania_grid,OnshoreWind,Wind,1,2015,2040,30,,,,30,25,,1,1,,,1.6,32000,,30
+Nouakchott_Est_Solar,Mauritania_grid,PV,Solar,1,2017,2042,42,,,,42,25,,1,1,,,1.1,17000,,42
+Nouakchott_Zayed_Solar,Mauritania_grid,PV,Solar,1,2013,2038,12.5,,,,12.5,25,,1,1,,,2,17000,,11.5
+Felou_MAU,Mauritania_grid,ROR,Water,1,2013,2063,18.45,,,,18.45,,,1,1,,0.07,,0,2.5,18.45
+Gouina_Water,Mauritania_grid,ROR,Water,1,2022,2072,46.2,,,,46.2,60,,1,1,,0.07,3,0,2.5,46.2
+Manantali_MAU,Mauritania_grid,ReservoirHydro,Water,1,2002,2061,30,,,,30,,,1,1,,0.07,,0,2.5,30
+Boulenouar II,Mauritania_grid,OnshoreWind,Wind,3,2028,2053,100,,,,100,25,,1,1,,,1.2,32000,,100
+CC_GAS_CAND_MAU,Mauritania_grid,CCGT,Gas,3,2031,2061,10000,,42,6.87,350,30,6.87,1,1,,0.1,1.251,6700,3.8,100
+GT_CAND_MAU,Mauritania_grid,OCGT,Gas,3,2030,2055,10000,,42,9.7,500,30,9.7,1,1,,0.2,0.89,26342.72,2.5,100
+OFSHORE_WIND_MAU,Mauritania_grid,OffshoreWind,Wind,3,2040,2070,0,,,,,30,,1,1,,,3,70000,,
+WIND_CAND_MAU,Mauritania_grid,OnshoreWind,Wind,3,2030,2055,23500,,,,200,25,,1,1,,,1.6,32000,,100
+WIND_CAND_MAU_2,Mauritania_grid,OnshoreWind,Wind,3,2056,2081,23500,,,,200,25,,1,1,,,1.6,32000,,100
+PV_CAND_Mauritania_grid,Mauritania_grid,PV,Solar,3,2030,2055,230000,,,,400,25,,1,1,,,0.97,17000,,30000
+PV_CAND2_Mauritania_grid,Mauritania_grid,PV,Solar,3,2056,2081,230000,,,,400,25,,1,1,,,0.97,17000,,30000
+Solar Kiffa 50 MWc,Mauritania_grid,PV,Solar,2,2028,2053,41,,,,41,25,,1,1,,,0.8,17000,,41
+Solar Nema 50 MWc,Mauritania_grid,PV,Solar,2,2029,2054,41,,,,41,25,,1,1,,,0.8,17000,,41
+Koukoutamba + Boureya,Mauritania_grid,ROR,Water,3,2033,2083,103,,,,103,50,,1,1,,0.07,3.5,45000,,103
+Gourbassi_MAU,Mauritania_grid,ReservoirHydro,Water,3,2033,2083,4.5,,,,4.5,50,,1,1,,0.07,19,46000,,4.5
+Banda_p1,Mauritania_grid,CCGT,Gas,3,2030,2049,0,,,,0,20,7.582222,1,1,,0.1,1.65,29801.52,1.9,205
+Banda_p2,Mauritania_grid,CCGT,Gas,3,2032,2051,0,,,,0,20,7.582222,1,1,,0.1,1.45,29801.52,1.9,160
+Gen_HFO_MAU,Mauritania_grid,ICE,HFO,3,2030,2055,10000,,,,350,25,8.5,1,1,,0.2,1.1,17000,10,
+CCGT_CCS_CAND_MAU,Mauritania_grid,CCGT,Gas_CCS,3,2035,2065,10000,,,,350,30,7,1,1,,0.1,3.3,100000,35.2,100
+Extension centrale duale Wärtsilä,Mauritania_grid,ICE,HFO,2,2027,2052,60,1,,,60,25,8.218,1,1,,0.2,1.367,17000,10,60
+CCGT WAE,Senegal,CCGT,Diesel,1,2025,2026,0,,,,0,30,6.4,1,1,,0.06,1,35000,4,0
+CCGT Saint Louis,Senegal,CCGT,Gas,2,2027,2054,146,,,6.8,146,30,6.4,1,1,,0.05,0.9,30000,2,146
+CCGT Saint Louis - Extension,Senegal,CCGT,Gas,2,2032,2054,260,,,6.8,260,30,6.4,1,1,,0.05,0.9,30000,2,260
+CCGT Saint Louis - ST,Senegal,CCGT,Gas,2,2027,2054,79,,,6.8,79,30,6.4,1,1,,0.05,0.9,30000,2,79
+CCGT WAE Cap des Biches - LNG,Senegal,CCGT,LNG,1,2027,2034,300,,,6.8,300,30,6.4,1,1,,0.05,0.225,30000,2,300
+Mboro_IPP_AESA,Senegal,CCGT,Gas,2,2035,2057,150,,,6.8,150,30,6.4,1,1,,0.05,0.9,30000,2,150
+Mboro_IPP_AESA - Ext,Senegal,CCGT,Gas,2,2035,2057,150,,,6.8,150,30,6.4,1,1,,0.05,0.9,30000,2,150
+Kahoune _HFO Senelec_C-7_GNL ELTON,Senegal,ICE,LNG,1,2027,2034,0,,7,8,101.4,30,7.4,1,1,,0.5,1,25000,4,101.4
+CCGT WAE Cap des Biches Ext- Dual,Senegal,CCGT,Gas,2,2035,2052,300,,15,6.4,300,30,6.4,1,1,,0.05,0.9,30000,2,300
+HFO/GAS Karpower 220 MW,Senegal,ICE,LNG,1,2026,2029,220,,,6.8,220,30,7.4,1,1,,0.5,0.25,25000,4,220
+Kahoune _HFO Senelec_C-7_Domestic Gas,Senegal,ICE,Gas,2,2035,2035,0,,15,7.7,101.4,30,7.7,1,1,,0.5,1,25000,4,101.4
+Karpower 125 MW,Senegal,ICE,HFO,1,2019,2026,0,,,,125,30,9,0.85,0.9,,0.5,1.2,36000,7.5,125
+CIV_Diesel_E_Glo,Senegal,ICE,Gas,1,2034,2034,0,,15,7.7,81,30,7.7,1,1,,0.5,1,25000,4,81
+Tobene - Dual,Senegal,ICE,Gas,2,2034,2035,0,,15,7.7,117.772,30,7.7,1,1,,0.5,1,25000,4,117.772
+C6_BelAir,Senegal,ICE,HFO,1,2019,2026,0,,,,99,,9,1,1,,0.5,1.2,36000,7.5,99
+CVI- Dual,Senegal,ICE,Gas,2,2035,2042,99,,15,7.7,99,30,7.7,1,1,,0.5,1,25000,4,99
+HFO IPP_Tobene Power_GNL ELTON,Senegal,ICE,LNG,1,2029,2034,117.772,,7,8,117.772,30,7.4,1,1,,0.5,0.25,25000,4,117.772
+HFO Senelec_C-4_Ext_GNL ELTON,Senegal,ICE,LNG,1,2026,2034,81,,7,8,81,30,7.4,1,1,,0.5,0.25,25000,4,81
+HFO Senelec_C-6_GNL ELTON,Senegal,ICE,LNG,1,2026,2034,99,,7,8,99,30,7.4,1,1,,0.5,0.25,25000,4,99
+Kahoune _ CVII_Diesel,Senegal,ICE,HFO,1,2008,2040,101.4,,,,101.4,,9,1,1,,0.5,1.2,36000,7.5,101.4
+Malicounda_IPP_HFO,Senegal,ICE,HFO,1,2022,2028,137.9,,,,137.9,,9,0.85,0.9,,0.5,1.2,36000,7.5,137.9
+Bel-airTAG4,Senegal,ICE,Diesel,1,1999,2034,25,,,,25,,8.5,1,1,,0.5,1.2,36000,7.5,25
+CIV_Diesel_E,Senegal,ICE,HFO,1,1990,2026,0,,,,81,,9,1,1,,0.5,1.2,36000,7.5,81
+HFO IPP_Malicounda_GNL ELTON,Senegal,ICE,LNG,1,2029,2035,137.9,,7,8,137.9,30,7.4,1,1,,0.5,0.25,25000,4,137.9
+Kahone,Senegal,ICE,Diesel,1,1990,2024,10,,,,10,,8.5,1,1,,0.5,1.2,36000,7.5,10
+Contour Global_IPP,Senegal,ICE,HFO,1,2017,2027,89.2,,,,89.2,,9,0.85,0.9,,0.5,1.2,36000,7.5,89.2
+Malicounda - Dual,Senegal,ICE,Gas,2,2036,2042,137.9,,15,7.7,137.9,30,7.7,1,1,,0.5,1,25000,4,137.9
+Tobene_IPP,Senegal,ICE,HFO,1,2017,2028,117.772,,,,117.772,,9,0.85,0.9,,0.5,1.2,36000,7.5,117.772
+Kounoune_IPP,Senegal,ICE,HFO,1,2007,2024,0,,,,45,,9,1,1,,0.5,1.2,36000,7.5,45
+Karpower 220 MW,Senegal,ICE,HFO,1,2019,2026,0,,,,220,30,9,0.85,0.9,,0.5,1.2,36000,7.5,220
+HFO/GAS Karpower 125 MW ,Senegal,ICE,LNG,1,2026,2029,125,,,6.8,125,30,7.4,1,1,,0.5,0.25,25000,4,125
+CONTOURGLGlo-Dual,Senegal,ICE,Gas,2,2035,2041,89.2,,15,7.7,89.2,30,7.7,1,1,,0.5,1,25000,4,89.2
+Brikama3,Gambia,ICE,HFO,1,2021,2041,18.4,,,,18.4,30,9,1,1,,0.2,1.2,36000,7.5,18.4
+Bor(BOAD),GuineaBissau,ICE,HFO,2,2027,2057,15,,,8.6,15,30,9,1,1,,0.2,1.2,36000,7.5,15
+Powership1_IPP,GuineaBissau,ICE,HFO,1,2019,2068,,,,,,30,9,1,1,,0.2,1.2,36000,7.5,
+Powership2_IPP,GuineaBissau,ICE,HFO,1,2021,2068,,,,,,30,9,1,1,,0.2,1.2,36000,7.5,
+Boutoute (G805-806-807),Senegal,ICE,HFO,1,2024,2029,13.5,,,,13.5,,9,1,1,,0.5,1.2,36000,7.5,13.5
+Boutoute Ext (G805-806-807),Senegal,ICE,HFO,1,2030,2034,9,,,,9,,9,1,1,,0.5,1.2,36000,7.5,9
+HFO IPP_Contour Global_GNL ELTON,Senegal,ICE,LNG,1,2028,2034,89.2,,7,8,89.2,30,7.4,1,1,,0.5,0.25,25000,4,89.2
+Karpower_IPP,Gambia,ICE,HFO,1,2018,2024,36,,,,36,,9,1,1,,0.2,1.2,36000,7.5,36
+Albatros,Mali,ICE,HFO,1,2011,2041,92,,,,92,,9,1,1,,0.2,1.2,36000,7.5,92
+Aska Balkou,Mali,ICE,HFO,1,2021,2051,20,,,,20,,9,1,1,,0.2,1.2,36000,7.5,20
+Balingue,Mali,ICE,HFO,1,2011,2041,24.32,,,,24.32,,9,1,1,,0.2,1.2,36000,7.5,24.32
+Balingue Deutz,Mali,ICE,HFO,1,2000,2030,16,,,,16,,9,1,1,,0.2,1.2,36000,7.5,16
+BalingueBID,Mali,ICE,HFO,1,2011,2041,72,,,,72,,9,1,1,,0.2,1.2,36000,7.5,72
+Centrale BID Sirakoro (100 MW),Mali,ICE,HFO,1,2023,2053,100,,,,100,,9,1,1,,0.2,1.2,36000,7.5,100
+Darsalam,Mali,ICE,HFO,1,2016,2046,37,,,,37,,9,1,1,,0.2,1.2,36000,7.5,37
+Loc. AKSA Sirakoro - 30 MW,Mali,ICE,HFO,1,2021,2051,30,,,,30,,9,1,1,,0.2,1.2,36000,7.5,30
+Kotu G5,Gambia,ICE,HFO,1,2018,2043,11,,,,11,30,9,1,1,,0.2,1.2,36000,7.5,11
+Brikama II 1,Gambia,ICE,HFO,1,2018,2038,8.5,,,,8.5,30,9,1,1,,0.2,1.2,36000,7.5,8.5
+Brikama I 7,Gambia,ICE,HFO,1,2018,2030,5.5,,,,5.5,30,9,1,1,,0.2,1.2,36000,7.5,5.5
+Kotu 8,Gambia,ICE,HFO,1,2018,2030,5,,,,5,30,9,1,1,,0.2,1.2,36000,7.5,5
+Basse I,Gambia,ICE,HFO,1,2016,2036,2.7,,,,2.7,30,9,1,1,,0.2,1.2,36000,7.5,2.7
+Basse II,Gambia,ICE,HFO,1,2018,2038,2.7,,,,2.7,30,9,1,1,,0.2,1.2,36000,7.5,2.7
+Faraffenni I,Gambia,ICE,HFO,1,2018,2038,2.4,,,,2.4,30,9,1,1,,0.2,1.2,36000,7.5,2.4
+Faraffenni II,Gambia,ICE,HFO,1,2018,2038,2.4,,,,2.4,30,9,1,1,,0.2,1.2,36000,7.5,2.4
+HFO_NEW_Gambia,Gambia,ICE,HFO,3,2027,2057,,,,,,30,9,0.85,0.9,,0.2,1.2,36000,7.5,
+HFO_NEW_GuineaBissau,GuineaBissau,ICE,HFO,3,2027,2057,,,,,,30,9,0.85,0.9,,0.2,1.2,36000,7.5,
+GT_Mali,Mali,OCGT,Diesel,3,2027,2057,1000,,7,9.9,200,30,9.9,1,1,,0.2,0.8,20000,4.4,200
+Cap-des-BichesTAG2,Senegal,OCGT,Diesel,1,1997,2034,20,,,,20,,9.9,1,1,,0.2,0.8,20000,4.4,20
+Boutoute G831_836,Senegal,ICE,Diesel,1,1997,2029,5,,,,5,,10,1,1,,0.5,1.2,36000,7.5,5
+DO_Tamba,Senegal,ICE,Diesel,1,1997,2024,6,,,,6,,10,1,1,,0.5,1.2,36000,7.5,6
+Loc. BDK Kati,Mali,ICE,Diesel,1,1990,2025,50,,,,50,,10,1,1,,0.2,1.2,36000,7.5,50
+SES(Lafia_Badala),Mali,ICE,Diesel,1,1990,2030,54,,,,54,,10,1,1,,0.2,1.2,36000,7.5,54
+Sendou1,Senegal,ST,Coal,1,2018,2042,125,,,,125,30,11.5,0.6,0.6,,,,60000,3,125
+SES Darsalam - 10 MW,Mali,ICE,Diesel,1,1999,2036,10,,,,10,,10,0.85,0.9,,0.2,1.2,36000,7.5,10
+CIII_Vapeur,Senegal,ST,HFO,1,1990,2024,19,,,,19,,13.4,0.3,0.43,,0.07,,17000,4.4,19
+OFSHORE_WIND_GAM,Gambia,OffshoreWind,Wind,3,2035,2065,0,,,,,30,,1,1,,,3,70000,,
+WIND_CAND_GAM,Gambia,OnshoreWind,Wind,3,2040,2070,5000,,,,44,30,,1,1,,,1.3,40000,,44
+OFSHORE_WIND_GBI,GuineaBissau,OffshoreWind,Wind,3,2035,2065,0,,,,,30,,1,1,,,3,70000,,
+WIND_CAND_GBI,GuineaBissau,OnshoreWind,Wind,3,2030,2060,,,,,,30,,1,1,,,1.3,40000,,
+WIND_CAND_MAL,Mali,OnshoreWind,Wind,3,2030,2060,5000,,,,40,30,,1,1,,,1.3,40000,,40
+Eolien sarreole,Senegal,OnshoreWind,Wind,1,2020,2050,158.7,,,,158.7,30,,1,1,,,1.3,40000,,158.7
+23 MWp Solar PV,Gambia,PV,Solar,1,2024,2049,18,,,,18,25,,1,1,,,0.97,17000,,18
+Solar Park P1,Gambia,PV,Solar,2,2028,2053,50,,,,50,25,,1,1,,,0.97,17000,,50
+Solar Park P2,Gambia,PV,Solar,3,2030,2055,250,,,,250,25,,1,1,,,0.97,17000,,250
+PV_CAND_Gambia,Gambia,PV,Solar,3,2035,2060,30000,,,,50,25,,1,1,,,0.97,17000,,50
+Bissau,GuineaBissau,PV,Solar,2,2029,2054,32,,,,32,25,,1,1,,,0.97,17000,,32
+PV_CAND_GuineaBissau,GuineaBissau,PV,Solar,3,2030,2055,5000,,,,50,25,,1,1,,,0.97,17000,,50
+PV_Akuo,Mali,PV,Solar,1,2020,2045,50,,,,50,25,,1,1,,,0.97,17000,,50
+PV_CAND_Mali,Mali,PV,Solar,3,2027,2052,30000,,,,150,25,,1,1,,,0.97,17000,,150
+Solar_Energy Resource,Senegal,PV,Solar,1,2018,2043,20,,,,20,25,,1,1,,,0.97,17000,,20
+Solar_Innovent,Senegal,PV,Solar,1,2018,2043,20,,,,20,25,,1,1,,,0.97,17000,,20
+Solar_Kima Solaria,Senegal,PV,Solar,1,2017,2042,22,,,,22,25,,1,1,,,0.97,17000,,22
+Solar_Minersol,Senegal,PV,Solar,1,2025,2028,12,,,,12,25,,1,1,,,0.97,17000,,12
+Solar_Scaling Kahone,Senegal,PV,Solar,1,2021,2046,35,,,,35,25,,1,1,,,0.97,17000,,35
+Solar_Scaling Touba,Senegal,PV,Solar,1,2021,2046,25,,,,25,25,,1,1,,,0.97,17000,,25
+Solar_Senergy,Senegal,PV,Solar,1,2017,2042,29.5,,,,29.5,25,,1,1,,,0.97,17000,,29.5
+Solar_Senergy 2,Senegal,PV,Solar,1,2016,2041,20,,,,20,25,,1,1,,,0.97,17000,,20
+Solar_Solarie Diass,Senegal,PV,Solar,1,2018,2043,23,,,,23,25,,1,1,,,0.97,17000,,23
+Solar_Tenergy,Senegal,PV,Solar,1,2017,2042,29.5,,,,29.5,25,,1,1,,,0.97,17000,,29.5
+Solar_WALO PV,Senegal,PV,Solar,1,2025,2045,16,,,,16,25,,1,1,,,0.97,17000,,16
+Djenne,Mali,ReservoirHydro,Water,2,2025,2075,7,,,,7,50,,1,1,,0.15,3.3,50000,0.5,10
+HYD_CAND_MAL,Mali,ReservoirHydro,Water,3,2030,2080,501,,,,100,50,,1,1,,0.15,3.3,50000,0.5,100
+MANANTALI_mali,Mali,ReservoirHydro,Water,1,1988,2060,104,,,,104,,,1,1,,0.2,3.3,50000,0.5,104
+SELINGUE,Mali,ReservoirHydro,Water,1,1980,2060,47,,,,47,,,1,1,,0.02,3.3,50000,0.5,47
+MANANTALI_Sen,Senegal,ReservoirHydro,Water,1,2002,2060,66,,,,66,40,,1,1,,0.4,3.3,50000,0.5,66
+Sambangalou_SEN_IPP,Senegal,ReservoirHydro,Water,2,2030,2080,61,,,,61,50,,1,1,,0.4,3.3,50000,0.5,61
+Water_Kaleta_viaGuinea,Senegal,ReservoirHydro,Water,2,2026,2076,,,,,,50,,1,1,,0.4,3.3,50000,0.5,
+Water_Koukoutamba,Senegal,ReservoirHydro,Water,2,2034,2085,70,,,,70,50,,1,1,,0.4,3.3,50000,0.5,70
+Water_Souapiti_viaGuinea,Senegal,ReservoirHydro,Water,2,2026,2076,,,,,,50,,1,1,,0.4,3.3,50000,0.5,
+Saltinho,GuineaBissau,ROR,Water,2,2032,2082,25,,,,25,50,,1,1,,0.07,2.8,40000,0.5,25
+FELOU_MAL,Mali,ROR,Water,1,2013,2083,25.55,,,,25.55,,,1,1,,0.2,2.8,40000,0.5,25.55
+Gouina_mali,Mali,ROR,Water,1,2022,2092,47.81,,,,47.81,50,,1,1,,0.1,2.8,40000,0.5,47.81
+Sotuba,Mali,ROR,Water,1,2013,2083,5.7,,,,5.7,,,1,1,,0.2,2.8,40000,0.5,5.7
+FELOU_SEN,Senegal,ROR,Water,1,2013,2083,16,,,,16,30,,1,1,,0.4,2.8,40000,0.5,16
+Gouina_SEN,Senegal,ROR,Water,1,2021,2092,45.99,,,,45.99,50,,1,1,,0.4,2.8,40000,0.5,45.99
+Bafata Project ,GuineaBissau,PV,Solar,2,2029,2054,12,,,,12,25,,1,1,,,0.97,17000,,12
+WIND_CAND_SEN,Senegal,OnshoreWind,Wind,3,2030,2060,100,,,,100,30,,1,1,,,1.3,40000,,100
+PV_CAND_SEN,Senegal,PV,Solar,3,2030,2055,30000,,,,250,25,,1,1,,,0.97,17000,,250
+Solar_NEA_Kolda 1,Senegal,PV,Solar,2,2026,2051,25,,,,25,25,,1,1,,,0.97,17000,,25
+Solar_NEA_Kolda 2,Senegal,PV,Solar,2,2027,2052,25,,,,25,25,,1,1,,,0.97,17000,,25
+Solar_NEXENTURY-PV,Senegal,PV,Solar,3,2028,2053,14,,,,14,25,,1,1,,,0.97,17000,,14
+Solar_SENSOLAR_SAS,Senegal,PV,Solar,2,2027,2052,33,,,,33,25,,1,1,,,0.97,17000,,33
+Solar_SENSOLAR_TAMBA,Senegal,PV,Solar,2,2027,2052,25,,,,25,25,,1,1,,,0.97,17000,,25
+Solar_SERENGETI_TAMBA_SOLAR,Senegal,PV,Solar,2,2028,2053,47,,,,47,25,,1,1,,,0.97,17000,,47
+Solar_Solniakhar PV,Senegal,PV,Solar,2,2027,2052,25,,,,25,25,,1,1,,,0.97,17000,,25
+Solar_TAMBA_SOLAR,Senegal,PV,Solar,2,2027,2052,83,,,,83,25,,1,1,,,0.97,17000,,83
+Projet EPC Senelec F 1 PV,Senegal,PV,Solar,2,2028,2053,42,,,,42,25,,1,1,,,0.97,17000,,42
+Projet EPC Senelec F 2 PV,Senegal,PV,Solar,2,2028,2053,42,,,,42,25,,1,1,,,0.97,17000,,42
+Projet EPC JETP PV 1,Senegal,PV,Solar,2,2028,2053,42,,,,42,25,,1,1,,,0.97,17000,,42
+Projet EPC JETP PV 2,Senegal,PV,Solar,2,2028,2053,42,,,,42,25,,1,1,,,0.97,17000,,42
+Projet EPCF Linguère ,Senegal,PV,Solar,2,2028,2053,167,,,,167,25,,1,1,,,0.97,17000,,167
+Projet EPCF Kolda,Senegal,PV,Solar,2,2028,2053,250,,,,250,25,,1,1,,,0.97,17000,,250
+CC_GAS_LNG_SEN,Senegal,CCGT,Gas,3,2040,2070,5000,,15,6.4,250,30,6.4,1,1,,0.07,0.9,30000,2,250
+Regional Solar Park Phase I,Mali,PV,Solar,2,2025,2050,300,,,,300,25,,1,1,,,0.97,17000,,300
