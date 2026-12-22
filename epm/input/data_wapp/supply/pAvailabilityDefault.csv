@@ -261,6 +261,8 @@ Mauritania_grid,ST,Coal,0.65,0.65
 Mauritania_grid,ST,Lignite,0.65,0.65
 Mauritania_grid,OCGT,Gas,0.85,0.85
 Mauritania_grid,CCGT,Gas,0.85,0.85
+Mauritania_grid,CCGT,Gas_GTA,0.85,0.85
+Mauritania_grid,CCGT,Gas_CCS,0.85,0.85
 Mauritania_grid,OCGT,Diesel,0.85,0.85
 Mauritania_grid,OCGT,HFO,0.85,0.85
 Mauritania_grid,BiomassPlant,Biomass,0.85,0.85

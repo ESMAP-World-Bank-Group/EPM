@@ -40,7 +40,7 @@ Manantali_MAU,Mauritania_grid,ReservoirHydro,Water,1,2002,2061,30,,,,30,,,1,1,,0
 Boulenouar II,Mauritania_grid,OnshoreWind,Wind,3,2028,2053,100,,,,100,25,,1,1,,,1.2,32000,,100
 CC_GAS_CAND_MAU,Mauritania_grid,CCGT,Gas,3,2031,2061,10000,,42,6.87,350,30,6.87,1,1,,0.1,1.251,6700,3.8,100
 Ndiago,Mauritania_grid,CCGT,Gas_GTA,3,2030,2059,230,,,,230,30,6.700464,1,1,,0.1,2.282609,87318,6.3,230
-GT_CAND_MAU,Mauritania_grid,OCGT,Gas,3,2030,2055,,,42,9.7,500,30,9.7,1,1,,0.2,0.89,26342.72,2.5,100
+GT_CAND_MAU,Mauritania_grid,OCGT,Gas,3,2030,2055,10000,,42,9.7,500,30,9.7,1,1,,0.2,0.89,26342.72,2.5,100
 OFSHORE_WIND_MAU,Mauritania_grid,OffshoreWind,Wind,3,2040,2070,0,,,,,30,,1,1,,,3,70000,,
 WIND_CAND_MAU,Mauritania_grid,OnshoreWind,Wind,3,2030,2055,23500,,,,200,25,,1,1,,,1.6,32000,,100
 WIND_CAND_MAU_2,Mauritania_grid,OnshoreWind,Wind,3,2056,2081,23500,,,,200,25,,1,1,,,1.6,32000,,100
