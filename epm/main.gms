@@ -400,9 +400,14 @@ gprimf(g,f) = sum((tech,z), gmap(g,z,tech,f));
 * which represents the mapping of generator `g` to technology `tech`.
 gtechmap(g,tech) = sum((z,f), gmap(g,z,tech,f));
 
-* TODO: Update `gfmap(g,f)`, ensuring it includes additional mappings
-* based on `pGenDataInput(g,z,tech,f2,'fuel2')` when a condition is met.
-* gfmap(g,f) = gfmap(g,f) or sum((z,tech,f2), (pGenDataInput(g,z,tech,f2,'fuel2') = pTechFuel(tech,f,'FuelIndex')));
+* Secondary fuel (dual-fuel plants): add f2 to gfmap(g,f) when the 'fuel2' column of the
+* generator (a FuelIndex number from pTechFuel) matches the FuelIndex of (tech,f2) for the
+* generator's own technology. The checks on gmap and on a non-zero fuel2 are required:
+* without them, an empty fuel2 (= 0) would match every undefined (tech,f) pair (FuelIndex = 0).
+gfmap(g,f2)$(not gfmap(g,f2) and
+             sum((z,tech,f)$(gmap(g,z,tech,f) and pGenDataInput(g,z,tech,f,'fuel2')
+                             and pTechFuel(tech,f2,'FuelIndex')
+                             and pGenDataInput(g,z,tech,f,'fuel2') = pTechFuel(tech,f2,'FuelIndex')), 1)) = yes;
          
 
 * Map generator status from input data
@@ -411,8 +416,9 @@ gstatusmap(g,gstatus) = sum((z,tech,f),pGenDataInput(g,z,tech,f,'status')=gstatI
 
 pHeatrate(gprimf(g,f)) = sum((z,tech), pGenDataInput(g,z,tech,f,"Heatrate"));
 pHeatrate(g,f2)$(gfmap(g,f2) and not gprimf(g,f2)) =
-    sum((z,tech,f), pGenDataInput(g,z,tech,f,"Heatrate2")
-*  $(pGenDataInput(g,z,tech,f,"fuel2") = pTechFuel(tech,f2,'FuelIndex'))
+    sum((z,tech,f)$(gmap(g,z,tech,f)
+                    and pGenDataInput(g,z,tech,f,"fuel2") = pTechFuel(tech,f2,'FuelIndex')),
+        pGenDataInput(g,z,tech,f,"Heatrate2")
     );
 
 

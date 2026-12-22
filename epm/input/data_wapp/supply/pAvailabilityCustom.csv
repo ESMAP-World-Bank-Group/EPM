@@ -17,7 +17,7 @@ agadezpv,1,1
 Aggreko_cot_IPP,0.85,0.85
 Aggreko_ext_cot,0.85,0.85
 AGGREKO_ngr_IPP,0.85,0.85
-Akosombo,0.6,0.6
+Akosombo,0.72,0.72
 Akpakpa1,0.85,0.85
 Akpakpa2,0.85,0.85
 AKSA_IPP,0.85,0.85
@@ -28,7 +28,7 @@ Amandi_IPP,0.85,0.85
 Amaria,0.412,0.579
 AMERI_4units_IPP,0.85,0.85
 AMERI_6units_IPP,0.85,0.85
-Arafat Rehab (2 gr),0.85,0.85
+Arafat Rehab (2 gr),0.9,0.9
 Aska Balkou,0.85,0.85
 Atinkou -  TAV,0.85,0.85
 Atinkou - TAG,0.85,0.85
@@ -48,7 +48,7 @@ BalingueBID,0.85,0.85
 Baneah,0.4,0.6
 BEKONGOR-III_HY,0.06,0.49
 Bel-airTAG4,0.85,0.85
-Beni Naji,0.85,0.85
+Beni Naji,1,1
 BESS Power Park 1st Phase,1,1
 BESS Power Park 2nd Phase,1,1
 BESS Walo Storage 2h,1,1
@@ -73,7 +73,7 @@ Brikama II,0.85,0.85
 Brikama3,0.85,0.85
 Brou Attakro,0.25,0.7
 BUI (BXC solar)_IPP,1,1
-Bui_IPP,0.21,0.21
+Bui_IPP,0.34,0.34
 BUMBUNA-I_HY,0.05,0.56
 BUMBUNA-II_HY,0.05,0.55
 Bushrod,0.85,0.85
@@ -84,7 +84,7 @@ CALABAR_Part2,0.85,0.85
 CAND_GT_HFO,0.85,0.85
 CAND_IC_Diesel,0.85,0.85
 Cap-des-BichesTAG2,0.9,0.9
-CC_GAS_CAND_MAU,0.85,0.85
+CC_GAS_CAND_MAU,0.9,0.9
 CC_GAS_COT,0.85,0.85
 CC_GAS_LNG_BEN,0.85,0.85
 CC_GAS_LNG_GHA,0.85,0.85
@@ -135,7 +135,7 @@ ContourGlobal_IPP,0.85,0.85
 CVI- Dual,0.934,0.934
 Daboitie,0.244,0.637
 Daboya,0.52,0.52
-Dadin Mando,0.1,0.18
+Dadin Mando,0.4,0.8
 Dapaong RESPITE,1,1
 Darsalam,0.85,0.85
 DEDOUGOU,0.85,0.85
@@ -165,9 +165,9 @@ FADA2,0.85,0.85
 Farankonedou,0.193,0.369
 Faye,0.002,0.006
 Fello Sounga,0.299,0.355
-FELOU_MAL,0.5,0.5
-Felou_MAU,0.61,0.64
-FELOU_SEN,0.533,0.755
+FELOU_MAL,0.335,0.484
+Felou_MAU,0.691,0.725
+FELOU_SEN,0.45,0.65
 Fetore,0.161,0.448
 FIESS,0.85,0.85
 Folonzo,0.112,0.167
@@ -191,19 +191,17 @@ GorouBanda1,1,1
 GOROUBANDA2,0.85,0.85
 GOUDEL1,0.85,0.85
 GOUDEL2,0.85,0.85
-Gouina_Water,0.25,0.67
-Gouina_mali,0.5,0.5
-Gouina_SEN,0.43,0.61
+Gouina_Water,0.283,0.759
+Gouina_mali,0.43,0.43
+Gouina_SEN,0.37,0.53
 Gourbassi_MAU,0.31,0.57
 Grand Chutes,0.591,0.76
 Grand Kinkon,0.125,0.519
 Gribo-Popoli,0.457,0.632
 Groupes secours SBEE,1,1
-SNIM Zouerate  thermique,0.85,0.85
-Petites unites RI LFO,0.85,0.85
 GT_Benin,0.85,0.85
 GT_Burkina,0.85,0.85
-GT_CAND_MAU,0.85,0.85
+GT_CAND_MAU,0.9,0.9
 GT_Ghana,0.85,0.85
 GT_Mali,0.85,0.85
 GT_Niger,0.85,0.85
@@ -234,14 +232,14 @@ Ibom TPP,0.85,0.85
 IHOVBOR NIP,0.85,0.85
 IPP 50 mW,1,1
 JBSWindpowerplant_IPP,1,1
-JEBBA_North,0.04,0.25
+JEBBA_North,0.5,0.64
 Juale,0.096,0.431
 Kahone,0.85,0.85
 Kahoune _ CVII_Diesel,0.888,0.888
 Kahoune _HFO Senelec_C-7_Domestic Gas,0.888,0.888
 Kahoune _HFO Senelec_C-7_GNL ELTON,0.888,0.888
-KAINJI_North,0.18,0.18
-KAINJI_North_Part2,0.163,0.333
+KAINJI_North,0.41,0.41
+KAINJI_North_Part2,0.41,0.41
 Kaleo,1,1
 Kaleta,0.502,0.593
 Kaloum1_IPP,0.85,0.85
@@ -273,11 +271,11 @@ KOSSODO2,0.85,0.85
 Kossou,0.115,0.081
 Kotu G5,0.85,0.85
 Koukoutamba,0.188,0.157
-Koukoutamba + Boureya,0.47,0.61
+Koukoutamba + Boureya,0.374,0.486
 Kounoune_IPP,0.85,0.85
 Kouravel,0.217,0.458
 Kpessi,0.182,0.298
-Kpong,0.48,0.52
+Kpong,0.7,0.72
 KTPP1_IPP,0.85,0.85
 Kulpawn,0.169,0.169
 Lawra,1,1
@@ -292,9 +290,9 @@ MALBAZA,0.85,0.85
 Malicounda - Dual,0.87,0.87
 Malicounda_IPP_HFO,0.87,0.87
 Mambila,0.43,0.43
-MANANTALI_mali,0.45,0.45
-Manantali_MAU,0.31,0.57
-MANANTALI_Sen,0.375,0.531
+MANANTALI_mali,0.48,0.48
+Manantali_MAU,0.351,0.645
+MANANTALI_Sen,0.48,0.48
 MARADI,0.85,0.85
 MariaGleta,0.85,0.85
 MariaGleta2_IPP,0.85,0.85
@@ -314,10 +312,10 @@ New_HFO,0.85,0.85
 Niagara,0.178,0.155
 NIAMEY,0.85,0.85
 NIOFILA,0.095,0.364
-Nouadhibou_New_Plant,0.85,0.85
-Nouakchott_Dual_Power,0.85,0.85
+Nouadhibou_New_Plant,0.36,0.36
+Nouakchott_Dual_Power,0.9,0.9
 Nouakchott_Est_Solar,1,1
-Nouakchott_Wharf_Plant,0.85,0.85
+Nouakchott_Wharf_Plant,0.33,0.33
 Nouakchott_Wind_Plant,1,1
 Nouakchott_Zayed_Solar,1,1
 Nzebela,0.388,0.426
@@ -369,8 +367,8 @@ PV_CAND_Nigeria,1,1
 PV_CAND_SierraLeone,1,1
 PV_CAND_Togo,1,1
 Pwalugu,0.44,0.44
-Rehab Arafat 4 gr,0.85,0.85
-Rehab Wharf,0.85,0.85
+Rehab Arafat 4 gr,0.9,0.9
+Rehab Wharf,0.33,0.33
 RemainingNigerCapacity,0.85,0.85
 Respite_PV,1,1
 Respite_PV_SR,1,1
@@ -389,16 +387,14 @@ SELINGUE,0.14,0.5
 Sendou1,0.92,0.92
 SES Darsalam - 10 MW,0.85,0.85
 SES(Lafia_Badala),0.85,0.85
-SHIRORO_North,0.32,0.7
+SHIRORO_North,0.43,0.47
 Singrobo,0.239,0.623
-SNIM Zouerate,0.85,0.85
 Sokode,0.85,0.85
 Sokode PV,1,1
 Solar_Kima Solaria,1,1
 Solar_Minersol,1,1
 Solar_Scaling Kahone,1,1
 Solar_Scaling Touba,1,1
-Solaire SNIM (15 MWc),1,1
 Solaire_Pobe,1,1
 Solaire_Pobe_ext,1,1
 Solar Kiffa 50 MWc,1,1
@@ -465,7 +461,6 @@ Water_Kaleta_viaGuinea,0.46,0.46
 Water_Koukoutamba,0.29,0.29
 Water_Souapiti_viaGuinea,0.51,0.51
 Wawa,0.185,0.303
-Wind 120 MW,1,1
 WIND_CAND_BUR,1,1
 WIND_CAND_COT,1,1
 WIND_CAND_GAM,1,1
@@ -484,32 +479,8 @@ Ziga,1,1
 Ziga/Gaoua,1,1
 Zina Solaire,1,1
 ZINDER,0.85,0.85
-Eolien Nouadhibou SNIM,1,1
-Solaires hybrides RI,1,1
-Extension centrale duale Wärtsilä,0.85,0.85
-SNIM Zouerate — solaire,1,1
-Kinross Tasiast — solaire,1,1
-Projet BESS 2027 -35,1,1
-CCGT 300 MW (Nouakchott/Banda),0.85,0.85
-Centrale HFO/LFO (Nouadhibou),0.85,0.85
-Projet type CCGT 225 MW (post-2030),0.85,0.85
-Projet type CCGT 120 MW (post-2030),0.85,0.85
-CCGT 225 MW,0.85,0.85
+Extension centrale duale Wärtsilä,0.9,0.9
 Solar Nema 50 MWc,1,1
-Centrale thermique gaz 50 MW,0.85,0.85
-Extension éolien Nouakchott (+20 MW),1,1
-Projet type 20 MW,1,1
-Projet type 50 MW,1,1
-Projet type 25 MWc (Nouakchott),1,1
-Projet type 25 MWc (Néma),1,1
-Projet type 25 MWc (Zouerate),1,1
-Projet type 50 MWc (Nouakchott),1,1
-Projet type 50 MWc (Néma),1,1
-Projet type 50 MWc (Zouerate),1,1
-Biomasse déchets solides Nouakchott  15 MW,0.85,0.85
-Biomasse typha  15 MW,0.85,0.85
-Thermal Nema,0.85,0.85
-Projet BESS 2027 - 15,1,1
 WIND_CAND_SEN,1,1
 PV_CAND_SEN,1,1
 Solar_Senergy,1,1
@@ -567,3 +538,17 @@ Basse II,0.85,0.85
 Faraffenni I,0.85,0.85
 Faraffenni II,0.85,0.85
 Bansang 1,0.85,0.85
+Zungeru,0.45,0.45
+Centrale d'appoint 2023,0.9,0.9
+Groupes supplementaires HFO,0.9,0.9
+Ndiago,0.9,0.9
+CCGT_CCS_CAND_MAU,0.9,0.9
+Gen_HFO_MAU,0.9,0.9
+Banda_p1,0.9,0.9
+Banda_p2,0.9,0.9
+WIND_CAND_MAU_2,1,1
+Sahelia_Wind,1,1
+PV_CAND2_Mauritania_grid,1,1
+Sahelia_PV,1,1
+Storage_CAND_2051_Mauritania_grid,1,1
+Sahelia_BESS,1,1

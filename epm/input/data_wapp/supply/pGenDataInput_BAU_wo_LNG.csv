@@ -125,7 +125,7 @@ Projet type CCGT 225 MW (post-2030),Mauritania_grid,CCGT,Gas,3,2030,2060,225,,,,
 Projet type CCGT 120 MW (post-2030),Mauritania_grid,CCGT,Gas,3,2030,2060,120,,,,120,30,6.4,1,1,,0.05,0.9,30000,2,120
 Centrale thermique gaz 50 MW ,Mauritania_grid,OCGT,Gas,3,2027,2057,50,,,,50,30,9,1,1,,0.2,0.8,20000,4,50
 CCGT 225 MW,Mauritania_grid,CCGT,Gas,2,2029,2059,225,,,,225,30,6.4,1,1,,0.05,0.9,30000,2,225
-Thermal Nema,Mauritania_Nema,ICE,HFO,1,2020,2050,4,,12,10,4,,9,1,1,,0.2,1.2,36000,7.5,4
+Thermal Nema,Mauritania_grid,ICE,HFO,1,2020,2050,4,,12,10,4,,9,1,1,,0.2,1.2,36000,7.5,4
 Arafat Rehab (2 gr),Mauritania_grid,ICE,HFO,1,2024,2054,14,,12,10,14,,9,1,1,,0.2,1.2,36000,7.5,14
 Beni Naji,Mauritania_grid,ICE,Diesel,1,2020,2050,4.5,,,,4.5,,9.75,1,1,,0.2,1.2,36000,7.5,4.5
 Extension centrale duale Wärtsilä,Mauritania_grid,ICE,HFO,2,2025,2055,60,,12,10,60,30,9,1,1,,0.2,1.2,36000,7.5,60
@@ -330,12 +330,12 @@ Solaires hybrides RI,Mauritania_grid,PV,Solar,1,2024,2049,13.4,,,,15,25,,1,1,,,0
 SNIM Zouerate — solaire,Mauritania_grid,PV,Solar,2,2024,2049,9.6,,,,9.6,25,,1,1,,,0.8,17000,,9.6
 Kinross Tasiast — solaire,Mauritania_grid,PV,Solar,2,2030,2055,27.2,,,,27.2,25,,1,1,,,1.5,17000,,27.2
 Projet type 25 MWc (Nouakchott),Mauritania_grid,PV,Solar,3,2028,2053,20.5,,,,20.5,25,,1,1,,,0.8,17000,,20.5
-Projet type 25 MWc (Néma),Mauritania_Nema,PV,Solar,3,2028,2053,20.5,,,,20.5,25,,1,1,,,0.8,17000,,20.5
+Projet type 25 MWc (Néma),Mauritania_grid,PV,Solar,3,2028,2053,20.5,,,,20.5,25,,1,1,,,0.8,17000,,20.5
 Projet type 25 MWc (Zouerate),Mauritania_grid,PV,Solar,3,2028,2053,21,,,,21,25,,1,1,,,0.8,17000,,21
 Projet type 50 MWc (Nouakchott),Mauritania_grid,PV,Solar,3,2028,2053,41,,,,41,25,,1,1,,,0.8,17000,,41
-Projet type 50 MWc (Néma),Mauritania_Nema,PV,Solar,3,2028,2053,41,,,,41,25,,1,1,,,0.8,17000,,41
+Projet type 50 MWc (Néma),Mauritania_grid,PV,Solar,3,2028,2053,41,,,,41,25,,1,1,,,0.8,17000,,41
 Projet type 50 MWc (Zouerate),Mauritania_grid,PV,Solar,3,2028,2053,42,,,,42,25,,1,1,,,0.8,17000,,42
-Solar Nema 50 MWc,Mauritania_Nema,PV,Solar,3,2027,2052,41,,,,41,25,,1,1,,,0.8,17000,,41
+Solar Nema 50 MWc,Mauritania_grid,PV,Solar,3,2027,2052,41,,,,41,25,,1,1,,,0.8,17000,,41
 Solar Kiffa 50 MWc,Mauritania_grid,PV,Solar,2,2027,2052,41,,,,41,25,,1,1,,,0.8,17000,,41
 agadezpv,Niger,PV,Solar,1,2024,2049,13,,,,13,25,,1,1,,,0.97,17000,,13
 GorouBanda1,Niger,PV,Solar,1,2023,2048,20,,,,20,25,,1,1,,,0.97,17000,,20

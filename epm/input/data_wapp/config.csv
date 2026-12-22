@@ -22,6 +22,8 @@ Custom CAPEX trajectory multipliers by generator and year (Unit: scalar multipli
 Default CAPEX trajectory multipliers by generator and year (Unit: scalar multiplier),pCapexTrajectoriesDefault,supply/pCapexTrajectoriesDefault.csv
 "CSP-specific plant parameters (Unit: varies; e.g., MW, USD/MWh)",pCSPData,supply/pCSPData.csv
 Fuel price trajectories by zone and fuel (Unit: USD/MMBtu),pFuelPrice,supply/pFuelPrice.csv
+Technology-fuel mapping with WAPP-specific fuels Gas_GTA and Gas_CCS (Unit: unitless),pTechFuel,supply/pTechFuel.csv
+Fuel carbon content incl. Gas_GTA and Gas_CCS (Unit: tCO2/MMBtu),pFuelCarbonContent,supply/pFuelCarbonContent.csv
 Plant-level variable renewable generation profiles (Unit: per-unit output),pVREgenProfile,supply/pVREgenProfile.csv
 Zone-level variable renewable availability profiles (Unit: per-unit output),pVREProfile,supply/pVREProfile.csv
 "Grid-scale storage parameters (Unit: varies; capacity in MWh, cost in USD/MWh)",pStorageDataInput,supply/pStorageDataInput.csv

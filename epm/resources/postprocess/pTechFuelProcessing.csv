@@ -65,3 +65,7 @@ Wind,Wind,Onshore Wind,darkturquoise
 STO HY,Water,Reservoir,darkblue
 Biogas,Biogas,Biomass,green
 ICE,LNG,Gas,lightcoral
+CCGT,Gas_GTA,Gas,lightcoral
+CCGT,Gas_CCS,Gas,lightcoral
+CCGT,H2,Hydrogen,mediumturquoise
+OCGT,H2,Hydrogen,mediumturquoise
