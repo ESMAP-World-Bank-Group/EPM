@@ -382,8 +382,9 @@ write_gen("gha_build_wapp_pGenDataInput.csv", gen_wapp)
 # renewable floor (sensitivity B1_refloor; gha_re_floor.py, Mission 300 Compact PDF pp. 7-8): the solar that takes
 # solar and wind to 10% of the 2030 installed capacity of B1, committed in 2030 at the candidate's costs
 RE_FLOOR = {r[0]: float(r[1]) for r in csv.reader(open(OUT / "gha_RE_floor.csv", encoding="utf-8")) if r[0] != "item"}
-gen_ref = [list(r) for r in gen_base] + [newrow("PV_Compact_2030", "PV", "Solar", 2, 2030, 2055,
-                                                round(RE_FLOOR["solar_to_add_mw"], 1), None, "PV_CAND_Ghana")]
+gen_ref = [list(r) for r in gen_base] + ([newrow("PV_Compact_2030", "PV", "Solar", 2, 2030, 2055,
+                                                 round(RE_FLOOR["solar_to_add_mw"], 1), None, "PV_CAND_Ghana")]
+                                         if RE_FLOOR["solar_to_add_mw"] > 0 else [])   # none when B1 meets the 10%
 write_gen("gha_refloor_pGenDataInput.csv", gen_ref)
 # solar without the WAPP model's total of 30,000 MW (no source given; D1 reaches it in 2040): 100,000 MW
 gen_pvx = [list(r) for r in gen_base]

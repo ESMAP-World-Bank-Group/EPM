@@ -1,7 +1,7 @@
 item,value
-total_capacity_2030_mw,7609.0699
-non_hydro_re_2030_mw,663.0699
-share_2030,0.0871
-solar_to_add_mw,108.7079
+total_capacity_2030_mw,8232.6565
+non_hydro_re_2030_mw,913.0699
+share_2030,0.1109
+solar_to_add_mw,0.0
 battery_mw,200.0
 battery_mwh,800.0
