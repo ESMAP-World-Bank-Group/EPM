@@ -702,6 +702,13 @@ kpath = {int(r[0]): (r[4] if len(r) > 4 else "") for r in csv.reader(open(OUT / 
 # v11: the CCDR limits of the team, the Paris path of the base
 write("gha_D_pEmissionsCountry.csv", he, [["Ghana"] + [num(round(float(kpath[int(y)]) * 1e6)) if kpath.get(int(y)) else "999999999"
                                                             for y in he[1:]]])
+# ETIP plan (sensitivity, 22 Dec 2026; S. Pandey, e-mail "Re: Ghana least cost plan for PA check", 22 Dec 2026: the
+# path through 2045 consistent with the ETIP, net zero by 2060): the CCDR limits to 2045, then a straight line from the
+# 2045 limit to zero in 2060 (ETIP printed p. 4: power emissions negative by 2060)
+k45 = float(kpath[2045])
+write("gha_Detipplan_pEmissionsCountry.csv", he, [["Ghana"] + [
+    num(round((k45 * (2060 - int(y)) / 15 if int(y) > 2045 else float(kpath[int(y)])) * 1e6)) if kpath.get(int(y)) else "999999999"
+    for y in he[1:]]])
 # shadow price of carbon (sensitivity on B1): the WAPP model's low and high paths (EPM resources pCarbonPrice_low and
 # _high: World Bank 2017 guidance, 50 and 100 USD/t in 2030 in 2017 dollars, times 1.30), carbon price switched on
 for tag in ("low", "high"):
@@ -722,6 +729,24 @@ for lim in (1000, 2000):
         if r[I["g"]] == "PV_CAND_Ghana":
             r[I["BuildLimitperYear"]] = num(float(lim))
     write_gen(f"gha_pv{lim}_pGenDataInput.csv", g_)
+# ETIP plan (sensitivity, 22 Dec 2026): Ghana's ETIP 2023 (printed p. 7) deploys solar "to reach 26 GW by 2040", then
+# "at 5GW/yr in average to reach 146 GW by 2060". The Renewable Energy Master Plan 2026-2030 (Ministry of Energy and
+# Green Transition, Aug 2026, Table E1, printed p. xi: 852 MWp utility and 214 MWp distributed solar) is about the base's
+# 250 MW a year to 2030, which is kept. Two more candidates, same costs and profile as the base one: from 2031 at the
+# pace that reaches 26 GW in 2040 (on top of the committed solar and the base candidate at 250 MW a year), and from
+# 2041 at what takes the pace to 5 GW a year. No total limit on them. Batteries without a yearly limit (below).
+pv0 = byg["PV_CAND_Ghana"]
+pv_fixed_2040 = sum(float(r[I["Capacity"]] or 0) for r in gen_base if r[I["tech"]] == "PV" and r[I["Status"]] in ("1", "2")
+                    and (not r[I["RetrYr"]] or int(float(r[I["RetrYr"]])) > 2040))
+pv_base_2040 = float(pv0[I["BuildLimitperYear"]]) * (2040 - int(float(pv0[I["StYr"]])) + 1)
+ETIP_PACE_2031 = round((26000.0 - pv_fixed_2040 - pv_base_2040) / 10, -1)
+ETIP_PACE_2041 = 5000.0 - float(pv0[I["BuildLimitperYear"]]) - ETIP_PACE_2031
+g_etip = [list(r) for r in gen_base]
+for g_name, sy, pace in (("PV_ETIP_2031", 2031, ETIP_PACE_2031), ("PV_ETIP_2041", 2041, ETIP_PACE_2041)):
+    r = newrow(g_name, "PV", "Solar", 3, sy, pv0[I["RetrYr"]], 100000.0, None, "PV_CAND_Ghana")
+    r[I["BuildLimitperYear"]] = num(pace)
+    g_etip.append(r)
+write_gen("gha_etipplan_pGenDataInput.csv", g_etip)
 # cheaper storage: the battery candidate's capex (per MW and per MWh) halved, which puts a 4-hour system in 2026 at
 # about 120 USD/kWh against 240 at the WAPP model's costs; BNEF's 2025 survey: global average turnkey battery system
 # 117 USD/kWh, four-hour systems 110 (Energy-Storage.news, "Battery storage system prices continue to fall sharply,
@@ -732,6 +757,12 @@ for r in st_cheap:
         for k in ("Capex", "CapexMWh"):
             r[hs.index(k)] = num(round(float(r[hs.index(k)]) * 0.5, 6))
 write_st("gha_stcheap_pStorageDataInput.csv", st_cheap)
+# ETIP plan: the battery candidate without a yearly or total limit (100,000 MW), at the base costs
+st_etip = [list(r) for r in st_base]
+for r in st_etip:
+    if r[0].startswith("Storage_CAND"):
+        r[hs.index("Capacity")] = r[hs.index("BuildLimitperYear")] = num(100000.0)
+write_st("gha_etipplan_pStorageDataInput.csv", st_etip)
 # nuclear: one candidate in the South-West (IPSMP 2023 Vol. 2 section 6.4.2: Strategy II, 1,000 MW in SouthWestGH;
 # Strategy V adds 2,688 MW in the mid-2030s, the bound used here), from 2034 (7 years of construction, Table 21, from
 # 2027); costs of IPSMP 2023 Vol. 2 Table 21 (printed p. 73) in 2016 dollars: capital cost with interest during
@@ -817,6 +848,10 @@ D_M80 = [("pEmissionsCountry", "constraint/pEmissionsCountry_Dm80.csv", "gha_Dm8
          ("pSettings", "pSettings_D.csv", "gha_D_pSettings.csv")]
 D_ETIP = [("pEmissionsCountry", "constraint/pEmissionsCountry_Detip.csv", "gha_Detip_pEmissionsCountry.csv"),
           ("pSettings", "pSettings_D.csv", "gha_D_pSettings.csv")]
+ETIP_PLAN = [("pEmissionsCountry", "constraint/pEmissionsCountry_Detipplan.csv", "gha_Detipplan_pEmissionsCountry.csv"),
+             ("pSettings", "pSettings_D.csv", "gha_D_pSettings.csv"),
+             ("pGenDataInput", "supply/pGenDataInput_etipplan.csv", "gha_etipplan_pGenDataInput.csv"),
+             ("pStorageDataInput", "supply/pStorageDataInput_etipplan.csv", "gha_etipplan_pStorageDataInput.csv")]
 HYDRO_LOW = [("pAvailability", "supply/pAvailabilityCustom_hydro_low.csv", "gha_hydro_low_pAvailabilityCustom.csv")]
 DEM = {t: [("pDemandForecast", f"load/pDemandForecast_dem{t}.csv", f"gha_dem{t}_pDemandForecast.csv")] for t in ("high", "low")}
 SPC = {t: [("pCarbonPrice", f"constraint/pCarbonPrice_spc{t}.csv", f"gha_spc{t}_pCarbonPrice.csv"),
@@ -854,6 +889,7 @@ SENS = {
     "D1_nonewgas": D_CAP + [("pGenDataInput", "supply/pGenDataInput_nonewgas.csv", "gha_nonewgas_pGenDataInput.csv")],
     # CO2 paths and prices
     "D1_m80": D_M80, "D2_m80": D_M80 + B2F, "D1_etip": D_ETIP, "D2_etip": D_ETIP + B2F,
+    "D1_etipplan": ETIP_PLAN, "D2_etipplan": ETIP_PLAN + B2F,
     "B1_spclow": SPC["low"], "B1_spchigh": SPC["high"],
     # trade
     "B1_trade": TRADE + [("pSettings", "pSettings_trade.csv", "gha_trade_pSettings.csv")],
