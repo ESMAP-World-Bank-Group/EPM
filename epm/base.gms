@@ -222,6 +222,8 @@ Parameters
    fApplyPlanningReserveConstraint 'Enable planning reserve constraint'
    sIntercoReserveContributionPct 'Share of interconnection capacity counted toward reserves'
    fCountIntercoForReserves       'Include interconnections in planning reserve assessment'
+   sIntercoReserveShare           'Share of the import capacity of lines between modelled countries counted in the country planning reserve'
+   sExtIntercoReserveShare        'Share of the import limits from external zones counted in the planning reserve'
    sReserveMarginPct              'Planning reserve margin target'
    sStorageCreditHours            'Hours of discharge for the full planning-reserve credit of storage (0 = off)'
    pHeatrate(g,f)                 'Generator heat rate'
@@ -934,13 +936,18 @@ ePlanningReserveReqCountry(c,y)$(fApplyPlanningReserveConstraint and pPlanningRe
    sum((zcmap(z,c),gzmap(g,z))$(not (st(g) and sStorageCreditHours > 0)), vCap(g,y)*pCapacityCredit(g,y))
  + sum((zcmap(z,c),gzmap(st,z))$(sStorageCreditHours > 0), vFirmStor(st,y))
  + vUnmetPlanningReserveCountry(c,y)
- + (sum((zcmap(z,c),sMapConnectedZonesDiffCountries(z2,z)), sum(q,pTransferLimit(z2,z,q,y))/card(q) + vNewTransmissionLine(z2,z,y)*symmax(pNewTransmission,z,z2,"CapacityPerLine")*fAllowTransferExpansion))$fCountIntercoForReserves
+* Interconnections, when fCountIntercoForReserves = 1: lines between modelled countries at sIntercoReserveShare
+* of their mean import capacity (new lines included), import limits from external zones at sExtIntercoReserveShare
+ + (sIntercoReserveShare*sum((zcmap(z,c),sMapConnectedZonesDiffCountries(z2,z)), sum(q,pTransferLimit(z2,z,q,y))/card(q) + vNewTransmissionLine(z2,z,y)*symmax(pNewTransmission,z,z2,"CapacityPerLine")*fAllowTransferExpansion)
+  + sExtIntercoReserveShare*sum((zcmap(z,c),zext), sum(q,pExtTransferLimitIn(z,zext,q,y))/card(q)))$fCountIntercoForReserves
    =g= (1+pPlanningReserveMargin(c))*smax((q,d,t), sum(zcmap(z,c), pDemandData(z,q,d,y,t)*pEnergyEfficiencyFactor(z,y)));
 
 * Planning reserve requirement at the system level
+* Only the import limits from external zones add to the system, at sExtIntercoReserveShare (0 by default)
 ePlanningReserveReqSystem(y)$(fApplyPlanningReserveConstraint and sReserveMarginPct)..
    sum(g$(not (st(g) and sStorageCreditHours > 0)), vCap(g,y)*pCapacityCredit(g,y))
  + sum(st$(sStorageCreditHours > 0), vFirmStor(st,y)) + vUnmetPlanningReserveSystem(y)
+ + (sExtIntercoReserveShare*sum((z,zext), sum(q,pExtTransferLimitIn(z,zext,q,y))/card(q)))$fCountIntercoForReserves
    =g= (1+sReserveMarginPct)*smax((q,d,t), sum(z, pDemandData(z,q,d,y,t)*pEnergyEfficiencyFactor(z,y)));
 
 

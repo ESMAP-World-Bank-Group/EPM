@@ -469,6 +469,13 @@ fApplySystemSpinReserveConstraint = pSettings("fApplySystemSpinReserveConstraint
 psVREForecastErrorPct              = pSettings("sVREForecastErrorPct");
 sIntercoReserveContributionPct     = pSettings("sIntercoReserveContributionPct");
 fCountIntercoForReserves           = pSettings("fCountIntercoForReserves");
+* Share of interconnection import capacity counted in the planning reserve, when fCountIntercoForReserves = 1:
+* lines between modelled countries (country constraint; default 1, as before) and import limits from external
+* zones (country and system constraints; default 0, as before); a value is used only if above 0 and at most 1
+sIntercoReserveShare = 1;
+sIntercoReserveShare$(pSettings("sIntercoReserveShare") > 0 and pSettings("sIntercoReserveShare") <= 1) = pSettings("sIntercoReserveShare");
+sExtIntercoReserveShare = 0;
+sExtIntercoReserveShare$(pSettings("sExtIntercoReserveShare") > 0 and pSettings("sExtIntercoReserveShare") <= 1) = pSettings("sExtIntercoReserveShare");
 * Planning-reserve credit of storage limited by its energy: the hours a unit must discharge to count its full
 * credit; absent, 0 or below means off (0), each storage unit then counts its credit times its power
 sStorageCreditHours                = pSettings("sStorageCreditHours");
