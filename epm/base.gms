@@ -223,6 +223,7 @@ Parameters
    sIntercoReserveContributionPct 'Share of interconnection capacity counted toward reserves'
    fCountIntercoForReserves       'Include interconnections in planning reserve assessment'
    sReserveMarginPct              'Planning reserve margin target'
+   sStorageCreditHours            'Hours of discharge for the full planning-reserve credit of storage (0 = off)'
    pHeatrate(g,f)                 'Generator heat rate'
 
    fApplyMinGenShareAllHours
@@ -268,6 +269,7 @@ Positive Variables
 * Storage and CSP state variables
    vThermalOut(g,q,d,t,y)    'CSP thermal output (MW)'
    vCapStor(g,y)             'Installed storage energy capacity (MWh)'
+   vFirmStor(g,y)            'Storage capacity counted toward the planning reserve, limited by its energy (MW)'
    vCapTherm(g,y)            'Installed CSP thermal capacity (MW)'
    vStorage(g,q,d,t,y)       'State of charge (MW-equivalent)'
    vStorInj(g,q,d,t,y)       'Charging power (MW)'
@@ -487,6 +489,8 @@ Equations
    eSOCUpperBound(g,q,d,t,y)       'State of charge upper bound'
    eStorageCapMinConstraint(g,q,d,t,y) 'Minimum storage energy duration'
    eStorageFixedDuration(g,y)          'Fixed storage duration when specified'
+   eFirmStorPower(g,y)                 'Storage counted toward the planning reserve, at most its credit times its power'
+   eFirmStorEnergy(g,y)                'Storage counted toward the planning reserve, at most its credit times its energy over sStorageCreditHours'
    eStorageHourTransition
    eStorageDayWrap(g,q,d,t,AT,y) 'Dispatch-only wrap using previous chronological hour'
    eStorageSOCInitDispatch
@@ -927,14 +931,16 @@ eSpinningReserveReqSystem(q,d,t,y)$((fApplySystemSpinReserveConstraint) and FD(q
 
 * Planning reserve requirement at the country level
 ePlanningReserveReqCountry(c,y)$(fApplyPlanningReserveConstraint and pPlanningReserveMargin(c))..
-   sum((zcmap(z,c),gzmap(g,z)), vCap(g,y)*pCapacityCredit(g,y))
+   sum((zcmap(z,c),gzmap(g,z))$(not (st(g) and sStorageCreditHours > 0)), vCap(g,y)*pCapacityCredit(g,y))
+ + sum((zcmap(z,c),gzmap(st,z))$(sStorageCreditHours > 0), vFirmStor(st,y))
  + vUnmetPlanningReserveCountry(c,y)
  + (sum((zcmap(z,c),sMapConnectedZonesDiffCountries(z2,z)), sum(q,pTransferLimit(z2,z,q,y))/card(q) + vNewTransmissionLine(z2,z,y)*symmax(pNewTransmission,z,z2,"CapacityPerLine")*fAllowTransferExpansion))$fCountIntercoForReserves
    =g= (1+pPlanningReserveMargin(c))*smax((q,d,t), sum(zcmap(z,c), pDemandData(z,q,d,y,t)*pEnergyEfficiencyFactor(z,y)));
 
 * Planning reserve requirement at the system level
 ePlanningReserveReqSystem(y)$(fApplyPlanningReserveConstraint and sReserveMarginPct)..
-   sum(g, vCap(g,y)*pCapacityCredit(g,y)) + vUnmetPlanningReserveSystem(y)
+   sum(g$(not (st(g) and sStorageCreditHours > 0)), vCap(g,y)*pCapacityCredit(g,y))
+ + sum(st$(sStorageCreditHours > 0), vFirmStor(st,y)) + vUnmetPlanningReserveSystem(y)
    =g= (1+sReserveMarginPct)*smax((q,d,t), sum(z, pDemandData(z,q,d,y,t)*pEnergyEfficiencyFactor(z,y)));
 
 
@@ -1007,6 +1013,15 @@ eStorageCapMinConstraint(st,q,d,t,y)$(fEnableStorage and FD(q,d,t))..
 * Enforces fixed storage duration when StorageDuration parameter is specified
 eStorageFixedDuration(st,y)$(fEnableStorage and pStorageData(st,"StorageDuration"))..
    vCapStor(st,y) =e= vCap(st,y) * pStorageData(st,"StorageDuration");
+
+* Storage counted toward the planning reserve, limited by its energy (off at sStorageCreditHours = 0, the default):
+* at most its capacity credit times its power, and at most its credit times its energy spread over
+* sStorageCreditHours hours, so a unit shorter than that counts in proportion to its duration
+eFirmStorPower(st,y)$(sStorageCreditHours > 0)..
+   vFirmStor(st,y) =l= pCapacityCredit(st,y)*vCap(st,y);
+
+eFirmStorEnergy(st,y)$(sStorageCreditHours > 0)..
+   vFirmStor(st,y) =l= pCapacityCredit(st,y)*vCapStor(st,y)/sStorageCreditHours;
 
 * Charging power ≤ power capacity
 eChargeCapacityLimit(st,q,d,t,y)$(fEnableStorage and FD(q,d,t))..
@@ -1267,6 +1282,8 @@ Model PA /
    eSOCUpperBound
    eStorageCapMinConstraint
    eStorageFixedDuration
+   eFirmStorPower
+   eFirmStorEnergy
    eChargeCapacityLimit
    eChargeLimitWithPVProfile
    eChargeRampDownLimit

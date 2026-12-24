@@ -1059,7 +1059,12 @@ pReserveSpinningTechFuelCountry(c,tech,f,y) =
   sum(zcmap(z,c), pReserveSpinningTechFuelZone(z,tech,f,y));
 
 pReserveMargin(z,"Peak demand: MW",y) = smax((q,d,t), pDemandData(z,q,d,y,t)*pEnergyEfficiencyFactor(z,y));
-pReserveMargin(z,"TotalFirmCapacity",y) = sum(zgmap(z,g), pCapacityCredit(g,y)* vCap.l(g,y));                  
+* Firm capacity as counted in the planning reserve constraints of base.gms. When sStorageCreditHours > 0,
+* storage counts its credit times the lower of its power and its energy over sStorageCreditHours (the two
+* bounds of vFirmStor); otherwise, like every other plant, its credit times its power
+pReserveMargin(z,"TotalFirmCapacity",y) =
+   sum(zgmap(z,g)$(not (st(g) and sStorageCreditHours > 0)), pCapacityCredit(g,y)*vCap.l(g,y))
+ + sum(zgmap(z,st)$(sStorageCreditHours > 0), pCapacityCredit(st,y)*min(vCap.l(st,y), vCapStor.l(st,y)/sStorageCreditHours));
 pReserveMargin(z,"ReserveMargin",y)$(pReserveMargin(z,"TotalFirmCapacity",y)) = pReserveMargin(z,"TotalFirmCapacity",y)/pReserveMargin(z,"Peak demand: MW",y)  ;             
 
 pReserveMarginCountry(c,"Peak demand: MW",y) =   pCapacitySummaryCountry(c,"Peak demand: MW"       ,y);

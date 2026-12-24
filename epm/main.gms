@@ -469,6 +469,10 @@ fApplySystemSpinReserveConstraint = pSettings("fApplySystemSpinReserveConstraint
 psVREForecastErrorPct              = pSettings("sVREForecastErrorPct");
 sIntercoReserveContributionPct     = pSettings("sIntercoReserveContributionPct");
 fCountIntercoForReserves           = pSettings("fCountIntercoForReserves");
+* Planning-reserve credit of storage limited by its energy: the hours a unit must discharge to count its full
+* credit; absent, 0 or below means off (0), each storage unit then counts its credit times its power
+sStorageCreditHours                = pSettings("sStorageCreditHours");
+sStorageCreditHours$(sStorageCreditHours < 0) = 0;
 
 * --- Settings: Policy and operational switches
 fApplyMinGenShareAllHours      = pSettings("fApplyMinGenShareAllHours");
@@ -673,6 +677,17 @@ pCapacityCredit(VRE,y) =  Sum((z,q,d,t)$gzmap(VRE,z),Sum(f$gfmap(VRE,f),pVREgenP
 
 * Compute capacity credit for run-of-river hydro as an availability-weighted average
 pCapacityCredit(ROR,y) =  sum(q,pAvailability(ROR,y,q)*sum((d,t),pHours(q,d,t)))/sum((q,d,t),pHours(q,d,t));
+* With fRORCreditMeanOutput = 1: credit of run-of-river = its mean output in the model (profile x availability,
+* weighted by hours), the share of its capacity it delivers on average; 0 or absent keeps the line above
+pCapacityCredit(ROR,y)$(pSettings("fRORCreditMeanOutput") = 1) =
+   sum((q,d,t), pVREgenProfile(ROR,q,d,t)*pAvailability(ROR,y,q)*pHours(q,d,t))/sum((q,d,t),pHours(q,d,t));
+
+* Capacity credit of storage toward the planning reserve: pSettings sStorageCapacityCredit, above 0 and at most 1;
+* absent or 0 keeps the default of 1 set above
+pCapacityCredit(st,y)$(pSettings("sStorageCapacityCredit") > 0 and pSettings("sStorageCapacityCredit") <= 1) = pSettings("sStorageCapacityCredit");
+* Per-unit storage credit, when the CapacityCredit column of pStorageDataInput is filled: it overrides the setting
+* above for that unit (used by the Romania LTO inputs)
+pCapacityCredit(st,y)$pStorageData(st,"CapacityCredit") = pStorageData(st,"CapacityCredit");
 
 * Compute CSP and PV with storage generation profiles
 pCSPProfile(cs,q,d,t)    = sum((z,tech)$(gtechmap(cs,tech) and gzmap(cs,z)), pVREProfile(z,tech,q,d,t));

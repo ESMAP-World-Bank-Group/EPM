@@ -51,3 +51,6 @@ sPeakLoadProximityThreshold
 fApplyMUDT
 EPM_STRICT_BUILD_LIMITS
 EPM_STRICT_DEMAND
+sStorageCapacityCredit
+sStorageCreditHours
+fRORCreditMeanOutput
