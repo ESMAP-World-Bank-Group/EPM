@@ -113,6 +113,9 @@ def run_input_verification(gams):
     _step("Candidate build limits")
     _check_candidate_build_limits(gams, db)
     gams.printLog("[input_verification] Candidate build limits completed.")
+    _step("Committed start years")
+    _warn_committed_start_years(gams, db)
+    gams.printLog("[input_verification] Committed start years completed.")
     _step("Hours")
     _check_hours(gams, db)
     gams.printLog("[input_verification] Hours completed.")
@@ -495,6 +498,72 @@ def _check_candidate_build_limits(gams, db):
     except Exception:
         gams.printLog("Unexpected error when validating BuildLimitperYear in pGenDataInput")
         raise
+
+
+def _warn_committed_start_years(gams, db):
+    """List committed plants (Status 2) whose StYr is not a model year.
+
+    main.gms builds a committed plant in its build year pCommitYear. By default that is
+    StYr itself, so a StYr that is not a model year leaves the plant optional (built only
+    if it pays, up to its capacity). With fCommitNextModelYear = 1 the build year is the
+    first model year at or after StYr. Either way the shift is printed here, plant by
+    plant, so that it never goes unnoticed. Warning only: it never stops a run.
+    """
+    try:
+        records = db["pGenDataInput"].records
+        year_records = db["y"].records
+        if records is None or records.empty or year_records is None or year_records.empty:
+            return
+        years = sorted(int(round(float(v))) for v in year_records.iloc[:, 0].astype(str))
+
+        df_wide = records
+        if {"pGenDataInputHeader", "value"}.issubset(records.columns) and "StYr" not in records.columns:
+            id_col = next((c for c in ("g", "uni") if c in records.columns), records.columns[0])
+            df_wide = (
+                records.pivot_table(index=id_col, columns="pGenDataInputHeader", values="value",
+                                    aggfunc="first", observed=False)
+                .reset_index()
+                .rename(columns={id_col: "g"})
+            )
+        if not {"Status", "StYr"}.issubset(df_wide.columns):
+            return
+
+        next_year_rule = False
+        settings = db["pSettings"].records
+        if settings is not None and not settings.empty:
+            flag = settings.loc[settings["pSettingsHeader"] == "fCommitNextModelYear", "value"]
+            next_year_rule = (not flag.empty) and float(flag.iloc[-1]) == 1.0
+
+        status = pd.to_numeric(df_wide["Status"], errors="coerce")
+        start = pd.to_numeric(df_wide["StYr"], errors="coerce")
+        names = df_wide["g"].astype(str) if "g" in df_wide.columns else df_wide.index.astype(str)
+        lines = []
+        for name, st_year in zip(names[status == 2], start[status == 2]):
+            if pd.isna(st_year):
+                continue
+            st_year = int(round(st_year))
+            if st_year in years:
+                continue
+            later = [y for y in years if y >= st_year]
+            if not later:
+                lines.append(f"{name}: StYr {st_year}, after the last model year, not built")
+            elif next_year_rule:
+                lines.append(f"{name}: StYr {st_year}, built in {later[0]}")
+            else:
+                lines.append(f"{name}: StYr {st_year}, optional")
+        if lines:
+            hint = ""
+            if any(line.endswith(", optional") for line in lines):
+                hint = (" A committed plant marked optional is built only if it pays; set "
+                        "fCommitNextModelYear = 1 to build it in the next model year.")
+            shown = "; ".join(lines[:20])
+            more = f"; ... (+{len(lines) - 20} more)" if len(lines) > 20 else ""
+            gams.printLog(
+                f"[input_verification][committed_start] Warning: {len(lines)} committed plant(s) "
+                f"start off the model years: {shown}{more}.{hint}"
+            )
+    except Exception as exc:
+        gams.printLog(f"[input_verification][committed_start] Warning: check skipped ({exc})")
 
 
 def _check_hours(gams, db):

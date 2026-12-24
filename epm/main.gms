@@ -749,12 +749,19 @@ vBuild.fx(eg,y)$(pGenData(eg,"StYr") <= sStartYear.val) = 0;
 * Exclude committed generators - they use Capacity directly, not BuildLimitperYear
 vBuild.up(ng,y)$(not gstatusmap(ng,'committed')) = pGenData(ng,"BuildLimitperYear")*pWeightYear(y);
 
-* Force committed generators (status=2) to be built at their start year.
-* Unlike candidates, committed generators are not optional - they must be built.
+* Force committed generators (status=2) to be built: their full capacity in their build year pCommitYear.
+* Unlike candidates, committed generators are not optional: they must be built.
 * They remain in ng(g) so their CAPEX is included in total cost (unlike existing generators).
-* Note: BuildLimitperYear is ignored for committed generators - full capacity is built at StYr.
-vBuild.lo(ng,y)$(gstatusmap(ng,'committed') and (pGenData(ng,"StYr") = y.val)) = pGenData(ng,"Capacity");
-vBuild.up(ng,y)$(gstatusmap(ng,'committed') and (pGenData(ng,"StYr") = y.val)) = pGenData(ng,"Capacity");
+* Note: BuildLimitperYear is ignored for committed generators.
+* By default the build year is StYr itself, so a StYr that is not a model year leaves the plant optional
+* (built only if it pays, up to its capacity). With fCommitNextModelYear = 1 it is the first model year at
+* or after StYr: a StYr between two model years moves to the next one, a StYr before the first model year
+* to the first one; a StYr after the last model year still means no build.
+Parameter pCommitYear(g) 'Model year in which a committed generator is built';
+pCommitYear(ng)$gstatusmap(ng,'committed') = pGenData(ng,"StYr");
+pCommitYear(ng)$(gstatusmap(ng,'committed') and pSettings("fCommitNextModelYear") = 1) = smin(y$(y.val >= pGenData(ng,"StYr")), y.val);
+vBuild.lo(ng,y)$(gstatusmap(ng,'committed') and (pCommitYear(ng) = y.val)) = pGenData(ng,"Capacity");
+vBuild.up(ng,y)$(gstatusmap(ng,'committed') and (pCommitYear(ng) = y.val)) = pGenData(ng,"Capacity");
 
 * Define the upper limit for additional transmission capacity, subject to high transfer allowance
 vNewTransmissionLine.up(sTopology(z,z2),y)$fAllowTransferExpansion = symmax(pNewTransmission,z,z2,"MaximumNumOfLines");

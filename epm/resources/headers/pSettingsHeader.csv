@@ -54,3 +54,4 @@ EPM_STRICT_DEMAND
 sStorageCapacityCredit
 sStorageCreditHours
 fRORCreditMeanOutput
+fCommitNextModelYear
