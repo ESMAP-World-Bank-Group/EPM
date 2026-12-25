@@ -16,7 +16,10 @@ EUREPlan (the nine v6.5 cases): the plan rule of v6.2 computed again on the v6.6
 (the nine v6.5 cases): the cells of the v6.5 file carried onto v6.6. DryYear (Base, BSSC): the 2025 hydrology in
 2036. TRCarbon (Base, Onland2R): a Turkish carbon market on the EU path from 2035. EU26LEV, EU26HEV, EU24NT, EU24DE,
 EU24GA, WorldGasHigh, WorldGasLow (their v6.5 cases): border prices on the c0 days from session A, fuel rows on the
-gross basis of v6.6.
+gross basis of v6.6. AllPlans (Base, BSSC, GECO, Onland2R): every country at the pace of its plan, as raised ceilings.
+TEIAS and TEIAS15 (Base, Onland2R): the national plan of Türkiye for 2040 as an imposed path (its figures are read
+from teias/tuep2040_targets.csv in the data folder and every file of the case is written in teias/), with the
+borders of the case (TEIAS) or with the interconnection of the plan (TEIAS15).
 
 Writes into the staging folder by default; --install writes into epm/input/data_blacksea (new files only).
 
@@ -602,6 +605,284 @@ def all_plans(cols66):
     return out, files
 
 
+# -------------------------------------------------------------------------------------------------- TEİAŞ plan
+# The national plan of Türkiye for 2040 as an imposed path (MB, 24 and 26 December 2026), on Base and Onland2R, in two
+# variants: TEIAS (production, storage and demand of the plan, the borders of the case) and TEIAS15 (the same plus the
+# interconnection of the plan). The plan figures are read from teias/tuep2040_targets.csv; every file of the case is
+# written in teias/ (kept apart, like cesi/).
+#   Solar, onshore and offshore wind: linear path from the fleet of 2025 to the plan in 2040 (offshore from 2030, the
+#   first year of the offshore candidates); in each model year the gap between the path and the fleet in service
+#   becomes committed rows (status 2, start year = the model year), copies of the zone candidates, split by zone as
+#   the yearly limits of the candidates (the zone split of slide 602) and capped by the potential left in each zone
+#   (water filling); the candidates keep the rest of their potential.
+#   Batteries: the energy of the plan at 4 hours, the duration the model itself gives every Turkish battery in the
+#   v6.6 Base run; linear path from 2025; committed rows copied from the zone battery candidates, split by zone as the
+#   solar rows of the same model year (batteries paired with solar).
+#   Pumped storage: the four candidates committed at their dates (Gökçekaya 2032, three generic sites 2035) and the
+#   rest of the plan in 2040, split equally over the three generic sites.
+#   Demand: the TRDemandHigh file (the plan's 2040 electricity demand).
+#   Availability (c0) and capex trajectory rows of the candidates are copied for every new row.
+#   TEIAS15: the import and export capacity of the Turkish borders open in the model (Greece, Bulgaria, Georgia,
+#   Nakhchivan; Iran, Iraq and Syria stay closed as everywhere in Int) reaches the plan in 2040 on a straight line from
+#   2025; the increase over the case is split by the 2040 peak of each neighbour (model demand file; Greece, an
+#   external zone, from TYNDP 2026), and within a neighbour by the current capacity of its links.
+TEIAS_CASES = ("Base", "Onland2R")
+TEIAS_TARGETS = "teias/tuep2040_targets.csv"
+TEIAS_BATTERY_HOURS = 4.0
+TEIAS_GREECE_PEAK_2040 = 10893.0      # MW, TYNDP 2026 demand, ELECTRICITY_MARKET 2040, GR00, peak over climate years
+TEIAS_NEIGHBOURS = ("Greece", "Bulgaria", "Georgia", "Nakhchivan")
+
+
+def water_fill(total, weights, room):
+    """total split by weights, no zone above its room, the excess shared by the others; returns {zone: MW}."""
+    alloc = {z: 0.0 for z in weights}
+    active = {z for z in weights if weights[z] > 0 and room[z] > 1e-9}
+    left = total
+    while left > 1e-6 and active:
+        wsum = sum(weights[z] for z in active)
+        give = {z: left * weights[z] / wsum for z in active}
+        full = {z for z in active if give[z] >= room[z] - alloc[z] - 1e-9}
+        if not full:
+            for z in active:
+                alloc[z] += give[z]
+            left = 0.0
+        else:
+            for z in full:
+                left -= room[z] - alloc[z]
+                alloc[z] = room[z]
+            active -= full
+    if left > 1.0:
+        stop("TEIAS: the potential left in the zones does not hold %.0f MW" % left)
+    return alloc
+
+
+def teias(cols66):
+    # the plan file stays in the staging folder until it is installed with the case (it is then in the data folder)
+    src = DATA / TEIAS_TARGETS if (DATA / TEIAS_TARGETS).exists() else STAGE / "data_blacksea" / TEIAS_TARGETS
+    targets_bytes = src.read_bytes()
+    tgt = {r["item"]: float(r["value"]) for r in csv.DictReader(io.StringIO(targets_bytes.decode("utf-8-sig")))}
+    base = cols66["Int_Base_v66f"]
+    for case in TEIAS_CASES:
+        c = cols66["Int_%s_v66f" % case]
+        for k_ in ("pGenDataInput", "pStorageDataInput", "pAvailability", "pCapexTrajectories", "pDemandForecast"):
+            if c[k_] != base[k_]:
+                stop("Int_%s_v66f reads %s for %s" % (case, c[k_], k_))
+    h6, r6, _, _ = M.table(base["pGenDataInput"])
+    k = {c: i for i, c in enumerate(h6)}
+    hs, rs, eols, boms = M.table(base["pStorageDataInput"])
+    ks = {c: i for i, c in enumerate(hs)}
+    ha, ra, eola, boma = M.table(base["pAvailability"])
+    hc, rc, eolc, bomc = M.table(base["pCapexTrajectories"])
+    av, cx = {r[0]: r for r in ra}, {r[0]: r for r in rc}
+    edits, added, srows, extra_a, extra_c, log = {}, [], [list(r) for r in rs], [], [], []
+
+    def copy_rows(new, donor):
+        if donor in av:
+            extra_a.append([new] + av[donor][1:])
+        if donor in cx:
+            extra_c.append([new] + cx[donor][1:])
+
+    def fleet(kind, y):
+        return sum(float(r[k["Capacity"]]) for r in r6 if r[k["z"]] in M.TRZ and r[k["tech"]] == kind
+                   and r[k["Status"]] in ("1", "2") and (r[k["StYr"]] == "" or int(float(r[k["StYr"]])) <= y)
+                   and (r[k["RetrYr"]] == "" or int(float(r[k["RetrYr"]])) > y))
+    # solar and wind
+    solar_steps = {}
+    for kind, key, start in (("PV", "solar_2040", 2025), ("OnshoreWind", "onshore_wind_2040", 2025),
+                             ("OffshoreWind", "offshore_wind_2040", 2030)):
+        cands = {r[k["z"]]: r for r in r6 if r[k["z"]] in M.TRZ and r[k["tech"]] == kind and r[k["Status"]] == "3"}
+        if len({r[k["z"]] for r in r6 if r[k["z"]] in M.TRZ and r[k["tech"]] == kind and r[k["Status"]] == "3"}) \
+                != sum(1 for r in r6 if r[k["z"]] in M.TRZ and r[k["tech"]] == kind and r[k["Status"]] == "3"):
+            stop("TEIAS: more than one %s candidate in a Turkish zone" % kind)
+        weights = {z: float(r[k["BuildLimitperYear"]]) for z, r in cands.items()}
+        room = {z: float(r[k["Capacity"]]) for z, r in cands.items()}
+        f0 = fleet(kind, 2025) if start == 2025 else 0.0
+        done = 0.0
+        for y in GRID[1:]:
+            path = tgt[key] if y >= 2040 else (f0 + (tgt[key] - f0) * max(0, y - start) / (2040 - start))
+            step = path - fleet(kind, y) - done
+            if step < 1.0:
+                log.append("%s %d: path %.0f, fleet %.0f, no step" % (kind, y, path, fleet(kind, y)))
+                continue
+            alloc = water_fill(step, weights, room)
+            for z, mw in alloc.items():
+                if mw < 0.05:
+                    continue
+                d = cands[z]
+                s = list(d)
+                s[0] = "%s_TEIAS_%d" % (d[0], y)
+                s[k["Status"]], s[k["StYr"]], s[k["Capacity"]] = "2", str(y), dec1(mw)
+                added.append(s)
+                copy_rows(s[0], d[0])
+                room[z] -= mw
+                if kind == "PV":
+                    solar_steps.setdefault(y, {})[z] = mw
+            done += step
+            log.append("%s %d: path %.0f, fleet %.0f, step %.0f (%s)" % (kind, y, path, fleet(kind, y), step, ", ".join(
+                "%s %.0f" % (z, alloc[z]) for z in sorted(alloc) if alloc[z] >= 0.05)))
+        for z, r in cands.items():
+            used = float(r[k["Capacity"]]) - room[z]
+            if used > 0.05:
+                edits[(r[0], "Capacity")] = dec1(room[z])
+    # batteries
+    bess = {r[ks["z"]]: r for r in srows if r[ks["z"]] in M.TRZ and r[ks["f"]] == "Battery" and r[ks["Status"]] == "3"}
+    if any(r[ks["z"]] in M.TRZ and r[ks["f"]] == "Battery" and r[ks["Status"]] in ("1", "2") for r in srows):
+        stop("TEIAS: a Turkish battery is already in service; the path would have to start from it")
+    mw_2040, done, used = tgt["battery_2040"] / TEIAS_BATTERY_HOURS, 0.0, {}
+    for y in GRID[1:]:
+        step = mw_2040 * (y - 2025) / 15.0 - done
+        sol = solar_steps.get(y)
+        if not sol:
+            stop("TEIAS: no solar row in %d to pair the batteries with" % y)
+        tot = sum(sol.values())
+        for z, mw_s in sol.items():
+            mw = step * mw_s / tot
+            d = bess[z]
+            s = list(d)
+            s[0] = "%s_TEIAS_%d" % (d[0], y)
+            s[ks["Status"]], s[ks["StYr"]] = "2", str(y)
+            s[ks["Capacity"]], s[ks["CapacityMWh"]] = dec1(mw), dec1(mw * TEIAS_BATTERY_HOURS)
+            srows.append(s)
+            copy_rows(s[0], d[0])
+            used[z] = used.get(z, 0.0) + mw
+        done += step
+        log.append("Battery %d: step %.0f MW, %.0f MWh" % (y, step, step * TEIAS_BATTERY_HOURS))
+    for r in srows:
+        if r[0] in {d[0] for d in bess.values()} and r[ks["z"]] in used:
+            u = used[r[ks["z"]]]
+            r[ks["Capacity"]] = dec1(float(r[ks["Capacity"]]) - u)
+            r[ks["CapacityMWh"]] = dec1(float(r[ks["CapacityMWh"]]) - u * TEIAS_BATTERY_HOURS)
+    # pumped storage
+    psh = [r for r in srows if r[ks["z"]] in M.TRZ and r[ks["f"]] == "Water" and r[ks["Status"]] == "3"]
+    generic = [r for r in psh if r[0].startswith("PHP_Generic_")]
+    rest = tgt["pumped_storage_2040"] - sum(float(r[ks["Capacity"]]) for r in psh)
+    if rest < 0 or len(generic) != 3:
+        stop("TEIAS: pumped storage candidates do not fit the plan (%d generic sites, rest %.0f MW)" % (len(generic),
+                                                                                                        rest))
+    for r in psh:
+        r[ks["Status"]] = "2"
+    parts = [round(rest / 3.0, 1)] * 2
+    parts.append(round(rest - sum(parts), 1))
+    for d, mw in zip(generic, parts):
+        s = list(d)
+        hours = float(d[ks["CapacityMWh"]]) / float(d[ks["Capacity"]])
+        s[0] = "%s_TEIAS_2040" % d[0]
+        s[ks["Status"]], s[ks["StYr"]] = "2", "2040"
+        s[ks["Capacity"]], s[ks["CapacityMWh"]] = dec1(mw), dec1(mw * hours)
+        srows.append(s)
+        copy_rows(s[0], d[0])
+    log.append("Pumped storage: %s committed at their dates, %.1f MW more in 2040 at the three generic sites" % (
+        ", ".join("%s %s (%s)" % (r[0], r[ks["Capacity"]], r[ks["StYr"]]) for r in psh), rest))
+    # checks on the 2040 fleet
+    gen_rows = [list(r) for r in r6]
+    byg = {r[0]: r for r in gen_rows}
+    for (g, c), v in edits.items():
+        byg[g][k[c]] = v
+    gen_rows += added
+    for kind, key in (("PV", "solar_2040"), ("OnshoreWind", "onshore_wind_2040"), ("OffshoreWind",
+                                                                                   "offshore_wind_2040")):
+        f40 = sum(float(r[k["Capacity"]]) for r in gen_rows if r[k["z"]] in M.TRZ and r[k["tech"]] == kind
+                  and r[k["Status"]] in ("1", "2") and (r[k["StYr"]] == "" or int(float(r[k["StYr"]])) <= 2040))
+        if abs(f40 - tgt[key]) > 5.0:
+            stop("TEIAS: %s fleet in 2040 %.0f against %.0f" % (kind, f40, tgt[key]))
+        if any(float(r[k["Capacity"]]) < -0.05 for r in gen_rows):
+            stop("TEIAS: negative potential")
+    bmw = sum(float(r[ks["Capacity"]]) for r in srows if r[ks["z"]] in M.TRZ and r[ks["f"]] == "Battery"
+              and r[ks["Status"]] == "2")
+    bmwh = sum(float(r[ks["CapacityMWh"]]) for r in srows if r[ks["z"]] in M.TRZ and r[ks["f"]] == "Battery"
+               and r[ks["Status"]] == "2")
+    pmw = sum(float(r[ks["Capacity"]]) for r in srows if r[ks["z"]] in M.TRZ and r[ks["f"]] == "Water"
+              and r[ks["Status"]] == "2")
+    if abs(bmwh - tgt["battery_2040"]) > 5.0 or abs(pmw - tgt["pumped_storage_2040"]) > 1.0:
+        stop("TEIAS: batteries %.0f MWh, pumped storage %.0f MW" % (bmwh, pmw))
+    log.append("2040: batteries %.0f MW and %.0f MWh, pumped storage %.0f MW" % (bmw, bmwh, pmw))
+    files = {TEIAS_TARGETS: targets_bytes,
+             "teias/pGenDataInput_v66_teias.csv": M.gen_variant(edits, add=added),
+             "teias/pStorageDataInput_v66_teias.csv": M.write_table(hs, srows, eols, boms),
+             "teias/pAvailabilityCustom_v66_c0_teias.csv": M.write_table(ha, ra + extra_a, eola, boma),
+             "teias/pCapexTrajectoriesCustom_v66_teias.csv": M.write_table(hc, rc + extra_c, eolc, bomc)}
+    names = {r[0] for r in r6} | {r[0] for r in rs}
+    new = [r[0] for r in added] + [r[0] for r in srows if r[0] not in {x[0] for x in rs}]
+    if len(new) != len(set(new)) or set(new) & names:
+        stop("TEIAS: a new row name is not unique")
+    if len(extra_a) != len(new) or len(extra_c) != len(new):
+        stop("TEIAS: %d new rows, %d availability rows, %d capex rows" % (len(new), len(extra_a), len(extra_c)))
+    # borders of TEIAS15
+    hd, dr, _, _ = M.table(base["pDemandForecast"])
+    peak = {r[0]: float(r[hd.index("2040")]) for r in dr if r[1] == "Peak" and r[0] in TEIAS_NEIGHBOURS}
+    peak["Greece"] = TEIAS_GREECE_PEAK_2040
+    share = {n: peak[n] / sum(peak.values()) for n in TEIAS_NEIGHBOURS}
+    out = {}
+    for case in TEIAS_CASES:
+        col = cols66["Int_%s_v66f" % case].copy()
+        col["pGenDataInput"] = "teias/pGenDataInput_v66_teias.csv"
+        col["pStorageDataInput"] = "teias/pStorageDataInput_v66_teias.csv"
+        col["pAvailability"] = "teias/pAvailabilityCustom_v66_c0_teias.csv"
+        col["pCapexTrajectories"] = "teias/pCapexTrajectoriesCustom_v66_teias.csv"
+        col["pDemandForecast"] = "load/pDemandForecast_v66_trdemandhigh.csv"
+        out["Int_%s_TEIAS_v66f" % case] = col.copy()
+        ht, rt, eolt, bomt = M.table(col["pTransferLimit"])
+        he, re_, eole, bome = M.table(col["pExtTransferLimit"])
+        yrs_t = [h for h in ht if h.isdigit()]
+        yrs_e = [h for h in he if h.isdigit()]
+        if yrs_t != yrs_e:
+            stop("TEIAS15: year columns differ between %s and %s" % (col["pTransferLimit"], col["pExtTransferLimit"]))
+        # links: (table, row index, neighbour, direction)
+        links = []
+        for i, r in enumerate(rt):
+            a, b = r[0], r[1]
+            if (a in M.TRZ) == (b in M.TRZ):
+                continue
+            nb = a if b in M.TRZ else b
+            if nb in TEIAS_NEIGHBOURS:
+                links.append(("t", i, nb, "import" if b in M.TRZ else "export", r[2]))
+        for i, r in enumerate(re_):
+            if r[0] in M.TRZ and r[1] in TEIAS_NEIGHBOURS:
+                links.append(("e", i, r[1], r[3].lower(), r[2]))
+        quarters = sorted({l[4] for l in links})
+        tab = {"t": (ht, rt), "e": (he, re_)}
+
+        def cap(l, y):
+            h_, rows_ = tab[l[0]]
+            return float(rows_[l[1]][h_.index(y)] or 0)
+        for q in quarters:
+            for dirn, key in (("import", "interconnection_import_2040"), ("export", "interconnection_export_2040")):
+                mine = [l for l in links if l[4] == q and l[3] == dirn]
+                inc = tgt[key] - sum(cap(l, "2040") for l in mine)
+                if inc < 0:
+                    stop("TEIAS15: %s %s %s already above the plan" % (case, q, dirn))
+                for nb in TEIAS_NEIGHBOURS:
+                    nl = [l for l in mine if l[2] == nb]
+                    if not nl:
+                        stop("TEIAS15: %s has no %s link to %s in %s" % (case, dirn, nb, q))
+                    tot = sum(cap(l, "2040") for l in nl)
+                    for l in nl:
+                        part = inc * share[nb] * ((cap(l, "2040") / tot) if tot > 0 else 1.0 / len(nl))
+                        h_, rows_ = tab[l[0]]
+                        for y in yrs_t:
+                            frac = min(1.0, max(0.0, (int(y) - 2025) / 15.0))
+                            if frac > 0:
+                                rows_[l[1]][h_.index(y)] = "%.1f" % (cap(l, y) + part * frac)
+                tot40 = sum(cap(l, "2040") for l in mine)
+                if abs(tot40 - tgt[key]) > 1.0:
+                    stop("TEIAS15: %s %s %s total %.1f in 2040" % (case, q, dirn, tot40))
+        tl = "teias/pTransferLimit_robg_%s_teias15_hvdc_v66.csv" % case.lower()
+        el = "teias/pExtTransferLimit_robg_%s_teias15_v66.csv" % case.lower()
+        files[tl] = M.write_table(ht, rt, eolt, bomt)
+        files[el] = M.write_table(he, re_, eole, bome)
+        col["pTransferLimit"], col["pExtTransferLimit"] = tl, el
+        out["Int_%s_TEIAS15_v66f" % case] = col
+        q1 = [l for l in links if l[4] == quarters[0]]
+        log.append("TEIAS15 %s, %s 2040 import / export MW: %s" % (case, quarters[0], ", ".join(
+            "%s %.0f / %.0f" % (nb, sum(cap(l, "2040") for l in q1 if l[2] == nb and l[3] == "import"),
+                                sum(cap(l, "2040") for l in q1 if l[2] == nb and l[3] == "export"))
+            for nb in TEIAS_NEIGHBOURS)))
+    print("  TEIAS: %d solar and wind rows, %d storage rows added" % (len(added), len(new) - len(added)))
+    for line in log:
+        print("    " + line)
+    return out, files
+
+
 def fmt4(v):
     """A price at four decimals in the style of the v6.6 fuel file (no trailing zero)."""
     v = round(float(v), 4)
@@ -760,7 +1041,7 @@ def build():
     files.update(fl)
     for fn in (lambda: eu_re_plan(cols66, v5), lambda: plan_sens("GeorgiaPolicy", cols66, v5, rows),
                lambda: dry_year(cols66), lambda: tr_carbon(cols66), lambda: price_sens(cols66, v5),
-               lambda: all_plans(cols66)):
+               lambda: all_plans(cols66), lambda: teias(cols66)):
         o, fl = fn()
         for name in fl:
             if name in files:
