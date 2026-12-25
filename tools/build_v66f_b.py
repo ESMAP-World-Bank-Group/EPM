@@ -463,6 +463,145 @@ def tr_carbon(cols66):
     return out, {name: data}
 
 
+# ------------------------------------------------------------------------------------------------------- AllPlans
+# Every country at the pace of its plan, as raised ceilings (MB, 24 December: the model still chooses), on Base, BSSC,
+# GECO and Onland2R. Türkiye: the cells of the TRPlanPace file (5.7, 2.8 and 0.4 GW a year, zone shares kept).
+# Elsewhere, per country and technology, the plan path (linear between its years, from the fleet of 2025 to its first
+# year, held after its last year) against what the model can reach in each model year: the fleet in service (status
+# 1 or 2) plus every candidate at its yearly limit times the years of the model year, capped at its potential
+# (Blackstone 2 left out as in EUREPlan; the GEC hub zones are not counted). A shortfall in a model year becomes one
+# candidate row, a copy of the generic candidate with the shortfall as potential and the shortfall over the years of
+# that model year as yearly limit, buildable from the year after the previous model year; the generic candidate loses
+# the same potential (held once), and the row takes its c0 availability row when it has one.
+# Plans, from the research notes of sessions A and B (Data/regional_solar, deck_generators/9c712bd7/wind_topo/limits):
+#   Romania and Bulgaria onshore wind, Hungary solar: the plans of EUREPlan (energy and climate plans; Hungary 12 GW
+#   of solar in 2030, held after); Hungary onshore wind: 1 GW in 2030 (energy and climate plan 2024), held after.
+#   Georgia: ten year plan of 9 March 2026, 1,700 MW of solar and 1,300 MW of wind by 2031, held after.
+#   Armenia: Strategic Program to 2040, solar 1,000 MW in 2030 and 1,500 MW in 2040, wind 500 MW in 2040.
+#   Left at the central: Romanian and Bulgarian solar (the fleet is above the plan, MB), Romanian offshore wind (the
+#   3 GW of the offshore strategy for 2035 does not fit the plan path of EUREPlan), Azerbaijan (no target by
+#   technology; 30 % of capacity from renewables by 2030, which the committed projects reach).
+ALL_PLANS = {
+    ("Romania", "OnshoreWind"): ("Generic Onshore WindHigh2_2027", {2030: 7.3, 2035: 9.1, 2040: 12.8}),
+    ("Bulgaria", "OnshoreWind"): ("Generic_Wind_Bulgaria", {2030: 2.4, 2035: 4.4, 2040: 5.9}),
+    ("Hungary", "PV"): ("Generic_Solar_Hungary", {2030: 12.0}),
+    ("Hungary", "OnshoreWind"): ("Generic_Wind_Hungary", {2030: 1.0}),
+    ("Georgia", "PV"): ("Georgia_PV_Cand", {2031: 1.7}),
+    ("Georgia", "OnshoreWind"): ("Georgia_Wind_Cand", {2031: 1.3}),
+    ("Armenia", "PV"): ("Armenia_PV_Cand", {2030: 1.0, 2040: 1.5}),
+    ("Armenia", "OnshoreWind"): ("Armenia_Wind_Cand", {2040: 0.5}),
+}
+ALL_PLANS_CASES = ("Base", "BSSC", "GECO", "Onland2R")
+ALL_PLANS_MIN_MW = 10.0                             # no plan row below this size (rounding of the plan paths)
+
+
+def plan_reach(rows, k, zones, kind, y, skip=()):
+    """Fleet in service and reach of the candidates (MW) in model year y."""
+    weight = {t: t - GRID[i - 1] for i, t in enumerate(GRID) if i}
+    mine = [r for r in rows if r[k["z"]] in zones and r[k["tech"]] == kind]
+    fleet = sum(float(r[k["Capacity"]]) for r in mine if r[k["Status"]] in ("1", "2")
+                and (r[k["StYr"]] == "" or int(float(r[k["StYr"]])) <= y)
+                and (r[k["RetrYr"]] == "" or int(float(r[k["RetrYr"]])) > y))
+    reach = sum(min(float(r[k["Capacity"]]), float(r[k["BuildLimitperYear"]] or 0) *
+                    sum(weight[t] for t in GRID[1:] if int(float(r[k["StYr"]] or GRID[1])) <= t <= y))
+                for r in mine if r[k["Status"]] == "3" and r[0] not in skip)
+    return fleet, reach
+
+
+def all_plans(cols66):
+    h6, r6, _, _ = M.table(M.GEN66)
+    k = {c: i for i, c in enumerate(h6)}
+    _, zr, _, _ = M.table("zcmap_robg_v6.csv")
+    zones_of = {}
+    for z, c in zr:
+        zones_of.setdefault(c, set()).add(z)
+    weight = {t: t - GRID[i - 1] for i, t in enumerate(GRID) if i}
+    # Türkiye: the TRPlanPace cells
+    _, rp, _, _ = M.table("supply/pGenDataInput_v66_trplanpace.csv")
+    by6 = {r[0]: r for r in r6}
+    edits = {}
+    for r in rp:
+        for i, c in enumerate(h6):
+            if r[i] != by6[r[0]][i]:
+                if c != "BuildLimitperYear":
+                    stop("TRPlanPace changes %s %s, not a yearly limit" % (r[0], c))
+                edits[(r[0], c)] = r[i]
+    names, added, lines = {r[0] for r in r6}, [], []
+    for (country, kind), (donor, anchors) in ALL_PLANS.items():
+        zones = zones_of[country]
+        d = by6.get(donor)
+        if d is None or d[k["Status"]] != "3" or d[k["z"]] not in zones or d[k["tech"]] != kind:
+            stop("AllPlans: %s is not a %s candidate of %s" % (donor, kind, country))
+        f25, _ = plan_reach(r6, k, zones, kind, 2025)
+        pts = dict(anchors)
+        if min(pts) > 2025:
+            pts[2025] = f25 / 1000.0
+        done, left = 0.0, float(d[k["Capacity"]])
+        for i, y in enumerate(GRID[1:], 1):
+            fleet, reach = plan_reach(r6, k, zones, kind, y, EU_PLAN_UNBUILT)
+            plan = 1000.0 * between(pts, y)
+            short = round(plan - fleet - reach - done, 1)
+            lines.append((country, kind, y, plan, fleet, reach, max(short, 0.0)))
+            if short < ALL_PLANS_MIN_MW:
+                continue
+            name = "%s_AllPlans_%d" % (donor, y)
+            if name in names:
+                stop("AllPlans: %s is already a unit" % name)
+            s = list(d)
+            s[0], s[k["Status"]] = name, "3"
+            s[k["StYr"]] = str(max(GRID[i - 1] + 1, min(int(float(d[k["StYr"]])), y)))
+            s[k["Capacity"]], s[k["BuildLimitperYear"]] = dec1(short), dec1(short / weight[y])
+            added.append(s)
+            done += short
+            left -= short
+        if done:
+            if left <= 0:
+                stop("AllPlans: the plan rows take the whole potential of %s" % donor)
+            edits[(donor, "Capacity")] = dec1(left)
+    # check: with the new rows, the model reaches every plan in every model year
+    new_rows = [list(r) for r in r6]
+    byn = {r[0]: r for r in new_rows}
+    for (g, c), v in edits.items():
+        byn[g][k[c]] = v
+    new_rows += [list(r) for r in added]
+    for (country, kind), (donor, anchors) in ALL_PLANS.items():
+        zones = zones_of[country]
+        f25, _ = plan_reach(r6, k, zones, kind, 2025)
+        pts = dict(anchors)
+        if min(pts) > 2025:
+            pts[2025] = f25 / 1000.0
+        for y in GRID[1:]:
+            fleet, reach = plan_reach(new_rows, k, zones, kind, y, EU_PLAN_UNBUILT)
+            if fleet + reach + ALL_PLANS_MIN_MW < 1000.0 * between(pts, y):
+                stop("AllPlans: %s %s %d still short of the plan" % (country, kind, y))
+    base = cols66["Int_Base_v66f"]
+    ha, ra, eola, boma = M.table(base["pAvailability"])
+    av = {r[0]: r for r in ra}
+    extra = [[r[0]] + av[r[0].rsplit("_AllPlans_", 1)[0]][1:] for r in added if r[0].rsplit("_AllPlans_", 1)[0] in av]
+    gen_name = "supply/pGenDataInput_v66_allplans.csv"
+    files = {gen_name: M.gen_variant(edits, add=added)}
+    av_name = base["pAvailability"]
+    if extra:
+        av_name = base["pAvailability"].replace(".csv", "_allplans.csv")
+        files[av_name] = M.write_table(ha, ra + extra, eola, boma)
+    out = {}
+    for case in ALL_PLANS_CASES:
+        col = cols66["Int_%s_v66f" % case].copy()
+        if col["pGenDataInput"] != M.GEN66 or col["pAvailability"] != base["pAvailability"]:
+            stop("Int_%s_v66f reads %s and %s" % (case, col["pGenDataInput"], col["pAvailability"]))
+        col["pGenDataInput"], col["pAvailability"] = gen_name, av_name
+        out["Int_%s_AllPlans_v66f" % case] = col
+    print("  AllPlans: %d Turkish limits, %d plan rows, %d availability rows" % (
+        sum(1 for (g, c) in edits if c == "BuildLimitperYear"), len(added), len(extra)))
+    for country, kind, y, plan, fleet, reach, short in lines:
+        print("    %-8s %-11s %d plan %6.0f fleet %6.0f reach %6.0f short %6.0f" % (country, kind, y, plan, fleet,
+                                                                                    reach, short))
+    for r in added:
+        print("    added %s StYr %s Capacity %s limit %s" % (r[0], r[k["StYr"]], r[k["Capacity"]],
+                                                           r[k["BuildLimitperYear"]]))
+    return out, files
+
+
 def fmt4(v):
     """A price at four decimals in the style of the v6.6 fuel file (no trailing zero)."""
     v = round(float(v), 4)
@@ -620,7 +759,8 @@ def build():
     out.update(o)
     files.update(fl)
     for fn in (lambda: eu_re_plan(cols66, v5), lambda: plan_sens("GeorgiaPolicy", cols66, v5, rows),
-               lambda: dry_year(cols66), lambda: tr_carbon(cols66), lambda: price_sens(cols66, v5)):
+               lambda: dry_year(cols66), lambda: tr_carbon(cols66), lambda: price_sens(cols66, v5),
+               lambda: all_plans(cols66)):
         o, fl = fn()
         for name in fl:
             if name in files:
