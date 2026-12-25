@@ -8,6 +8,8 @@ Rows of the rerun table (table 2, 24 December 2026) implemented here:
                                                 fuel prices rebuilt on it
   "Costs of committed and forced assets"        DIRECT and CTN cost rows, Chaira units 1, 3 and 4, GEC hub links in
                                                 FreeExp as candidates, hub pairs out of the Base family limit files
+  "Spinning reserve cost at 0"                  ReserveCost 0 for every generator and storage unit (MB, 25 December
+                                                2026), applied by finalize so that the rows of later blocks carry it
 
 Rules applied (source: deck_generators/8611614f/coherence/costs_review_v65.html and the rerun table):
   * New plant values go to the candidates (Status 3) of the technology, written in every candidate cell, and to the
@@ -25,6 +27,9 @@ Rules applied (source: deck_generators/8611614f/coherence/costs_review_v65.html 
   * Capex paths: one path per technology for every row of the trajectory tables (custom rows and the defaults by zone,
     technology and fuel), whatever the status; Turkish storage rows are left to block b3; CCS and hydrogen rows keep
     their paths; a row already flat (all 1, or all 0 meaning no trajectory) is kept as it is.
+  * Spinning reserve cost: ReserveCost written 0 on every row of the generator and storage tables and of the generator
+    defaults, after all blocks (finalize). The 0 is written, not left empty: an empty cell takes its default, 5 $/MWh
+    in most defaults. The storage defaults are block b3's file; no storage row is left empty, so they do not act.
 """
 from __future__ import annotations
 
@@ -38,8 +43,10 @@ STEP = 2
 ROWS = ["Technology costs, needed (cost review)",
         "Technology costs, coherence (cost review)",
         "Carbon content on the gross basis",
-        "Costs of committed and forced assets"]
-R_NEED, R_COH, R_CO2, R_ASSET = ROWS
+        "Costs of committed and forced assets",
+        "Spinning reserve cost at 0"]
+R_NEED, R_COH, R_CO2, R_ASSET, R_RES = ROWS
+RESERVE_TABLES = ("pGenDataInput", "pStorageDataInput", "pGenDataInputDefault")
 
 REVIEW = "cost review of 24 December 2026 (deck_generators/8611614f/coherence/costs_review_v65.html)"
 ZCMAP_ALL = "zcmap_robg_geco_v6.csv"      # every zone of the six columns: the GECO map adds GEC_AZ and GEC_GE
@@ -678,6 +685,27 @@ def transform(param, rel, df, ctx):
     return fn(rel, df, ctx) if fn else None
 
 
+def finalize(param, rel, df, ctx):
+    """ReserveCost 0 on every row of the generator and storage tables and of the generator defaults.
+
+    Run after the transforms of every block, so the rows added by blocks b3 to b5 carry it too.
+    """
+    if param not in RESERVE_TABLES:
+        return None
+    out = df.copy()
+    if "ReserveCost" not in out.columns:
+        out["ReserveCost"] = ""
+    vals = out["ReserveCost"]
+    n_empty = int((vals.str.strip() == "").sum())
+    n_set = int(((vals.str.strip() != "") & (vals.map(num) != 0)).sum())
+    out["ReserveCost"] = "0"
+    ctx.note(R_RES, param, rel,
+             "ReserveCost written 0 on all %d rows (MB, 25 December 2026: no cost for holding spinning reserve, in "
+             "every country and technology); before, %d rows carried a value (Turkish rows 0 to 10 $/MWh by "
+             "technology, 5 elsewhere) and %d were empty and took their default" % (len(out), n_set, n_empty))
+    return out
+
+
 def new_files(ctx):
     _, cached, _, _ = carbon_tables()
     new = cached.copy()
@@ -1089,9 +1117,25 @@ def check_transmission(final, ctx, fails):
                 ok(ctx, "pTransferLimit from %s (not Base family): %d hub pair rows kept as in v6.5" % (rel, hub_rows))
 
 
+def check_reserve(final, ctx, fails):
+    for param in RESERVE_TABLES:
+        df = final.get(param)
+        if df is None:
+            fails.append("%s missing from the final tables" % param)
+            continue
+        if "ReserveCost" not in df.columns:
+            fails.append("%s: no ReserveCost column" % param)
+            continue
+        bad = df.loc[df["ReserveCost"] != "0", df.columns[0]].tolist()
+        if bad:
+            fails.append("%s: ReserveCost not 0 on %d rows, first %s" % (param, len(bad), bad[:5]))
+        else:
+            ok(ctx, "%s: ReserveCost 0 on all %d rows (spinning reserve cost at 0)" % (param, len(df)))
+
+
 def checks(final, ctx):
     fails = []
-    for fn in (check_gen, check_storage, check_paths, check_carbon, check_transmission):
+    for fn in (check_gen, check_storage, check_paths, check_carbon, check_transmission, check_reserve):
         try:
             fn(final, ctx, fails)
         except Exception as exc:          # a check that cannot run is a failure, with its reason

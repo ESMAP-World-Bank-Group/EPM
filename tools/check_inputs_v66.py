@@ -102,7 +102,18 @@ def check(path):
         has_ctn = ((txt.iloc[:, 0] == "Georgia") & (txt.iloc[:, 1] == "Armenia")).any()
         test(has_direct and has_ctn, "cost rows of DIRECT and CTN present in pNewTransmission",
              "pNewTransmission: DIRECT %s, CTN %s" % (has_direct, has_ctn))
-    # 8. carbon content
+    # 8. spinning reserve cost 0 for every unit (an explicit 0 has no record, or a -0.0 one)
+    rc_bad = []
+    for name in ("pGenDataInput", "pStorageDataInput"):
+        d = records(c, name)
+        if d.empty:
+            continue
+        h = [x for x in d.columns if x.endswith("Header")][0]
+        r = d[(d[h].astype(str) == "ReserveCost") & (d["value"].abs() > 1e-9)]
+        rc_bad += ["%s %s" % (a, v) for a, v in zip(r.iloc[:, 0].astype(str), r["value"])]
+    test(not rc_bad, "spinning reserve cost 0 for every generator and storage unit (%d units)" % len(g.index),
+         "ReserveCost not 0: %s" % rc_bad[:5])
+    # 9. carbon content
     cc = records(c, "pFuelCarbonContent")
     if not cc.empty:
         cmap = dict(zip(cc.iloc[:, 0].astype(str), cc["value"]))

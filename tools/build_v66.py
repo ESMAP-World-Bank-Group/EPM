@@ -138,6 +138,12 @@ def build_target(case, step, blocks, data, config, outputs, notes):
                 if r is not None:
                     r.attrs.update(df.attrs)
                     df = r
+        for b in active:  # rules that must also hold on the rows added by later blocks
+            if hasattr(b, "finalize"):
+                r = b.finalize(param, src, df, ctx)
+                if r is not None:
+                    r.attrs.update(df.attrs)
+                    df = r
         if param == "pSettings" and settings:
             df = apply_settings(df, settings)
             df.attrs.update(df0.attrs)

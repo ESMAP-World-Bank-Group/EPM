@@ -20,6 +20,10 @@ and any of these functions (all optional):
         Rows to set in pSettings (added when absent).
     scenario_rows(ctx) -> {param: rel}
         Parameters the columns must point to (for example a new file the block creates).
+    finalize(param, rel, df, ctx) -> DataFrame or None
+        Called for every input file of the column once the transforms of all active blocks are done, in step
+        order. A rule that must also hold on the rows added by later blocks (a value set on every row) goes
+        here. Same contract as transform.
     checks(final, ctx) -> [str]
         Verification of the block's rows on the final tables of one column: final maps param to the
         DataFrame as written; return the failures (an empty list means pass). Use ctx.check_note(text)
