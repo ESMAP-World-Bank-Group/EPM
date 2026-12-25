@@ -7,6 +7,10 @@ Rows:
             it lists), with the structural changes of the row: Georgian, Armenian, Azerbaijani and Romanian
             rows, Batak and Dospat moved to the storage rows, Turnu Magurele out of the central (Status 0).
   Common    "Biomass fuel in Romania and Hungary (F1)": 15 to 5 $/MMBtu.
+  Common    "Biomass availability on the 2025 output" (MB, 25 December 2026): in each country with biomass rows,
+            every biomass availability (custom rows and the zone defaults) times one factor, so that the 2025
+            fleet's yearly energy cap equals the observed 2025 output (Ember, Bioenergy). Applied by finalize,
+            after the generator table of the column is known.
   Romania   "Cernavodă 3 and 4 capex (N1)", "Clean-up (E1)", "2025 wind fleet".
   Bulgaria  "Kozloduy 7 (N2)", "Bulgarian battery fleet (B2)", "Coal availability".
 
@@ -17,9 +21,11 @@ builds committed rows in the first model year at or after their start year).
 """
 from __future__ import annotations
 
+from functools import lru_cache
+
 import pandas as pd
 
-from v66.api import BLACKSEA, fmt, num, read_table, same_table
+from v66.api import BLACKSEA, DATA, fmt, num, read_table, same_table
 
 STEP = 4
 R_HYDRO = "Hydro, every country (line 17)"
@@ -30,7 +36,16 @@ R_WIND = "2025 wind fleet"
 R_N2 = "Kozloduy 7 (N2)"
 R_B2 = "Bulgarian battery fleet (B2)"
 R_COAL = "Coal availability"
-ROWS = [R_HYDRO, R_BIO, R_N1, R_E1, R_WIND, R_N2, R_B2, R_COAL]
+R_BIOAV = "Biomass availability on the 2025 output"
+ROWS = [R_HYDRO, R_BIO, R_N1, R_E1, R_WIND, R_N2, R_B2, R_COAL, R_BIOAV]
+
+# Biomass availability: observed 2025 output by country (Ember yearly release, Bioenergy, TWh)
+F_EMBER = "Data/regional_hydro/long_series/raw/ember_yearly/release_generation_yearly_global.csv"
+EMBER_NAME = {"Türkiye": "Turkiye", "Hungary": "Hungary", "Romania": "Romania", "Azerbaijan": "Azerbaijan",
+              "Bulgaria": "Bulgaria", "Georgia": "Georgia", "Armenia": "Armenia"}
+BIO_YEAR = 2025
+BIO_HOURS = [2160.0, 2184.0, 2208.0, 2208.0]     # calendar hours by quarter, as _quarter_hours without pHours
+ZCMAP_ALL = "zcmap_robg_geco_v6.csv"            # every zone of the six columns, so one file serves all columns
 
 Q = ["Q1", "Q2", "Q3", "Q4"]
 HYDRO = ("ROR", "ReservoirHydro")
@@ -602,6 +617,128 @@ def _fuel(df, rel, ctx):
     return df
 
 
+# Biomass availability on the 2025 output (finalize: needs the generator table of the column)
+@lru_cache(maxsize=None)
+def _ember_bio():
+    """Observed bioenergy output of the modelled countries in BIO_YEAR, TWh (Ember yearly release)."""
+    df = pd.read_csv(BLACKSEA / F_EMBER, usecols=["Area", "Year", "Area type", "Electricity source",
+                                                  "Generation (TWh)"])
+    df = df[(df["Area type"] == "Country or economy") & (df["Year"] == BIO_YEAR)
+            & (df["Electricity source"] == "Bioenergy") & df["Area"].isin(EMBER_NAME)]
+    return {EMBER_NAME[a]: float(v) for a, v in zip(df["Area"], df["Generation (TWh)"])}
+
+
+@lru_cache(maxsize=None)
+def _zone_country_all():
+    df = read_table(DATA / ZCMAP_ALL)
+    zc = [c for c in df.columns if c.lower() in ("z", "zone")][0]
+    cc = [c for c in df.columns if c.lower() in ("c", "country")][0]
+    return dict(zip(df[zc], df[cc]))
+
+
+def _bio_rows(gen):
+    """Biomass generator rows by country: [(g, z, tech, status, StYr, RetrYr, capacity)]."""
+    zc = _zone_country_all()
+    out = {}
+    for _, r in gen.iterrows():
+        if r["f"] != "Biomass":
+            continue
+        out.setdefault(zc.get(r["z"]), []).append((r.iloc[0], r["z"], r["tech"], num(r["Status"]), num(r["StYr"]),
+                                                   num(r["RetrYr"]), num(r["Capacity"]) or 0.0))
+    return out
+
+
+def _bio_energy(rows, custom, default):
+    """Yearly energy cap (TWh) of the biomass rows in service in BIO_YEAR, custom row first, then zone default."""
+    e = 0.0
+    for g, z, tech, status, st, ret, cap in rows:
+        if status not in (1, 2) or (st or 0) > BIO_YEAR or (ret and ret <= BIO_YEAR):
+            continue
+        a = custom.get(g) or default.get((z, tech, "Biomass"))
+        if a is None or any(x is None for x in a):
+            raise ValueError("block b4: no availability for the biomass row %s" % g)
+        e += cap * sum(x * h for x, h in zip(a, BIO_HOURS)) / 1e6
+    return e
+
+
+def _bio_factors(custom_df, ctx):
+    gen = getattr(ctx, "b4_gen", None)
+    if gen is None:
+        raise ValueError("block b4: the generator table must be finalized before the availability table")
+    dflt = ctx.source(ctx.files["pAvailabilityDefault"])
+    D = {(r.iloc[0], r["tech"], r["fuel"]): [num(r[q]) for q in Q] for _, r in dflt.iterrows()}
+    C = {r.iloc[0]: [num(r[q]) for q in Q] for _, r in custom_df.iterrows()}
+    obs = _ember_bio()
+    k, energy = {}, {}
+    for c, rows in _bio_rows(gen).items():
+        if c not in obs:
+            continue
+        energy[c] = _bio_energy(rows, C, D)
+        if energy[c] <= 0:
+            continue
+        k[c] = obs[c] / energy[c]
+    return k, energy, obs
+
+
+def finalize(param, rel, df, ctx):
+    if param == "pGenDataInput":
+        ctx.b4_gen = df.copy()
+        return None
+    if param == "pAvailability":
+        return _bio_custom(df, rel, ctx)
+    if param == "pAvailabilityDefault":
+        return _bio_default(df, rel, ctx)
+    return None
+
+
+def _scale(df, i, k):
+    for q in Q:
+        v = num(df.at[i, q])
+        if v is not None:
+            df.at[i, q] = fmt(min(1.0, v * k))
+
+
+def _bio_custom(df, rel, ctx):
+    P = "pAvailability"
+    k, energy, obs = _bio_factors(df, ctx)
+    ctx.b4_bio_k = k
+    df = df.copy()
+    g0 = df.columns[0]
+    names = {c: {row[0] for row in rows} for c, rows in _bio_rows(ctx.b4_gen).items()}
+    for c in sorted(k):
+        hits = df.index[df[g0].isin(names[c])].tolist()
+        for i in hits:
+            _scale(df, i, k[c])
+        ctx.note(R_BIOAV, P, rel,
+                 "%s: biomass availability x %.4f on %d custom rows (the zone defaults too, if any row uses them): "
+                 "the 2025 fleet could produce %.3f TWh, Ember %d gives %.3f TWh (%s)"
+                 % (c, k[c], len(hits), energy[c], BIO_YEAR, obs[c], F_EMBER))
+    left = sorted(set(obs) - set(k))
+    if left:
+        ctx.note(R_BIOAV, P, rel, "no biomass row in the model, nothing to calibrate: %s (Ember %d: %s TWh)"
+                 % (", ".join(left), BIO_YEAR, ", ".join("%s %.2f" % (c, obs[c]) for c in left)))
+    return df
+
+
+def _bio_default(df, rel, ctx):
+    P = "pAvailabilityDefault"
+    k = getattr(ctx, "b4_bio_k", None)
+    if k is None:
+        raise ValueError("block b4: the custom availability table must be finalized before the default table")
+    zc = _zone_country_all()
+    df = df.copy()
+    z0 = df.columns[0]
+    n = {}
+    for i in df.index:
+        c = zc.get(df.at[i, z0])
+        if c in k and df.at[i, "tech"] == "BiomassPlant" and df.at[i, "fuel"] == "Biomass":
+            _scale(df, i, k[c])
+            n[c] = n.get(c, 0) + 1
+    ctx.note(R_BIOAV, P, rel, "biomass zone defaults times the same factor: %s"
+             % ", ".join("%s %d rows x %.4f" % (c, n[c], k[c]) for c in sorted(n)))
+    return df
+
+
 # Checks
 def _index(df):
     return {r.iloc[0]: r for _, r in df.iterrows()} if df is not None else {}
@@ -904,4 +1041,22 @@ def checks(final, ctx):
     ok(not c_bad, "Bulgarian coal: the six rows at 0.78 / 0.58 / 0.57 / 0.74 (hard coal rows at the lignite "
        "values), %s MW, at most %.1f TWh a year" % (fmt(mw), mw * sum(x * h for x, h in zip(target, hours)) / 1e6),
        "Bulgarian coal availability differs on %s" % c_bad)
+
+    # Check of the row Biomass availability on the 2025 output
+    dflt = final.get("pAvailabilityDefault")
+    if dflt is None:
+        fails.append("pAvailabilityDefault missing from the final tables")
+    else:
+        Dm = {(r.iloc[0], r["tech"], r["fuel"]): [num(r[q]) for q in Q] for _, r in dflt.iterrows()}
+        obs = _ember_bio()
+        rows = _bio_rows(gen)
+        done, b_bad = [], []
+        for c in sorted(rows):
+            if c not in obs:
+                continue
+            e = _bio_energy(rows[c], A, Dm)
+            (done if abs(e - obs[c]) <= 0.005 * obs[c] else b_bad).append("%s %.3f TWh (Ember %.3f)" % (c, e, obs[c]))
+        over = [g for c in rows for g, *_ in rows[c] if A.get(g) and max(A[g]) > 1 + 1e-9]
+        ok(done and not b_bad and not over, "biomass 2025 energy cap equal to the observed output: %s"
+           % "; ".join(done), "biomass 2025 energy cap off: %s; availability above 1: %s" % (b_bad, over))
     return fails

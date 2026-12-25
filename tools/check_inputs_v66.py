@@ -113,7 +113,21 @@ def check(path):
         rc_bad += ["%s %s" % (a, v) for a, v in zip(r.iloc[:, 0].astype(str), r["value"])]
     test(not rc_bad, "spinning reserve cost 0 for every generator and storage unit (%d units)" % len(g.index),
          "ReserveCost not 0: %s" % rc_bad[:5])
-    # 9. carbon content
+    # 9. 2025 gas price of Romania, Bulgaria and Hungary (observed 36 EUR/MWh plus CO2) and calibrated biomass
+    fp = records(c, "pFuelPrice")
+    if not fp.empty:
+        t = fp.astype({fp.columns[0]: str, fp.columns[1]: str, fp.columns[2]: str})
+        g25 = {r[t.columns[0]]: r["value"] for _, r in t.iterrows()
+               if r[t.columns[1]] == "Gas" and r[t.columns[2]] == "2025"
+               and r[t.columns[0]] in ("Romania", "Bulgaria", "Hungary")}
+        test(len(g25) == 3 and all(abs(v - 15.4799) < 1e-3 for v in g25.values()),
+             "2025 gas of Romania, Bulgaria and Hungary at 15.48 $/MMBtu with CO2 (observed 36 EUR/MWh)",
+             "2025 gas price off: %s" % g25)
+    if not av.empty and "Hungary_AGG_Biomass" in set(av[acol].astype(str)):
+        hb = av[(av[acol].astype(str) == "Hungary_AGG_Biomass") & (av.iloc[:, 1].astype(str) == "2025")]["value"]
+        test(len(hb) and abs(hb.mean() - 0.4423) < 1e-3, "Hungarian biomass availability %.4f (2025 output = Ember "
+             "2.40 TWh)" % hb.mean(), "Hungarian biomass availability %s" % list(hb.round(4)))
+    # 10. carbon content
     cc = records(c, "pFuelCarbonContent")
     if not cc.empty:
         cmap = dict(zip(cc.iloc[:, 0].astype(str), cc["value"]))

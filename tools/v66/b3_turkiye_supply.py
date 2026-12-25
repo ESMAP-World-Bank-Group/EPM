@@ -777,9 +777,13 @@ def checks(final, ctx):
          "biomass heat rates: %s" % [(g, G.at[g, "HeatRate"]) for g in bio][:10])
     nat = biomass_national()
     east = [g for g in bio if G.at[g, "z"] == "EastAna"]
-    need(east and all(same(g, nat) for g in east) and 0.45 < sum(nat) / 4 < 0.55,
-         "biomass: EastAna rows (%d) at the national value %s (mean %.3f)" % (len(east), " / ".join(fmt(x) for x in nat),
-                                                                             sum(nat) / 4),
+    # From step 4, block b4 multiplies every Turkish biomass availability by its 2025 calibration factor
+    k_bio = getattr(ctx, "b4_bio_k", {}).get("Turkiye", 1.0)
+    want = [num(fmt(x)) if k_bio == 1.0 else num(fmt(min(1.0, num(fmt(x)) * k_bio))) for x in nat]
+    need(east and all(same(g, want) for g in east) and 0.45 < sum(nat) / 4 < 0.55,
+         "biomass: EastAna rows (%d) at the national value %s (mean %.3f)%s"
+         % (len(east), " / ".join(fmt(x) for x in nat), sum(nat) / 4,
+            "" if k_bio == 1.0 else ", times the 2025 calibration factor %.4f of block b4" % k_bio),
          "EastAna biomass availability %s" % [(g, eff_av(g)) for g in east])
 
     # imported coal

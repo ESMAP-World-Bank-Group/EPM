@@ -34,7 +34,7 @@ from v66.api import DATA, Ctx, read_table, same_table, write_table  # noqa: E402
 
 SCEN_IN = "scenarios_v65.csv"
 SCEN_OUT = "scenarios_v66.csv"
-CASES = ["Base", "BSSC", "GECO", "Onland2R", "AllCorridors", "FreeExp"]
+CASES = ["Base", "BSSC", "GECO", "Onland2R", "AllCorridors", "FreeExp", "FreeExpTR"]
 TWIN_PARAMS = {"pGenDataInput", "pStorageDataInput"}
 BRIDGE = [1, 2, 3, 4]
 FINAL = 5

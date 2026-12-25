@@ -10,6 +10,8 @@ Rows of the rerun table (table 2, 24 December 2026) implemented here:
                                                 FreeExp as candidates, hub pairs out of the Base family limit files
   "Spinning reserve cost at 0"                  ReserveCost 0 for every generator and storage unit (MB, 25 December
                                                 2026), applied by finalize so that the rows of later blocks carry it
+  "2025 gas price of Romania, Bulgaria and      gas commodity of 2025 at the observed 36 EUR/MWh (11.42 USD per gross
+   Hungary"                                     MMBtu) instead of 9.81, Gas and GasCCS rows, 2026 onwards unchanged
 
 Rules applied (source: deck_generators/8611614f/coherence/costs_review_v65.html and the rerun table):
   * New plant values go to the candidates (Status 3) of the technology, written in every candidate cell, and to the
@@ -44,8 +46,9 @@ ROWS = ["Technology costs, needed (cost review)",
         "Technology costs, coherence (cost review)",
         "Carbon content on the gross basis",
         "Costs of committed and forced assets",
-        "Spinning reserve cost at 0"]
-R_NEED, R_COH, R_CO2, R_ASSET, R_RES = ROWS
+        "Spinning reserve cost at 0",
+        "2025 gas price of Romania, Bulgaria and Hungary"]
+R_NEED, R_COH, R_CO2, R_ASSET, R_RES, R_GAS25 = ROWS
 RESERVE_TABLES = ("pGenDataInput", "pStorageDataInput", "pGenDataInputDefault")
 
 REVIEW = "cost review of 24 December 2026 (deck_generators/8611614f/coherence/costs_review_v65.html)"
@@ -102,6 +105,13 @@ CO2_TRACE = EPM / "pre-analysis" / "output_prices" / "robg_v6" / "edit2_gas_co2_
 FUEL_LINES = "supply/pFuelPrice_robg_v6_lines.csv"
 FUEL_DECIMALS = 4
 SPLIT_TOL = 0.0006        # USD/MMBtu: rounding of the model file (4 decimals) and of the v5 split of 2024 and 2025
+# 2025 gas price of Romania, Bulgaria and Hungary (MB, 25 December 2026): the observed 2025 European price, 36 EUR/MWh
+# (European Commission, quarterly report on European gas markets: average wholesale price of 2025), at the EUR/USD
+# rate of every euro price of the model (1.0824, eur_usd 2024 of pre-analysis/config/price_deflators.csv), per gross
+# MMBtu as the TYNDP path; it replaces the 9.81 of the IEA WEO 2025 STEPS series in 2025 only
+GAS_2025_EUR_MWH, GAS_EUR_USD, MMBTU_PER_MWH = 36.0, 1.0824, 3.412142
+GAS_2025 = GAS_2025_EUR_MWH * GAS_EUR_USD / MMBTU_PER_MWH          # 11.4196 USD per gross MMBtu
+GAS_FUELS = ("Gas", "GasCCS")
 
 # ---- Transmission (M$ per line, MW per line)
 DIRECT = {"From": "CenterAna", "To": "Trakia", "EarliestEntry": 2032, "MaximumNumOfLines": 1,
@@ -543,6 +553,13 @@ def t_traj_default(rel, df, ctx):
     return out
 
 
+def gas25_delta(country, fuel, year, lines):
+    """Change of the 2025 gas commodity (observed price instead of 9.81) for the EU gas rows, 0 elsewhere."""
+    if country in EU and fuel in GAS_FUELS and int(year) == 2025:
+        return GAS_2025 - lines[(country, fuel)]["commodity"][2025]
+    return 0.0
+
+
 def t_fuel(rel, df, ctx):
     _, _, old_f, new_f = carbon_tables()
     prices, lines = co2_price(), fuel_lines()
@@ -570,13 +587,20 @@ def t_fuel(rel, df, ctx):
             if gap > SPLIT_TOL:
                 raise ValueError("b2: %s %s %s: the price %.4f is not commodity plus CO2 x carbon content (gap %.5f)"
                                  % (country, fuel, y, old, gap))
-            new = round(old - co2 * (fo - fn), FUEL_DECIMALS)
+            new = round(old - co2 * (fo - fn) + gas25_delta(country, fuel, y, lines), FUEL_DECIMALS)
             if not same_value(out.at[i, y], new):
                 out.at[i, y] = fmt(new)
                 cells += 1
         rows.append("%s %s" % (country, fuel))
     if not rows:
         return None
+    g25 = [(c, f) for c, f in lines if c in EU and f in GAS_FUELS]
+    ctx.note(R_GAS25, "pFuelPrice", rel,
+             "2025 gas commodity of %s: %.4f USD per gross MMBtu instead of %s (observed 2025 European price, %s "
+             "EUR/MWh, European Commission quarterly report on European gas markets, x %s USD/EUR as every euro price "
+             "of the model / %s MMBtu per MWh), CO2 part unchanged; 2025 only, 2026 onwards on the TYNDP path"
+             % (", ".join("%s %s" % k for k in g25), GAS_2025, fmt(lines[("Romania", "Gas")]["commodity"][2025]),
+                fmt(GAS_2025_EUR_MWH), GAS_EUR_USD, MMBTU_PER_MWH))
     dgas = carbon_factor(old_f, "Gas") - carbon_factor(new_f, "Gas")
     ctx.note(R_CO2, "pFuelPrice", rel,
              "CO2 part of the Romanian, Bulgarian and Hungarian fuel rows rebuilt with the gross carbon content, year "
@@ -1030,7 +1054,7 @@ def check_carbon(final, ctx, fails):
             old, new, co2 = num(r[y]), num(fr[y]), prices[int(y)]
             com = lines[(c, fuel)]["commodity"][int(y)]
             worst_split = max(worst_split, abs(old - com - co2 * fo))
-            worst_new = max(worst_new, abs(new - (old - co2 * (fo - fn))))
+            worst_new = max(worst_new, abs(new - (old - co2 * (fo - fn) + gas25_delta(c, fuel, y, lines))))
             n += 1
             if (c, fuel, int(y)) in want_samples:
                 samples.append("%s %s %s: old %s = commodity %s + CO2 %.4f USD/t x %s; new %s = old minus %.4f x "
@@ -1044,6 +1068,19 @@ def check_carbon(final, ctx, fails):
                 "(4 decimals)" % (rows, n, worst_split, worst_new))
         for s in samples:
             ok(ctx, "  " + s)
+    # 2025 gas price of Romania, Bulgaria and Hungary: observed commodity plus the gross CO2 part
+    g_bad, g_ok = [], []
+    for c in EU:
+        fr = fkey.get((c, "Gas"))
+        want = GAS_2025 + prices[2025] * carbon_factor(new_f, "Gas")
+        got = num(fr["2025"]) if fr is not None and "2025" in fr else None
+        (g_ok if got is not None and abs(got - want) <= 0.5 * 10 ** -FUEL_DECIMALS + 1e-9 else g_bad).append(
+            "%s %s" % (c, fr["2025"] if fr is not None else "missing"))
+    if g_bad:
+        fails.append("pFuelPrice: 2025 gas price not %.4f + CO2 part: %s" % (GAS_2025, g_bad))
+    else:
+        ok(ctx, "pFuelPrice: 2025 gas of %s = %.4f commodity (36 EUR/MWh observed) + %.4f CO2 = %s USD/MMBtu"
+           % (", ".join(EU), GAS_2025, prices[2025] * carbon_factor(new_f, "Gas"), g_ok[0].split()[-1]))
 
 
 def check_transmission(final, ctx, fails):
