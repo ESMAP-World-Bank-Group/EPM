@@ -173,6 +173,8 @@ Parameters
    pExtTransferLimit(z,zext,q,*,y) 'Full external transfer limit tensor'
    pExtTransferLimitIn(z,zext,q,y) 'Import limit (duplicate of earlier parameter)'
    pExtTransferLimitOut(z,zext,q,y)'Export limit (duplicate of earlier parameter)'
+   pCBAMLevy(z,z2,y)              'CBAM levy on the flow from z to z2, per MWh received in z2 (USD/MWh), zero by default'
+   pCBAMLevyExt(z,zext,*,y)       'CBAM levy on external flows, Import or Export (USD/MWh), zero by default'
 
 * Demand inputs
    pDemandData(z,q,d,y,t)         'Demand time series (seasonal, daily, hourly)'
@@ -339,6 +341,7 @@ Free Variable
    vYearlyVOMCost(z,y)            'Zone variable O&M cost'
    vYearlyImportExternalCost(z,y) 'Cost of imports from external zones'
    vYearlyExportExternalCost(z,y) 'Revenue from exports to external zones'
+   vYearlyCBAMCost(z,y)           'CBAM levy paid on flows entering the EU (booked to the EU importer, or to the exporter for an external EU zone)'
    vSupply(z,q,d,t,y)             'Total supply meeting demand (balance variable)'
 ;
 
@@ -378,6 +381,7 @@ Equations
    eYearlyFuelCost(z,y)            'Fuel expenditure by zone'
    eYearlyImportExternalCost(z,y)  'Cost of imports from external zones'
    eYearlyExportExternalCost(z,y)  'Revenue from power exported externally'
+   eYearlyCBAMCost(z,y)            'CBAM levy on flows entering the EU'
    eYearlyUnmetSpinningReserveCostCountry(c,y) 'Country spinning reserve shortfall cost'
    eYearlyUnmetPlanningReserveCostCountry(c,y) 'Country planning reserve shortfall cost'
    eYearlyUnmetPlanningReserveCostSystem(y) 'System planning reserve shortfall cost'
@@ -578,6 +582,7 @@ eYearlyTotalCost(c,y)..
                                            + vYearlyUSECost(z,y)
                                            + vYearlyCarbonCost(z,y)
                                            + vYearlyExternalTradeCost(z,y)
+                                           + vYearlyCBAMCost(z,y)
                                            + vAnnualizedTransmissionCapex(z,y)
                                            + vYearlyCurtailmentCost(z,y)
                                            + vYearlySurplus(z,y));
@@ -697,6 +702,21 @@ eYearlyImportExternalCost(z,y)..
 * Yearly export cost to external zones
 eYearlyExportExternalCost(z,y)..
    vYearlyExportExternalCost(z,y) =e= sum((zext,q,d,t), vYearlyExportExternal(z,zext,q,d,t,y)*pTradePriceExport(zext,q,d,y,t)*pHours(q,d,t));
+
+* CBAM levy on electricity entering the EU (USD). All levies are zero unless the optional
+* pCBAMLevy / pCBAMLevyExt files are supplied, so the term vanishes in every other run.
+* Internal lines: pCBAMLevy(z2,z,y) applies to the flow from z2 to z, on the energy received
+* in z (net of the loss factor used in eDefineSupply), booked to the importing zone z.
+* External borders: "Import" is a levy on imports into z, booked to z; "Export" is a levy on
+* exports from z to an external EU zone, booked to z, which then nets the border price minus the levy.
+eYearlyCBAMCost(z,y)..
+   vYearlyCBAMCost(z,y) =e=
+       sum((sTopology(z,z2),q,d,t)$pCBAMLevy(z2,z,y),
+           pCBAMLevy(z2,z,y)*vFlow(z2,z,q,d,t,y)*(1 - pLossFactorInternal(z,z2,y))*pHours(q,d,t))
+     + sum((zext,q,d,t)$pCBAMLevyExt(z,zext,"Import",y),
+           pCBAMLevyExt(z,zext,"Import",y)*vYearlyImportExternal(z,zext,q,d,t,y)*pHours(q,d,t))
+     + sum((zext,q,d,t)$pCBAMLevyExt(z,zext,"Export",y),
+           pCBAMLevyExt(z,zext,"Export",y)*vYearlyExportExternal(z,zext,q,d,t,y)*pHours(q,d,t));
 
 * Yearly CO2 emissions cost for each zone
 eYearlyCarbonCost(z,y)..
@@ -1216,6 +1236,7 @@ Model PA /
    eYearlyUnmetReserveCostCountry
    eYearlyImportExternalCost
    eYearlyExportExternalCost
+   eYearlyCBAMCost
    eYearlyUnmetSpinningReserveCostCountry
    eYearlyUnmetPlanningReserveCostCountry
    eYearlyCarbonCost

@@ -102,6 +102,11 @@ $if not set pTradePrice $set pTradePrice %FOLDER_INPUT%/trade/pTradePrice.csv
 * Optional. Falls back to the import price file, which reproduces the historical
 * behaviour exactly: an input folder that supplies no export price is unaffected.
 $if not set pTradePriceExport $set pTradePriceExport %pTradePrice%
+* Optional. CBAM levy (USD/MWh) on electricity entering the EU: internal lines (From, To)
+* and external borders (z, zext, Import or Export). The defaults are header-only files in
+* resources, so an input folder that supplies neither pays no levy.
+$if not set pCBAMLevy $set pCBAMLevy %FOLDER_RESOURCES%/pCBAMLevy.csv
+$if not set pCBAMLevyExt $set pCBAMLevyExt %FOLDER_RESOURCES%/pCBAMLevyExt.csv
 $if not set pTransferLimit $set pTransferLimit %FOLDER_INPUT%/trade/pTransferLimit.csv
 
 * CONSTRAINT
@@ -540,6 +545,26 @@ $onEmbeddedCode Connect:
     indexSubstitutions: {.nan: ""}
     valueSubstitutions: {0: .nan}
     indexColumns: [1, 2, 3, 4]
+    header: [1]
+    type: par
+
+- CSVReader:
+    trace: %TRACE%
+    file: %pCBAMLevy%
+    name: pCBAMLevy
+    indexSubstitutions: {.nan: ""}
+    valueSubstitutions: {0: .nan}
+    indexColumns: [1, 2]
+    header: [1]
+    type: par
+
+- CSVReader:
+    trace: %TRACE%
+    file: %pCBAMLevyExt%
+    name: pCBAMLevyExt
+    indexSubstitutions: {.nan: ""}
+    valueSubstitutions: {0: .nan}
+    indexColumns: [1, 2, 3]
     header: [1]
     type: par
 

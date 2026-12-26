@@ -74,6 +74,8 @@ ZONE_RESTRICTED_PARAMS = {
     "pNewTransmissionExt": ("z",),
     "pLossFactorInternal": ("z", "z2"),
     "pTransferLimit": ("z", "z2"),
+    "pCBAMLevy": ("z", "z2"),
+    "pCBAMLevyExt": ("z",),
 }
 
 COLUMN_RENAME_MAP = {

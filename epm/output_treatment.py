@@ -153,6 +153,7 @@ ALL_COST_COMPONENTS = [
     "Export revenues with internal zones: $m",
     "Trade shared benefits: $m",
     "Carbon costs: $m",
+    "CBAM levy: $m",
     "NPV of system cost: $m",
 ]
 

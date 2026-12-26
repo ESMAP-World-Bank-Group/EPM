@@ -197,6 +197,8 @@ Parameter
 * Trade parameters
    pTradePrice(zext,q,d,y,t)                             'External trade prices (paid on imports)'
    pTradePriceExport(zext,q,d,y,t)                       'External trade prices received on exports'
+   pCBAMLevy(z,z2,y)                                     'CBAM levy on the flow from z to z2, per MWh received (USD/MWh)'
+   pCBAMLevyExt(z,zext,*,y)                              'CBAM levy on external flows, Import or Export (USD/MWh)'
    pMaxAnnualExternalTradeShare(y,c)                     'Maximum trade share by country'
    
 * Demand parameters
@@ -281,6 +283,7 @@ $load pPlanningReserveMargin
 $load zext, pTransmissionHeader
 $load pExtTransferLimit, pNewTransmission, pNewTransmissionExt, pMinImport
 $load pTradePrice, pTradePriceExport, pMaxAnnualExternalTradeShare
+$load pCBAMLevy, pCBAMLevyExt
 
 * Load Hydrogen model-related symbols
 $load pH2Header, pH2DataExcel pAvailabilityH2 pFuelDataH2 pCAPEXTrajectoryH2 pExternalH2

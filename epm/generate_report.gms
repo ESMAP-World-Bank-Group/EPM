@@ -54,6 +54,7 @@ set sumhdr /
   "Export revenues with internal zones: $m",
   "Trade shared benefits: $m",
   "Carbon costs: $m",
+  "CBAM levy: $m",
   "NPV of system cost: $m"
 /;
 
@@ -166,9 +167,10 @@ Parameters
   pCapexInvestment(z, y)                        'Annual CAPEX investment in USD by zone and year'
 
   pHourlyPrice(z, q, d, t, y)                   'Marginal cost [USD/MWh] by zone, time, and year'
-  pImportCostsInternal(z, y)                    'Import costs with internal zones [USD] by zone and year'
+  pImportCostsInternal(z, y)                    'Import costs with internal zones [USD] by zone and year, net of the CBAM levy'
   pExportRevenuesInternal(z, y)                 'Export revenues with internal zones [USD] by zone and year'
-  pCongestionRevenues(z, z2, y)                 'Congestion rents [USD] from saturated lines z→z2 by year'
+  pCBAMLevyPaid(z, z2, y)                       'CBAM levy [USD] paid on the flow z→z2 (energy received in z2) by year'
+  pCongestionRevenues(z, z2, y)                 'Congestion rents [USD] from saturated lines z→z2 by year, net of the CBAM levy'
   pTradeSharedBenefits(z, y)                    'Congestion rents shared equally between countries [USD] by zone and year'
 
   pCosts(z, *, y)                               'Annual cost summary [million USD] by zone and year'
@@ -622,7 +624,14 @@ pHourlyPrice(z,q,d,t,y)$(pHours(q,d,t)) = -eDemSupply.m(z,q,d,t,y)/pHours(q,d,t)
 * across the region.
 * ---------------------------------------------------------
 
-pImportCostsInternal(z,y) = sum((sTopology(z2,z),q,d,t), pHourlyPrice(z,q,d,t,y)*vFlow.l(z2,z,q,d,t,y)*pHours(q,d,t));
+* CBAM levy paid on each internal flow (zero unless pCBAMLevy is supplied), on the energy
+* received in z2, as in eYearlyCBAMCost. The importer's price already contains the levy, so
+* the import cost below and the congestion rent are taken net of it, and the levy itself is
+* reported once, in "CBAM levy: $m". Internal trade still nets to zero across the region.
+pCBAMLevyPaid(sTopology(z,z2),y) = sum((q,d,t), pCBAMLevy(z,z2,y)*vFlow.l(z,z2,q,d,t,y)*(1 - pLossFactorInternal(z2,z,y))*pHours(q,d,t));
+
+pImportCostsInternal(z,y) = sum((sTopology(z2,z),q,d,t), pHourlyPrice(z,q,d,t,y)*vFlow.l(z2,z,q,d,t,y)*pHours(q,d,t))
+                          - sum(sTopology(z2,z), pCBAMLevyPaid(z2,z,y));
 
 pExportRevenuesInternal(z,y) = - sum((sTopology(z,z2),q,d,t), pHourlyPrice(z,q,d,t,y)*vFlow.l(z,z2,q,d,t,y)*pHours(q,d,t));
 
@@ -633,7 +642,8 @@ pExportRevenuesInternal(z,y) = - sum((sTopology(z,z2),q,d,t), pHourlyPrice(z,q,d
 * Negative sign ensures consistency with rent allocation
 * ---------------------------------------------------------
 
-pCongestionRevenues(sTopology(z,z2),y) = - sum((q,d,t), (pHourlyPrice(z2,q,d,t,y) - pHourlyPrice(z,q,d,t,y))*vFlow.l(z,z2,q,d,t,y)*pHours(q,d,t));
+pCongestionRevenues(sTopology(z,z2),y) = - sum((q,d,t), (pHourlyPrice(z2,q,d,t,y) - pHourlyPrice(z,q,d,t,y))*vFlow.l(z,z2,q,d,t,y)*pHours(q,d,t))
+                                         + pCBAMLevyPaid(z,z2,y);
 
 * ---------------------------------------------------------
 * Trade shared benefits [$]
@@ -785,6 +795,11 @@ pCosts(z, "Import costs with external zones: $m", y) =
 * vYearlyImportExternalCost - vYearlyExportExternalCost.
 pCosts(z, "Export revenues with external zones: $m", y) =
   - vYearlyExportExternalCost.l(z, y) / 1e6;
+
+* CBAM levy (zero unless the optional levy files are supplied): booked to the EU importer for
+* internal lines and imports, to the exporting zone for exports to an external EU zone.
+pCosts(z, "CBAM levy: $m", y) =
+  vYearlyCBAMCost.l(z, y) / 1e6;
 
 * Discounted weighted yearly costs by zone
 pDiscountedWeightedCosts(z, sumhdr, y) =
@@ -1533,7 +1548,7 @@ $ifThenI.reportshort %REPORTSHORT% == 0
       pInterchange, pInterconUtilization, pCongestionShare,
       pHourlyFlow, pHourlyFlowExternal,
       pInterchangeExternalExports, pInterchangeExternalImports, pNetImport,
-      pExtTransferLimit, pTradePrice, pTradePriceExport,
+      pExtTransferLimit, pTradePrice, pTradePriceExport, pCBAMLevy, pCBAMLevyExt, pCBAMLevyPaid,
 * 7. EMISSIONS
       pEmissionsZone, pEmissionsIntensityZone,
 * 8. METRICS
@@ -1583,7 +1598,7 @@ $elseIfI.reportshort %REPORTSHORT% == 2
       pHourlyFlow, pHourlyFlowExternal,
       pInterchangeExternalExports, pInterchangeExternalImports, pInterconUtilizationExternalExports, pInterconUtilizationExternalImports,
       pNetImport,
-      pExtTransferLimit, pTradePrice, pTradePriceExport,
+      pExtTransferLimit, pTradePrice, pTradePriceExport, pCBAMLevy, pCBAMLevyExt, pCBAMLevyPaid,
 * 7. EMISSIONS
       pEmissionsZone, pEmissionsIntensityZone, pEmissionsCountrySummary, pEmissionsIntensityCountry,
       pEmissionMarginalCosts, pEmissionMarginalCostsCountry,
